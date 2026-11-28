@@ -41,8 +41,9 @@
     "d7-operational-company-apps-matterport-clean-claims": "d7-operational-company-apps",
     "d30-hydro-matterport-final-documentation": "d30-clean-claims-final-documentation",
     "d90-record-daily-moisture-readings-in-hydro": "d90-record-daily-moisture-readings-in-clean-claims",
-    "d90-collect-and-submit-hydro-samples-correctly": "d90-collect-and-submit-asbestos-samples-correctly",
-    "d90-perform-complete-job-setup-in-hcp": "d90-perform-complete-job-setup-in-jobber"
+    "d90-collect-and-submit-hydro-samples-correctly": "d90-understand-asbestos-testing-before-work",
+    "d90-perform-complete-job-setup-in-hcp": "d90-perform-complete-job-setup-in-jobber",
+    "d90-collect-and-submit-asbestos-samples-correctly": "d90-understand-asbestos-testing-before-work"
   },
   "categories": [
     {
@@ -1102,16 +1103,15 @@
           }
         },
         {
-          "id": "d90-collect-and-submit-asbestos-samples-correctly",
-          "name": "Collect and submit asbestos samples correctly",
+          "id": "d90-understand-asbestos-testing-before-work",
+          "name": "Understand what needs to be tested for asbestos before work starts",
           "howto": {
             "steps": [
-              "Know the rule first: Washington (L&I) requires a good-faith asbestos survey by an accredited (AHERA) inspector before suspect materials are disturbed. Only sample the way your trainer sets up for the survey.",
-              "Wear your PPE (respirator, gloves, disposable coveralls), keep others out, and lightly mist the material with water so it doesn't make dust.",
-              "Take one small sample per material with a clean tool (clean it between samples). Never disturb suspect material beyond the sample.",
-              "Put each sample straight into its own bag, seal it, and label it (job, sample number, material, location). Fill out the chain of custody form.",
-              "Patch or seal the sampled spot, wet-wipe the area, and submit the samples to the lab the way your trainer shows you.",
-              "A lab result under 1% does not mean no precautions are needed. Follow the survey and Benson's direction. Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Before any demo or disturbing materials, check whether the home needs an asbestos survey. Washington (L&I) requires a good-faith survey before suspect materials are disturbed.",
+              "Know the common suspect materials: drywall, joint compound and texture, popcorn ceilings, vinyl flooring and its mastic, insulation like vermiculite, plaster, pipe wrap, and siding or roofing.",
+              "Never cut, sand or tear out suspect materials until Benson (our accredited inspector) has tested and cleared them. Don't take samples yourself.",
+              "A result under 1% does not mean no precautions are needed. Follow Benson's direction.",
+              "If you're unsure, stop and call Benson. Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
             ],
             "links": [
               {

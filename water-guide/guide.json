@@ -233,6 +233,10 @@
     ],
     [
      "li",
+     "<b>Testing:</b> Benson (our accredited inspector) handles testing. Don't take samples yourself."
+    ],
+    [
+     "li",
      "Common suspect materials on our jobs: sheet vinyl and floor tile (and their mastic), popcorn or acoustic ceiling texture, drywall joint compound and texture, plaster, vermiculite insulation, duct wrap and pipe insulation."
     ],
     [
@@ -1042,7 +1046,7 @@
   {
    "id": "q23",
    "q": "Do I need an asbestos test?",
-   "a": "In Washington, yes, before disturbing suspect materials (drywall, texture, flooring, plaster, insulation and more), regardless of the home's age. It must be a good faith inspection by an accredited inspector, unless the material is assumed to contain asbestos and handled that way. Ask Benson if a survey has been done.",
+   "a": "In Washington, yes, before disturbing suspect materials (drywall, texture, flooring, plaster, insulation and more), regardless of the home's age. It must be a good faith inspection by an accredited inspector, unless the material is assumed to contain asbestos and handled that way. Benson (our accredited inspector) handles testing, so don't take samples yourself. Ask him if a survey has been done.",
    "links": [
     "b-asbestos"
    ],
