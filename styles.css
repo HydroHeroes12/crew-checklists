@@ -228,3 +228,15 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .hh-rule ul{margin:6px 0 2px;padding-left:20px}
 .hh-rule li{margin:5px 0;line-height:1.45;font-size:15px}
 #gq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+/* ---- 30/60/90: sign-off dropdown + How-to notes ---- */
+.qty select.signoff,.form select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);max-width:100%}
+.form select{padding:13px;border-radius:12px;font-weight:500}
+.howto-btn{border:1.5px solid var(--skyb);background:#fff;color:var(--royal);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;min-height:40px}
+.howto-btn.on{background:var(--royal);border-color:var(--royal);color:#fff}
+.howto{margin:10px 0 2px 56px;background:#f4f9fe;border:1px solid #cfe3f5;border-left:4px solid var(--skyb);border-radius:10px;padding:8px 12px}
+.howto-t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--royal)}
+.howto ol{margin:6px 0 4px;padding-left:20px}
+.howto li{margin:4px 0;line-height:1.45;font-size:14.5px}
+.howto-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.howto-links a{font-size:13px;font-weight:700;text-decoration:none;background:var(--sky);color:var(--royal);border-radius:8px;padding:6px 9px;min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:420px){.howto{margin-left:0}}

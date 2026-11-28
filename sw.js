@@ -1,5 +1,5 @@
 /* Offline cache for HH Checklists. Bump VERSION when files change. */
-var VERSION = 'hhc-v8-2026-11-27-cut-rule-firm-soft';
+var VERSION = 'hhc-v10-2026-11-27-asbestos-jobber';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'handbook/handbook.json', 'water-guide/guide.json',

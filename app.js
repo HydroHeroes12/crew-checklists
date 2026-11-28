@@ -22,11 +22,24 @@
   function fmtDate(ts) { var d = new Date(ts); return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
   function fmtDay(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) + '/' + p[0] : iso; }
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function newState() { return { checked: {}, qty: {}, low: {}, date: {}, initials: {}, open: {}, fields: {}, startedAt: Date.now(), updatedAt: Date.now() }; }
-  function getState(id) { var s = load('state:' + id, null) || newState(); ['checked', 'qty', 'low', 'date', 'initials', 'open', 'fields'].forEach(function (k) { s[k] = s[k] || {}; });
-    if (s.tech && !s.fields.tech) s.fields.tech = s.tech; if (s.truck && !s.fields.truck) s.fields.truck = s.truck; return s; }
+  function newState() { return { checked: {}, qty: {}, low: {}, date: {}, initials: {}, signoff: {}, open: {}, fields: {}, startedAt: Date.now(), updatedAt: Date.now() }; }
+  function getState(id) { var s = load('state:' + id, null) || newState(); ['checked', 'qty', 'low', 'date', 'initials', 'signoff', 'open', 'fields'].forEach(function (k) { s[k] = s[k] || {}; });
+    if (s.tech && !s.fields.tech) s.fields.tech = s.tech; if (s.truck && !s.fields.truck) s.fields.truck = s.truck;
+    var al = cache[id] && cache[id].idAliases, moved = false; // renamed item ids: carry saved progress over once
+    if (al) Object.keys(al).forEach(function (o) { ['checked', 'qty', 'low', 'date', 'initials', 'signoff'].forEach(function (k) { if (s[k][o] !== undefined) { if (s[k][al[o]] === undefined) s[k][al[o]] = s[k][o]; delete s[k][o]; moved = true; } }); });
+    if (moved) save('state:' + id, s);
+    return s; }
   function putState(id, s) { s.updatedAt = Date.now(); save('state:' + id, s); }
   function allItems(cl) { var out = []; cl.categories.forEach(function (c) { c.items.forEach(function (it) { out.push({ cat: c, item: it }); }); }); return out; }
+  function signers(cl) { return cl.signoffChoices || []; }
+  function signedBy(cl, s, id) { return s.signoff[id] || signers(cl)[0] || ''; } // first choice is the default
+  function signOpts(list, val) { return list.map(function (n) { return '<option' + (n === val ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); }
+  function itemMeta(cl, s, id) { // date + sign-off (or legacy initials) for summary/share
+    var m = []; if (s.date[id]) m.push(fmtDay(s.date[id]));
+    if (has(cl, 'signoff')) { if (s.checked[id]) m.push('Signed off by: ' + signedBy(cl, s, id)); }
+    else if (has(cl, 'initials') && s.initials[id]) m.push(s.initials[id]);
+    return m;
+  }
   function has(cl, f) { return (cl.itemFields || []).indexOf(f) >= 0; }
   function stats(cl, s) { var total = 0, done = 0, flagged = 0;
     allItems(cl).forEach(function (x) { total++; if (s.checked[x.item.id]) done++; if (s.low[x.item.id]) flagged++; });
@@ -114,10 +127,12 @@
         if (has(cl, 'qty')) extra += '<label class="qty">Qty on truck <input data-f="qty" type="number" inputmode="numeric" min="0" step="1" aria-label="Qty on truck for ' + esc(it.name) + '"></label>';
         if (has(cl, 'low')) extra += '<button class="low" aria-pressed="false">Low / Missing</button>';
         if (has(cl, 'date')) extra += '<label class="qty">Date <input data-f="date" type="date" aria-label="Date for ' + esc(it.name) + '"></label>';
+        if (has(cl, 'signoff')) extra += '<label class="qty">Signed off by <select data-f="signoff" class="signoff" aria-label="Signed off by for ' + esc(it.name) + '">' + signOpts(signers(cl), signedBy(cl, s, it.id)) + '</select></label>';
+        if (it.howto) extra += '<button class="howto-btn" aria-expanded="false">📘 How to</button>';
         if (has(cl, 'initials')) extra += '<label class="qty">Sup initials <input data-f="initials" class="ini" maxlength="4" autocapitalize="characters" aria-label="Supervisor initials for ' + esc(it.name) + '"></label>';
         h += '<li class="item" data-id="' + esc(it.id) + '"><div class="row"><button class="check" role="checkbox" aria-checked="false" aria-label="' + esc(it.name) + '">✓</button>' +
           '<div class="label"><div class="name">' + esc(it.name) + '</div>' + (it.qty ? '<div class="req">Qty required: <b>' + esc(it.qty) + '</b></div>' : '') + '</div></div>' +
-          (extra ? '<div class="extra">' + extra + '</div>' : '') + '</li>';
+          (extra ? '<div class="extra">' + extra + '</div>' : '') + (it.howto ? howtoHtml(it.howto) : '') + '</li>';
       });
       h += '</ul></section>';
     });
@@ -126,7 +141,7 @@
     APP.innerHTML = h;
     $all('.item', APP).forEach(function (li) {
       var id = li.dataset.id; setItem(li, !!s.checked[id], !!s.low[id]);
-      $all('input[data-f]', li).forEach(function (inp) { var v = s[inp.dataset.f][id]; if (v !== undefined && v !== '') inp.value = v; });
+      $all('input[data-f], select[data-f]', li).forEach(function (inp) { var v = s[inp.dataset.f][id]; if (v !== undefined && v !== '') inp.value = v; });
     });
     $all('.section', APP).forEach(function (sec) { setOpen(sec, !!s.open[sec.dataset.cat]); });
     refresh(cl, s, true);
@@ -139,6 +154,8 @@
         if (s.checked[id] && has(cl, 'date') && !s.date[id]) { s.date[id] = todayISO(); $('input[data-f="date"]', li).value = s.date[id]; }
         setItem(li, !!s.checked[id], !!s.low[id]); putState(cl.id, s); refresh(cl, s);
         if (navigator.vibrate && s.checked[id]) navigator.vibrate(10);
+      } else if (t.classList.contains('howto-btn')) {
+        var hp = $('.howto', li), op = hp.hidden; hp.hidden = !op; t.setAttribute('aria-expanded', op ? 'true' : 'false'); t.classList.toggle('on', op);
       } else if (t.classList.contains('low')) {
         var id2 = li.dataset.id; s.low[id2] = !s.low[id2]; if (!s.low[id2]) delete s.low[id2];
         setItem(li, !!s.checked[id2], !!s.low[id2]); putState(cl.id, s); refresh(cl, s);
@@ -159,6 +176,7 @@
       if (v === '') delete s[f][li.dataset.id]; else s[f][li.dataset.id] = v;
       putState(cl.id, s);
     };
+    APP.onchange = function (e) { if (e.target.tagName === 'SELECT') APP.oninput(e); };
     function filter(q) {
       q = q.trim().toLowerCase(); $('#qx').hidden = !q;
       $all('.section', APP).forEach(function (sec) {
@@ -168,6 +186,10 @@
         if (q) sec.classList.add('open'); else setOpen(sec, !!s.open[sec.dataset.cat]);
       });
     }
+  }
+  function howtoHtml(ht) {
+    return '<div class="howto" hidden><div class="howto-t">How to</div><ol>' + ht.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      (ht.links && ht.links.length ? '<div class="howto-links">' + ht.links.map(function (l) { return '<a href="' + esc(l.href) + '">→ ' + esc(l.label) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   }
   function setItem(li, on, flag) {
     li.classList.toggle('on', on); li.classList.toggle('flag', flag);
@@ -214,7 +236,7 @@
         var d = c.items.filter(function (it) { return s.checked[it.id]; });
         lines.push(''); lines.push(c.name.toUpperCase() + ' (' + d.length + ' / ' + c.items.length + ')');
         c.items.forEach(function (it) {
-          var meta = []; if (s.date[it.id]) meta.push(fmtDay(s.date[it.id])); if (s.initials[it.id]) meta.push(s.initials[it.id]);
+          var meta = itemMeta(cl, s, it.id);
           lines.push((s.checked[it.id] ? '[x] ' : '[ ] ') + it.name + (meta.length ? ' (' + meta.join(', ') + ')' : ''));
           if (!s.checked[it.id]) unchecked.push({ it: it, cat: c });
         });
@@ -226,11 +248,12 @@
   function renderSummary(cl) {
     clearHandlers(); view = 'summary:' + cl.id;
     var s = getState(cl.id);
-    summaryFields(cl).forEach(function (f) { if (!s.fields[f.id] && f.type !== 'date') s.fields[f.id] = load('last:' + cl.id + ':' + f.id, ''); });
+    summaryFields(cl).forEach(function (f) { if (!s.fields[f.id] && f.type !== 'date') s.fields[f.id] = load('last:' + cl.id + ':' + f.id, '');
+      if (f.type === 'select' && (f.choices || []).indexOf(s.fields[f.id]) < 0) s.fields[f.id] = (f.choices || [''])[0]; });
     document.title = 'Summary · ' + cl.title;
     var h = '<a class="back" href="#/c/' + esc(cl.id) + '">‹ Back to checklist</a>';
     h += '<section class="hero"><h1>' + esc(cl.title) + ' summary</h1><p class="sub" id="when"></p><div class="form">';
-    summaryFields(cl).forEach(function (f) { h += '<label>' + esc(f.label) + '<input data-sf="' + esc(f.id) + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.placeholder || '') + '" value="' + esc(s.fields[f.id] || '') + '"></label>'; });
+    summaryFields(cl).forEach(function (f) { if (f.type === 'select') { h += '<label>' + esc(f.label) + '<select data-sf="' + esc(f.id) + '">' + signOpts(f.choices || [], s.fields[f.id]) + '</select></label>'; return; } h += '<label>' + esc(f.label) + '<input data-sf="' + esc(f.id) + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.placeholder || '') + '" value="' + esc(s.fields[f.id] || '') + '"></label>'; });
     h += '</div></section><div id="sumBody"></div>';
     h += '<div class="actions"><button class="btn bolt wide" id="shareBtn">📤 Share with the office</button><button class="btn wide" id="copyBtn">Copy text</button></div>';
     h += '<details class="sum-block"><summary><b>Message preview</b></summary><pre class="share" id="preview"></pre></details>';
@@ -248,7 +271,7 @@
         cl.categories.forEach(function (c) {
           var d = c.items.filter(function (it) { return s.checked[it.id]; }).length;
           b += '<details class="sum-block"' + (d && d < c.items.length ? ' open' : '') + '><summary><b>' + esc(c.name) + ' · ' + d + ' / ' + c.items.length + '</b></summary><ul class="sum-list">' +
-            c.items.map(function (it) { var on = !!s.checked[it.id]; var meta = [s.date[it.id] ? fmtDay(s.date[it.id]) : '', s.initials[it.id] || ''].filter(Boolean).join(' · ');
+            c.items.map(function (it) { var on = !!s.checked[it.id]; var meta = itemMeta(cl, s, it.id).join(' · ');
               return '<li class="' + (on ? 'ok' : 'todo') + '">' + (on ? '✅ ' : '⬜ ') + esc(it.name) + (meta ? ' <span style="color:var(--muted);font-size:13px">(' + esc(meta) + ')</span>' : '') + '</li>'; }).join('') + '</ul></details>';
         });
       }
@@ -256,6 +279,8 @@
     }
     draw();
     APP.oninput = function (e) { var f = e.target.dataset.sf; if (!f) return; s.fields[f] = e.target.value.trim(); save('last:' + cl.id + ':' + f, s.fields[f]); putState(cl.id, s); draw(); };
+    APP.onchange = function (e) { if (e.target.tagName === 'SELECT') APP.oninput(e); };
+    putState(cl.id, s);
     $('#shareBtn').onclick = function () { var text = draw().text;
       if (navigator.share) navigator.share({ title: cl.title + ' summary', text: text }).catch(function (err) { if (err && err.name !== 'AbortError') copy(text); });
       else copy(text); };

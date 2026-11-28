@@ -27,3 +27,8 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Storage: `hhc:guide:open` only (which cards are expanded). It never reads or writes checklist or handbook keys.
 - Contents: 7 basics sections, Category 1/2/3 with 16 material cards each, 47 Q&A with offline fuzzy search, and an "Ask Benson" share button (share sheet → SMS → clipboard).
 - Plain-language paraphrase of general ANSI/IICRC S500 (5th Ed., 2021) principles. No standard text is quoted and no section numbers are given.
+
+## 30/60/90 edits (v9, Nov 27, 2026)
+- Apps: ADP = clock in/out, breaks, timecards, pay stubs · Jobber = schedule/visits, job details, client info, notes · Clean Claims = job documentation (photos, rooms, moisture, equipment, drying logs, signatures).
+- Item edits, new items and every "How to" note live in `/workspace/crew-checklists-tools/appendix_to_json.py` (RENAME / INSERT_AFTER) and `howto_306090.py`; run `python3 appendix_to_json.py` to rebuild `checklists/onboarding.json`. Renamed items keep their old ids so saved progress carries over.
+- Each item has Date + a "Signed off by" dropdown (Joas Torres default, Ted Huestis, Benson Morales) stored in `hhc:state:onboarding` → `signoff`. The summary's Supervisor field uses the same list.
