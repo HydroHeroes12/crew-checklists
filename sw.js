@@ -1,5 +1,5 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v19-2026-11-27-manual-read-welcome-about';
+var VERSION = 'hhc-v20-2026-11-27-profile-header';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json',
@@ -11,7 +11,11 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return self.clients.claim(); }).then(function () {
+    return self.clients.matchAll({ type: 'window' }).then(function (clients) {
+      clients.forEach(function (c) { c.postMessage({ type: 'SW_UPDATED', version: VERSION }); });
+    });
+  }));
 });
 /* Network-first for checklist data (so list edits show up), cache-first for everything else. */
 self.addEventListener('fetch', function (e) {

@@ -32,6 +32,16 @@
       Object.keys(s.low).forEach(function (k) { if (s.low[k]) { s.no[k] = true; delete s.checked[k]; } }); s.low = {}; moved = true; }
     if (cache[id] && cache[id].removedIds) cache[id].removedIds.forEach(function (r) { // items taken off the list: drop their saved answers
       ['checked', 'qty', 'low', 'no', 'note', 'date', 'initials', 'signoff'].forEach(function (k) { if (s[k][r] !== undefined) { delete s[k][r]; moved = true; } }); });
+    // v20 trucks: Large Extraction -> Extraction Truck (Pepe), Big Box -> GMC Box Truck; anything else (Small Box, Other, free text) is unset
+    if ((id === 'truck' || (cache[id] && cache[id].id === 'truck')) && s.fields) {
+      var TRUCK_MAP = { 'Large Extraction Truck': 'Extraction Truck (Pepe)', 'Big Box Truck': 'GMC Box Truck' };
+      var TRUCKS = ['Blue Van 1', 'Blue Van 2', 'GMC Box Truck', 'Extraction Truck (Pepe)'];
+      var t = s.fields.truck || '';
+      if (t === 'Other') t = s.fields.truckOther || '';
+      if (TRUCK_MAP[t]) t = TRUCK_MAP[t];
+      if (TRUCKS.indexOf(t) < 0) t = '';
+      if (t !== (s.fields.truck || '') || s.fields.truckOther) { s.fields.truck = t; delete s.fields.truckOther; moved = true; }
+    }
     if (moved) save('state:' + skey(id), s);
     return s; }
   function putState(id, s) { s.updatedAt = Date.now(); save('state:' + skey(id), s); }
@@ -40,9 +50,10 @@
   function people(id) {
     var p = load('people:' + id, null);
     if (!p) { // first run: the existing single progress becomes the first person's
-      var old = load('state:' + id, null);
-      p = { list: [{ key: 'p1', name: (old && old.fields && old.fields.employee) || '' }], cur: 'p1' };
-      if (old) save('state:' + id + '@p1', old);
+      var old = load('state:' + id, null), pr0 = getProfile();
+      var key = (pr0 && pr0.key) || 'p1';
+      p = { list: [{ key: key, name: (pr0 && pr0.name) || (old && old.fields && old.fields.employee) || '' }], cur: key };
+      if (old) save('state:' + id + '@' + key, old);
       save('people:' + id, p);
     }
     return p;
@@ -75,11 +86,27 @@
   }
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var SIZES = ['S','M','L','XL','2XL','3XL'];
+  var TRAINING_NAME = 'Mitigation Training Checklist';
+  var MANUAL_NAME = 'Mitigation Training Manual';
   function pad2(n) { return String(+n).padStart(2, '0'); }
   function daysInMonth(m) { return [0,31,29,31,30,31,30,31,31,30,31,30,31][+m] || 31; }
   function parseBirthday(s) { var p = String(s || '').split('-'); return { month: p[0] || '', day: p[1] || '' }; }
-  function knowYouComplete(pr) {
-    return !!(pr && pr.birthday && pr.candy && pr.drink && pr.tshirt && pr.sweatshirt && pr.emergency && pr.emergencyPhone);
+  function profileComplete(pr) {
+    pr = pr || getProfile();
+    return !!(pr && pr.name && pr.role && pr.startDate && pr.phone && pr.birthday && pr.candy && pr.drink && pr.tshirt && pr.sweatshirt && pr.emergency && pr.emergencyPhone);
+  }
+  function firstName(n) { n = String(n || '').trim(); return n.split(/\s+/)[0] || n; }
+  function refreshProfileBtn() {
+    var btn = document.getElementById('profileBtn'); if (!btn) return;
+    var pr = getProfile(), ok = profileComplete(pr), lab = btn.querySelector('.profile-label');
+    btn.classList.toggle('setup', !ok);
+    if (ok) { if (lab) lab.textContent = firstName(pr.name); btn.setAttribute('aria-label', 'Profile, ' + pr.name); }
+    else { if (lab) lab.textContent = 'Set up profile'; btn.setAttribute('aria-label', 'Set up profile'); }
+  }
+  function isProfilePerson(cl) {
+    var pr = getProfile();
+    if (!pr || !pr.key) return !!(pr && pr.name) && !multi(cl.id);
+    return !multi(cl.id) || people(cl.id).cur === pr.key;
   }
   function knowYouNotes(pr) {
     return 'birthday=' + (pr.birthday || '') + ' candy=' + (pr.candy || '') + ' drink=' + (pr.drink || '') + ' tshirt=' + (pr.tshirt || '') + ' sweatshirt=' + (pr.sweatshirt || '') + ' emergency=' + (pr.emergency || '') + (pr.emergencyPhone ? ' emergencyPhone=' + pr.emergencyPhone : '');
@@ -102,7 +129,7 @@
     var ids = all.length ? all.filter(function (x) { return r[x.id]; }).map(function (x) { return x.id; }) : Object.keys(r).sort();
     var pct = total ? Math.round(done * 100 / total) : 0, bySec = {};
     if (m) m.sections.forEach(function (sec) { var n = (sec.items || []).length, d = (sec.items || []).filter(function (it) { return r[it.id]; }).length; bySec[sec.id] = { done: d, total: n, pct: n ? Math.round(d * 100 / n) : 0 }; });
-    return { done: done, total: total, pct: pct, ids: ids, bySec: bySec, line: 'Manual read: ' + done + ' / ' + total + ' (' + pct + '%)', short: 'Manual read: ' + done + ' / ' + total };
+    return { done: done, total: total, pct: pct, ids: ids, bySec: bySec, line: 'Manual read: ' + done + ' / ' + total + ' (' + pct + '%)', short: 'Manual read: ' + done + ' / ' + total, uiShort: MANUAL_NAME + ': ' + done + ' / ' + total };
   }
   function manReadBadge(on) { return on ? '<span class="man-check" aria-label="Read">✓</span>' : '<span class="go" aria-hidden="true">›</span>'; }
 
@@ -120,19 +147,26 @@
     summaryFields(cl).forEach(function (f) {
       if (!s.fields[f.id] && f.type !== 'date' && !f.auto && f.remember !== false) s.fields[f.id] = load('last:' + cl.id + ':' + f.id, '');
       var pr = getProfile();
-      // Device profile prefills this phone's person (and the truck tech). A newly added trainee on the same phone starts blank.
-      if (!s.fields[f.id] && pr) {
-        var mine = !multi(cl.id) || people(cl.id).cur === (pr.key || 'p1');
-        if ((f.id === 'tech' || (f.id === 'employee' && mine)) && pr.name) s.fields[f.id] = pr.name;
-        if (f.id === 'hireDate' && mine && pr.startDate) s.fields[f.id] = pr.startDate;
-      }
+      var mine = isProfilePerson(cl);
+      if (pr && pr.name && (f.id === 'tech' || (f.id === 'employee' && mine))) s.fields[f.id] = pr.name;
+      if (!s.fields[f.id] && f.id === 'hireDate' && mine && pr && pr.startDate) s.fields[f.id] = pr.startDate;
       if (!s.fields[f.id] && f.default === 'today') s.fields[f.id] = todayISO();
       if (f.other && s.fields[f.id] && (f.choices || []).indexOf(s.fields[f.id]) < 0) { s.fields[f.id + 'Other'] = s.fields[f.id]; s.fields[f.id] = f.other; } // old free-text value
       if (f.type === 'select' && !f.choose && !f.auto && (f.choices || []).indexOf(s.fields[f.id]) < 0) s.fields[f.id] = (f.choices || [''])[0];
     });
   }
   function fieldHtml(cl, s, f) {
-    var h = '<label class="fld" data-fl="' + esc(f.id) + '">' + esc(f.label);
+    if (f.id === 'tech' || f.id === 'employee') {
+      var prN = getProfile();
+      if (!prN || !prN.name) return '<div class="fld profile-needed" data-fl="' + esc(f.id) + '">' + esc(f.label) + '<a class="btn bolt wide" href="#/profile">Set up your profile first</a></div>';
+      if (f.id === 'tech' || isProfilePerson(cl)) {
+        s.fields[f.id] = prN.name;
+        return '<div class="fld fld-ro" data-fl="' + esc(f.id) + '">' + esc(f.label) + '<div class="ro-val">' + esc(prN.name) + '</div><a class="fld-edit" href="#/profile">Edit in Profile</a></div>';
+      }
+    }
+    var label = f.label;
+    if (f.id === 'hireDate' && isProfilePerson(cl) && getProfile()) label = 'Confirm start date';
+    var h = '<label class="fld" data-fl="' + esc(f.id) + '">' + esc(label);
     if (f.type === 'select') {
       var val = f.auto ? (s.fields[f.id] || autoPhase(s.fields[f.autoFrom || 'hireDate'])) : s.fields[f.id];
       h += '<select data-sf="' + esc(f.id) + '">' + (f.choose || f.auto ? '<option value="">' + esc(f.choose || 'Set the start date') + '</option>' : '') + signOpts(f.choices || [], val) + '</select>';
@@ -156,6 +190,7 @@
       var p = people(cl.id); p.list.forEach(function (x) { if (x.key === p.cur) x.name = s.fields[id]; }); save('people:' + cl.id, p);
       var po = APP.querySelector('#personSel option[value="' + p.cur + '"]'); if (po) po.textContent = s.fields[id] || '(no name yet)';
     }
+    if (f && f.id === 'hireDate' && isProfilePerson(cl)) applyProfile({ startDate: s.fields[id] });
     var fl = el.closest('.fld'); if (fl) fl.classList.remove('missing');
     putState(cl.id, s); return true;
   }
@@ -243,7 +278,7 @@
     var msg = $('#infoMsg');
     if (miss.length) {
       miss.forEach(function (f) { var l = APP.querySelector('[data-fl="' + f.id + (f.other && s.fields[f.id] === f.other ? 'Other' : '') + '"]'); if (l) l.classList.add('missing'); });
-      var names = miss.map(function (f) { return f.label; });
+      var names = miss.map(function (f) { return (f.id === 'hireDate' && isProfilePerson(cl) && getProfile()) ? 'Confirm start date' : f.label; });
       if (msg) { msg.hidden = false; msg.textContent = 'Please fill in: ' + names.join(', ') + '.'; }
       var card = $('#infoCard'); if (card) { card.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); }
       var fi = APP.querySelector('.fld.missing input, .fld.missing select'); if (fi) fi.focus({ preventScroll: true });
@@ -371,8 +406,8 @@
   function renderManual(m, secId, itemId) {
     clearHandlers();
     if (!m || !m.sections || !m.sections.length) {
-      view = 'manual'; document.title = 'Training Manual · HHR Toolbox';
-      APP.innerHTML = backToGroup('manual') + '<section class="hero"><h1>📗 Training Manual</h1><p class="sub">Coming soon. The manual is being written. For now, use the 📘 How to notes on the Training Checklist.</p></section>';
+      view = 'manual'; document.title = MANUAL_NAME + ' · HHR Toolbox';
+      APP.innerHTML = backToGroup('manual') + '<section class="hero"><h1>📗 ' + MANUAL_NAME + '</h1><p class="sub">Coming soon. The manual is being written. For now, use the 📘 How to notes on the ' + TRAINING_NAME + '.</p></section>';
       return;
     }
     if (itemId) { renderManTopic(m, secId, itemId); return; }
@@ -380,10 +415,10 @@
     renderManHome(m);
   }
   function renderManHome(m) {
-    view = 'manual'; document.title = 'Training Manual · HHR Toolbox';
+    view = 'manual'; document.title = MANUAL_NAME + ' · HHR Toolbox';
     var last = lastMan(m);
     var h = backToGroup('manual');
-    h += '<section class="hero"><h1>📗 ' + esc(m.title || 'Training Manual') + '</h1><p class="sub">Open a section, then a topic. Search titles and text below.</p></section>' +
+    h += '<section class="hero"><h1>📗 ' + esc(MANUAL_NAME) + '</h1><p class="sub">Open a section, then a topic. Search titles and text below.</p></section>' +
       (m.intro ? '<details class="sum-block man-intro"><summary><b>How to use this manual</b></summary><div class="man-body">' + md(m.intro) + '</div></details>' : '');
     var rs = manReadSummary(m);
     h += '<div class="man-prog"><div class="caption" id="manReadCap">' + esc(rs.line) + '</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + rs.pct + '"><i style="width:' + rs.pct + '%"></i></div></div>';
@@ -413,8 +448,8 @@
   function renderManSection(m, secId) {
     var sec = manSec(m, secId);
     if (!sec) { var hit = manFind(m, '', secId); if (hit) { location.hash = manHref(hit.sec, hit); return; } renderManHome(m); return; }
-    view = 'manual:' + sec.id; document.title = sec.title + ' · Training Manual';
-    var h = '<a class="back" href="#/manual">‹ Training Manual</a>';
+    view = 'manual:' + sec.id; document.title = sec.title + ' · ' + MANUAL_NAME;
+    var h = '<a class="back" href="#/manual">‹ ' + MANUAL_NAME + '</a>';
     h += '<section class="hero"><h1>' + esc(sec.title) + '</h1><p class="sub">' + (sec.items || []).length + ' topics</p></section><div class="list man-topics">';
     var reads = manReads();
     (sec.items || []).forEach(function (it, i) {
@@ -428,7 +463,7 @@
     if (!hit) { renderManSection(m, secId); return; }
     if (hit.sec.id !== secId) { location.replace(manHref(hit.sec, hit)); return; }
     rememberMan(hit.sec, hit);
-    view = 'manual:' + hit.sec.id + '/' + hit.id; document.title = hit.item.title + ' · Training Manual';
+    view = 'manual:' + hit.sec.id + '/' + hit.id; document.title = hit.item.title + ' · ' + MANUAL_NAME;
     var all = manItems(m), idx = -1; all.forEach(function (x, i) { if (x.id === hit.id) idx = i; });
     var prev = idx > 0 ? all[idx - 1] : null, next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
     var parts = splitTrainer(hit.item.body || '');
@@ -442,7 +477,7 @@
     h += '<div class="man-body">' + md(parts.body) + '</div>';
     h += (hit.item.images || []).map(manImg).join('');
     if (parts.q) h += '<details class="man-q sum-block"><summary><b>Check your understanding</b><span class="s"> Trainer questions — tap to open</span></summary><div class="man-body">' + md(parts.q) + '</div></details>';
-    if (ids.length) h += '<a class="btn wide man-cli" href="#/c/onboarding/' + esc(ids[0]) + '">✓ Go to checklist item</a>';
+    if (ids.length) h += '<a class="btn wide man-cli" href="#/c/onboarding/' + esc(ids[0]) + '">✓ Go to ' + TRAINING_NAME + ' item</a>';
     h += '<nav class="man-pn">' + (prev ? '<a class="btn" href="' + manHref(prev.sec, prev) + '">‹ Prev<span class="s">' + esc(prev.item.title) + '</span></a>' : '<span></span>') +
       (next ? '<a class="btn" href="' + manHref(next.sec, next) + '">Next ›<span class="s">' + esc(next.item.title) + '</span></a>' : '<span></span>') + '</nav></article>';
     APP.innerHTML = h;
@@ -499,7 +534,7 @@
       '<label class="fld" data-fl="name">Full name<input id="regName" type="text" autocomplete="name" placeholder="Your full name" value="' + esc(pr.name) + '"></label>' +
       '<label class="fld" data-fl="role">Role<select id="regRole"><option value="">Choose a role…</option>' + ROLES.map(function (r) { return '<option' + (pr.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label>' +
       '<label class="fld" data-fl="startDate">Start date<input id="regStart" type="date" value="' + esc(pr.startDate || todayISO()) + '"></label>' +
-      '<label class="fld" data-fl="phone">Phone <span class="fld-hint">(optional)</span><input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" value="' + esc(pr.phone) + '"></label>' +
+      '<label class="fld" data-fl="phone">Phone<input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" value="' + esc(pr.phone) + '"></label>' +
       (withKnowYou ? knowYouFieldsHtml(pr) : '') +
       '</div><p class="info-msg" id="infoMsg" hidden></p></section>';
   }
@@ -519,7 +554,12 @@
     if (needCore === undefined) needCore = !!$('#regName');
     if (needKnowYou === undefined) needKnowYou = !!$('#regBMonth') || !!$('#regCandy');
     var pr = readProfileForm(), miss = [];
-    if (needCore) { if (!pr.name) miss.push(['name', 'Full name']); if (!pr.role) miss.push(['role', 'Role']); }
+    if (needCore) {
+      if (!pr.name) miss.push(['name', 'Full name']);
+      if (!pr.role) miss.push(['role', 'Role']);
+      if (!pr.startDate) miss.push(['startDate', 'Start date']);
+      if (!pr.phone) miss.push(['phone', 'Phone']);
+    }
     if (needKnowYou) {
       if (!pr.birthday) miss.push(['birthday', 'Birthday']);
       if (!pr.candy) miss.push(['candy', 'Favorite candy bar / snack']);
@@ -560,61 +600,30 @@
   }
   function postRegistration(pr) { postProfileToTraining(pr, 'REGISTRATION'); }
   function postProfileUpdate(pr) { postProfileToTraining(pr, 'PROFILE UPDATE'); }
-  function renderRegister() {
-    clearHandlers(); view = 'register'; document.title = 'Welcome · HHR Toolbox';
-    var pr = guessedReg();
-    APP.innerHTML = profileFormHtml(pr, 'Welcome to HHR Toolbox', 'Tell us who you are. This is saved on this phone — there is no password — and it fills in your name on the Truck Checklist, the Training Checklist, and the Training Manual.') +
-      '<div class="actions"><button class="btn bolt wide big-submit" id="regSave">Save and continue</button></div><p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-    APP.onclick = function (e) {
-      if (!e.target.closest || !e.target.closest('#regSave')) return;
-      var next = validateProfileForm(true, false); if (!next) return;
-      applyProfile(next);
-      if (!knowYouComplete(getProfile())) { save('pendingReg', true); location.hash = '#/about'; return; }
-      if (load('pendingReg')) { postRegistration(next); save('pendingReg', false); }
-      location.hash = load('tourSeen') ? '#/' : '#/howto';
-    };
-  }
-  function renderKnowYou() {
-    if (!getProfile()) { renderRegister(); return; }
-    if (knowYouComplete(getProfile()) && !load('pendingReg')) { renderMe(); return; }
-    clearHandlers(); view = 'about'; document.title = 'Get to know you · HHR Toolbox';
-    var pr = guessedReg();
-    APP.innerHTML = '<a class="back" href="#/register">‹ Name and role</a>' +
-      '<section class="hero"><h1>Get to know you</h1><p class="sub">A few details for the office — your birthday, favorites, shirt sizes, and who to call in an emergency. All of these are required before you can use the app. Saved on this phone (no password). We never ask for your Social Security number, home address, or banking information.</p>' +
-      '<div class="form" id="knowForm">' + knowYouFieldsHtml(pr) + '</div><p class="info-msg" id="infoMsg" hidden></p></section>' +
-      '<div class="actions"><button class="btn bolt wide big-submit" id="knowSave">Save and continue</button></div>' +
-      '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-    bindBirthdayDays();
-    APP.onclick = function (e) {
-      if (!e.target.closest || !e.target.closest('#knowSave')) return;
-      var next = validateProfileForm(false, true); if (!next) return;
-      applyProfile(next);
-      if (load('pendingReg')) { postRegistration(next); save('pendingReg', false); }
-      else postProfileUpdate(next);
-      location.hash = load('tourSeen') ? '#/' : '#/howto';
-    };
-  }
-  function renderMe() {
-    if (!getProfile()) { renderRegister(); return; }
-    if (!knowYouComplete(getProfile())) { renderKnowYou(); return; }
-    clearHandlers(); view = 'me'; document.title = 'Me · HHR Toolbox';
+  function renderProfile() {
+    clearHandlers(); view = 'profile'; document.title = 'Profile · HHR Toolbox';
     var pr = guessedReg();
     APP.innerHTML = '<a class="back" href="#/">‹ HHR Toolbox</a>' +
-      profileFormHtml(pr, 'Me', 'This is the profile saved on this phone. It fills in the Truck and Training checklists. Birthday, favorites, shirt sizes, and emergency contact are for the office.', true) +
-      '<div class="actions"><button class="btn bolt wide" id="regSave">Save</button></div>' +
-      '<p class="fld-hint" style="margin:12px 14px">Training more than one person on this phone? Open the Training Checklist — the switcher is tucked under Trainee info.</p>';
+      profileFormHtml(pr, 'Profile', 'This is saved on this phone — there is no password. It fills in the Truck Checklist and the ' + TRAINING_NAME + '. All fields are required. We never ask for your Social Security number, home address, or banking information.', true) +
+      '<div class="actions"><button class="btn bolt wide big-submit" id="regSave">Save profile</button></div>' +
+      '<p class="fld-hint" style="margin:12px 14px">Training more than one person on this phone? Open the ' + TRAINING_NAME + ' — the switcher is tucked under Trainee info.</p>';
     bindBirthdayDays();
+    refreshProfileBtn();
     APP.onclick = function (e) {
       if (!e.target.closest || !e.target.closest('#regSave')) return;
       var next = validateProfileForm(true, true); if (!next) return;
-      applyProfile(next); postProfileUpdate(next); location.hash = '#/';
+      var first = !load('profilePosted', false);
+      applyProfile(next);
+      refreshProfileBtn();
+      if (first) { postRegistration(next); save('profilePosted', true); location.hash = load('tourSeen') ? '#/' : '#/howto'; }
+      else { postProfileUpdate(next); location.hash = '#/'; }
     };
   }
   var TOUR = [
-    { ico: '🏠', t: 'Home & sections', b: 'The home screen has two groups. <b>Field Tools</b> holds the Truck Checklist and the IICRC Water Damage Guide. <b>Training & Resources</b> holds the Training Checklist, the Training Manual, and the Employee Handbook. Everything saves on this phone and works without signal.' },
-    { ico: '🚚', t: 'Truck Checklist', b: 'For each item, tap the green <b>✓</b> if the minimum is on the truck, or the red <b>✗</b> if it is not (you can add a note, like “only 10 air movers”). Fill in your name and the truck at the top, then tap <b>Submit</b> to send the check to the office. You can also text it.' },
-    { ico: '🎓', t: 'Training Checklist', b: 'This is your 7 / 30 / 90-day training list. Check off items as you learn them, have your trainer sign off, and tap <b>Submit progress</b> after each session so the office has your latest. Your name and start date come from the profile you just set.' },
-    { ico: '📗', t: 'Training Manual', b: 'Open a section, then a topic. Read it, then tap the big <b>Mark as read</b> button (it turns into “Read ✓” with the date; tap again to undo). Your reading progress shows on the manual home and on the Training Checklist. Search finds topics by title or text.' },
+    { ico: '🏠', t: 'Home & sections', b: 'The home screen has two groups. <b>Field Tools</b> holds the Truck Checklist and the IICRC Water Damage Guide. <b>Training & Resources</b> holds the Mitigation Training Checklist, the Mitigation Training Manual, and the Employee Handbook. Use the Profile button at the top to set or edit your info. Everything saves on this phone and works without signal.' },
+    { ico: '🚚', t: 'Truck Checklist', b: 'Your name comes from your Profile (tap Edit in Profile to change it). Choose the truck at the top — Blue Van 1, Blue Van 2, GMC Box Truck, or Extraction Truck (Pepe). For each item, tap the green <b>✓</b> if the minimum is on the truck, or the red <b>✗</b> if it is not (you can add a note). Then tap <b>Submit</b> to send the check to the office. You can also text it.' },
+    { ico: '🎓', t: 'Mitigation Training Checklist', b: 'This is the 7 / 30 / 90-day training list for mitigation techs. Your name comes from your Profile; confirm your start date at the top. Check off items as you learn them, have your trainer sign off, and tap <b>Submit progress</b> after each session so the office has your latest.' },
+    { ico: '📗', t: 'Mitigation Training Manual', b: 'Open a section, then a topic. Read it, then tap the big <b>Mark as read</b> button (it turns into “Read ✓” with the date; tap again to undo). Your reading progress shows on the manual home and on the Mitigation Training Checklist. Search finds topics by title or text.' },
     { ico: '📘', t: 'IICRC guide & handbook', b: 'The <b>IICRC Water Damage Guide</b> has categories, material cards, and an Ask a Question search for the field. The <b>Employee Handbook</b> has pay, PTO, vehicles, and company policy. Hydro Heroes rules are labeled as company rules, not IICRC requirements.' },
     { ico: '⚡', t: 'Add to your home screen', b: 'Add HHR Toolbox to your home screen so it opens like an app and keeps working offline. <b>iPhone:</b> Safari → Share → Add to Home Screen. <b>Android:</b> Chrome menu → Install app / Add to Home screen. Already added? You are set. You can open this tour any time from “How to use this app” on the home screen.' }
   ];
@@ -655,11 +664,8 @@
   // ---------- router ----------
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-    if (!getProfile() && parts[0] !== 'register') { renderRegister(); return; }
-    if (parts[0] === 'register') { renderRegister(); return; }
-    if (getProfile() && !knowYouComplete(getProfile()) && parts[0] !== 'about') { renderKnowYou(); return; }
-    if (parts[0] === 'about') { renderKnowYou(); return; }
-    if (parts[0] === 'me') { renderMe(); return; }
+    refreshProfileBtn();
+    if (parts[0] === 'register' || parts[0] === 'about' || parts[0] === 'me' || parts[0] === 'profile') { renderProfile(); return; }
     if (parts[0] === 'howto') { renderTour(); return; }
     if (parts[0] === 'handbook') {
       if (view === 'handbook' && parts[1]) { jumpTo(parts[1]); return; }
@@ -696,9 +702,8 @@
     clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
       return Promise.all(idx.groups.map(groupData)).then(function (all) {
-        var pr = getProfile();
-        var html = '<section class="hero"><h1>HHR Toolbox</h1><p class="sub">Everything saves on this phone and works offline.</p>' +
-          (pr && pr.name ? '<p class="me-line"><a class="me-link" href="#/me">Me · ' + esc(pr.name) + '</a></p>' : '') + '</section>';
+        var html = '<section class="hero"><h1>HHR Toolbox</h1><p class="sub">Everything saves on this phone and works offline.</p></section>';
+        if (!profileComplete()) html += '<a class="profile-banner" href="#/profile">Finish your profile</a>';
         html += '<a class="howto-link" href="#/howto">❓ How to use this app</a><div class="tiles">';
         idx.groups.forEach(function (g, gi) {
           var prog = '';
@@ -706,7 +711,7 @@
           html += '<a class="tile" data-group="' + esc(g.id) + '" href="#/g/' + esc(g.id) + '"><span class="tico" aria-hidden="true">' + esc(g.icon) + '</span><span class="tt">' + esc(g.title) + '</span><span class="ts">' + esc(g.subtitle || '') + '</span>' + (prog ? '<span class="tprog">' + prog + '</span>' : '') + '<span class="go" aria-hidden="true">›</span></a>';
         });
         html += '</div>' + a2hsCard() + '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-        APP.innerHTML = html; bindA2hs(); document.title = 'HHR Toolbox · Hydro Heroes Restoration';
+        APP.innerHTML = html; bindA2hs(); refreshProfileBtn(); document.title = 'HHR Toolbox · Hydro Heroes Restoration';
       });
     });
   }
@@ -757,7 +762,7 @@
       '<div class="caption" id="caption"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>' +
       '<div class="flags" id="flags"></div>' + (has(cl, 'yesno') ? '<p class="yn-hint">Do we have it? Tap <b class="y">✓</b> if the minimum is on the truck, <b class="n">✗</b> if not (add a note).</p>' : '') +
       '<div class="ready" id="ready"><span class="bolt" aria-hidden="true">⚡</span><strong>' + esc(cl.readyMessage || 'All done!') + '</strong><p>' + (has(cl, 'yesno') ? 'Every item has ✓. Nice work!' : 'Every item is checked. Nice work!') + '</p><a class="btn primary wide" href="#/c/' + esc(cl.id) + '/summary" style="display:block;text-decoration:none">View summary &amp; share</a></div>' +
-      ((cl.manualLinks || cl.id === 'onboarding') ? '<p class="man-read-line"><a href="#/manual">' + esc(manReadSummary().short) + '</a></p>' : '') +
+      ((cl.manualLinks || cl.id === 'onboarding') ? '<p class="man-read-line"><a href="#/manual">' + esc(manReadSummary().uiShort) + '</a></p>' : '') +
       '</section>';
     h += infoCardHtml(cl, s);
     h += '<div class="tools"><div class="search"><input id="q" type="search" placeholder="Search items…" autocomplete="off" aria-label="Search items"><button id="qx" aria-label="Clear search" hidden>×</button></div>' +
@@ -1215,7 +1220,31 @@
   // ---------- boot ----------
   window.addEventListener('hashchange', route);
   window.addEventListener('online', flushQueue);
+  if (profileComplete(getProfile())) save('profilePosted', true);
   route();
   setTimeout(flushQueue, 1500); // retry anything saved while offline
-  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); }); });
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () {
+    var hadController = !!navigator.serviceWorker.controller, reloading = false;
+    function showSwBanner() {
+      if (document.getElementById('swBanner')) return;
+      var b = document.createElement('button');
+      b.id = 'swBanner'; b.className = 'sw-banner'; b.textContent = 'Update available — tap to refresh';
+      b.addEventListener('click', function () { location.reload(); });
+      document.body.appendChild(b);
+    }
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      if (reg.waiting && hadController) showSwBanner();
+      reg.addEventListener('updatefound', function () {
+        var sw = reg.installing; if (!sw) return;
+        sw.addEventListener('statechange', function () { if (sw.state === 'installed' && navigator.serviceWorker.controller) showSwBanner(); });
+      });
+    }).catch(function (e) { console.warn('SW registration failed', e); });
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloading || sessionStorage.getItem('hhc:swReloaded')) return;
+      reloading = true; sessionStorage.setItem('hhc:swReloaded', '1'); location.reload();
+    });
+    navigator.serviceWorker.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'SW_UPDATED' && hadController) showSwBanner();
+    });
+  });
 })();

@@ -31,13 +31,11 @@
       "type": "select",
       "choose": "Choose a truck…",
       "choices": [
-        "Big Box Truck",
-        "Small Box Truck",
-        "Large Extraction Truck",
-        "Other"
+        "Blue Van 1",
+        "Blue Van 2",
+        "GMC Box Truck",
+        "Extraction Truck (Pepe)"
       ],
-      "other": "Other",
-      "otherPlaceholder": "Which truck?",
       "required": true,
       "remember": false
     },
