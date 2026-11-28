@@ -311,12 +311,16 @@
     {
      "id": "vinyl",
      "name": "Vinyl, LVP & sheet vinyl",
-     "verdict": "Evaluate",
-     "tone": "warn",
-     "restore": "The vinyl itself doesn't absorb water, but it traps water underneath. Click-lock LVP planks can often be lifted, dried and reinstalled. Glued-down sheet vinyl usually has to come up to dry the subfloor or underlayment.",
-     "clean": "Wipe and extract the surface. Clean the planks if you're reusing them.",
-     "dry": "Get to the wet layer below (underlayment, subfloor, slab). Leaving vinyl over a wet subfloor slows drying and invites mold.",
-     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back."
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Vinyl doesn't absorb water, but it traps water underneath. LVP is normally removed and discarded (Hydro Heroes rule below), so don't lift it to dry and reinstall. Glued-down sheet vinyl usually has to come up to dry the subfloor or underlayment.",
+     "clean": "Wipe and extract surface water right away.",
+     "dry": "Get to the wet layer below (underlayment, subfloor, slab). If the customer wants to try saving LVP, dry it in place from below or at the perimeter and read moisture under it. Leaving vinyl over a wet subfloor slows drying and invites mold.",
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back.",
+     "hh": [
+      "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+     ]
     },
     {
      "id": "tile",
@@ -499,10 +503,14 @@
      "name": "Vinyl, LVP & sheet vinyl",
      "verdict": "Usually remove",
      "tone": "bad",
-     "restore": "Usually removed to expose the contaminated underlayment and subfloor. Non-porous LVP planks can sometimes be cleaned and reused if the homeowner wants that and they come up intact.",
+     "restore": "Usually removed to expose the contaminated underlayment and subfloor. LVP is removed and discarded (Hydro Heroes rule below). Don't plan on cleaning and reusing planks.",
      "clean": "Remove the underlayment if porous, then clean and apply antimicrobial to the subfloor.",
      "dry": "Dry the exposed subfloor or slab.",
-     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back."
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back.",
+     "hh": [
+      "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+     ]
     },
     {
      "id": "tile",
@@ -686,10 +694,14 @@
      "name": "Vinyl, LVP & sheet vinyl",
      "verdict": "Remove",
      "tone": "bad",
-     "restore": "Removed to expose and clean what's underneath. The vinyl itself is usually discarded.",
+     "restore": "Removed to expose and clean what's underneath. The vinyl, including LVP, is discarded (Hydro Heroes rule below).",
      "clean": "Remove the underlayment, then clean and decontaminate the subfloor or slab.",
      "dry": "Dry the exposed subfloor or slab.",
-     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back. With Cat 3 there's pressure to tear out fast, but the survey still comes first."
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back. With Cat 3 there's pressure to tear out fast, but the survey still comes first.",
+     "hh": [
+      "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+     ]
     },
     {
      "id": "tile",
@@ -1025,13 +1037,17 @@
   {
    "id": "q21",
    "q": "Do I have to pull LVP or vinyl flooring?",
-   "a": "Vinyl traps water underneath. Click-lock LVP can often be lifted, dried and reinstalled in Cat 1. Glued sheet vinyl usually has to come up to dry the subfloor. In Cat 2/3 it's usually removed to clean underneath. Confirm the asbestos survey before removing older resilient flooring.",
+   "a": "Usually, yes. Vinyl traps water underneath. Under the Hydro Heroes rule, LVP is normally removed and discarded in every category. Never detach, dry and reinstall it, because the click-lock joints are usually one-way and get damaged. Glued sheet vinyl usually has to come up to dry the subfloor. Confirm the asbestos survey before removing older resilient flooring.",
    "links": [
     "cat1-vinyl",
     "cat2-vinyl",
     "cat3-vinyl"
    ],
-   "k": "lvp lvt vinyl plank sheet linoleum"
+   "k": "lvp lvt vinyl plank sheet linoleum",
+   "hh": [
+    "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
+    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+   ]
   },
   {
    "id": "q22",
@@ -1333,6 +1349,21 @@
     "Category 1 or 2, drywall soft: 2-foot cut.",
     "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
     "If the moisture map shows water above the cut, go higher."
+   ]
+  },
+  {
+   "id": "q51",
+   "q": "Can we save LVP?",
+   "a": "We can attempt it, but we don't guarantee it. Hydro Heroes normally removes and discards LVP in every category. Never pull it up to dry and reinstall, because the click-lock joints are usually one-way and get damaged. If the customer wants to try saving it, dry it in place from below or at the perimeter, document it, and tell them there's no guarantee.",
+   "links": [
+    "cat1-vinyl",
+    "cat2-vinyl",
+    "cat3-vinyl"
+   ],
+   "k": "save keep reuse lvp lvt vinyl plank click lock reinstall dry in place",
+   "hh": [
+    "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
+    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
    ]
   }
  ]
