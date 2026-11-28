@@ -20,3 +20,10 @@ Logo + icons: from the Estimator bot template logo (icons/source/estimator-logo-
 - Employee Handbook: handbook/handbook.json (from Drive "HHR Employee Handbook 20260820.pdf"), read-only; hhc:handbook:open only remembers which sections are open
 Rebuild: /workspace/crew-checklists-tools/{xlsx_to_json,appendix_to_json,handbook_to_json}.py
 Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
+
+## IICRC Water Damage Guide (separate facet)
+- Data: `water-guide/guide.json` (built by `/workspace/crew-checklists-tools/make_water_guide.py`; edit the text there and rerun).
+- Route: `#/guide`, deep links `#/guide/<id>` (e.g. `#/guide/cat2-pad`, `#/guide/b-asbestos`, `#/guide/ask`).
+- Storage: `hhc:guide:open` only (which cards are expanded). It never reads or writes checklist or handbook keys.
+- Contents: 7 basics sections, Category 1/2/3 with 16 material cards each, 47 Q&A with offline fuzzy search, and an "Ask Benson" share button (share sheet → SMS → clipboard).
+- Plain-language paraphrase of general ANSI/IICRC S500 (5th Ed., 2021) principles. No standard text is quoted and no section numbers are given.

@@ -1,0 +1,1335 @@
+{
+ "hhRuleLabel": "Hydro Heroes rule (our company rule, not an IICRC requirement)",
+ "id": "water-guide",
+ "title": "IICRC Water Damage Guide",
+ "subtitle": "Categories, materials & field Q&A",
+ "version": "Hydro Heroes field reference v1 · Nov 27, 2026 (based on ANSI/IICRC S500, 5th Ed., 2021)",
+ "disclaimer": "This is a simplified field reference based on general IICRC S500 principles. It is not the official standard. Always follow the current ANSI/IICRC S500, the job's scope, and Benson's direction. Hydro Heroes is not affiliated with the IICRC.",
+ "intro": [
+  {
+   "id": "b-iicrc",
+   "title": "What the IICRC and the S500 are",
+   "blocks": [
+    [
+     "p",
+     "The IICRC (Institute of Inspection, Cleaning and Restoration Certification) is the nonprofit that certifies restoration technicians (WRT, ASD, AMRT and more) and publishes the industry's standards."
+    ],
+    [
+     "p",
+     "ANSI/IICRC S500 is the standard for professional water damage restoration. The current edition is the 5th Edition (2021), and IICRC says a revision is in progress. It covers how to inspect, figure out category and class, set up drying, clean, and verify drying."
+    ],
+    [
+     "p",
+     "Much of the S500 is written as recommendations, and it leaves many calls to the restorer's judgment. When you make a call, write down what you saw and why you decided."
+    ],
+    [
+     "li",
+     "Hydro Heroes is not affiliated with the IICRC. This guide is a simplified field reference. The official standard is sold by IICRC and ANSI."
+    ]
+   ]
+  },
+  {
+   "id": "b-s520",
+   "title": "Mold (S520) and when to escalate",
+   "blocks": [
+    [
+     "p",
+     "ANSI/IICRC S520 is the separate standard for mold remediation. It describes three conditions: Condition 1 is normal background mold for a building, Condition 2 is settled spores spread from an area of growth, and Condition 3 is actual mold growth (visible or hidden)."
+    ],
+    [
+     "p",
+     "Under S520 the main remedy is physically removing mold growth and fixing the moisture source, not just spraying it."
+    ],
+    [
+     "li",
+     "Stop and call Benson before continuing if you find visible mold growth, a strong musty odor, or materials that look like they've been wet for a long time."
+    ],
+    [
+     "li",
+     "Stop and call Benson if the customer reports health concerns, or if anyone in the home is at higher risk (infants, elderly, immune-compromised)."
+    ],
+    [
+     "li",
+     "Stop and call Benson if the job looks bigger or dirtier than the scope says."
+    ],
+    [
+     "p",
+     "Mold jobs may need containment, negative air, an Indoor Environmental Professional (IEP), and a different scope."
+    ]
+   ]
+  },
+  {
+   "id": "b-categories",
+   "title": "Categories of water (how dirty)",
+   "blocks": [
+    [
+     "p",
+     "Category describes how contaminated the water is. It's based on the source and on what the water has touched since."
+    ],
+    [
+     "li",
+     "<b>Category 1 (clean):</b> sanitary at the source, low risk. Example: a broken supply line."
+    ],
+    [
+     "li",
+     "<b>Category 2 (significant contamination, gray):</b> could cause discomfort or sickness. Examples: washer or dishwasher discharge, toilet overflow with urine but no feces."
+    ],
+    [
+     "li",
+     "<b>Category 3 (grossly contaminated, black):</b> can carry pathogens or toxic agents. Examples: sewage, flooding from outside, seawater."
+    ],
+    [
+     "p",
+     "<b>Category can get worse.</b> Clean water picks up contamination as it runs through dirty materials, mixes with soil, or sits. Warm temperatures and time let microorganisms grow. Odor is a warning sign. There's no fixed number of hours where it automatically changes. You judge from conditions on site and document it."
+    ],
+    [
+     "p",
+     "Category is about contamination. It doesn't go back down once water has been contaminated, unless proper cleaning removes the contamination."
+    ]
+   ]
+  },
+  {
+   "id": "b-classes",
+   "title": "Classes of water (how much to dry)",
+   "blocks": [
+    [
+     "p",
+     "Class estimates the evaporation load: how much water you'll have to pull out of the air. It drives how much dehumidification you set up. It's based on how much wet porous surface there is, compared with all the floor, wall and ceiling surface in the space."
+    ],
+    [
+     "li",
+     "<b>Class 1:</b> under about 5% of the combined floor, wall and ceiling surface is wet porous material. Least water to remove."
+    ],
+    [
+     "li",
+     "<b>Class 2:</b> about 5% to 40% wet."
+    ],
+    [
+     "li",
+     "<b>Class 3:</b> more than about 40% wet. Most water to remove."
+    ],
+    [
+     "li",
+     "<b>Class 4:</b> water deeply held in low-evaporation materials or assemblies, like hardwood, plaster, concrete, masonry, or multi-layer floors and walls. Needs special drying methods and more time."
+    ],
+    [
+     "p",
+     "Older training used how high water wicked up the walls to set the class. The 2021 edition uses the percentage of wet surface area, so older references may describe it differently."
+    ]
+   ]
+  },
+  {
+   "id": "b-drying",
+   "title": "Drying basics: the order of operations",
+   "blocks": [
+    [
+     "li",
+     "<b>Safety first:</b> power, gas, structure, and contamination. See PPE & safety below."
+    ],
+    [
+     "li",
+     "<b>Stop the source</b> (or confirm it's stopped) and find out when it started."
+    ],
+    [
+     "li",
+     "<b>Inspect and document:</b> before photos, a walk-through, category, class, affected rooms, and anything pre-existing."
+    ],
+    [
+     "li",
+     "<b>Moisture map:</b> use meters to find the edges of the wet area (it's always bigger than it looks). Mark the map and photograph readings."
+    ],
+    [
+     "li",
+     "<b>Dry standard:</b> read the same materials in an unaffected part of the house with the same meter and scale. That's your reference for what \"dry\" means in this house."
+    ],
+    [
+     "li",
+     "<b>Drying goal:</b> the target reading you set for each material, at or near the dry standard. Write it down."
+    ],
+    [
+     "li",
+     "<b>Extract first.</b> Removing liquid water is far faster than evaporating it. Extract thoroughly before setting air movers."
+    ],
+    [
+     "li",
+     "<b>Cutting drywall:</b> when wet drywall has to come out, the IICRC doesn't set a fixed cut height. It comes from your moisture map and the restorer's judgment. Hydro Heroes uses the company rule below."
+    ],
+    [
+     "rule",
+     [
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    ],
+    [
+     "li",
+     "<b>Air movement:</b> move air across wet surfaces to speed evaporation."
+    ],
+    [
+     "li",
+     "<b>Dehumidification:</b> remove the moisture that evaporates so it doesn't soak back into the building. Size dehus to the class."
+    ],
+    [
+     "li",
+     "<b>Temperature:</b> warm materials dry faster. Heat helps, but too much heat can damage materials or encourage microbial growth if humidity isn't controlled."
+    ],
+    [
+     "li",
+     "<b>Monitor daily:</b> read the same marked points every visit, log temperature and humidity (inside, outside, dehu exhaust), and adjust equipment."
+    ],
+    [
+     "li",
+     "<b>Equipment stays until goals are met.</b> There's no set number of days. Drying is done when readings show the drying goals are reached, and that's documented."
+    ],
+    [
+     "li",
+     "<b>Document everything:</b> photos (before, during, after), readings, equipment counts, and what was removed and why. The insurance carrier pays for what's documented."
+    ]
+   ]
+  },
+  {
+   "id": "b-ppe",
+   "title": "PPE & safety hazards",
+   "blocks": [
+    [
+     "li",
+     "<b>Electrical:</b> don't walk into standing water if power might be on. Shut off or have the power checked before work. Use GFCI-protected cords and keep connections off the floor."
+    ],
+    [
+     "li",
+     "<b>Slips, trips and ceilings:</b> wet floors, cords, and sagging ceilings that can drop water and drywall."
+    ],
+    [
+     "li",
+     "<b>Category 2:</b> gloves, eye protection, and a respirator when appropriate (for example during demolition or when spraying antimicrobial). Wash your hands before eating, drinking or smoking."
+    ],
+    [
+     "li",
+     "<b>Category 3:</b> treat everything as contaminated. Wear chemical- and puncture-resistant gloves, eye or face protection, a respirator (fit-tested, per the company respiratory program), disposable coveralls, and boots or boot covers. Doff carefully when leaving the work area."
+    ],
+    [
+     "li",
+     "<b>Antimicrobials:</b> follow the product label (it's the law for registered products), including dwell time and PPE."
+    ],
+    [
+     "li",
+     "<b>Confined spaces and crawlspaces:</b> check for hazards, air quality, pests and sewage before you go in, and never go in without someone knowing where you are."
+    ]
+   ]
+  },
+  {
+   "id": "b-asbestos",
+   "title": "Asbestos & lead (Washington)",
+   "blocks": [
+    [
+     "p",
+     "In Washington, a good faith asbestos inspection by an accredited (AHERA) inspector is required before construction, renovation, repair, maintenance or demolition that could disturb suspect materials, <b>regardless of the age of the building</b>. The survey must be at the job site and shared with workers. The owner can instead assume the material contains asbestos and handle it under the asbestos rules."
+    ],
+    [
+     "p",
+     "Washington rules also treat certain materials in buildings built in 1980 or earlier as presumed asbestos until shown otherwise: thermal system insulation, sprayed-on or troweled-on surfacing, and resilient flooring."
+    ],
+    [
+     "li",
+     "Common suspect materials on our jobs: sheet vinyl and floor tile (and their mastic), popcorn or acoustic ceiling texture, drywall joint compound and texture, plaster, vermiculite insulation, duct wrap and pipe insulation."
+    ],
+    [
+     "li",
+     "<b>A lab result under 1% does not mean no safety procedures are needed.</b> Washington rules can still apply. Follow the survey and Benson's direction before disturbing it."
+    ],
+    [
+     "li",
+     "Lead: homes built before 1978 may have lead-based paint. Follow lead-safe work practices when cutting, sanding or demolishing painted surfaces."
+    ],
+    [
+     "li",
+     "If you're unsure whether something was tested, stop and ask Benson before you disturb it."
+    ]
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": "cat1",
+   "short": "Category 1",
+   "name": "Category 1: Clean water",
+   "color": "cat1",
+   "summary": "Water that starts out sanitary and doesn't pose much risk if someone touches it. Examples: a broken supply line, an overflowing sink or tub with no contaminants, melting ice, rainwater that comes straight in.",
+   "approach": [
+    "Act fast. Clean water doesn't stay clean once it sits, touches building materials, or picks up dirt.",
+    "Most materials can be dried in place if you get there quickly. In-place carpet drying is only for Cat 1.",
+    "Antimicrobials usually aren't needed for true Cat 1, but use your judgment if conditions point toward it worsening.",
+    "If there's odor, the source is uncertain, or time has passed, reconsider whether it's still Cat 1."
+   ],
+   "materials": [
+    {
+     "id": "carpet",
+     "name": "Carpet",
+     "verdict": "Often restorable",
+     "tone": "ok",
+     "restore": "Usually restorable when the water was clean at the source, it was caught quickly, and the carpet is not delaminated, stained or bleeding dye. Replace carpet that is delaminated, badly stained or shrunk.",
+     "clean": "Extract thoroughly with a weighted or high-suction tool. An antimicrobial is usually not needed for true Cat 1. Clean after drying if needed.",
+     "dry": "In-place drying (floating the carpet or drying on top) is only an option for Category 1. If you need to dry the subfloor or the pad has to come out, lift the carpet back, remove the pad, and dry the carpet and subfloor separately.",
+     "notes": "Do not dry in place over hardwood or other Class 4 floors. Pull the carpet back so the floor underneath can dry. Re-stretch and re-seam per carpet-install practice when done."
+    },
+    {
+     "id": "pad",
+     "name": "Carpet pad (cushion)",
+     "verdict": "Sometimes restorable",
+     "tone": "warn",
+     "restore": "Can sometimes be saved in Cat 1 when it was wet briefly and only part of it is wet. Replace pad that is old or crumbling, has a plastic (poly) skin that traps water, or is in a spot where the carpet has to be pulled to dry the subfloor anyway.",
+     "clean": "Extract hard. Usually no antimicrobial for true Cat 1.",
+     "dry": "Dry with the carpet if you are drying in place, or replace with like kind and quality if it is removed. Verify the subfloor under it is dry.",
+     "notes": "Pad is cheap compared with the drying time it costs. If there's any doubt it will dry quickly or that the water was clean, replace it per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "hardwood",
+     "name": "Hardwood flooring (solid)",
+     "verdict": "Often restorable",
+     "tone": "ok",
+     "restore": "Solid hardwood can often be saved with specialty drying, even if it cups. Do not sand or refinish until the wood is back to its dry standard; cupping often relaxes as it dries.",
+     "clean": "Wipe up and extract surface water right away, including between boards with a hard-floor extraction tool.",
+     "dry": "This is Class 4 (deeply held water). Use floor-drying mats or panels, dehumidification, and gentle heat. Read with a pin or pinless wood meter against unaffected boards in the same home. Drying takes longer than drywall or carpet.",
+     "notes": "Take photos and readings of cupping or crowning every day. Removing a few boards may be needed to reach saturated subfloor. Decide on replacement only after it's dry and stable per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "laminate",
+     "name": "Laminate & engineered flooring",
+     "verdict": "Evaluate: laminate usually lost",
+     "tone": "warn",
+     "restore": "Laminate with a fiberboard (HDF) core usually swells at the edges and is not restorable once that happens. Engineered wood may be dried if the layers are not delaminating.",
+     "clean": "Extract surface water right away.",
+     "dry": "Floating floors trap water underneath. Usually some or all of the floor has to come up so the subfloor can dry. Engineered floors may be dried like hardwood if they're stable.",
+     "notes": "Check whether the homeowner has spare boxes (matching later is hard). Photograph edge swelling before removal."
+    },
+    {
+     "id": "vinyl",
+     "name": "Vinyl, LVP & sheet vinyl",
+     "verdict": "Evaluate",
+     "tone": "warn",
+     "restore": "The vinyl itself doesn't absorb water, but it traps water underneath. Click-lock LVP planks can often be lifted, dried and reinstalled. Glued-down sheet vinyl usually has to come up to dry the subfloor or underlayment.",
+     "clean": "Wipe and extract the surface. Clean the planks if you're reusing them.",
+     "dry": "Get to the wet layer below (underlayment, subfloor, slab). Leaving vinyl over a wet subfloor slows drying and invites mold.",
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back."
+    },
+    {
+     "id": "tile",
+     "name": "Tile & grout",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Ceramic or porcelain tile is usually restorable. Hollow-sounding or loose tiles and failed grout may need repair.",
+     "clean": "Extract and clean the surface. Grout is porous; clean it with the tile.",
+     "dry": "Water under tile (in mortar, backer board or wood underlayment) dries slowly. Treat it as Class 4 and monitor the subfloor from below if you can reach it.",
+     "notes": "Tile over a wood subfloor in older homes can hide saturated wood. Check from the crawlspace or basement when possible."
+    },
+    {
+     "id": "subfloor",
+     "name": "Subfloor (plywood / OSB)",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Usually restorable. Replace it if it is swollen, delaminated, soft, or the OSB edges have broken down.",
+     "clean": "Extract any standing water. Cat 1 usually doesn't need an antimicrobial.",
+     "dry": "Dry from both sides when possible (from above with coverings removed, and from the crawlspace or basement below). Use air movement plus dehumidification; floor mats help with layered floors.",
+     "notes": "Read with a wood meter against an unaffected area and record it daily. OSB swells more than plywood and may not flatten back out."
+    },
+    {
+     "id": "concrete",
+     "name": "Concrete slab",
+     "verdict": "Restorable (slow)",
+     "tone": "ok",
+     "restore": "Restorable. The issue is time, not salvage.",
+     "clean": "Extract standing water and remove wet floor coverings.",
+     "dry": "Class 4. Concrete gives up water slowly. Use dehumidification, air movement across the surface, and heat if needed. Test with a concrete moisture meter against an unaffected area before new flooring goes down.",
+     "notes": "Flooring installers have their own moisture limits for slabs. Check with the flooring manufacturer before reinstalling."
+    },
+    {
+     "id": "drywall",
+     "name": "Drywall (gypsum board)",
+     "verdict": "Often restorable",
+     "tone": "ok",
+     "restore": "Single-layer drywall wet with clean water can often be dried in place if it's structurally sound (no sagging, crumbling, or paper coming off). Remove it if it is sagging, deteriorated, has insulation soaked behind it that must come out, or is behind vinyl wallpaper or other coverings that block drying.",
+     "clean": "Usually no antimicrobial for true Cat 1.",
+     "dry": "Remove baseboards and drill small holes in the wall cavity behind the base line, or use wall-cavity drying systems, then use air movement plus dehumidification. Map moisture with a meter so you know how high the water wicked.",
+     "notes": "If drywall has to be cut, follow the Hydro Heroes cut rule below. Two-layer drywall and fire-rated assemblies dry slowly (Class 4).",
+     "hh": [
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "plaster",
+     "name": "Plaster & lath",
+     "verdict": "Usually restorable (slow)",
+     "tone": "ok",
+     "restore": "Usually restorable. Remove it if the plaster has lost its grip on the lath (bulging, loose keys) or is crumbling.",
+     "clean": "Wipe or extract surface water.",
+     "dry": "Class 4. Plaster is dense and dries slowly. Use dehumidification plus air movement, and give it time. Read against unaffected plaster with the same meter.",
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Plaster and wall texture in older homes are common asbestos materials, and paint on plaster may contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+    },
+    {
+     "id": "insulation",
+     "name": "Insulation (batt & blown)",
+     "verdict": "Usually remove if saturated",
+     "tone": "bad",
+     "restore": "Fiberglass batts that are only damp along the edge can sometimes dry, but saturated batts lose R-value and hold water against framing, so they are usually removed. Wet blown-in cellulose or loose fill clumps and is usually removed.",
+     "clean": "Bag and remove wet insulation carefully.",
+     "dry": "Once the insulation is out, dry the wall or ceiling cavity and the framing.",
+     "notes": "Old vermiculite (gray-brown pebbles) may contain asbestos. Stop and ask Benson before touching it."
+    },
+    {
+     "id": "baseboard",
+     "name": "Baseboards & trim",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Solid wood trim is usually restorable. MDF or particleboard trim that has swollen is replaced.",
+     "clean": "Wipe down.",
+     "dry": "Pull the baseboards to open the wall cavity and get at the bottom plate. Number the back of each piece and stack them so they can be reinstalled.",
+     "notes": "Taking baseboards off is often the cheapest way to let a wall dry without cutting drywall. If a cut is needed and the drywall is still firm, keep the baseboards: they reinstall over the baseboard-height cut.",
+     "hh": [
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "cabinets",
+     "name": "Cabinets (solid wood vs particleboard/MDF)",
+     "verdict": "Evaluate by material",
+     "tone": "warn",
+     "restore": "Solid wood boxes and doors are usually restorable. Particleboard or MDF that has swollen or lost strength is not, and the cabinet or panel gets replaced.",
+     "clean": "Empty the cabinets and wipe them down.",
+     "dry": "Remove toe kicks and, if needed, drill or remove the bottom panel to ventilate the space under the cabinets. Direct airflow and dehumidify. Check the wall behind and the subfloor under.",
+     "notes": "Countertops often have to come off if the base cabinets are replaced. Note this for the estimate per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "framing",
+     "name": "Wood framing & studs",
+     "verdict": "Restorable",
+     "tone": "ok",
+     "restore": "Restorable in nearly every Cat 1 loss.",
+     "clean": "No antimicrobial is usually needed for true Cat 1.",
+     "dry": "Dry the framing to its drying goal with air movement and dehumidification. Bottom plates and sill plates hold water the longest.",
+     "notes": "Read the framing against dry framing elsewhere in the house with the same meter and scale. Record readings daily at the same marked spots."
+    },
+    {
+     "id": "ceilings",
+     "name": "Ceilings",
+     "verdict": "Evaluate: safety first",
+     "tone": "warn",
+     "restore": "Drywall ceilings that are sound and not sagging may dry in place. Sagging, bulging or water-loaded ceilings are a collapse hazard and are usually removed.",
+     "clean": "Do not walk under a sagging ceiling. Relieve trapped water carefully with small drain holes and containers if it's safe.",
+     "dry": "Dry from below. Check the insulation above, which is often the reason the ceiling stays wet.",
+     "notes": "Popcorn or acoustic ceiling texture is a common asbestos material. Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age)."
+    },
+    {
+     "id": "contents",
+     "name": "Upholstered furniture & contents",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Most contents wet with clean water are restorable if dried quickly. Watch for dye bleed, rust stains, and swelling in particleboard furniture.",
+     "clean": "Move contents out of the wet area, or put furniture on blocks or tabs and foil to protect carpet and the furniture legs.",
+     "dry": "Dry upholstery and textiles quickly. Pack-out may be needed to dry the structure.",
+     "notes": "Photograph and inventory anything damaged before moving or disposing of it. Customer approval comes before throwing anything out."
+    }
+   ]
+  },
+  {
+   "id": "cat2",
+   "short": "Category 2",
+   "name": "Category 2: Significant contamination (gray water)",
+   "color": "cat2",
+   "summary": "Water with enough contamination that it could make someone uncomfortable or sick if they touched or swallowed it. Examples: washing machine or dishwasher discharge, toilet overflow with urine but no feces, aquarium leaks, water seeping in under hydrostatic pressure.",
+   "approach": [
+    "Carpet pad comes out. Carpet may be cleaned (hot-water extraction plus antimicrobial) instead of dried in place.",
+    "Porous materials that absorbed it (drywall, insulation, particleboard) are usually removed.",
+    "Clean surfaces with detergent before applying antimicrobial. Antimicrobial doesn't replace cleaning.",
+    "It can worsen to Category 3 with time, warmth and contact with dirty materials."
+   ],
+   "materials": [
+    {
+     "id": "carpet",
+     "name": "Carpet",
+     "verdict": "Sometimes restorable",
+     "tone": "warn",
+     "restore": "Carpet wet with Category 2 water may be restorable, but not by drying in place. The pad comes out, and the carpet is cleaned and sanitized. Replace it if it's delaminated, stained, odorous, or the water sat long enough to worsen.",
+     "clean": "Remove the pad. Hot-water extraction cleaning of the carpet with an appropriate cleaning agent and antimicrobial, following the label's dwell time. Clean and treat the subfloor.",
+     "dry": "Dry the carpet off the floor or after the subfloor is cleaned and dry. Then reinstall with new pad.",
+     "notes": "In-place drying is a Cat 1 method only. If you can't clean it properly, replace it per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "pad",
+     "name": "Carpet pad (cushion)",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Remove and discard. Pad that absorbed Category 2 water is not considered restorable.",
+     "clean": "Clean the subfloor where the pad was, then apply antimicrobial as appropriate.",
+     "dry": "Dry the subfloor, then install new pad of like kind and quality.",
+     "notes": "Bag the pad as you pull it, to limit dripping and odor through the house."
+    },
+    {
+     "id": "hardwood",
+     "name": "Hardwood flooring (solid)",
+     "verdict": "Evaluate",
+     "tone": "warn",
+     "restore": "Surface contamination on a sealed finish can be cleaned, but Cat 2 water that soaked into seams and under the boards is hard to clean. Boards may have to be removed to clean and dry the subfloor.",
+     "clean": "Clean the surface with a detergent and apply an antimicrobial appropriate for wood finishes. Address seams and edges.",
+     "dry": "Specialty drying (Class 4) for any boards that stay. Dry the exposed subfloor.",
+     "notes": "This is a judgment call. Photograph, take readings, and get Benson's direction before deciding per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "laminate",
+     "name": "Laminate & engineered flooring",
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Usually removed. Contaminated water gets under floating floors and into fiberboard cores, which can't be cleaned.",
+     "clean": "Remove the flooring and underlayment, then clean and treat the subfloor.",
+     "dry": "Dry the subfloor to its drying goal before new flooring.",
+     "notes": "Engineered wood is also usually removed in Cat 2 because of water under the floor."
+    },
+    {
+     "id": "vinyl",
+     "name": "Vinyl, LVP & sheet vinyl",
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Usually removed to expose the contaminated underlayment and subfloor. Non-porous LVP planks can sometimes be cleaned and reused if the homeowner wants that and they come up intact.",
+     "clean": "Remove the underlayment if porous, then clean and apply antimicrobial to the subfloor.",
+     "dry": "Dry the exposed subfloor or slab.",
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back."
+    },
+    {
+     "id": "tile",
+     "name": "Tile & grout",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Tile is usually restorable after cleaning. Water that has gotten under the tile may require removal of tiles to clean and dry the underlayment.",
+     "clean": "Detergent clean with a hard-surface tool and rinse/extract. Grout is porous; scrub it and apply antimicrobial.",
+     "dry": "Monitor underneath (Class 4) and dry the subfloor from below if accessible.",
+     "notes": "Check for hollow or loose tiles that suggest water underneath."
+    },
+    {
+     "id": "subfloor",
+     "name": "Subfloor (plywood / OSB)",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Usually restorable once cleaned. Replace it if swollen, delaminated or soft.",
+     "clean": "Clean with detergent, rinse/extract, and apply antimicrobial.",
+     "dry": "Dry from both sides if possible.",
+     "notes": "Pay attention where the wall bottom plates meet the subfloor. Contamination collects there."
+    },
+    {
+     "id": "concrete",
+     "name": "Concrete slab",
+     "verdict": "Restorable",
+     "tone": "ok",
+     "restore": "Restorable.",
+     "clean": "Remove coverings, clean with detergent, rinse and extract, apply antimicrobial.",
+     "dry": "Class 4 drying: dehumidification, air movement, heat as needed.",
+     "notes": "Test moisture against an unaffected area before new flooring."
+    },
+    {
+     "id": "drywall",
+     "name": "Drywall (gypsum board)",
+     "verdict": "Remove wet areas",
+     "tone": "bad",
+     "restore": "Drywall soaked with Category 2 water is porous and generally isn't considered restorable. Remove the wet section.",
+     "clean": "Cut out the wet drywall using the Hydro Heroes cut rule below, remove wet insulation, then clean the cavity and framing and apply antimicrobial.",
+     "dry": "Dry the framing and cavity to their drying goals before rebuild.",
+     "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses the company cut rule below.",
+     "hh": [
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "plaster",
+     "name": "Plaster & lath",
+     "verdict": "Evaluate",
+     "tone": "warn",
+     "restore": "Plaster is denser than drywall. Surface contamination may be cleanable, but plaster that's deteriorated or soaked with contaminated water is usually removed.",
+     "clean": "Clean and treat surfaces that stay. Remove failed sections.",
+     "dry": "Class 4 drying for what remains.",
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Older plaster and paint may also contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+    },
+    {
+     "id": "insulation",
+     "name": "Insulation (batt & blown)",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Remove and discard insulation wet with Category 2 water.",
+     "clean": "Bag it carefully, then clean and treat the cavity.",
+     "dry": "Dry the cavity and framing.",
+     "notes": "Vermiculite insulation may contain asbestos. Stop and ask Benson."
+    },
+    {
+     "id": "baseboard",
+     "name": "Baseboards & trim",
+     "verdict": "Evaluate by material",
+     "tone": "warn",
+     "restore": "Solid wood trim can usually be cleaned and reinstalled. MDF or particleboard trim is usually discarded.",
+     "clean": "Remove it, then clean and sanitize the pieces you're keeping.",
+     "dry": "Removing the base opens the wall bottom for cleaning and drying.",
+     "notes": "Label pieces you're keeping on the back. If the drywall is still firm, the Hydro Heroes baseboard-height cut lets solid wood base reinstall over the cut. Soft drywall gets a 2-foot cut.",
+     "hh": [
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "cabinets",
+     "name": "Cabinets (solid wood vs particleboard/MDF)",
+     "verdict": "Evaluate by material",
+     "tone": "warn",
+     "restore": "Particleboard or MDF that absorbed Category 2 water is usually not restorable. Solid wood can usually be cleaned, sanitized and dried.",
+     "clean": "Remove toe kicks and bottoms as needed to clean the space underneath, then apply antimicrobial.",
+     "dry": "Ventilate and dry under the cabinets and the wall behind them.",
+     "notes": "Sinks and dishwashers (common Cat 2 sources) often wet the cabinet base first. Check there."
+    },
+    {
+     "id": "framing",
+     "name": "Wood framing & studs",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Usually restorable once it's thoroughly cleaned. That requires direct access, so remove the drywall first.",
+     "clean": "Damp-wipe or low-pressure clean, then apply antimicrobial. Pay attention to joints and where the bottom plate meets the floor.",
+     "dry": "Dry to the drying goal before closing up the wall.",
+     "notes": "Record readings daily at the same marked points."
+    },
+    {
+     "id": "ceilings",
+     "name": "Ceilings",
+     "verdict": "Usually remove wet porous areas",
+     "tone": "bad",
+     "restore": "A Category 2 leak from above (for example a washer or dishwasher upstairs) soaks into ceiling drywall and insulation. These are usually removed.",
+     "clean": "Remove wet porous materials, then clean and treat the framing above.",
+     "dry": "Dry the joists and cavity.",
+     "notes": "Collapse hazard if sagging. Popcorn texture: confirm the asbestos survey first."
+    },
+    {
+     "id": "contents",
+     "name": "Upholstered furniture & contents",
+     "verdict": "Evaluate",
+     "tone": "warn",
+     "restore": "Hard non-porous items can be cleaned and sanitized. Upholstered furniture and rugs may be cleaned professionally depending on the item and exposure. Mattresses, pillows and similar items are usually discarded.",
+     "clean": "Clean and sanitize salvageable items; send specialty items (rugs, documents, electronics) to the right vendor if appropriate.",
+     "dry": "Dry items quickly after cleaning.",
+     "notes": "Photo inventory everything before disposal and get the customer's approval."
+    }
+   ]
+  },
+  {
+   "id": "cat3",
+   "short": "Category 3",
+   "name": "Category 3: Grossly contaminated (black water)",
+   "color": "cat3",
+   "summary": "Water that's grossly contaminated and can carry harmful bacteria, viruses, or other agents. Examples: sewage, toilet backflow from beyond the trap, flooding from rivers, streams or the ground surface, and seawater. Weather-related water isn't automatically Cat 3. It depends on what you find.",
+   "approach": [
+    "Full PPE before you go in. Keep people without PPE (including the homeowner) out of the work area.",
+    "Contain the work area so contamination doesn't spread to clean areas.",
+    "Porous materials that absorbed it (carpet, pad, drywall, insulation, upholstered items) are removed and discarded.",
+    "Structural materials that stay are cleaned, decontaminated and dried. Collect and dispose of wastewater properly.",
+    "Some Cat 3 jobs (heavy sewage, people at higher health risk in the home) may call for an Indoor Environmental Professional (IEP). Ask Benson."
+   ],
+   "materials": [
+    {
+     "id": "carpet",
+     "name": "Carpet",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Not restorable. Carpet saturated with Category 3 water is removed and replaced.",
+     "clean": "Contain the area, then cut, roll and bag the carpet. Clean and decontaminate the subfloor, apply antimicrobial.",
+     "dry": "Dry the subfloor and structure after cleaning.",
+     "notes": "Wear full PPE. Keep contaminated material moving straight out of the house on a set path."
+    },
+    {
+     "id": "pad",
+     "name": "Carpet pad (cushion)",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Not restorable. Remove and discard.",
+     "clean": "Bag it as you remove it. Clean and decontaminate the subfloor underneath.",
+     "dry": "Dry the subfloor after cleaning.",
+     "notes": "Watch for tack strip and staples. Puncture wounds while handling sewage-contaminated material are a real infection risk."
+    },
+    {
+     "id": "hardwood",
+     "name": "Hardwood flooring (solid)",
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Hardwood saturated with Category 3 water is usually removed, because contamination gets between and under the boards where it can't be cleaned. A brief surface-only exposure on a sealed floor is a judgment call.",
+     "clean": "Remove the boards, then clean and decontaminate the subfloor.",
+     "dry": "Dry the subfloor and joists.",
+     "notes": "Get Benson's direction on anything that isn't clear-cut per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "laminate",
+     "name": "Laminate & engineered flooring",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Remove and discard.",
+     "clean": "Remove the underlayment too, then clean and decontaminate the subfloor.",
+     "dry": "Dry the subfloor after cleaning.",
+     "notes": "Bag the debris and keep the containment path clean."
+    },
+    {
+     "id": "vinyl",
+     "name": "Vinyl, LVP & sheet vinyl",
+     "verdict": "Remove",
+     "tone": "bad",
+     "restore": "Removed to expose and clean what's underneath. The vinyl itself is usually discarded.",
+     "clean": "Remove the underlayment, then clean and decontaminate the subfloor or slab.",
+     "dry": "Dry the exposed subfloor or slab.",
+     "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back. With Cat 3 there's pressure to tear out fast, but the survey still comes first."
+    },
+    {
+     "id": "tile",
+     "name": "Tile & grout",
+     "verdict": "Evaluate",
+     "tone": "warn",
+     "restore": "Glazed tile surfaces can be cleaned, but grout and anything under the tile that absorbed sewage usually can't. If contaminated water got under the tile, the tile and backer usually have to come out.",
+     "clean": "Detergent clean, flush, extract and decontaminate the surfaces that stay.",
+     "dry": "Class 4 drying for what stays.",
+     "notes": "When in doubt about what's under the tile, take it out and document the reason per the S500 and the restorer's judgment. Document the reason."
+    },
+    {
+     "id": "subfloor",
+     "name": "Subfloor (plywood / OSB)",
+     "verdict": "Clean or replace",
+     "tone": "warn",
+     "restore": "Exposed subfloor can stay if it can be thoroughly cleaned and decontaminated and is structurally sound. Replace it if swollen, delaminated, soft, or not cleanable.",
+     "clean": "Detergent clean and flush (low-pressure or pressure washing may be appropriate), collect the wastewater, then apply antimicrobial.",
+     "dry": "Dry from both sides if possible.",
+     "notes": "Collect wastewater and dispose of it properly (usually down a sanitary sewer drain). Don't let it run into unaffected areas."
+    },
+    {
+     "id": "concrete",
+     "name": "Concrete slab",
+     "verdict": "Restorable after decontamination",
+     "tone": "ok",
+     "restore": "Restorable after thorough cleaning.",
+     "clean": "Remove all coverings and debris, detergent clean, flush, extract, and apply antimicrobial. Collect the wastewater.",
+     "dry": "Class 4 drying.",
+     "notes": "Silt and sludge from floodwater must be fully removed before drying."
+    },
+    {
+     "id": "drywall",
+     "name": "Drywall (gypsum board)",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Not restorable. Remove the contaminated drywall.",
+     "clean": "Flood cut at a 2-foot minimum (Hydro Heroes rule below), bag the debris, remove insulation, then clean and decontaminate the cavity and framing.",
+     "dry": "Dry the framing to its drying goal before rebuild.",
+     "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses a 2-foot minimum for Cat 3 regardless, and goes higher if the moisture map shows water above the cut.",
+     "hh": [
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "plaster",
+     "name": "Plaster & lath",
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Plaster and lath soaked with Category 3 water are usually removed.",
+     "clean": "Clean and decontaminate the framing behind after removal.",
+     "dry": "Dry the framing.",
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Demolition of old plaster is a common asbestos and lead exposure. Confirm before you swing a bar. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+    },
+    {
+     "id": "insulation",
+     "name": "Insulation (batt & blown)",
+     "verdict": "Remove & discard",
+     "tone": "bad",
+     "restore": "Remove and discard.",
+     "clean": "Bag it carefully, then clean and decontaminate the cavity.",
+     "dry": "Dry the cavity and framing.",
+     "notes": "Crawlspace insulation after a sewage leak is Cat 3 too. Plan PPE and containment for that space."
+    },
+    {
+     "id": "baseboard",
+     "name": "Baseboards & trim",
+     "verdict": "Usually discard",
+     "tone": "bad",
+     "restore": "Usually discarded. Solid hardwood trim that the customer wants to keep may be cleaned and decontaminated if that's practical, but MDF and particleboard trim is discarded.",
+     "clean": "Remove it. Clean and decontaminate anything you're keeping.",
+     "dry": "Exposes the wall bottom for decontamination and drying.",
+     "notes": "Document anything kept and why. In Cat 3 the drywall cut is a 2-foot minimum (Hydro Heroes rule), so the base won't hide the cut.",
+     "hh": [
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+      "If the moisture map shows water above the cut, go higher."
+     ]
+    },
+    {
+     "id": "cabinets",
+     "name": "Cabinets (solid wood vs particleboard/MDF)",
+     "verdict": "Usually remove",
+     "tone": "bad",
+     "restore": "Particleboard or MDF that absorbed Category 3 water is discarded. Solid wood cabinets that can be fully cleaned may be saved, but often they come out to reach the contaminated wall and floor behind them.",
+     "clean": "Remove as needed for access, then clean and decontaminate everything that remains.",
+     "dry": "Dry the wall and subfloor behind and under.",
+     "notes": "Get Benson's direction before keeping any cabinetry in a Cat 3 loss."
+    },
+    {
+     "id": "framing",
+     "name": "Wood framing & studs",
+     "verdict": "Usually restorable",
+     "tone": "ok",
+     "restore": "Usually restorable once it's exposed and thoroughly cleaned and decontaminated. Replace members that are deteriorated or can't be cleaned.",
+     "clean": "Detergent clean (damp-wipe or low-pressure wash), flush the joints and bottom plates, then apply antimicrobial. Collect the wastewater.",
+     "dry": "Dry to the drying goal before closing up the wall.",
+     "notes": "Bottom plates and where the plate meets the subfloor need extra attention."
+    },
+    {
+     "id": "ceilings",
+     "name": "Ceilings",
+     "verdict": "Remove wet porous areas",
+     "tone": "bad",
+     "restore": "Ceilings soaked by a Category 3 source (like a sewage or drain line leak from above) are removed.",
+     "clean": "Remove wet porous materials, then clean and decontaminate the framing above.",
+     "dry": "Dry the joists and cavity.",
+     "notes": "Wear eye protection and a respirator when working overhead. Popcorn texture: confirm the asbestos survey first."
+    },
+    {
+     "id": "contents",
+     "name": "Upholstered furniture & contents",
+     "verdict": "Porous: usually discard",
+     "tone": "bad",
+     "restore": "Porous items that absorbed Category 3 water (upholstered furniture, mattresses, pillows, stuffed toys, particleboard furniture, food) are usually discarded. Hard, non-porous items can be cleaned and disinfected.",
+     "clean": "Clean and disinfect salvageable non-porous items. Some textiles may be salvageable by a specialty vendor.",
+     "dry": "Dry cleaned items.",
+     "notes": "Photo inventory every item before disposal and get the customer's approval. Insurance needs the list."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "id": "q01",
+   "q": "Can I save Cat 2 carpet pad?",
+   "a": "No. Carpet pad that absorbed Category 2 water is removed and discarded. Clean and treat the subfloor, dry it, and install new pad of like kind and quality.",
+   "links": [
+    "cat2-pad"
+   ],
+   "k": "cushion gray water save keep reuse"
+  },
+  {
+   "id": "q02",
+   "q": "Can I save Cat 2 carpet?",
+   "a": "Sometimes. The pad comes out, and the carpet can be cleaned by hot-water extraction with an antimicrobial (per label) and dried, then reinstalled over new pad. Replace it if it's delaminated, stained, smelly, or the water sat long enough to worsen. No in-place drying for Cat 2.",
+   "links": [
+    "cat2-carpet"
+   ],
+   "k": "gray water save keep clean"
+  },
+  {
+   "id": "q03",
+   "q": "Can I dry carpet in place?",
+   "a": "Only for Category 1, and only when conditions are right: caught quickly, carpet not delaminated or bleeding dye, and not over hardwood or other Class 4 floors. Otherwise lift the carpet and pull the pad.",
+   "links": [
+    "cat1-carpet",
+    "cat1-pad"
+   ],
+   "k": "in-place float carpet dry on top"
+  },
+  {
+   "id": "q04",
+   "q": "Can I save Cat 3 carpet?",
+   "a": "No. Carpet and pad saturated with Category 3 water are removed and discarded. Clean and decontaminate the subfloor, then dry.",
+   "links": [
+    "cat3-carpet",
+    "cat3-pad"
+   ],
+   "k": "black water sewage save keep"
+  },
+  {
+   "id": "q05",
+   "q": "How long until Cat 1 becomes Cat 2?",
+   "a": "There's no fixed number of hours. Clean water worsens as it touches dirty materials, mixes with soil, sits, and warms up. Odor is a warning sign. Judge from the conditions on site, and document why you called the category you did.",
+   "links": [
+    "b-categories"
+   ],
+   "k": "time hours degrade deteriorate change 24 48 72 how fast"
+  },
+  {
+   "id": "q06",
+   "q": "How long until Cat 2 becomes Cat 3?",
+   "a": "Same idea: no fixed clock. Time, warm temperatures, and contact with contaminants let microorganisms grow and the water worsens. Document what you see and smell, and when the loss started.",
+   "links": [
+    "b-categories"
+   ],
+   "k": "time hours degrade deteriorate change"
+  },
+  {
+   "id": "q07",
+   "q": "Is a toilet overflow Cat 2 or Cat 3?",
+   "a": "An overflow from the bowl (room side of the trap) with urine but no feces is generally Category 2. Backflow from beyond the trap, or anything with feces, is Category 3. When it isn't clear, call Benson and document the reason.",
+   "links": [
+    "b-categories",
+    "cat2-carpet",
+    "cat3-carpet"
+   ],
+   "k": "toilet bowl overflow sewage poop"
+  },
+  {
+   "id": "q08",
+   "q": "Is a washing machine or dishwasher leak Cat 2?",
+   "a": "Discharge water from a washer or dishwasher is a common Category 2 example. A clean supply line break at the same appliance may be Category 1. Ask which hose or line failed.",
+   "links": [
+    "b-categories",
+    "cat2-cabinets"
+   ],
+   "k": "washer dishwasher appliance discharge"
+  },
+  {
+   "id": "q09",
+   "q": "Is rain or flooding Cat 3?",
+   "a": "Rising water from rivers, streams or the ground surface, and seawater, are Category 3. Rain or other weather-related water isn't automatically Cat 3. It depends on the source, path, and what it touched.",
+   "links": [
+    "b-categories",
+    "cat3-drywall"
+   ],
+   "k": "flood river storm rain roof leak groundwater"
+  },
+  {
+   "id": "q10",
+   "q": "What PPE for Cat 3?",
+   "a": "Treat everything as contaminated. Wear chemical- and puncture-resistant gloves, eye or face protection, a respirator (fit-tested per the company program), disposable coveralls, and boots or boot covers. Contain the area and keep unprotected people out. Doff carefully and wash up when leaving.",
+   "links": [
+    "b-ppe",
+    "cat3"
+   ],
+   "k": "sewage gear respirator tyvek suit gloves protection"
+  },
+  {
+   "id": "q11",
+   "q": "What PPE for Cat 2?",
+   "a": "At minimum, gloves and eye protection. Add a respirator during demo, when spraying antimicrobials, or when the product label calls for it. Wash your hands before eating or drinking.",
+   "links": [
+    "b-ppe"
+   ],
+   "k": "gloves goggles mask gear"
+  },
+  {
+   "id": "q12",
+   "q": "Do I need to remove baseboards?",
+   "a": "Usually yes when the wall is wet. Pulling baseboards opens the bottom of the wall so it can dry (or be cleaned in Cat 2/3), often without cutting drywall in Cat 1. Number the back of each piece. Swollen MDF base is replaced. If drywall has to be cut, follow the Hydro Heroes cut rule.",
+   "links": [
+    "cat1-baseboard",
+    "cat2-baseboard",
+    "cat3-baseboard",
+    "cat1-drywall"
+   ],
+   "k": "base trim molding pull detach",
+   "hh": [
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+    "If the moisture map shows water above the cut, go higher."
+   ]
+  },
+  {
+   "id": "q13",
+   "q": "When do I flood cut and how high?",
+   "a": "Cut when drywall has to come out: contaminated by Cat 2 or 3, moldy, or Cat 1 drywall that's sagging, deteriorated, or can't dry in place. The IICRC doesn't set a fixed height (it comes from moisture mapping and the restorer's judgment), so Hydro Heroes uses the company rule below. Document the reason and your readings.",
+   "links": [
+    "cat1-drywall",
+    "cat2-drywall",
+    "cat3-drywall",
+    "b-drying"
+   ],
+   "k": "flood cut height drywall cut line how high cut 2 foot",
+   "hh": [
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+    "If the moisture map shows water above the cut, go higher."
+   ]
+  },
+  {
+   "id": "q14",
+   "q": "What are drying goals for drywall?",
+   "a": "Read unaffected drywall in the same home with the same meter and scale. That's the dry standard. Set your drying goal at or near that reading and write it down. Equipment stays until wet drywall reaches the goal and it's documented.",
+   "links": [
+    "b-drying",
+    "cat1-drywall"
+   ],
+   "k": "dry standard goal reading percent meter dry enough"
+  },
+  {
+   "id": "q15",
+   "q": "What is a dry standard?",
+   "a": "A reasonable estimate of what a material read before the water loss, usually taken from the same material in an unaffected area of the house with the same meter. It's your reference for \"dry.\"",
+   "links": [
+    "b-drying"
+   ],
+   "k": "reference baseline unaffected EMC"
+  },
+  {
+   "id": "q16",
+   "q": "How many days does drying take?",
+   "a": "There's no set number of days. Drying is done when readings show every material has reached its drying goal, and that's documented. Typical jobs often take several days, and Class 4 materials take longer.",
+   "links": [
+    "b-drying"
+   ],
+   "k": "how long days time equipment pull 3 days"
+  },
+  {
+   "id": "q17",
+   "q": "When can I pull equipment?",
+   "a": "When daily readings at your marked points show the materials have reached their drying goals, and you've documented it. Not before, and not based on a day count.",
+   "links": [
+    "b-drying"
+   ],
+   "k": "remove equipment done finished"
+  },
+  {
+   "id": "q18",
+   "q": "Can I save Cat 1 carpet pad?",
+   "a": "Sometimes. It can be dried if it was wet briefly, only partly wet, and isn't old, crumbling, or skinned with plastic. If the carpet has to be pulled to dry the subfloor anyway, replacing the pad is usually smarter.",
+   "links": [
+    "cat1-pad"
+   ],
+   "k": "cushion clean water save keep"
+  },
+  {
+   "id": "q19",
+   "q": "Can wet hardwood floors be saved?",
+   "a": "Often, in Category 1, with specialty drying (floor mats or panels, dehumidification, gentle heat). Don't sand or refinish until it's back to its dry standard. Cupping often relaxes as it dries. In Cat 2 it depends on how far the water got under the boards. In Cat 3 it's usually removed.",
+   "links": [
+    "cat1-hardwood",
+    "cat2-hardwood",
+    "cat3-hardwood"
+   ],
+   "k": "wood floor cupping crowning save"
+  },
+  {
+   "id": "q20",
+   "q": "Can laminate flooring be dried?",
+   "a": "Usually not once the fiberboard core swells. And water trapped under floating floors means it often has to come up so the subfloor can dry. Engineered wood may be dried if it isn't delaminating.",
+   "links": [
+    "cat1-laminate",
+    "cat2-laminate"
+   ],
+   "k": "laminate floating floor swollen edges engineered"
+  },
+  {
+   "id": "q21",
+   "q": "Do I have to pull LVP or vinyl flooring?",
+   "a": "Vinyl traps water underneath. Click-lock LVP can often be lifted, dried and reinstalled in Cat 1. Glued sheet vinyl usually has to come up to dry the subfloor. In Cat 2/3 it's usually removed to clean underneath. Confirm the asbestos survey before removing older resilient flooring.",
+   "links": [
+    "cat1-vinyl",
+    "cat2-vinyl",
+    "cat3-vinyl"
+   ],
+   "k": "lvp lvt vinyl plank sheet linoleum"
+  },
+  {
+   "id": "q22",
+   "q": "Is old vinyl flooring asbestos?",
+   "a": "It might be. In Washington, resilient flooring installed in 1980 or earlier is treated as asbestos-containing until shown otherwise, and a good faith survey is required before disturbing suspect materials regardless of building age. Don't tear it out until the survey is back.",
+   "links": [
+    "b-asbestos",
+    "cat1-vinyl"
+   ],
+   "k": "asbestos vinyl tile mastic 9x9 linoleum survey"
+  },
+  {
+   "id": "q23",
+   "q": "Do I need an asbestos test?",
+   "a": "In Washington, yes, before disturbing suspect materials (drywall, texture, flooring, plaster, insulation and more), regardless of the home's age. It must be a good faith inspection by an accredited inspector, unless the material is assumed to contain asbestos and handled that way. Ask Benson if a survey has been done.",
+   "links": [
+    "b-asbestos"
+   ],
+   "k": "asbestos survey test sample good faith L&I"
+  },
+  {
+   "id": "q24",
+   "q": "The asbestos result is under 1%. Am I good?",
+   "a": "Don't assume so. A result under 1% does not mean no safety procedures are needed, and Washington rules can still apply. Follow the survey and Benson's direction before disturbing it.",
+   "links": [
+    "b-asbestos"
+   ],
+   "k": "asbestos trace less than 1 percent low"
+  },
+  {
+   "id": "q25",
+   "q": "Do I need to worry about lead paint?",
+   "a": "In homes built before 1978, assume painted surfaces may contain lead. Use lead-safe work practices when cutting, sanding or demolishing painted materials, and ask Benson how the job is set up.",
+   "links": [
+    "b-asbestos"
+   ],
+   "k": "lead paint 1978 rrp"
+  },
+  {
+   "id": "q26",
+   "q": "Should I apply antimicrobial on a Cat 1 job?",
+   "a": "Usually not needed for true Category 1. Consider it if conditions point toward the water worsening (time, warmth, odor), per the restorer's judgment. Follow the label every time.",
+   "links": [
+    "b-drying",
+    "cat1"
+   ],
+   "k": "antimicrobial biocide spray benefect"
+  },
+  {
+   "id": "q27",
+   "q": "Is antimicrobial enough for Cat 2 or Cat 3?",
+   "a": "No. Clean first (detergent, scrub, rinse and extract), then apply antimicrobial per the label. Antimicrobial doesn't replace cleaning or removing contaminated porous materials.",
+   "links": [
+    "cat2",
+    "cat3"
+   ],
+   "k": "spray kill disinfect sanitize instead of"
+  },
+  {
+   "id": "q28",
+   "q": "Can I save drywall from a Cat 1 leak?",
+   "a": "Often. Single-layer drywall that's sound (no sagging or crumbling) can be dried in place by pulling the baseboards, venting the cavity, and using air plus dehus. Remove it if it's sagging, deteriorated, or soaked insulation behind it has to come out.",
+   "links": [
+    "cat1-drywall"
+   ],
+   "k": "sheetrock gypsum clean water save"
+  },
+  {
+   "id": "q29",
+   "q": "Can I save drywall in Cat 2?",
+   "a": "Generally no. Drywall that absorbed Category 2 water is porous and gets removed. Cut it out using the Hydro Heroes cut rule (baseboard-height cut if the drywall is still firm, 2-foot cut if it is soft, 2-foot minimum if moldy, higher if the moisture map shows water above the cut), then clean and treat the cavity and dry the framing.",
+   "links": [
+    "cat2-drywall"
+   ],
+   "k": "sheetrock gypsum gray water"
+  },
+  {
+   "id": "q30",
+   "q": "Do I have to remove wet insulation?",
+   "a": "Saturated insulation is usually removed. It loses R-value and holds water against the framing. In Cat 2 and Cat 3 it's always removed and discarded. Vermiculite may contain asbestos, so stop and ask Benson.",
+   "links": [
+    "cat1-insulation",
+    "cat2-insulation",
+    "cat3-insulation"
+   ],
+   "k": "batt fiberglass blown cellulose"
+  },
+  {
+   "id": "q31",
+   "q": "Can studs and framing be saved?",
+   "a": "Usually yes, even in Cat 2 and Cat 3, once exposed, cleaned and decontaminated (for Cat 2/3), and dried to the drying goal. Replace members that are deteriorated or can't be cleaned.",
+   "links": [
+    "cat1-framing",
+    "cat2-framing",
+    "cat3-framing"
+   ],
+   "k": "studs plates joists wood framing"
+  },
+  {
+   "id": "q32",
+   "q": "Can particleboard cabinets be saved?",
+   "a": "Swollen or weakened particleboard or MDF isn't restorable in any category, and it's discarded when it absorbed Cat 2 or 3 water. Solid wood cabinets usually can be saved in Cat 1 and often in Cat 2.",
+   "links": [
+    "cat1-cabinets",
+    "cat2-cabinets",
+    "cat3-cabinets"
+   ],
+   "k": "cabinet box mdf particle board toe kick"
+  },
+  {
+   "id": "q33",
+   "q": "How do I dry under cabinets?",
+   "a": "Remove the toe kicks, and drill or remove the bottom panel if needed, to open the space underneath. Then direct airflow and dehumidify. Check the wall behind and the subfloor below.",
+   "links": [
+    "cat1-cabinets"
+   ],
+   "k": "toe kick under cabinet sink"
+  },
+  {
+   "id": "q34",
+   "q": "Can a concrete slab be dried?",
+   "a": "Yes. It's Class 4, so it takes time. Remove the floor coverings, then use dehumidification, air across the surface, and heat if needed. Check with a concrete meter against an unaffected area before new flooring.",
+   "links": [
+    "cat1-concrete",
+    "cat2-concrete",
+    "cat3-concrete"
+   ],
+   "k": "slab basement garage cement"
+  },
+  {
+   "id": "q35",
+   "q": "What about a sagging ceiling?",
+   "a": "It's a collapse hazard. Keep people out from under it. Relieve trapped water carefully with small drain holes and containers if safe, and usually remove the wet section. Popcorn texture may contain asbestos, so confirm the survey first.",
+   "links": [
+    "cat1-ceilings",
+    "cat2-ceilings",
+    "cat3-ceilings"
+   ],
+   "k": "ceiling bulge drop popcorn"
+  },
+  {
+   "id": "q36",
+   "q": "What do I do with upholstered furniture in Cat 3?",
+   "a": "Porous items that absorbed Category 3 water (upholstered furniture, mattresses, pillows, stuffed toys) are usually discarded. Photo inventory everything and get the customer's approval before disposal.",
+   "links": [
+    "cat3-contents"
+   ],
+   "k": "couch sofa mattress contents discard throw out"
+  },
+  {
+   "id": "q37",
+   "q": "Can I throw out the customer's stuff?",
+   "a": "Not without documenting it and getting approval. Photograph and inventory every item, note why it isn't salvageable, and get the customer's OK (and Benson's) before disposal.",
+   "links": [
+    "cat1-contents",
+    "cat3-contents"
+   ],
+   "k": "discard dispose contents inventory"
+  },
+  {
+   "id": "q38",
+   "q": "What's the difference between category and class?",
+   "a": "Category is how dirty the water is (1 clean, 2 significant contamination, 3 grossly contaminated). Class is how much water there is to evaporate (1 to 4, based on wet surface area and materials). Category drives what you remove and clean. Class drives how much drying equipment you set.",
+   "links": [
+    "b-categories",
+    "b-classes"
+   ],
+   "k": "category vs class difference"
+  },
+  {
+   "id": "q39",
+   "q": "How do I figure out the class of water?",
+   "a": "Estimate how much of the room's combined floor, wall and ceiling surface is wet porous material. Under about 5% is Class 1, about 5 to 40% is Class 2, and over about 40% is Class 3. Water deeply held in hardwood, plaster, concrete or layered assemblies is Class 4.",
+   "links": [
+    "b-classes"
+   ],
+   "k": "class 1 2 3 4 percent evaporation"
+  },
+  {
+   "id": "q40",
+   "q": "What is Class 4?",
+   "a": "Water deeply held in low-evaporation materials or assemblies: hardwood, plaster, concrete, masonry, multi-layer subfloors and walls. It needs specialty methods (mats, panels, heat, high-pressure-difference drying) and more time.",
+   "links": [
+    "b-classes",
+    "cat1-hardwood",
+    "cat1-concrete"
+   ],
+   "k": "specialty drying deeply held bound"
+  },
+  {
+   "id": "q41",
+   "q": "Should I extract first or set fans?",
+   "a": "Extract first, every time. Pulling out liquid water is much faster and cheaper than evaporating it. Then set air movement and dehumidification.",
+   "links": [
+    "b-drying"
+   ],
+   "k": "extraction wand fans air movers first"
+  },
+  {
+   "id": "q42",
+   "q": "What should I record each day?",
+   "a": "Readings at the same marked points with the same meter, temperature and humidity (inside, outside, and at the dehu exhaust), equipment counts and placement, photos, and what changed. That's what gets the job paid.",
+   "links": [
+    "b-drying"
+   ],
+   "k": "monitoring log psychrometric readings documentation"
+  },
+  {
+   "id": "q43",
+   "q": "When do I stop and call about mold?",
+   "a": "When you find visible mold growth, a strong musty odor, or materials that look like they've been wet a long time, or if anyone in the home has health concerns. Mold work follows S520 and may need containment and a different scope.",
+   "links": [
+    "b-s520"
+   ],
+   "k": "mold growth musty smell s520 escalate"
+  },
+  {
+   "id": "q44",
+   "q": "Is the power safe to work around standing water?",
+   "a": "Don't step into standing water if the power might be on. Get the power shut off or checked first. Use GFCI-protected cords and keep connections off wet floors.",
+   "links": [
+    "b-ppe"
+   ],
+   "k": "electrical shock outlet breaker"
+  },
+  {
+   "id": "q45",
+   "q": "Do I need to go into the crawlspace?",
+   "a": "Often yes. Water from above usually ends up on crawlspace insulation, vapor barrier and framing. Check the hazards first (air, pests, sewage, sharp debris), use the right PPE, and make sure someone knows you're down there.",
+   "links": [
+    "b-ppe",
+    "cat3-insulation"
+   ],
+   "k": "crawl space under house vapor barrier"
+  },
+  {
+   "id": "q46",
+   "q": "What is the IICRC S500?",
+   "a": "The ANSI/IICRC S500 is the industry standard for professional water damage restoration. The current edition is the 5th Edition (2021), and a revision is in progress. This guide is a simplified field reference, not the standard.",
+   "links": [
+    "b-iicrc"
+   ],
+   "k": "standard s500 iicrc what is"
+  },
+  {
+   "id": "q47",
+   "q": "Is Hydro Heroes part of the IICRC?",
+   "a": "No. Hydro Heroes isn't affiliated with the IICRC. Our technicians train and certify through IICRC courses, and this guide summarizes general principles in plain words.",
+   "links": [
+    "b-iicrc"
+   ],
+   "k": "affiliated official"
+  },
+  {
+   "id": "q48",
+   "q": "How high do I cut the drywall?",
+   "a": "It depends on the category and whether the drywall is soft. The Hydro Heroes rule: in Cat 1 or Cat 2 with the drywall still firm, make a baseboard-height cut below the top of the baseboard (4-inch base, 3-inch cut). In Cat 1 or Cat 2 with soft drywall, cut at 2 feet. In Cat 3, or for moldy or contaminated drywall, cut at a 2-foot minimum regardless. If the moisture map shows water above the cut, go higher.",
+   "links": [
+    "cat1-drywall",
+    "cat2-drywall",
+    "cat3-drywall"
+   ],
+   "k": "how high cut height drywall sheetrock 2 foot 3 inch baseboard cut flood cut firm soft",
+   "hh": [
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+    "If the moisture map shows water above the cut, go higher."
+   ]
+  },
+  {
+   "id": "q49",
+   "q": "What is a baseboard-height cut?",
+   "a": "A Hydro Heroes method for Cat 1 or Cat 2 walls where the drywall is still firm (not soft). Detach the baseboards and cut the drywall below the top of the baseboard, for example at 3 inches behind a 4-inch base. The baseboard reinstalls over the cut. If the drywall is soft, cut at 2 feet instead. Cat 3 or moldy or contaminated drywall is always a 2-foot minimum.",
+   "links": [
+    "cat1-baseboard",
+    "cat1-drywall",
+    "cat2-drywall"
+   ],
+   "k": "baseboard cut base height 3 inch 4 inch cover cut reinstall firm",
+   "hh": [
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+    "If the moisture map shows water above the cut, go higher."
+   ]
+  },
+  {
+   "id": "q50",
+   "q": "Drywall is soft, how high do I cut?",
+   "a": "Soft drywall in Cat 1 or Cat 2 gets a 2-foot cut under the Hydro Heroes rule, not a baseboard-height cut. In Cat 3, or if it's moldy or contaminated, it's a 2-foot minimum regardless. If the moisture map shows water above 2 feet, go higher.",
+   "links": [
+    "cat1-drywall",
+    "cat2-drywall",
+    "cat3-drywall"
+   ],
+   "k": "soft mushy spongy crumbling drywall sheetrock how high cut 2 foot",
+   "hh": [
+    "Category 1 or 2, drywall soft: 2-foot cut.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
+    "If the moisture map shows water above the cut, go higher."
+   ]
+  }
+ ]
+}

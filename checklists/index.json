@@ -23,6 +23,14 @@
       "title": "30/60/90-Day Checklist",
       "subtitle": "Mitigation Technician Training Checklist",
       "icon": "🎓"
+    },
+    {
+      "type": "guide",
+      "id": "guide",
+      "file": "water-guide/guide.json",
+      "title": "IICRC Water Damage Guide",
+      "subtitle": "Cat 1-3 materials & field Q&A",
+      "icon": "💧"
     }
   ],
   "comingSoon": [

@@ -3,7 +3,8 @@
    its own localStorage key, and they never share content:
      Truck Checklist   -> checklists/truck.json       -> hhc:state:truck
      30/60/90 Checklist-> checklists/onboarding.json  -> hhc:state:onboarding
-     Employee Handbook -> handbook/handbook.json      -> hhc:handbook:open (read-only, UI state only) */
+     Employee Handbook -> handbook/handbook.json      -> hhc:handbook:open (read-only, UI state only)
+     IICRC Water Guide -> water-guide/guide.json      -> hhc:guide:open    (read-only, UI state only) */
 (function () {
   'use strict';
   var APP = document.getElementById('app');
@@ -44,6 +45,12 @@
       getData('handbook').then(function (hb) { renderHandbook(hb); if (parts[1]) jumpTo(parts[1]); }).catch(showError);
       return;
     }
+    if (parts[0] === 'guide') {
+      if (view === 'guide' && parts[1]) { gJump(parts[1]); return; }
+      window.scrollTo(0, 0);
+      getData('guide').then(function (g) { renderGuide(g); if (parts[1]) gJump(parts[1]); }).catch(showError);
+      return;
+    }
     window.scrollTo(0, 0);
     if (parts[0] === 'c' && parts[1]) {
       getData(parts[1]).then(function (cl) { parts[2] === 'summary' ? renderSummary(cl) : renderChecklist(cl); }).catch(showError);
@@ -56,12 +63,13 @@
     clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
       return Promise.all(idx.hub.map(function (c) { return getData(c.id).catch(function () { return null; }); })).then(function (datas) {
-        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Checklists and the employee handbook. Everything saves on this phone and works offline.</p></section><div class="list">';
+        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Checklists, the employee handbook and field guides. Everything saves on this phone and works offline.</p></section><div class="list">';
         idx.hub.forEach(function (c, i) {
           var d = datas[i], meta = '', bar = '';
           if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); meta = st.done + ' / ' + st.total + ' done'; bar = '<div class="mini"><i style="width:' + st.pct + '%"></i></div>'; }
           if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date); }
-          var href = c.type === 'handbook' ? '#/handbook' : '#/c/' + esc(c.id);
+          if (c.type === 'guide' && d) { meta = d.categories.length + ' categories · ' + d.qa.length + ' Q&amp;A'; }
+          var href = c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : '#/c/' + esc(c.id);
           html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + href + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
         });
         (idx.comingSoon || []).forEach(function (c) { html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; });
@@ -345,6 +353,147 @@
       while ((j = low.indexOf(q, i)) >= 0) { frag.appendChild(document.createTextNode(txt.slice(i, j))); var m = document.createElement('mark'); m.className = 'hl'; m.textContent = txt.slice(j, j + q.length); frag.appendChild(m); i = j + q.length; }
       frag.appendChild(document.createTextNode(txt.slice(i))); tn.parentNode.replaceChild(frag, tn);
     });
+  }
+
+
+  // ---------- IICRC water damage guide (read-only; own data file + own storage key) ----------
+  function gOpen() { return load('guide:open', {}); }
+  function gRule(lines) { // Hydro Heroes company rule callout (not an IICRC requirement)
+    if (!lines || !lines.length) return '';
+    return '<div class="hh-rule" role="note"><div class="hh-t">🏠 ' + esc((G && G.data.hhRuleLabel) || 'Hydro Heroes rule') + '</div><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function gBlocks(bl) {
+    var out = '', inList = 0;
+    bl.forEach(function (b) {
+      if (b[0] === 'rule') { if (inList) { out += '</ul>'; inList = 0; } out += gRule(b[1]); return; }
+      if (b[0] === 'li') { if (!inList) { out += '<ul>'; inList = 1; } out += '<li>' + b[1] + '</li>'; return; }
+      if (inList) { out += '</ul>'; inList = 0; } out += '<p>' + b[1] + '</p>';
+    });
+    return out + (inList ? '</ul>' : '');
+  }
+  function gSec(id, titleHtml, bodyHtml, cls, open) {
+    return '<section class="section wg-sec ' + (cls || '') + (open ? ' open' : '') + '" id="' + esc(id) + '" data-sec="' + esc(id) + '"><button class="sec-head" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="chev" aria-hidden="true">▶</span>' + titleHtml + '</button><div class="items wg-body">' + bodyHtml + '</div></section>';
+  }
+  var G = null; // { data, labels: id -> label, docs }
+  function renderGuide(g) {
+    clearHandlers(); view = 'guide'; document.title = 'IICRC Water Damage Guide · HH Crew Hub';
+    G = { data: g }; var open = gOpen(), labels = {};
+    g.intro.forEach(function (b) { labels[b.id] = 'Basics · ' + b.title; });
+    g.categories.forEach(function (c) { labels[c.id] = c.short + ' overview'; c.materials.forEach(function (m) { labels[c.id + '-' + m.id] = c.short + ' · ' + m.name; }); });
+    var disc = '<div class="wg-disc" role="note"><b>⚠️ Field reference only.</b> ' + esc(g.disclaimer) + '</div>';
+    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
+    h += '<section class="hero"><h1>💧 ' + esc(g.title) + '</h1><p class="sub">' + esc(g.subtitle) + '</p><p class="hb-ver">' + esc(g.version) + '</p></section>' + disc;
+    h += '<nav class="wg-nav" aria-label="Guide sections"><a href="#/guide/ask">🔎 Ask</a><a href="#/guide/basics">📖 Basics</a>' + g.categories.map(function (c) { return '<a class="' + c.color + '" href="#/guide/' + c.id + '">' + esc(c.short) + '</a>'; }).join('') + '</nav>';
+    // Ask a question
+    h += '<section class="wg-ask" id="ask"><h2 class="wg-h">Ask a question</h2><div class="search"><input id="gq" type="search" placeholder="e.g. can I save Cat 2 pad?" autocomplete="off" aria-label="Ask a water damage question"><button id="gqx" aria-label="Clear" hidden>×</button></div>';
+    h += '<p class="wg-hint" id="gcount">' + g.qa.length + ' field questions answered on this phone. Type a few words.</p><div id="gres"></div>';
+    h += '<button class="btn wide wg-benson" id="askBenson">💬 Not finding it? Ask Benson</button></section>';
+    // Basics
+    h += '<section class="wg-group" id="basics"><h2 class="ch-title">Basics every tech should know</h2>';
+    g.intro.forEach(function (b) { h += gSec(b.id, '<span class="title">' + esc(b.title) + '</span>', gBlocks(b.blocks), '', open[b.id]); });
+    h += '</section>';
+    // Categories
+    g.categories.forEach(function (c) {
+      h += '<section class="wg-group wg-cat ' + c.color + '" id="' + c.id + '"><h2 class="ch-title">' + esc(c.name) + '</h2>';
+      h += '<div class="wg-over"><p>' + esc(c.summary) + '</p><ul>' + c.approach.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+      h += '<p class="wg-sub">Materials · ' + c.materials.length + ' cards</p>';
+      c.materials.forEach(function (m) {
+        var id = c.id + '-' + m.id;
+        var others = g.categories.filter(function (o) { return o.id !== c.id; }).map(function (o) { return '<a href="#/guide/' + o.id + '-' + m.id + '">' + esc(o.short) + '</a>'; }).join(' · ');
+        var body = '<dl class="wg-dl"><dt>Restorable?</dt><dd>' + esc(m.restore) + '</dd><dt>Cleaning / antimicrobial</dt><dd>' + esc(m.clean) + '</dd><dt>Drying approach</dt><dd>' + esc(m.dry) + '</dd><dt>Key notes</dt><dd>' + esc(m.notes) + '</dd></dl>' + gRule(m.hh) + '<p class="wg-other">Same material in ' + others + '</p>';
+        h += gSec(id, '<span class="title">' + esc(m.name) + '</span><span class="pill ' + m.tone + '">' + esc(m.verdict) + '</span>', body, 'wg-mat', open[id]);
+      });
+      h += '</section>';
+    });
+    h += disc + '<p class="foot">Hydro Heroes Restoration · Centralia, WA<br>Plain-language summary of general IICRC S500 principles. Not the standard.</p>';
+    APP.innerHTML = h;
+    G = { data: g, labels: labels, docs: gIndex(g) };
+    gShowDefault();
+    APP.onclick = function (e) {
+      var t = e.target.closest('.sec-head');
+      if (t) { var sec = t.closest('.wg-sec'), o = !sec.classList.contains('open'); setOpen(sec, o); var st = gOpen(); if (o) st[sec.dataset.sec] = true; else delete st[sec.dataset.sec]; save('guide:open', st); return; }
+      var a = e.target.closest('a[href^="#/guide/"]'); // same-hash re-click still jumps
+      if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); gJump(a.getAttribute('href').split('/')[2]); }
+      var pick = e.target.closest('[data-q]'); if (pick) { $('#gq').value = pick.dataset.q; gSearch(pick.dataset.q); }
+    };
+    APP.oninput = function (e) { if (e.target.id === 'gq') gSearch(e.target.value); };
+    $('#gqx').onclick = function () { $('#gq').value = ''; gSearch(''); };
+    $('#askBenson').onclick = function () { askBenson($('#gq').value.trim()); };
+  }
+  function gJump(id) {
+    var el = document.getElementById(id); if (!el) return;
+    if (el.classList.contains('wg-sec') && !el.classList.contains('open')) { setOpen(el, true); var st = gOpen(); st[id] = true; save('guide:open', st); }
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600); }, 30);
+  }
+  // --- offline fuzzy search ---
+  var STOP = 'a an the i is it to of and or for in on at do does can my we be if how what when why which who should need have has with this that are am from about get any its me you your our there will much many long until up'.split(' ').reduce(function (o, w) { o[w] = 1; return o; }, {});
+  var SYN = { sheetrock: 'drywall', gypsum: 'drywall', wallboard: 'drywall', gyp: 'drywall', cushion: 'pad', padding: 'pad', underpad: 'pad', rug: 'carpet', carpeting: 'carpet',
+    base: 'baseboard', trim: 'baseboard', molding: 'baseboard', moulding: 'baseboard', lvp: 'vinyl', lvt: 'vinyl', linoleum: 'vinyl', plank: 'vinyl', wood: 'hardwood', grey: 'gray',
+    gear: 'ppe', protection: 'ppe', respirator: 'ppe', mask: 'ppe', suit: 'ppe', mould: 'mold', moldy: 'mold', mildew: 'mold', fan: 'air', fans: 'air', dehu: 'dehumidifier', dehus: 'dehumidifier',
+    osb: 'subfloor', plywood: 'subfloor', slab: 'concrete', cement: 'concrete', stud: 'framing', studs: 'framing', joist: 'framing', couch: 'furniture', sofa: 'furniture', mattress: 'furniture',
+    toss: 'discard', trash: 'discard', throw: 'discard', keep: 'save', salvage: 'save', restore: 'save', restorable: 'save', biocide: 'antimicrobial', disinfect: 'antimicrobial', sanitize: 'antimicrobial',
+    hrs: 'hour', hr: 'hour', clean: 'clean', cutting: 'cut', abatement: 'asbestos', acm: 'asbestos' };
+  function gTokens(text) {
+    var t = String(text).toLowerCase().replace(/<[^>]+>/g, ' ')
+      .replace(/\b(?:cat|cat[aeo]g\w*)\s*(1|2|3|one|two|three)\b/g, function (m, n) { return ' c' + ({ one: 1, two: 2, three: 3 }[n] || n) + ' '; })
+      .replace(/\bclass\s*(1|2|3|4)\b/g, ' class$1 ').replace(/\bblack\s+water\b/g, ' c3 ').replace(/\b(?:gr[ae]y)\s+water\b/g, ' c2 ').replace(/\bclean\s+water\b/g, ' c1 ')
+      .replace(/\bflood\s*-?\s*cut/g, ' floodcut ').replace(/\bsewage\b/g, ' sewage c3 ');
+    var out = [];
+    t.split(/[^a-z0-9%]+/).forEach(function (w) {
+      if (!w || STOP[w]) return;
+      if (SYN[w]) w = SYN[w];
+      if (w.length > 4 && /ing$/.test(w)) w = w.slice(0, -3); else if (w.length > 4 && /ed$/.test(w)) w = w.slice(0, -2); else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+      if (SYN[w]) w = SYN[w];
+      out.push(w);
+    });
+    return out;
+  }
+  function gIndex(g) {
+    var docs = [];
+    function bag(parts) { var m = {}; parts.forEach(function (p) { gTokens(p[0]).forEach(function (w) { m[w] = Math.max(m[w] || 0, p[1]); }); }); return m; }
+    g.qa.forEach(function (q) { docs.push({ kind: 'qa', item: q, bag: bag([[q.q, 3], [q.k, 3], [q.a, 1], [(q.hh || []).join(' '), 1]]) }); });
+    g.categories.forEach(function (c) { c.materials.forEach(function (m) { docs.push({ kind: 'card', id: c.id + '-' + m.id, bag: bag([[c.short, 2], [m.name, 3], [m.verdict, 1], [m.restore + ' ' + m.clean + ' ' + m.dry + ' ' + m.notes, 0.5]]) }); }); });
+    return docs;
+  }
+  function lev1(a, b) { // true if edit distance <= 1
+    if (Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  }
+  function gScore(qt, d) {
+    var s = 0, hit = 0;
+    qt.forEach(function (w) {
+      var best = d.bag[w] || 0;
+      if (!best) for (var k in d.bag) { var v = 0; if (w.length >= 3 && k.indexOf(w) === 0) v = 0.8; else if (w.length >= 5 && lev1(w, k)) v = 0.6; if (v) best = Math.max(best, d.bag[k] * v); }
+      if (best) { s += best; hit++; }
+    });
+    return hit ? s * (hit / qt.length) : 0; // favor docs matching more of the words
+  }
+  function gLinks(ids) { return '<div class="wg-links">' + ids.map(function (id) { return '<a href="#/guide/' + esc(id) + '">→ ' + esc(G.labels[id] || id) + '</a>'; }).join('') + '</div>'; }
+  function gQA(q) { return '<article class="wg-qa"><h3>' + esc(q.q) + '</h3><p>' + esc(q.a) + '</p>' + gRule(q.hh) + gLinks(q.links) + '</article>'; }
+  function gShowDefault() {
+    var pop = ['q01', 'q05', 'q12', 'q13', 'q14', 'q10', 'q07', 'q23'];
+    $('#gres').innerHTML = '<p class="wg-sub">Common questions</p><div class="wg-chips">' + G.data.qa.filter(function (q) { return pop.indexOf(q.id) >= 0; }).map(function (q) { return '<button class="chip" data-q="' + esc(q.q) + '">' + esc(q.q) + '</button>'; }).join('') + '</div>';
+  }
+  function gSearch(raw) {
+    var q = raw.trim(); $('#gqx').hidden = !q;
+    var cnt = $('#gcount');
+    if (!q) { cnt.textContent = G.data.qa.length + ' field questions answered on this phone. Type a few words.'; gShowDefault(); return; }
+    var qt = gTokens(q); if (!qt.length) qt = q.toLowerCase().split(/\s+/);
+    var scored = G.docs.map(function (d) { return { d: d, s: gScore(qt, d) }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    var qa = scored.filter(function (x) { return x.d.kind === 'qa'; }), cards = scored.filter(function (x) { return x.d.kind === 'card'; });
+    var top = qa.length ? qa[0].s : 0; qa = qa.filter(function (x) { return x.s >= top * 0.45; }).slice(0, 6);
+    var ctop = cards.length ? cards[0].s : 0; cards = cards.filter(function (x) { return x.s >= ctop * 0.6; }).slice(0, 4);
+    cnt.textContent = qa.length ? qa.length + ' answer' + (qa.length > 1 ? 's' : '') + ' for “' + q + '”' : 'No saved answer for “' + q + '”. Try other words, or ask Benson below.';
+    var h = qa.map(function (x) { return gQA(x.d.item); }).join('');
+    if (cards.length) h += '<p class="wg-sub">Related material cards</p>' + gLinks(cards.map(function (x) { return x.d.id; }));
+    $('#gres').innerHTML = h;
+  }
+  function askBenson(q) {
+    var text = 'Question for Benson (IICRC water guide): ' + (q || '(type your question here)');
+    if (navigator.share) { navigator.share({ title: 'Question for Benson', text: text }).catch(function (e) { if (e && e.name !== 'AbortError') copy(text); }); return; }
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { location.href = 'sms:?&body=' + encodeURIComponent(text); return; }
+    copy(text);
   }
 
   // ---------- boot ----------

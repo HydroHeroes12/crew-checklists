@@ -177,3 +177,54 @@ details.sum-block[open] summary{margin-bottom:8px}
 .flash{animation:flash 1.6s ease}
 @keyframes flash{0%,40%{background:#dcebf8}100%{background:transparent}}
 mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
+
+/* ---- IICRC water damage guide ---- */
+.wg-disc{background:#fff6ea;border:1px solid #f3c7b3;border-left:5px solid var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;margin:0 0 12px}
+.wg-disc b{color:var(--warn)}
+.wg-nav{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.wg-nav a{flex:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none;color:var(--navy);min-height:40px;display:flex;align-items:center}
+.wg-nav a.cat1{border-color:var(--skyb);color:var(--royal)}
+.wg-nav a.cat2{border-color:#e7a33e;color:#8a4b00}
+.wg-nav a.cat3{border-color:#c0392b;color:#9b1c13}
+.wg-ask{background:#fff;border:1px solid var(--line);border-top:4px solid var(--skyb);border-radius:var(--r);padding:12px 14px 14px;margin-bottom:6px;scroll-margin-top:90px}
+.wg-h{margin:2px 0 10px;color:var(--navy);text-transform:none;letter-spacing:0;font-size:18px}
+.wg-hint{font-size:13px;color:var(--muted);margin:8px 2px}
+.wg-sub{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:12px 2px 6px}
+.wg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--zebra);border-radius:99px;padding:8px 12px;font-size:14px;text-align:left;min-height:40px}
+.wg-qa{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fbfdff}
+.wg-qa h3{margin:0 0 4px;font-size:16px;color:var(--royal)}
+.wg-qa p{margin:0 0 6px;line-height:1.5;font-size:15px}
+.wg-links{display:flex;flex-wrap:wrap;gap:6px}
+.wg-links a{font-size:13px;font-weight:700;text-decoration:none;background:var(--sky);color:var(--royal);border-radius:8px;padding:6px 9px;min-height:32px;display:inline-flex;align-items:center}
+.wg-benson{margin-top:12px;background:var(--navy);border-color:var(--navy);color:#fff}
+.wg-group{margin-top:22px;scroll-margin-top:90px}
+.wg-cat.cat1 .ch-title{border-bottom-color:var(--skyb)}
+.wg-cat.cat2 .ch-title{border-bottom-color:#e7a33e}
+.wg-cat.cat3 .ch-title{border-bottom-color:#c0392b}
+.wg-over{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;margin-bottom:6px}
+.wg-cat.cat1 .wg-over{border-left:5px solid var(--skyb)}
+.wg-cat.cat2 .wg-over{border-left:5px solid #e7a33e}
+.wg-cat.cat3 .wg-over{border-left:5px solid #c0392b}
+.wg-over p{margin:10px 0;line-height:1.5}
+.wg-over ul{margin:6px 0 12px;padding-left:20px}
+.wg-over li{margin:5px 0;line-height:1.45}
+.wg-body{padding:2px 16px 12px;border-top:1px solid var(--line)}
+.wg-body p{margin:10px 0;line-height:1.55}
+.wg-body ul{margin:8px 0;padding-left:22px}
+.wg-body li{margin:5px 0;line-height:1.5}
+.wg-sec{scroll-margin-top:90px}
+.wg-sec .sec-head{flex-wrap:wrap}
+.pill{font-size:12px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap;margin-left:auto}
+.pill.ok{background:#e3f4ea;color:var(--ok)}
+.pill.warn{background:#fdf0dc;color:#8a4b00}
+.pill.bad{background:#fbe4e1;color:#9b1c13}
+.wg-dl{margin:10px 0 4px}
+.wg-dl dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:var(--royal);margin-top:10px}
+.wg-dl dd{margin:2px 0 0;line-height:1.5}
+.wg-other{font-size:13px;color:var(--muted);margin:10px 0 2px}
+.hh-rule{background:#eaf4fd;border:1px solid #b9dcf6;border-left:5px solid var(--royal);border-radius:12px;padding:10px 12px 8px;margin:12px 0 6px}
+.hh-t{font-weight:800;color:var(--royal);font-size:14px}
+.hh-rule ul{margin:6px 0 2px;padding-left:20px}
+.hh-rule li{margin:5px 0;line-height:1.45;font-size:15px}
+#gq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
