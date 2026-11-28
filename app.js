@@ -1,4 +1,4 @@
-/* Hydro Heroes Crew Hub: plain JS, no build step.
+/* HHR Toolbox (Hydro Heroes Restoration): plain JS, no build step.
    The hub lists separate facets from checklists/index.json. Each facet has its own data file and
    its own localStorage key, and they never share content:
      Truck Checklist   -> checklists/truck.json       -> hhc:state:truck
@@ -48,7 +48,7 @@
   function entries(idx) { var out = []; idx.groups.forEach(function (g) { g.items.forEach(function (c) { if (!c.soon) out.push(c); }); }); return out; }
   function entry(id) { return getIndex().then(function (idx) { var e = entries(idx).filter(function (c) { return c.id === id; })[0]; if (!e) throw new Error('Not found: ' + id); return e; }); }
   function groupOf(id) { return ((indexData && indexData.groups) || []).filter(function (g) { return g.items.some(function (c) { return c.id === id; }); })[0]; }
-  function backToGroup(id) { var g = groupOf(id); return g ? '<a class="back" href="#/g/' + esc(g.id) + '">‹ ' + esc(g.title) + '</a>' : '<a class="back" href="#/">‹ Crew Hub</a>'; }
+  function backToGroup(id) { var g = groupOf(id); return g ? '<a class="back" href="#/g/' + esc(g.id) + '">‹ ' + esc(g.title) + '</a>' : '<a class="back" href="#/">‹ HHR Toolbox</a>'; }
   function cardHref(c) { return c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : '#/c/' + esc(c.id); }
   function getData(id) { if (cache[id]) return Promise.resolve(cache[id]); return entry(id).then(function (e) { return getJSON(e.file).then(function (d) { cache[id] = d; return d; }); }); }
   function clearHandlers() { APP.onclick = null; APP.oninput = null; APP.onchange = null; }
@@ -83,14 +83,14 @@
     clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
       return Promise.all(idx.groups.map(groupData)).then(function (all) {
-        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Everything saves on this phone and works offline.</p></section><div class="tiles">';
+        var html = '<section class="hero"><h1>HHR Toolbox</h1><p class="sub">Everything saves on this phone and works offline.</p></section><div class="tiles">';
         idx.groups.forEach(function (g, gi) {
           var prog = '';
           g.items.forEach(function (c, i) { var d = all[gi][i]; if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); prog += '<span class="tp" data-prog="' + esc(c.id) + '">' + esc(c.short || c.title) + ' <b>' + st.done + ' / ' + st.total + '</b></span>'; } });
           html += '<a class="tile" data-group="' + esc(g.id) + '" href="#/g/' + esc(g.id) + '"><span class="tico" aria-hidden="true">' + esc(g.icon) + '</span><span class="tt">' + esc(g.title) + '</span><span class="ts">' + esc(g.subtitle || '') + '</span>' + (prog ? '<span class="tprog">' + prog + '</span>' : '') + '<span class="go" aria-hidden="true">›</span></a>';
         });
         html += '</div>' + a2hsCard() + '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-        APP.innerHTML = html; bindA2hs(); document.title = 'HH Crew Hub · Hydro Heroes Restoration';
+        APP.innerHTML = html; bindA2hs(); document.title = 'HHR Toolbox · Hydro Heroes Restoration';
       });
     });
   }
@@ -100,7 +100,7 @@
     return getIndex().then(function (idx) {
       var g = idx.groups.filter(function (x) { return x.id === gid; })[0]; if (!g) { location.hash = '#/'; return; }
       return groupData(g).then(function (datas) {
-        var html = '<a class="back" href="#/">‹ Crew Hub</a><section class="hero"><h1>' + esc(g.icon) + ' ' + esc(g.title) + '</h1><p class="sub">' + esc(g.subtitle || '') + '</p></section><div class="list">';
+        var html = '<a class="back" href="#/">‹ HHR Toolbox</a><section class="hero"><h1>' + esc(g.icon) + ' ' + esc(g.title) + '</h1><p class="sub">' + esc(g.subtitle || '') + '</p></section><div class="list">';
         g.items.forEach(function (c, i) {
           if (c.soon) { html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; return; }
           var d = datas[i], meta = '', bar = '';
@@ -110,14 +110,14 @@
           html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + cardHref(c) + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
         });
         html += '</div><p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-        APP.innerHTML = html; document.title = g.title + ' · HH Crew Hub';
+        APP.innerHTML = html; document.title = g.title + ' · HHR Toolbox';
       });
     });
   }
   function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   function a2hsCard() {
     if (isStandalone() || load('a2hsHidden', false)) return '';
-    return '<section class="a2hs" id="a2hs"><button class="x" id="a2hsX" aria-label="Hide">×</button><h3>⚡ Add this app to your home screen</h3>' +
+    return '<section class="a2hs" id="a2hs"><button class="x" id="a2hsX" aria-label="Hide">×</button><h3>⚡ Add HHR Toolbox to your home screen</h3>' +
       '<div class="os">iPhone (Safari)</div><ol><li>Tap the <b>Share</b> button (square with up arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>' +
       '<div class="os">Android (Chrome)</div><ol><li>Tap the <b>⋮ menu</b> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>' +
       '<button class="btn bolt wide" id="installBtn" hidden>Install app</button><p class="sub" style="font-size:13px;color:var(--muted);margin:6px 0 0">Once added, it opens like an app and works without signal.</p></section>';
@@ -133,7 +133,7 @@
   function renderChecklist(cl) {
     clearHandlers(); view = 'checklist:' + cl.id;
     var s = getState(cl.id);
-    document.title = cl.title + ' · HH Crew Hub';
+    document.title = cl.title + ' · HHR Toolbox';
     var h = backToGroup(cl.id);
     h += '<section class="hero"><h1>' + esc(cl.title) + '</h1><p class="sub">' + esc(cl.subtitle || '') + '</p>' +
       '<div class="big" aria-live="polite"><span class="n" id="doneN">0</span><span class="of">/ <span id="totalN">0</span></span><span class="pct" id="pctN">0%</span></div>' +
@@ -154,7 +154,7 @@
         if (it.howto) extra += '<button class="howto-btn" aria-expanded="false">📘 How to</button>';
         if (has(cl, 'initials')) extra += '<label class="qty">Sup initials <input data-f="initials" class="ini" maxlength="4" autocapitalize="characters" aria-label="Supervisor initials for ' + esc(it.name) + '"></label>';
         h += '<li class="item" data-id="' + esc(it.id) + '"><div class="row"><button class="check" role="checkbox" aria-checked="false" aria-label="' + esc(it.name) + '">✓</button>' +
-          '<div class="label"><div class="name">' + esc(it.name) + '</div>' + (it.qty ? '<div class="req">Qty required: <b>' + esc(it.qty) + '</b></div>' : '') + '</div></div>' +
+          '<div class="label"><div class="name">' + esc(it.name) + '</div>' + (it.qty ? '<div class="req">Min: <b>' + esc(it.qty) + '</b></div>' : '') + '</div></div>' +
           (extra ? '<div class="extra">' + extra + '</div>' : '') + (it.howto ? howtoHtml(it.howto) : '') + '</li>';
       });
       h += '</ul></section>';
@@ -248,11 +248,13 @@
     lines.push('Checked: ' + st.done + ' / ' + st.total + ' (' + st.pct + '%)');
     var flagged = [], unchecked = [];
     if (has(cl, 'low')) {
-      allItems(cl).forEach(function (x) { var it = x.item, f = { it: it, cat: x.cat, onTruck: s.qty[it.id] };
+      allItems(cl).forEach(function (x) { var it = x.item, f = { it: it, cat: x.cat };
         if (s.low[it.id]) flagged.push(f); else if (!s.checked[it.id]) unchecked.push(f); });
-      var line = function (f) { var b = []; if (f.it.qty) b.push('need ' + f.it.qty); if (f.onTruck !== undefined && f.onTruck !== '') b.push('have ' + f.onTruck); return '- ' + f.it.name + (b.length ? ' (' + b.join(', ') + ')' : ''); };
+      // Checked = minimum met. No counts are typed; old saved qty values are ignored.
+      var line = function (f) { return '- ' + f.it.name + (f.it.qty ? ' (min ' + f.it.qty + ')' : ''); };
+      var lowLine = function (f) { return '- ' + f.it.name + ': LOW' + (f.it.qty ? ' (min ' + f.it.qty + ')' : ''); };
       lines.push(''); lines.push('LOW / MISSING (' + flagged.length + '):');
-      if (flagged.length) flagged.forEach(function (f) { lines.push(line(f)); }); else lines.push('- None');
+      if (flagged.length) flagged.forEach(function (f) { lines.push(lowLine(f)); }); else lines.push('- None');
       if (unchecked.length) { lines.push(''); lines.push('NOT CHECKED (' + unchecked.length + '):'); unchecked.forEach(function (f) { lines.push(line(f)); }); }
     } else {
       cl.categories.forEach(function (c) {
@@ -287,7 +289,7 @@
       var b = '<div class="sum-block"><div class="stat"><div><b>' + r.st.done + ' / ' + r.st.total + '</b><span>Checked</span></div><div><b>' + r.st.pct + '%</b><span>Complete</span></div>' +
         (has(cl, 'low') ? '<div><b style="color:var(--warn)">' + r.flagged.length + '</b><span>Low / Missing</span></div>' : '<div><b>' + (r.st.total - r.st.done) + '</b><span>Remaining</span></div>') + '</div></div>';
       if (has(cl, 'low')) {
-        var li = function (f) { return '<li><b>' + esc(f.it.name) + '</b> <span style="color:var(--muted)">· ' + esc(f.cat.name) + '</span><br><span style="font-size:13px;color:var(--muted)">Need ' + esc(f.it.qty || '—') + ' · On truck ' + esc(f.onTruck !== undefined && f.onTruck !== '' ? f.onTruck : '—') + '</span></li>'; };
+        var li = function (f) { return '<li><b>' + esc(f.it.name) + '</b> <span style="color:var(--muted)">· ' + esc(f.cat.name) + '</span>' + (f.it.qty ? '<br><span style="font-size:13px;color:var(--muted)">Min ' + esc(f.it.qty) + '</span>' : '') + '</li>'; };
         b += '<div class="sum-block"><h3>⚠ Low / Missing</h3>' + (r.flagged.length ? '<ul>' + r.flagged.map(li).join('') + '</ul>' : '<p class="none">Nothing flagged.</p>') + '</div>';
         if (r.unchecked.length) b += '<details class="sum-block"><summary><b>Not checked yet (' + r.unchecked.length + ')</b></summary><ul>' + r.unchecked.map(li).join('') + '</ul></details>';
       } else {
@@ -330,7 +332,7 @@
   function hbOpen() { return load('handbook:open', {}); }
   function renderHandbook(hb) {
     clearHandlers(); view = 'handbook';
-    document.title = 'Employee Handbook · HH Crew Hub';
+    document.title = 'Employee Handbook · HHR Toolbox';
     var ids = {}; hb.chapters.forEach(function (ch) { ch.sections.forEach(function (s) { ids[s.id] = s; s.blocks.forEach(function (b) { if (b.type === 'h') ids[b.id] = s; }); }); });
     var open = hbOpen();
     var h = backToGroup('handbook');
@@ -424,7 +426,7 @@
   }
   var G = null; // { data, labels: id -> label, docs }
   function renderGuide(g) {
-    clearHandlers(); view = 'guide'; document.title = 'IICRC Water Damage Guide · HH Crew Hub';
+    clearHandlers(); view = 'guide'; document.title = 'IICRC Water Damage Guide · HHR Toolbox';
     G = { data: g }; var open = gOpen(), labels = {};
     g.intro.forEach(function (b) { labels[b.id] = 'Basics · ' + b.title; });
     g.categories.forEach(function (c) { labels[c.id] = c.short + ' overview'; c.materials.forEach(function (m) { labels[c.id + '-' + m.id] = c.short + ' · ' + m.name; }); });

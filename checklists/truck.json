@@ -5,10 +5,25 @@
   "icon": "🚚",
   "version": "2026-11-27",
   "readyMessage": "Truck ready!",
+  "itemFields": [
+    "low"
+  ],
+  "summaryFields": [
+    {
+      "id": "tech",
+      "label": "Tech name",
+      "placeholder": "Your name"
+    },
+    {
+      "id": "truck",
+      "label": "Truck name / number",
+      "placeholder": "e.g. Truck 2"
+    }
+  ],
   "categories": [
     {
-      "id": "drying-equipment",
-      "name": "Drying Equipment",
+      "id": "drying-extraction",
+      "name": "Drying & Extraction Equipment",
       "items": [
         {
           "id": "drying-equip-air-movers-more-if-space",
@@ -34,23 +49,58 @@
           "id": "drying-equip-drymatic-heater",
           "name": "Drymatic Heater",
           "qty": "1"
+        },
+        {
+          "id": "extraction-shop-vac",
+          "name": "Shop Vac",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-hepa-vac",
+          "name": "Hepa Vac",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-hepa-vac-bags",
+          "name": "Hepa Vac Bags",
+          "qty": "2"
         }
       ]
     },
     {
-      "id": "extraction",
-      "name": "Extraction",
+      "id": "moisture-meter-backpack",
+      "name": "Moisture Meter Backpack",
       "items": [
         {
-          "id": "extraction-shop-vac",
-          "name": "Shop Vac",
+          "id": "moisture-bp-backpack",
+          "name": "Moisture meter backpack",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-met-protractor-moisture-meter-with-screws",
+          "name": "Protimeter moisture meter with screws",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-met-infrared-camera",
+          "name": "Thermal camera",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-bp-360-tripod-camera",
+          "name": "360 tripod camera",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-bp-inspection-tool-kit",
+          "name": "Inspection tool kit",
           "qty": "1"
         }
       ]
     },
     {
-      "id": "power-electrical",
-      "name": "Power & Electrical",
+      "id": "power-meters",
+      "name": "Power & Meters",
       "items": [
         {
           "id": "power-electr-power-box",
@@ -66,22 +116,6 @@
           "id": "power-electr-charged-batteries",
           "name": "Charged Batteries",
           "qty": "3"
-        }
-      ]
-    },
-    {
-      "id": "moisture-meters-inspection-tools",
-      "name": "Moisture Meters & Inspection Tools",
-      "items": [
-        {
-          "id": "moisture-met-protractor-moisture-meter-with-screws",
-          "name": "Protractor, moisture meter, with screws",
-          "qty": "1"
-        },
-        {
-          "id": "moisture-met-infrared-camera",
-          "name": "Infrared Camera",
-          "qty": "1"
         },
         {
           "id": "moisture-met-flashlight",
@@ -96,8 +130,8 @@
       ]
     },
     {
-      "id": "containment-plastic",
-      "name": "Containment & Plastic",
+      "id": "containment",
+      "name": "Containment",
       "items": [
         {
           "id": "containment--zip-poles",
@@ -143,12 +177,17 @@
           "id": "containment--staples-standard",
           "name": "Staples Standard",
           "qty": "1 Box"
+        },
+        {
+          "id": "safety-vehic-caution-tape",
+          "name": "Caution Tape",
+          "qty": "1"
         }
       ]
     },
     {
-      "id": "antimicrobials-chemicals-sealers",
-      "name": "Antimicrobials, Chemicals & Sealers",
+      "id": "chemicals-cleaning",
+      "name": "Chemicals & Cleaning",
       "items": [
         {
           "id": "antimicrobia-decon-30",
@@ -184,12 +223,42 @@
           "id": "antimicrobia-pump-up-sprayer",
           "name": "Pump-Up Sprayer",
           "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-brooms",
+          "name": "Brooms",
+          "qty": "2"
+        },
+        {
+          "id": "cleaning-deb-dust-pans",
+          "name": "Dust Pans",
+          "qty": "2"
+        },
+        {
+          "id": "cleaning-deb-floor-brush",
+          "name": "Floor Brush",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-round-brush",
+          "name": "Round Brush",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-swiffer-mops",
+          "name": "Swiffer Mops",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-swiffer-pads",
+          "name": "Swiffer Pads",
+          "qty": "2"
         }
       ]
     },
     {
-      "id": "ppe",
-      "name": "PPE",
+      "id": "ppe-consumables",
+      "name": "PPE & Consumables",
       "items": [
         {
           "id": "ppe-gloves-large",
@@ -225,13 +294,17 @@
           "id": "ppe-safety-glasses",
           "name": "Safety Glasses",
           "qty": "2 Pair"
-        }
-      ]
-    },
-    {
-      "id": "asbestos-mold-testing-supplies",
-      "name": "Asbestos & Mold Testing Supplies",
-      "items": [
+        },
+        {
+          "id": "cleaning-deb-trash-bag-boxes",
+          "name": "Trash Bag Boxes",
+          "qty": "2 Boxes"
+        },
+        {
+          "id": "demo-hand-to-sanding-pads",
+          "name": "Sanding Pads",
+          "qty": "1 Case"
+        },
         {
           "id": "asbestos-mol-sample-kit-checklist",
           "name": "Sample Kit / Checklist",
@@ -250,75 +323,8 @@
       ]
     },
     {
-      "id": "cleaning-debris",
-      "name": "Cleaning & Debris",
-      "items": [
-        {
-          "id": "cleaning-deb-hepa-vac",
-          "name": "Hepa Vac",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-hepa-vac-bags",
-          "name": "Hepa Vac Bags",
-          "qty": "2"
-        },
-        {
-          "id": "cleaning-deb-trash-bag-boxes",
-          "name": "Trash Bag Boxes",
-          "qty": "2 Boxes"
-        },
-        {
-          "id": "cleaning-deb-brooms",
-          "name": "Brooms",
-          "qty": "2"
-        },
-        {
-          "id": "cleaning-deb-dust-pans",
-          "name": "Dust Pans",
-          "qty": "2"
-        },
-        {
-          "id": "cleaning-deb-floor-brush",
-          "name": "Floor Brush",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-round-brush",
-          "name": "Round Brush",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-swiffer-mops",
-          "name": "Swiffer Mops",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-swiffer-pads",
-          "name": "Swiffer Pads",
-          "qty": "2"
-        }
-      ]
-    },
-    {
-      "id": "contents-handling",
-      "name": "Contents Handling",
-      "items": [
-        {
-          "id": "contents-han-furniture-blocks",
-          "name": "Furniture Blocks",
-          "qty": "2 Sheets"
-        },
-        {
-          "id": "contents-han-sliders",
-          "name": "Sliders",
-          "qty": "4"
-        }
-      ]
-    },
-    {
-      "id": "demo-hand-tools",
-      "name": "Demo & Hand Tools",
+      "id": "tools",
+      "name": "Tools",
       "items": [
         {
           "id": "demo-hand-to-a-frame-ladder",
@@ -371,11 +377,6 @@
           "qty": "2"
         },
         {
-          "id": "demo-hand-to-sanding-pads",
-          "name": "Sanding Pads",
-          "qty": "1 Case"
-        },
-        {
           "id": "demo-hand-to-stapler",
           "name": "Stapler",
           "qty": "1"
@@ -394,13 +395,7 @@
           "id": "demo-hand-to-paint-brushes-roller",
           "name": "Paint Brushes/roller",
           "qty": "2"
-        }
-      ]
-    },
-    {
-      "id": "tool-pouch",
-      "name": "Tool Pouch",
-      "items": [
+        },
         {
           "id": "tool-pouch-tool-pouch",
           "name": "Tool Pouch",
@@ -425,12 +420,22 @@
           "id": "tool-pouch-screw-driver",
           "name": "Screw Driver",
           "qty": "1"
+        },
+        {
+          "id": "contents-han-furniture-blocks",
+          "name": "Furniture Blocks",
+          "qty": "2 Sheets"
+        },
+        {
+          "id": "contents-han-sliders",
+          "name": "Sliders",
+          "qty": "4"
         }
       ]
     },
     {
-      "id": "paperwork-admin",
-      "name": "Paperwork & Admin",
+      "id": "paperwork-safety",
+      "name": "Paperwork & Safety",
       "items": [
         {
           "id": "paperwork-ad-lock-boxes",
@@ -461,13 +466,7 @@
           "id": "paperwork-ad-print-copy-of-employee-handbook-sop",
           "name": "Print copy of employee handbook + SOP",
           "qty": "1"
-        }
-      ]
-    },
-    {
-      "id": "safety-vehicle",
-      "name": "Safety & Vehicle",
-      "items": [
+        },
         {
           "id": "safety-vehic-first-aid-kit",
           "name": "First Aid Kit",
@@ -476,11 +475,6 @@
         {
           "id": "safety-vehic-fire-extinguisher",
           "name": "Fire Extinguisher",
-          "qty": "1"
-        },
-        {
-          "id": "safety-vehic-caution-tape",
-          "name": "Caution Tape",
           "qty": "1"
         },
         {
@@ -494,22 +488,6 @@
           "qty": "3/4 or More"
         }
       ]
-    }
-  ],
-  "itemFields": [
-    "qty",
-    "low"
-  ],
-  "summaryFields": [
-    {
-      "id": "tech",
-      "label": "Tech name",
-      "placeholder": "Your name"
-    },
-    {
-      "id": "truck",
-      "label": "Truck name / number",
-      "placeholder": "e.g. Truck 2"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "title": "30/60/90-Day Checklist",
   "subtitle": "Mitigation Technician Training Checklist",
   "icon": "🎓",
-  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, Crew Hub app)",
+  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app)",
   "readyMessage": "Training complete!",
   "itemFields": [
     "date",
@@ -246,17 +246,17 @@
         },
         {
           "id": "d7-install-crew-hub-app",
-          "name": "Install the Hydro Heroes Crew Hub app on your phone (Add to Home Screen)",
+          "name": "Install the HHR Toolbox app on your phone (Add to Home Screen)",
           "howto": {
             "steps": [
-              "Open the Crew Hub link in your phone's browser (Safari on iPhone, Chrome on Android).",
+              "Open the HHR Toolbox link in your phone's browser (Safari on iPhone, Chrome on Android).",
               "iPhone: tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app or Add to Home screen.",
               "Open it once with signal so it saves for offline use.",
               "Show your trainer the icon on your home screen."
             ],
             "links": [
               {
-                "label": "Crew Hub home",
+                "label": "HHR Toolbox home",
                 "href": "#/"
               }
             ]
@@ -264,10 +264,10 @@
         },
         {
           "id": "d7-find-policies-employee-handbook",
-          "name": "Find company policies in the Employee Handbook (Crew Hub app)",
+          "name": "Find company policies in the Employee Handbook (HHR Toolbox app)",
           "howto": {
             "steps": [
-              "Open the Employee Handbook card in the Crew Hub.",
+              "Open the Employee Handbook card in the HHR Toolbox.",
               "Use the search box to find a topic (try 'PTO' or 'overtime').",
               "Use Most-asked topics or the table of contents to jump to a section.",
               "Show your trainer how you'd find the attendance and PTO rules."
@@ -469,7 +469,7 @@
           "name": "Perform full truck setup and daily restock – fuel & maverick rules",
           "howto": {
             "steps": [
-              "Run the Truck Checklist in the Crew Hub every day.",
+              "Run the Truck Checklist in the HHR Toolbox every day.",
               "Restock anything low or missing before you leave the shop.",
               "Follow the fuel rules in the handbook.",
               "Follow the fuel card ('maverick') rules your trainer shows you.",
@@ -489,10 +489,10 @@
         },
         {
           "id": "d30-complete-truck-checklist-crew-hub",
-          "name": "Complete the Truck Checklist in the Crew Hub app",
+          "name": "Complete the Truck Checklist in the HHR Toolbox app",
           "howto": {
             "steps": [
-              "Open Truck Checklist in the Crew Hub.",
+              "Open Truck Checklist in the HHR Toolbox.",
               "Check each item, enter quantities, and tap Low / Missing for anything short.",
               "Tap Finish & summary, enter your name and truck, then share it with the office.",
               "Restock flagged items or tell your supervisor."
@@ -931,10 +931,10 @@
         },
         {
           "id": "d30-use-iicrc-guide-ask-a-question",
-          "name": "Use the IICRC Water Damage Guide and its Ask a Question search (Crew Hub app)",
+          "name": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)",
           "howto": {
             "steps": [
-              "Open the IICRC Water Damage Guide card in the Crew Hub.",
+              "Open the IICRC Water Damage Guide card in the HHR Toolbox.",
               "Read the Basics, then the Category 1, 2 and 3 sections.",
               "Open a material card to see if it's restorable, plus cleaning, drying and notes.",
               "Use Ask a question: type a few words, like 'Cat 2 pad'.",

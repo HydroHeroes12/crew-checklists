@@ -1,5 +1,5 @@
-/* Offline cache for HH Checklists. Bump VERSION when files change. */
-var VERSION = 'hhc-v12-2026-11-27-landing-groups';
+/* Offline cache for HHR Toolbox. Bump VERSION when files change. */
+var VERSION = 'hhc-v14-2026-11-27-truck-minimums';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'handbook/handbook.json', 'water-guide/guide.json',

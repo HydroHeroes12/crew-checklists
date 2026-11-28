@@ -1,4 +1,6 @@
-# HH Crew Hub (Hydro Heroes Restoration)
+# HHR Toolbox (Hydro Heroes Restoration)
+
+(Formerly "HH HHR Toolbox". Ids and storage keys, all `hhc:`-prefixed, were kept so saved progress carries over.)
 
 Static PWA. No build step. Host this folder anywhere (GitHub Pages subfolder works; all paths are relative).
 
