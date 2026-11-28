@@ -1,0 +1,2002 @@
+{
+ "1": {
+  "area": "Truck Checklist",
+  "id": "truck",
+  "title": "Truck Checklist"
+ },
+ "2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "guide",
+  "title": "IICRC Water Damage Guide"
+ },
+ "3": {
+  "area": "Shop Checklist",
+  "id": "shop",
+  "title": "Shop Checklist"
+ },
+ "4": {
+  "area": "Mitigation Training Checklist",
+  "id": "onboarding",
+  "title": "Mitigation Training Checklist"
+ },
+ "5": {
+  "area": "Mitigation Training Manual",
+  "id": "manual",
+  "title": "Mitigation Training Manual"
+ },
+ "6": {
+  "area": "Employee Handbook",
+  "id": "handbook",
+  "title": "Employee Handbook"
+ },
+ "1.1": {
+  "area": "Truck Checklist",
+  "id": "drying-extraction",
+  "title": "Drying & Extraction Equipment"
+ },
+ "1.1.1": {
+  "area": "Truck Checklist",
+  "id": "drying-equip-air-movers-more-if-space",
+  "title": "Air movers (more if space)"
+ },
+ "1.1.2": {
+  "area": "Truck Checklist",
+  "id": "drying-equip-dehus",
+  "title": "Dehus"
+ },
+ "1.1.3": {
+  "area": "Truck Checklist",
+  "id": "drying-equip-air-scrubbers",
+  "title": "Air Scrubbers"
+ },
+ "1.1.4": {
+  "area": "Truck Checklist",
+  "id": "drying-equip-air-scrubber-filter-16x16",
+  "title": "Air Scrubber Filter 16X16"
+ },
+ "1.1.5": {
+  "area": "Truck Checklist",
+  "id": "drying-equip-drymatic-heater",
+  "title": "Drymatic Heater"
+ },
+ "1.1.6": {
+  "area": "Truck Checklist",
+  "id": "extraction-shop-vac",
+  "title": "Shop Vac (Ridgid)"
+ },
+ "1.1.7": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-hepa-vac",
+  "title": "HEPA Vac (Green)"
+ },
+ "1.1.8": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-hepa-vac-bags",
+  "title": "Hepa Vac Bags"
+ },
+ "1.2": {
+  "area": "Truck Checklist",
+  "id": "moisture-meter-backpack",
+  "title": "Moisture Meter Backpack"
+ },
+ "1.2.1": {
+  "area": "Truck Checklist",
+  "id": "moisture-bp-backpack",
+  "title": "Moisture meter backpack"
+ },
+ "1.2.2": {
+  "area": "Truck Checklist",
+  "id": "moisture-met-protractor-moisture-meter-with-screws",
+  "title": "Protimeter moisture meter with screws"
+ },
+ "1.2.3": {
+  "area": "Truck Checklist",
+  "id": "moisture-met-infrared-camera",
+  "title": "Thermal camera"
+ },
+ "1.2.4": {
+  "area": "Truck Checklist",
+  "id": "moisture-bp-360-tripod-camera",
+  "title": "360 tripod camera"
+ },
+ "1.2.5": {
+  "area": "Truck Checklist",
+  "id": "moisture-bp-inspection-tool-kit",
+  "title": "Inspection tool kit"
+ },
+ "1.3": {
+  "area": "Truck Checklist",
+  "id": "power-meters",
+  "title": "Power & Meters"
+ },
+ "1.3.1": {
+  "area": "Truck Checklist",
+  "id": "power-electr-power-box",
+  "title": "Power Box"
+ },
+ "1.3.2": {
+  "area": "Truck Checklist",
+  "id": "power-electr-extension-cords-50-foot-with-three-plugs",
+  "title": "Extension Cords 50 Foot with three plugs"
+ },
+ "1.3.3": {
+  "area": "Truck Checklist",
+  "id": "power-electr-charged-batteries",
+  "title": "Charged Batteries"
+ },
+ "1.3.4": {
+  "area": "Truck Checklist",
+  "id": "moisture-met-flashlight",
+  "title": "Flashlight"
+ },
+ "1.4": {
+  "area": "Truck Checklist",
+  "id": "containment",
+  "title": "Containment"
+ },
+ "1.4.1": {
+  "area": "Truck Checklist",
+  "id": "containment--zip-poles",
+  "title": "Zip Poles"
+ },
+ "1.4.2": {
+  "area": "Truck Checklist",
+  "id": "containment--zippers",
+  "title": "Zippers"
+ },
+ "1.4.3": {
+  "area": "Truck Checklist",
+  "id": "containment--6-mil-plastic-10x100",
+  "title": "6 Mil Plastic 10X100"
+ },
+ "1.4.4": {
+  "area": "Truck Checklist",
+  "id": "containment--painters-plastic",
+  "title": "Painters Plastic"
+ },
+ "1.4.5": {
+  "area": "Truck Checklist",
+  "id": "containment--lay-flat",
+  "title": "Lay Flat"
+ },
+ "1.4.6": {
+  "area": "Truck Checklist",
+  "id": "containment--painters-tape",
+  "title": "Painters Tape"
+ },
+ "1.4.7": {
+  "area": "Truck Checklist",
+  "id": "containment--vinyl-tape",
+  "title": "Vinyl Tape"
+ },
+ "1.4.8": {
+  "area": "Truck Checklist",
+  "id": "containment--double-sided",
+  "title": "Double Sided"
+ },
+ "1.4.9": {
+  "area": "Truck Checklist",
+  "id": "containment--staples-standard",
+  "title": "Staples Standard"
+ },
+ "1.4.10": {
+  "area": "Truck Checklist",
+  "id": "safety-vehic-caution-tape",
+  "title": "Caution Tape"
+ },
+ "1.5": {
+  "area": "Truck Checklist",
+  "id": "chemicals-cleaning",
+  "title": "Chemicals & Cleaning"
+ },
+ "1.5.1": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-decon-30",
+  "title": "Decon 30"
+ },
+ "1.5.2": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-shockwave-measuring-cup",
+  "title": "Shockwave & Measuring Cup"
+ },
+ "1.5.3": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-benefect-wipes",
+  "title": "Benefect Wipes"
+ },
+ "1.5.4": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-clorox-wipes",
+  "title": "Clorox Wipes"
+ },
+ "1.5.5": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-kilz-cans",
+  "title": "Kilz Cans"
+ },
+ "1.5.6": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-cordless-sprayer-red-box",
+  "title": "Cordless Sprayer (red box)"
+ },
+ "1.5.7": {
+  "area": "Truck Checklist",
+  "id": "antimicrobia-pump-up-sprayer",
+  "title": "Pump-Up Sprayer"
+ },
+ "1.5.8": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-brooms",
+  "title": "Brooms"
+ },
+ "1.5.9": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-dust-pans",
+  "title": "Dust Pans"
+ },
+ "1.5.10": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-floor-brush",
+  "title": "Floor Brush"
+ },
+ "1.5.11": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-round-brush",
+  "title": "Round Brush"
+ },
+ "1.5.12": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-swiffer-mops",
+  "title": "Swiffer Mops"
+ },
+ "1.5.13": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-swiffer-pads",
+  "title": "Swiffer Pads"
+ },
+ "1.6": {
+  "area": "Truck Checklist",
+  "id": "ppe-consumables",
+  "title": "PPE & Consumables"
+ },
+ "1.6.1": {
+  "area": "Truck Checklist",
+  "id": "ppe-gloves-large",
+  "title": "Gloves Large"
+ },
+ "1.6.2": {
+  "area": "Truck Checklist",
+  "id": "ppe-n95-masks",
+  "title": "N95 Masks"
+ },
+ "1.6.3": {
+  "area": "Truck Checklist",
+  "id": "ppe-respirator-mold-vapor-cartridges",
+  "title": "Respirator Mold/Vapor Cartridges"
+ },
+ "1.6.4": {
+  "area": "Truck Checklist",
+  "id": "ppe-body-suits",
+  "title": "Body Suits"
+ },
+ "1.6.5": {
+  "area": "Truck Checklist",
+  "id": "ppe-booties",
+  "title": "Booties"
+ },
+ "1.6.6": {
+  "area": "Truck Checklist",
+  "id": "ppe-ear-plugs",
+  "title": "Ear Plugs"
+ },
+ "1.6.7": {
+  "area": "Truck Checklist",
+  "id": "ppe-safety-glasses",
+  "title": "Safety Glasses"
+ },
+ "1.6.8": {
+  "area": "Truck Checklist",
+  "id": "cleaning-deb-trash-bag-boxes",
+  "title": "Trash Bag Boxes"
+ },
+ "1.6.9": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-sanding-pads",
+  "title": "Sanding Pads"
+ },
+ "1.6.10": {
+  "area": "Truck Checklist",
+  "id": "asbestos-mol-sample-kit-checklist",
+  "title": "Sample Kit / Checklist"
+ },
+ "1.6.11": {
+  "area": "Truck Checklist",
+  "id": "asbestos-mol-sample-bags-labels",
+  "title": "Sample Bags & Labels"
+ },
+ "1.7": {
+  "area": "Truck Checklist",
+  "id": "tools",
+  "title": "Tools"
+ },
+ "1.7.1": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-a-frame-ladder",
+  "title": "A Frame Ladder"
+ },
+ "1.7.2": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-platform-ladder",
+  "title": "Platform Ladder"
+ },
+ "1.7.3": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-gutster-demo-bar",
+  "title": "Gutster Demo Bar"
+ },
+ "1.7.4": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-pry-bars",
+  "title": "Pry Bars"
+ },
+ "1.7.5": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-hammers",
+  "title": "Hammers"
+ },
+ "1.7.6": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-sawzall",
+  "title": "Sawzall"
+ },
+ "1.7.7": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-ket-saw",
+  "title": "Ket Saw"
+ },
+ "1.7.8": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-drill-set-2",
+  "title": "Drill Set (2)"
+ },
+ "1.7.9": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-drill-bits",
+  "title": "Drill bits"
+ },
+ "1.7.10": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-sander",
+  "title": "Sander"
+ },
+ "1.7.11": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-stapler",
+  "title": "Stapler"
+ },
+ "1.7.12": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-chalk-line",
+  "title": "Chalk Line"
+ },
+ "1.7.13": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-tape-measure",
+  "title": "Tape Measure"
+ },
+ "1.7.14": {
+  "area": "Truck Checklist",
+  "id": "demo-hand-to-paint-brushes-roller",
+  "title": "Paint Brushes/roller"
+ },
+ "1.7.15": {
+  "area": "Truck Checklist",
+  "id": "tool-pouch-tool-pouch",
+  "title": "Tool Pouch"
+ },
+ "1.7.16": {
+  "area": "Truck Checklist",
+  "id": "tool-pouch-hook-knife",
+  "title": "Hook Knife"
+ },
+ "1.7.17": {
+  "area": "Truck Checklist",
+  "id": "tool-pouch-razor-blade",
+  "title": "Razor Blade"
+ },
+ "1.7.18": {
+  "area": "Truck Checklist",
+  "id": "tool-pouch-door-popper",
+  "title": "Door Popper"
+ },
+ "1.7.19": {
+  "area": "Truck Checklist",
+  "id": "tool-pouch-screw-driver",
+  "title": "Screw Driver"
+ },
+ "1.7.20": {
+  "area": "Truck Checklist",
+  "id": "contents-han-furniture-blocks",
+  "title": "Furniture Blocks"
+ },
+ "1.7.21": {
+  "area": "Truck Checklist",
+  "id": "contents-han-sliders",
+  "title": "Sliders"
+ },
+ "1.8": {
+  "area": "Truck Checklist",
+  "id": "paperwork-safety",
+  "title": "Paperwork & Safety"
+ },
+ "1.8.1": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-lock-boxes",
+  "title": "Lock Boxes"
+ },
+ "1.8.2": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-job-forms-10-pages-each",
+  "title": "Job forms (10 pages each)"
+ },
+ "1.8.3": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-commercial-insurance-holders",
+  "title": "Commercial Insurance holders"
+ },
+ "1.8.4": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-business-cards",
+  "title": "Business cards"
+ },
+ "1.8.5": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-giveaway-folders-adverts",
+  "title": "Giveaway folders (adverts)"
+ },
+ "1.8.6": {
+  "area": "Truck Checklist",
+  "id": "paperwork-ad-print-copy-of-employee-handbook-sop",
+  "title": "Print copy of employee handbook + SOP"
+ },
+ "1.8.7": {
+  "area": "Truck Checklist",
+  "id": "safety-vehic-first-aid-kit",
+  "title": "First Aid Kit"
+ },
+ "1.8.8": {
+  "area": "Truck Checklist",
+  "id": "safety-vehic-fire-extinguisher",
+  "title": "Fire Extinguisher"
+ },
+ "1.8.9": {
+  "area": "Truck Checklist",
+  "id": "safety-vehic-hand-sanitizer",
+  "title": "Hand Sanitizer"
+ },
+ "1.8.10": {
+  "area": "Truck Checklist",
+  "id": "safety-vehic-fuel-level",
+  "title": "Fuel Level"
+ },
+ "2.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "basics",
+  "title": "Basics every tech should know"
+ },
+ "2.1.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-iicrc",
+  "title": "What the IICRC and the S500 are"
+ },
+ "2.1.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-s520",
+  "title": "Mold (S520) and when to escalate"
+ },
+ "2.1.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-categories",
+  "title": "Categories of water (how dirty)"
+ },
+ "2.1.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-classes",
+  "title": "Classes of water (how much to dry)"
+ },
+ "2.1.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-drying",
+  "title": "Drying basics: the order of operations"
+ },
+ "2.1.6": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-ppe",
+  "title": "PPE & safety hazards"
+ },
+ "2.1.7": {
+  "area": "IICRC Water Damage Guide",
+  "id": "b-asbestos",
+  "title": "Asbestos & lead (Washington)"
+ },
+ "2.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1",
+  "title": "Category 1: Clean water"
+ },
+ "2.2.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-carpet",
+  "title": "Carpet"
+ },
+ "2.2.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-pad",
+  "title": "Carpet pad (cushion)"
+ },
+ "2.2.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-hardwood",
+  "title": "Hardwood flooring (solid)"
+ },
+ "2.2.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-laminate",
+  "title": "Laminate & engineered flooring"
+ },
+ "2.2.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-vinyl",
+  "title": "Vinyl, LVP & sheet vinyl"
+ },
+ "2.2.6": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-tile",
+  "title": "Tile & grout"
+ },
+ "2.2.7": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-subfloor",
+  "title": "Subfloor (plywood / OSB)"
+ },
+ "2.2.8": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-concrete",
+  "title": "Concrete slab"
+ },
+ "2.2.9": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-drywall",
+  "title": "Drywall (gypsum board)"
+ },
+ "2.2.10": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-plaster",
+  "title": "Plaster & lath"
+ },
+ "2.2.11": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-insulation",
+  "title": "Insulation (batt & blown)"
+ },
+ "2.2.12": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-baseboard",
+  "title": "Baseboards & trim"
+ },
+ "2.2.13": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-cabinets",
+  "title": "Cabinets (solid wood vs particleboard/MDF)"
+ },
+ "2.2.14": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-framing",
+  "title": "Wood framing & studs"
+ },
+ "2.2.15": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-ceilings",
+  "title": "Ceilings"
+ },
+ "2.2.16": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat1-contents",
+  "title": "Upholstered furniture & contents"
+ },
+ "2.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2",
+  "title": "Category 2: Significant contamination (gray water)"
+ },
+ "2.3.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-carpet",
+  "title": "Carpet"
+ },
+ "2.3.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-pad",
+  "title": "Carpet pad (cushion)"
+ },
+ "2.3.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-hardwood",
+  "title": "Hardwood flooring (solid)"
+ },
+ "2.3.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-laminate",
+  "title": "Laminate & engineered flooring"
+ },
+ "2.3.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-vinyl",
+  "title": "Vinyl, LVP & sheet vinyl"
+ },
+ "2.3.6": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-tile",
+  "title": "Tile & grout"
+ },
+ "2.3.7": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-subfloor",
+  "title": "Subfloor (plywood / OSB)"
+ },
+ "2.3.8": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-concrete",
+  "title": "Concrete slab"
+ },
+ "2.3.9": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-drywall",
+  "title": "Drywall (gypsum board)"
+ },
+ "2.3.10": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-plaster",
+  "title": "Plaster & lath"
+ },
+ "2.3.11": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-insulation",
+  "title": "Insulation (batt & blown)"
+ },
+ "2.3.12": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-baseboard",
+  "title": "Baseboards & trim"
+ },
+ "2.3.13": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-cabinets",
+  "title": "Cabinets (solid wood vs particleboard/MDF)"
+ },
+ "2.3.14": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-framing",
+  "title": "Wood framing & studs"
+ },
+ "2.3.15": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-ceilings",
+  "title": "Ceilings"
+ },
+ "2.3.16": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat2-contents",
+  "title": "Upholstered furniture & contents"
+ },
+ "2.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3",
+  "title": "Category 3: Grossly contaminated (black water)"
+ },
+ "2.4.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-carpet",
+  "title": "Carpet"
+ },
+ "2.4.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-pad",
+  "title": "Carpet pad (cushion)"
+ },
+ "2.4.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-hardwood",
+  "title": "Hardwood flooring (solid)"
+ },
+ "2.4.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-laminate",
+  "title": "Laminate & engineered flooring"
+ },
+ "2.4.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-vinyl",
+  "title": "Vinyl, LVP & sheet vinyl"
+ },
+ "2.4.6": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-tile",
+  "title": "Tile & grout"
+ },
+ "2.4.7": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-subfloor",
+  "title": "Subfloor (plywood / OSB)"
+ },
+ "2.4.8": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-concrete",
+  "title": "Concrete slab"
+ },
+ "2.4.9": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-drywall",
+  "title": "Drywall (gypsum board)"
+ },
+ "2.4.10": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-plaster",
+  "title": "Plaster & lath"
+ },
+ "2.4.11": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-insulation",
+  "title": "Insulation (batt & blown)"
+ },
+ "2.4.12": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-baseboard",
+  "title": "Baseboards & trim"
+ },
+ "2.4.13": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-cabinets",
+  "title": "Cabinets (solid wood vs particleboard/MDF)"
+ },
+ "2.4.14": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-framing",
+  "title": "Wood framing & studs"
+ },
+ "2.4.15": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-ceilings",
+  "title": "Ceilings"
+ },
+ "2.4.16": {
+  "area": "IICRC Water Damage Guide",
+  "id": "cat3-contents",
+  "title": "Upholstered furniture & contents"
+ },
+ "2.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "ask",
+  "title": "Ask a question"
+ },
+ "2.5.1": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q01",
+  "title": "Can I save Cat 2 carpet pad?"
+ },
+ "2.5.2": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q02",
+  "title": "Can I save Cat 2 carpet?"
+ },
+ "2.5.3": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q03",
+  "title": "Can I dry carpet in place?"
+ },
+ "2.5.4": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q04",
+  "title": "Can I save Cat 3 carpet?"
+ },
+ "2.5.5": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q05",
+  "title": "How long until Cat 1 becomes Cat 2?"
+ },
+ "2.5.6": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q06",
+  "title": "How long until Cat 2 becomes Cat 3?"
+ },
+ "2.5.7": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q07",
+  "title": "Is a toilet overflow Cat 2 or Cat 3?"
+ },
+ "2.5.8": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q08",
+  "title": "Is a washing machine or dishwasher leak Cat 2?"
+ },
+ "2.5.9": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q09",
+  "title": "Is rain or flooding Cat 3?"
+ },
+ "2.5.10": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q10",
+  "title": "What PPE for Cat 3?"
+ },
+ "2.5.11": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q11",
+  "title": "What PPE for Cat 2?"
+ },
+ "2.5.12": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q12",
+  "title": "Do I need to remove baseboards?"
+ },
+ "2.5.13": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q13",
+  "title": "When do I flood cut and how high?"
+ },
+ "2.5.14": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q14",
+  "title": "What are drying goals for drywall?"
+ },
+ "2.5.15": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q15",
+  "title": "What is a dry standard?"
+ },
+ "2.5.16": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q16",
+  "title": "How many days does drying take?"
+ },
+ "2.5.17": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q17",
+  "title": "When can I pull equipment?"
+ },
+ "2.5.18": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q18",
+  "title": "Can I save Cat 1 carpet pad?"
+ },
+ "2.5.19": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q19",
+  "title": "Can wet hardwood floors be saved?"
+ },
+ "2.5.20": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q20",
+  "title": "Can laminate flooring be dried?"
+ },
+ "2.5.21": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q21",
+  "title": "Do I have to pull LVP or vinyl flooring?"
+ },
+ "2.5.22": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q22",
+  "title": "Is old vinyl flooring asbestos?"
+ },
+ "2.5.23": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q23",
+  "title": "Do I need an asbestos test?"
+ },
+ "2.5.24": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q24",
+  "title": "The asbestos result is under 1%. Am I good?"
+ },
+ "2.5.25": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q25",
+  "title": "Do I need to worry about lead paint?"
+ },
+ "2.5.26": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q26",
+  "title": "Should I apply antimicrobial on a Cat 1 job?"
+ },
+ "2.5.27": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q27",
+  "title": "Is antimicrobial enough for Cat 2 or Cat 3?"
+ },
+ "2.5.28": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q28",
+  "title": "Can I save drywall from a Cat 1 leak?"
+ },
+ "2.5.29": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q29",
+  "title": "Can I save drywall in Cat 2?"
+ },
+ "2.5.30": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q30",
+  "title": "Do I have to remove wet insulation?"
+ },
+ "2.5.31": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q31",
+  "title": "Can studs and framing be saved?"
+ },
+ "2.5.32": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q32",
+  "title": "Can particleboard cabinets be saved?"
+ },
+ "2.5.33": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q33",
+  "title": "How do I dry under cabinets?"
+ },
+ "2.5.34": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q34",
+  "title": "Can a concrete slab be dried?"
+ },
+ "2.5.35": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q35",
+  "title": "What about a sagging ceiling?"
+ },
+ "2.5.36": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q36",
+  "title": "What do I do with upholstered furniture in Cat 3?"
+ },
+ "2.5.37": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q37",
+  "title": "Can I throw out the customer's stuff?"
+ },
+ "2.5.38": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q38",
+  "title": "What's the difference between category and class?"
+ },
+ "2.5.39": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q39",
+  "title": "How do I figure out the class of water?"
+ },
+ "2.5.40": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q40",
+  "title": "What is Class 4?"
+ },
+ "2.5.41": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q41",
+  "title": "Should I extract first or set fans?"
+ },
+ "2.5.42": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q42",
+  "title": "What should I record each day?"
+ },
+ "2.5.43": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q43",
+  "title": "When do I stop and call about mold?"
+ },
+ "2.5.44": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q44",
+  "title": "Is the power safe to work around standing water?"
+ },
+ "2.5.45": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q45",
+  "title": "Do I need to go into the crawlspace?"
+ },
+ "2.5.46": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q46",
+  "title": "What is the IICRC S500?"
+ },
+ "2.5.47": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q47",
+  "title": "Is Hydro Heroes part of the IICRC?"
+ },
+ "2.5.48": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q48",
+  "title": "How high do I cut the drywall?"
+ },
+ "2.5.49": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q49",
+  "title": "What is a baseboard-height cut?"
+ },
+ "2.5.50": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q50",
+  "title": "Drywall is soft, how high do I cut?"
+ },
+ "2.5.51": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q51",
+  "title": "Can we save LVP?"
+ },
+ "2.5.52": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q52",
+  "title": "Can I throw away materials without asking?"
+ },
+ "2.5.53": {
+  "area": "IICRC Water Damage Guide",
+  "id": "q53",
+  "title": "Do we save cabinet face plates?"
+ },
+ "4.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7",
+  "title": "First 7 Days – Orientation & Core Basics"
+ },
+ "5.1": {
+  "area": "Mitigation Training Manual",
+  "id": "d7",
+  "title": "First 7 Days – Orientation & Core Basics"
+ },
+ "4.1.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-complete-new-hire-paperwork-orientation",
+  "title": "Complete new hire paperwork & orientation"
+ },
+ "5.1.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-complete-new-hire-paperwork-orientation",
+  "title": "Complete new hire paperwork & orientation"
+ },
+ "4.1.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-set-up-adp-jobber-clean-claims-logins",
+  "title": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures"
+ },
+ "5.1.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-set-up-adp-jobber-clean-claims-logins",
+  "title": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures"
+ },
+ "4.1.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-demonstrate-adp-app",
+  "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
+ },
+ "5.1.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-demonstrate-adp-app",
+  "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
+ },
+ "4.1.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
+  "title": "Review on-call rotation and daily check-in process"
+ },
+ "5.1.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-review-on-call-rotation-and-daily-check-in-proce",
+  "title": "Review on-call rotation and daily check-in process"
+ },
+ "4.1.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
+  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
+ },
+ "5.1.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-safety-overview-ppe-respirator-warehouse-layout-",
+  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
+ },
+ "4.1.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-dress-code-standards",
+  "title": "Dress code standards"
+ },
+ "5.1.6": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-dress-code-standards",
+  "title": "Dress code standards"
+ },
+ "4.1.7": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-on-time-daily",
+  "title": "On time daily"
+ },
+ "5.1.7": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-on-time-daily",
+  "title": "On time daily"
+ },
+ "4.1.8": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-review-truck-setup-organization-and-trash-dispos",
+  "title": "Review truck setup, organization, and trash disposal procedures"
+ },
+ "5.1.8": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-review-truck-setup-organization-and-trash-dispos",
+  "title": "Review truck setup, organization, and trash disposal procedures"
+ },
+ "4.1.9": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-operational-company-apps",
+  "title": "Operational Company Apps – ADP, Jobber and Clean Claims"
+ },
+ "5.1.9": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-operational-company-apps",
+  "title": "Operational Company Apps – ADP, Jobber and Clean Claims"
+ },
+ "4.1.10": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-install-crew-hub-app",
+  "title": "Install the HHR Toolbox app on your phone (Add to Home Screen)"
+ },
+ "5.1.10": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-install-crew-hub-app",
+  "title": "Install the HHR Toolbox app on your phone (Add to Home Screen)"
+ },
+ "4.1.11": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-find-policies-employee-handbook",
+  "title": "Find company policies in the Employee Handbook (HHR Toolbox app)"
+ },
+ "5.1.11": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-find-policies-employee-handbook",
+  "title": "Find company policies in the Employee Handbook (HHR Toolbox app)"
+ },
+ "4.1.12": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
+  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
+ },
+ "5.1.12": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-identify-basic-equipment-dehumidifier-air-mover-",
+  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
+ },
+ "4.1.13": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-observe-equipment-decontamination-and-cleaning",
+  "title": "Observe equipment decontamination and cleaning"
+ },
+ "5.1.13": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-observe-equipment-decontamination-and-cleaning",
+  "title": "Observe equipment decontamination and cleaning"
+ },
+ "4.1.14": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-learn-basic-communication-soft-skills",
+  "title": "Learn basic communication & soft skills"
+ },
+ "5.1.14": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-learn-basic-communication-soft-skills",
+  "title": "Learn basic communication & soft skills"
+ },
+ "4.1.15": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-maintain-personal-tools",
+  "title": "Maintain personal tools"
+ },
+ "5.1.15": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-maintain-personal-tools",
+  "title": "Maintain personal tools"
+ },
+ "4.1.16": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-accurately-read-tape-measure",
+  "title": "Accurately read tape measure"
+ },
+ "5.1.16": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-accurately-read-tape-measure",
+  "title": "Accurately read tape measure"
+ },
+ "4.1.17": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-hhr-toolbox-is-your-training-record",
+  "title": "HHR Toolbox is your training record"
+ },
+ "5.1.17": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-hhr-toolbox-is-your-training-record",
+  "title": "HHR Toolbox is your training record"
+ },
+ "4.1.18": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-learn-water-extraction-and-apply-antimicrobial-s",
+  "title": "Learn water extraction and apply antimicrobial (supervised)"
+ },
+ "5.1.18": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-learn-water-extraction-and-apply-antimicrobial-s",
+  "title": "Learn water extraction and apply antimicrobial (supervised)"
+ },
+ "4.1.19": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-main-water-shut-off",
+  "title": "MAIN WATER SHUT OFF"
+ },
+ "5.1.19": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-main-water-shut-off",
+  "title": "MAIN WATER SHUT OFF"
+ },
+ "4.1.20": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-observe-content-manipulation-and-daily-cleanup-r",
+  "title": "Observe content manipulation and daily cleanup routines"
+ },
+ "5.1.20": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-observe-content-manipulation-and-daily-cleanup-r",
+  "title": "Observe content manipulation and daily cleanup routines"
+ },
+ "4.1.21": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
+  "title": "Supervisor review and goal setting for 30-Day plan"
+ },
+ "5.1.21": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-supervisor-review-and-goal-setting-for-30-day-pl",
+  "title": "Supervisor review and goal setting for 30-Day plan"
+ },
+ "4.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30",
+  "title": "30-Day Checklist – Field Skills & Equipment Use"
+ },
+ "5.2": {
+  "area": "Mitigation Training Manual",
+  "id": "d30",
+  "title": "30-Day Checklist – Field Skills & Equipment Use"
+ },
+ "4.2.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
+  "title": "Perform full truck setup and daily restock – Fuel & company credit card rules"
+ },
+ "5.2.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-full-truck-setup-and-daily-restock-fuel-",
+  "title": "Perform full truck setup and daily restock – Fuel & company credit card rules"
+ },
+ "4.2.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-complete-truck-checklist-crew-hub",
+  "title": "Complete the Truck Checklist in the HHR Toolbox app"
+ },
+ "5.2.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-complete-truck-checklist-crew-hub",
+  "title": "Complete the Truck Checklist in the HHR Toolbox app"
+ },
+ "4.2.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-final-job-cleaning-post-mitigation",
+  "title": "Perform final job cleaning (post-mitigation)"
+ },
+ "5.2.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-final-job-cleaning-post-mitigation",
+  "title": "Perform final job cleaning (post-mitigation)"
+ },
+ "4.2.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
+  "title": "Use moisture meter to capture readings & monitoring"
+ },
+ "5.2.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-use-moisture-meter-to-capture-readings-monitorin",
+  "title": "Use moisture meter to capture readings & monitoring"
+ },
+ "4.2.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-use-thermal-camera-to-locate-water-migration",
+  "title": "Use thermal camera to locate water migration"
+ },
+ "5.2.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-use-thermal-camera-to-locate-water-migration",
+  "title": "Use thermal camera to locate water migration"
+ },
+ "4.2.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-water-extraction-steam-cleaning-with-too",
+  "title": "Perform water extraction/steam cleaning with tools independently"
+ },
+ "5.2.6": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-water-extraction-steam-cleaning-with-too",
+  "title": "Perform water extraction/steam cleaning with tools independently"
+ },
+ "4.2.7": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+  "title": "Mix and apply antimicrobial appropriately / RMR application"
+ },
+ "5.2.7": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+  "title": "Mix and apply antimicrobial appropriately / RMR application"
+ },
+ "4.2.8": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-move-and-protect-contents-during-mitigation-furn",
+  "title": "Move and protect contents during mitigation / furniture blocks"
+ },
+ "5.2.8": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-move-and-protect-contents-during-mitigation-furn",
+  "title": "Move and protect contents during mitigation / furniture blocks"
+ },
+ "4.2.9": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+  "title": "Set up air movers, dehumidifiers, and air scrubbers"
+ },
+ "5.2.9": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+  "title": "Set up air movers, dehumidifiers, and air scrubbers"
+ },
+ "4.2.10": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-dehumidifier-line-setup-and-draining",
+  "title": "Perform dehumidifier line setup and draining"
+ },
+ "5.2.10": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-dehumidifier-line-setup-and-draining",
+  "title": "Perform dehumidifier line setup and draining"
+ },
+ "4.2.11": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-hole-drilling-at-baseboard-height",
+  "title": "Perform hole drilling at baseboard height"
+ },
+ "5.2.11": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-hole-drilling-at-baseboard-height",
+  "title": "Perform hole drilling at baseboard height"
+ },
+ "4.2.12": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-set-up-containment-and-negative-air-layflat",
+  "title": "Set up containment and negative air layflat"
+ },
+ "5.2.12": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-set-up-containment-and-negative-air-layflat",
+  "title": "Set up containment and negative air layflat"
+ },
+ "4.2.13": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-complete-category-3-cleaning-with-supervision",
+  "title": "Complete Category 3 cleaning (with supervision)"
+ },
+ "5.2.13": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-complete-category-3-cleaning-with-supervision",
+  "title": "Complete Category 3 cleaning (with supervision)"
+ },
+ "4.2.14": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-specialty-equipment-operation",
+  "title": "Specialty equipment operation"
+ },
+ "5.2.14": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-specialty-equipment-operation",
+  "title": "Specialty equipment operation"
+ },
+ "4.2.15": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
+ },
+ "5.2.15": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
+ },
+ "4.2.16": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
+  "title": "Safely operate trucks – reversing, trailers & hitches"
+ },
+ "5.2.16": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-safely-operate-trucks-reversing-trailers-hitches",
+  "title": "Safely operate trucks – reversing, trailers & hitches"
+ },
+ "4.2.17": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
+  "title": "Operating extraction truck – dump, clean & antimicrobial"
+ },
+ "5.2.17": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-operating-extraction-truck-dump-clean-antimicrob",
+  "title": "Operating extraction truck – dump, clean & antimicrobial"
+ },
+ "4.2.18": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-disposal-procedures",
+  "title": "Disposal procedures"
+ },
+ "5.2.18": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-disposal-procedures",
+  "title": "Disposal procedures"
+ },
+ "4.2.19": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-clean-claims-final-documentation",
+  "title": "Clean Claims final documentation"
+ },
+ "5.2.19": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-clean-claims-final-documentation",
+  "title": "Clean Claims final documentation"
+ },
+ "4.2.20": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-detach-baseboards-doors-and-hardware",
+  "title": "Detach baseboards, doors, and hardware"
+ },
+ "5.2.20": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-detach-baseboards-doors-and-hardware",
+  "title": "Detach baseboards, doors, and hardware"
+ },
+ "4.2.21": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
+  "title": "Detach and cut carpet and drywall correctly"
+ },
+ "5.2.21": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-detach-and-cut-carpet-and-drywall-correctly",
+  "title": "Detach and cut carpet and drywall correctly"
+ },
+ "4.2.22": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+  "title": "Mark and cut drywall at correct height / Chalk line"
+ },
+ "5.2.22": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+  "title": "Mark and cut drywall at correct height / Chalk line"
+ },
+ "4.2.23": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-review-cut-materials-checklist-for-job-documenta",
+  "title": "Review cut materials checklist for job documentation"
+ },
+ "5.2.23": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-review-cut-materials-checklist-for-job-documenta",
+  "title": "Review cut materials checklist for job documentation"
+ },
+ "4.2.24": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-use-iicrc-guide-ask-a-question",
+  "title": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)"
+ },
+ "5.2.24": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-use-iicrc-guide-ask-a-question",
+  "title": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)"
+ },
+ "4.2.25": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
+  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
+ },
+ "5.2.25": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-supervisor-evaluation-readiness-for-60-day-skill",
+  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
+ },
+ "4.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90",
+  "title": "90-Day Checklist – Full Field Readiness & Independence"
+ },
+ "5.3": {
+  "area": "Mitigation Training Manual",
+  "id": "d90",
+  "title": "90-Day Checklist – Full Field Readiness & Independence"
+ },
+ "4.3.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
+  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
+ },
+ "5.3.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-perform-full-crawlspace-entry-inspection-and-cle",
+  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
+ },
+ "4.3.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-execute-carpet-cleaning-and-extraction-wand-and-",
+  "title": "Execute carpet cleaning and extraction (wand and portable)"
+ },
+ "5.3.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-execute-carpet-cleaning-and-extraction-wand-and-",
+  "title": "Execute carpet cleaning and extraction (wand and portable)"
+ },
+ "4.3.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-operate-and-drive-box-truck-safely-including-par",
+  "title": "Operate and drive box truck safely (including parking and fueling)"
+ },
+ "5.3.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-operate-and-drive-box-truck-safely-including-par",
+  "title": "Operate and drive box truck safely (including parking and fueling)"
+ },
+ "4.3.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-put-chains-on-truck-tires-correctly-for-winter-c",
+  "title": "Put chains on truck tires correctly for winter conditions"
+ },
+ "5.3.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-put-chains-on-truck-tires-correctly-for-winter-c",
+  "title": "Put chains on truck tires correctly for winter conditions"
+ },
+ "4.3.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-perform-sketching-of-property-layout",
+  "title": "Perform sketching of property layout"
+ },
+ "5.3.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-perform-sketching-of-property-layout",
+  "title": "Perform sketching of property layout"
+ },
+ "4.3.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-upload-proper-photo-documentation-to-clean-claim",
+  "title": "Upload proper photo documentation to Clean Claims"
+ },
+ "5.3.6": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-upload-proper-photo-documentation-to-clean-claim",
+  "title": "Upload proper photo documentation to Clean Claims"
+ },
+ "4.3.7": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-record-daily-moisture-readings-in-clean-claims",
+  "title": "Record daily moisture readings in Clean Claims"
+ },
+ "5.3.7": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-record-daily-moisture-readings-in-clean-claims",
+  "title": "Record daily moisture readings in Clean Claims"
+ },
+ "4.3.8": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-understand-asbestos-testing-before-work",
+  "title": "Understand what needs to be tested for asbestos before work starts"
+ },
+ "5.3.8": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-understand-asbestos-testing-before-work",
+  "title": "Understand what needs to be tested for asbestos before work starts"
+ },
+ "4.3.9": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-write-thorough-job-notes-for-each-visit",
+  "title": "Write thorough job notes for each visit in Jobber"
+ },
+ "5.3.9": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-write-thorough-job-notes-for-each-visit",
+  "title": "Write thorough job notes for each visit in Jobber"
+ },
+ "4.3.10": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-complete-room-scope-sheets-accurately",
+  "title": "Complete room scope sheets accurately"
+ },
+ "5.3.10": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-complete-room-scope-sheets-accurately",
+  "title": "Complete room scope sheets accurately"
+ },
+ "4.3.11": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-communicate-with-customers-clearly-and-professio",
+  "title": "Communicate with customers clearly and professionally"
+ },
+ "5.3.11": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-communicate-with-customers-clearly-and-professio",
+  "title": "Communicate with customers clearly and professionally"
+ },
+ "4.3.12": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-perform-complete-job-setup-in-jobber",
+  "title": "Perform complete job setup in Jobber"
+ },
+ "5.3.12": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-perform-complete-job-setup-in-jobber",
+  "title": "Perform complete job setup in Jobber"
+ },
+ "4.3.13": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-perform-complete-job-setup-in-clean-claims",
+  "title": "Perform complete job setup in Clean Claims"
+ },
+ "5.3.13": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-perform-complete-job-setup-in-clean-claims",
+  "title": "Perform complete job setup in Clean Claims"
+ },
+ "4.3.14": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-obtain-and-upload-start-work-authorization",
+  "title": "Obtain and upload Start Work Authorization in Clean Claims"
+ },
+ "5.3.14": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-obtain-and-upload-start-work-authorization",
+  "title": "Obtain and upload Start Work Authorization in Clean Claims"
+ },
+ "4.3.15": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-obtain-and-upload-health-questionnaire",
+  "title": "Obtain and upload Health Questionnaire in Clean Claims"
+ },
+ "5.3.15": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-obtain-and-upload-health-questionnaire",
+  "title": "Obtain and upload Health Questionnaire in Clean Claims"
+ },
+ "4.3.16": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-safely-back-up-a-trailer-and-connect-disconnect-",
+  "title": "Safely back up a trailer and connect/disconnect hitch"
+ },
+ "5.3.16": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-safely-back-up-a-trailer-and-connect-disconnect-",
+  "title": "Safely back up a trailer and connect/disconnect hitch"
+ },
+ "4.3.17": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-maintain-truck-cleanliness-and-organization",
+  "title": "Maintain truck cleanliness and organization"
+ },
+ "5.3.17": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-maintain-truck-cleanliness-and-organization",
+  "title": "Maintain truck cleanliness and organization"
+ },
+ "4.3.18": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-complete-containment-teardown-and-final-job-clea",
+  "title": "Complete containment teardown and final job cleanup independently"
+ },
+ "5.3.18": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-complete-containment-teardown-and-final-job-clea",
+  "title": "Complete containment teardown and final job cleanup independently"
+ },
+ "4.3.19": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-review-moisture-logs-and-verify-data-accuracy",
+  "title": "Review moisture logs in Clean Claims and verify data accuracy"
+ },
+ "5.3.19": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-review-moisture-logs-and-verify-data-accuracy",
+  "title": "Review moisture logs in Clean Claims and verify data accuracy"
+ },
+ "4.3.20": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-demonstrate-proper-photo-angles-labels-and-file-",
+  "title": "Demonstrate proper photo angles, labels, and file naming in Clean Claims"
+ },
+ "5.3.20": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-demonstrate-proper-photo-angles-labels-and-file-",
+  "title": "Demonstrate proper photo angles, labels, and file naming in Clean Claims"
+ },
+ "4.3.21": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-review-communication-protocols",
+  "title": "Review communication protocols"
+ },
+ "5.3.21": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-review-communication-protocols",
+  "title": "Review communication protocols"
+ },
+ "4.3.22": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-supervisor-field-evaluation-for-independent-read",
+  "title": "Supervisor field evaluation for independent readiness"
+ },
+ "5.3.22": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-supervisor-field-evaluation-for-independent-read",
+  "title": "Supervisor field evaluation for independent readiness"
+ },
+ "6.1": {
+  "area": "Employee Handbook",
+  "id": "ch-welcome",
+  "title": "Welcome"
+ },
+ "6.1.1": {
+  "area": "Employee Handbook",
+  "id": "s-welcome-to-hydro-heroes-water-damage-experts",
+  "title": "Welcome to Hydro Heroes – Water Damage Experts!"
+ },
+ "6.1.2": {
+  "area": "Employee Handbook",
+  "id": "s-about-this-handbook",
+  "title": "About This Handbook"
+ },
+ "6.1.3": {
+  "area": "Employee Handbook",
+  "id": "s-employment-relationship",
+  "title": "Employment Relationship"
+ },
+ "6.1.4": {
+  "area": "Employee Handbook",
+  "id": "s-evaluation-period",
+  "title": "Evaluation Period"
+ },
+ "6.1.5": {
+  "area": "Employee Handbook",
+  "id": "s-equal-employment-opportunity",
+  "title": "Equal Employment Opportunity"
+ },
+ "6.1.6": {
+  "area": "Employee Handbook",
+  "id": "s-harassment-and-workplace-conduct",
+  "title": "Harassment and Workplace Conduct"
+ },
+ "6.2": {
+  "area": "Employee Handbook",
+  "id": "ch-introduction-culture",
+  "title": "Introduction & Culture"
+ },
+ "6.2.1": {
+  "area": "Employee Handbook",
+  "id": "s-core-focus",
+  "title": "Core Focus"
+ },
+ "6.2.2": {
+  "area": "Employee Handbook",
+  "id": "s-mission-statement",
+  "title": "Mission Statement"
+ },
+ "6.2.3": {
+  "area": "Employee Handbook",
+  "id": "s-our-core-values-h-e-r-o-e-s",
+  "title": "Our Core Values: H.E.R.O.E.S."
+ },
+ "6.3": {
+  "area": "Employee Handbook",
+  "id": "ch-operating-standards",
+  "title": "Operating Standards"
+ },
+ "6.3.1": {
+  "area": "Employee Handbook",
+  "id": "s-standards-of-conduct",
+  "title": "Standards of Conduct"
+ },
+ "6.3.2": {
+  "area": "Employee Handbook",
+  "id": "s-employee-conduct-and-work-performance",
+  "title": "Employee Conduct and Work Performance"
+ },
+ "6.3.3": {
+  "area": "Employee Handbook",
+  "id": "s-work-hours-schedule-and-attendance",
+  "title": "Work Hours, Schedule, and Attendance"
+ },
+ "6.3.4": {
+  "area": "Employee Handbook",
+  "id": "s-attendance-and-punctuality",
+  "title": "Attendance and Punctuality"
+ },
+ "6.3.5": {
+  "area": "Employee Handbook",
+  "id": "s-vehicles",
+  "title": "Vehicles"
+ },
+ "6.3.6": {
+  "area": "Employee Handbook",
+  "id": "s-safety-and-accident-reporting",
+  "title": "Safety and Accident Reporting"
+ },
+ "6.3.7": {
+  "area": "Employee Handbook",
+  "id": "s-job-site-safety-standards",
+  "title": "Job Site Safety Standards"
+ },
+ "6.3.8": {
+  "area": "Employee Handbook",
+  "id": "s-company-property-tools-and-equipment-care",
+  "title": "Company Property, Tools, and Equipment Care"
+ },
+ "6.3.9": {
+  "area": "Employee Handbook",
+  "id": "s-substance-abuse-policy",
+  "title": "Substance Abuse Policy"
+ },
+ "6.3.10": {
+  "area": "Employee Handbook",
+  "id": "s-violence-and-weapons-policy",
+  "title": "Violence and Weapons Policy"
+ },
+ "6.3.11": {
+  "area": "Employee Handbook",
+  "id": "s-weapons",
+  "title": "Weapons"
+ },
+ "6.3.12": {
+  "area": "Employee Handbook",
+  "id": "s-violence-or-threats",
+  "title": "Violence or Threats"
+ },
+ "6.3.13": {
+  "area": "Employee Handbook",
+  "id": "s-workplace-security-and-emergency-procedures",
+  "title": "Workplace Security and Emergency Procedures"
+ },
+ "6.3.14": {
+  "area": "Employee Handbook",
+  "id": "s-confidentiality-and-data-protection",
+  "title": "Confidentiality and Data Protection"
+ },
+ "6.3.15": {
+  "area": "Employee Handbook",
+  "id": "s-conflicts-of-interest",
+  "title": "Conflicts of Interest"
+ },
+ "6.3.16": {
+  "area": "Employee Handbook",
+  "id": "s-solicitations-and-contributions",
+  "title": "Solicitations and Contributions"
+ },
+ "6.3.17": {
+  "area": "Employee Handbook",
+  "id": "s-employee-suggestions-and-improvements",
+  "title": "Employee Suggestions and Improvements"
+ },
+ "6.4": {
+  "area": "Employee Handbook",
+  "id": "ch-employee-orientation-and",
+  "title": "Employee Orientation and Employment Documentation"
+ },
+ "6.4.1": {
+  "area": "Employee Handbook",
+  "id": "s-required-employment-documentation",
+  "title": "Required Employment Documentation"
+ },
+ "6.5": {
+  "area": "Employee Handbook",
+  "id": "ch-compensation-and-classification",
+  "title": "Compensation and Classification"
+ },
+ "6.5.1": {
+  "area": "Employee Handbook",
+  "id": "s-employment-classification",
+  "title": "Employment Classification"
+ },
+ "6.5.2": {
+  "area": "Employee Handbook",
+  "id": "s-hours-of-work",
+  "title": "Hours of Work"
+ },
+ "6.5.3": {
+  "area": "Employee Handbook",
+  "id": "s-recording-time",
+  "title": "Recording Time"
+ },
+ "6.5.4": {
+  "area": "Employee Handbook",
+  "id": "s-salary-and-wage-increases",
+  "title": "Salary and Wage Increases"
+ },
+ "6.5.5": {
+  "area": "Employee Handbook",
+  "id": "s-bonus-plans",
+  "title": "Bonus Plans"
+ },
+ "6.5.6": {
+  "area": "Employee Handbook",
+  "id": "s-performance-reviews",
+  "title": "Performance Reviews"
+ },
+ "6.6": {
+  "area": "Employee Handbook",
+  "id": "ch-benefits-and-pto",
+  "title": "Benefits and PTO"
+ },
+ "6.6.1": {
+  "area": "Employee Handbook",
+  "id": "s-vacation-and-sick-leave-paid-time-off",
+  "title": "Vacation and Sick Leave (Paid Time Off)"
+ },
+ "6.6.2": {
+  "area": "Employee Handbook",
+  "id": "s-additional-sick-days-and-extended-medical-leave",
+  "title": "Additional Sick Days and Extended Medical Leave"
+ },
+ "6.6.3": {
+  "area": "Employee Handbook",
+  "id": "s-bereavement-leave-unpaid",
+  "title": "Bereavement Leave (Unpaid)"
+ },
+ "6.6.4": {
+  "area": "Employee Handbook",
+  "id": "s-training-certification",
+  "title": "Training & Certification"
+ },
+ "6.7": {
+  "area": "Employee Handbook",
+  "id": "ch-separation-of-employment",
+  "title": "Separation of Employment"
+ },
+ "6.7.1": {
+  "area": "Employee Handbook",
+  "id": "s-job-abandonment",
+  "title": "Job Abandonment"
+ },
+ "6.7.2": {
+  "area": "Employee Handbook",
+  "id": "s-voluntary-resignation",
+  "title": "Voluntary Resignation"
+ },
+ "6.7.3": {
+  "area": "Employee Handbook",
+  "id": "s-performance-based-release",
+  "title": "Performance-Based Release"
+ },
+ "6.7.4": {
+  "area": "Employee Handbook",
+  "id": "s-other-forms-of-separation",
+  "title": "Other Forms of Separation"
+ },
+ "6.7.5": {
+  "area": "Employee Handbook",
+  "id": "s-termination-procedures",
+  "title": "Termination Procedures"
+ }
+}

@@ -459,8 +459,8 @@
           "qty": "3"
         },
         {
-          "id": "paperwork-ad-binder-with-job-forms-10-pages-each",
-          "name": "Binder with Job Forms (10 pages each)",
+          "id": "paperwork-ad-job-forms-10-pages-each",
+          "name": "Job forms (10 pages each)",
           "qty": "1"
         },
         {
@@ -505,5 +505,8 @@
         }
       ]
     }
-  ]
+  ],
+  "idAliases": {
+    "paperwork-ad-binder-with-job-forms-10-pages-each": "paperwork-ad-job-forms-10-pages-each"
+  }
 }

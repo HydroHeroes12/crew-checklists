@@ -66,7 +66,16 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 0;outline:none}
 
 /* sections */
 .section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
-.sec-head{width:100%;display:flex;align-items:center;gap:10px;padding:14px;background:none;border:0;text-align:left;min-height:56px}
+.sec-top{display:flex;align-items:stretch}
+.sec-head{width:100%;display:flex;align-items:center;gap:10px;padding:14px;background:none;border:0;text-align:left;min-height:56px;flex:1;min-width:0}
+.mark-all{flex:none;border:0;border-left:1px solid var(--line);background:#fff;color:var(--ok);font-weight:800;font-size:12px;line-height:1.2;padding:8px 10px;white-space:nowrap;min-height:56px}
+.mark-all:active{background:#eef8f2}
+.confirm-mask{position:fixed;inset:0;background:rgba(7,15,28,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.confirm-box{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;box-shadow:0 8px 24px rgba(7,15,28,.25)}
+.confirm-box p{margin:0 0 14px;font-weight:700;font-size:16px;color:var(--navy)}
+.confirm-box .actions{display:flex;gap:8px}
+.confirm-box .actions .btn{flex:1}
+.fld-hint .linkish,.linkish{background:none;border:0;color:var(--royal);font:inherit;font-weight:700;padding:0;text-decoration:underline;cursor:pointer}
 .sec-head .chev{transition:transform .2s;color:var(--muted);font-size:14px}
 .section.open .chev{transform:rotate(90deg)}
 .sec-head .title{flex:1;font-weight:700;font-size:16px}
@@ -84,8 +93,12 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 0;outline:none}
 .item .row{display:flex;align-items:center;gap:12px}
 .check{flex:none;width:44px;height:44px;border-radius:12px;border:2.5px solid var(--silver);background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;color:transparent;transition:all .15s}
 .item.on .check{background:var(--ok);border-color:var(--ok);color:#fff}
-.item .label{flex:1;min-width:0}
-.item .name{font-weight:600;font-size:16px;word-wrap:break-word}
+.item .label{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline}
+.item .name{font-weight:600;font-size:16px;word-wrap:break-word;flex:1;min-width:8em}
+.item .label .req,.item .label .xref{flex-basis:100%}
+.num{color:var(--royal);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:.35em}
+.xref{font-size:12px;font-weight:700;color:var(--royal);margin-top:2px}
+.xref a{color:inherit;font-weight:800;text-decoration:none}
 .item.on .name{color:var(--muted);text-decoration:line-through;text-decoration-color:#9aa9bd}
 .item .req{font-size:13px;color:var(--muted)}
 .item .req b{color:var(--blue)}
@@ -138,7 +151,8 @@ pre.share{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monosp
 .sticky-cta .btn{box-shadow:0 6px 18px rgba(7,15,28,.35);font-size:17px;padding:14px}
 
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,30px);background:var(--navy);border:2px solid var(--skyb);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-undo{margin-left:10px;background:var(--skyb);color:var(--navy);border:0;border-radius:8px;font-weight:800;padding:6px 12px;min-height:36px}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 6px}
 details.sum-block summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 details.sum-block[open] summary{margin-bottom:8px}
@@ -228,6 +242,9 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .hh-t{font-weight:800;color:var(--royal);font-size:14px}
 .hh-rule ul{margin:6px 0 2px;padding-left:20px}
 .hh-rule li{margin:5px 0;line-height:1.45;font-size:15px}
+.wg-fig{margin:12px 0 8px}
+.wg-fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.wg-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
 #gq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 /* ---- 30/60/90: sign-off dropdown + How-to notes ---- */
 .qty select.signoff,.form select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);max-width:100%}

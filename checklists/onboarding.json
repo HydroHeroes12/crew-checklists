@@ -75,7 +75,8 @@
     "d90-record-daily-moisture-readings-in-hydro": "d90-record-daily-moisture-readings-in-clean-claims",
     "d90-collect-and-submit-hydro-samples-correctly": "d90-understand-asbestos-testing-before-work",
     "d90-perform-complete-job-setup-in-hcp": "d90-perform-complete-job-setup-in-jobber",
-    "d90-collect-and-submit-asbestos-samples-correctly": "d90-understand-asbestos-testing-before-work"
+    "d90-collect-and-submit-asbestos-samples-correctly": "d90-understand-asbestos-testing-before-work",
+    "d7-your-binder-your-responsibility": "d7-hhr-toolbox-is-your-training-record"
   },
   "categories": [
     {
@@ -87,8 +88,8 @@
           "name": "Complete new hire paperwork & orientation",
           "howto": {
             "steps": [
-              "Bring photo ID, SS card or work documents, and bank info.",
-              "Complete W-4 and state tax forms, I-9, direct deposit, emergency contact, and any other form the office gives you.",
+              "Have photo ID, SS card or work documents, and bank info ready, and watch your email for the ADP onboarding invite (ask Benson if you have not received it).",
+              "Complete W-4, I-9, state forms, and direct deposit in ADP's online onboarding portal.",
               "Read the Employee Handbook and sign the acknowledgment.",
               "Know: your first 90 days are an introductory period (at-will employment).",
               "Walk the shop and trucks with your trainer. Ask questions."
@@ -141,7 +142,7 @@
               "Over 5 hours = 30-minute unpaid meal period, starting between hour 2 and hour 5. If you cannot leave the site, it is paid.",
               "Paid rest break: 10 minutes per 4 hours, in a company vehicle or breakroom.",
               "Overtime = 1.5x over 40 hours a week. Get approval when you can.",
-              "Check your timecard weekly. Pay is biweekly by direct deposit. Report errors to your supervisor."
+              "Check your timecard weekly. Pay is biweekly by direct deposit (set up in ADP onboarding). Report errors to your supervisor."
             ],
             "links": [
               {
@@ -475,19 +476,19 @@
           }
         },
         {
-          "id": "d7-your-binder-your-responsibility",
-          "name": "Your binder, your responsibility",
+          "id": "d7-hhr-toolbox-is-your-training-record",
+          "name": "HHR Toolbox is your training record",
           "howto": {
             "steps": [
-              "Bring the binder to every session and review.",
-              "Ask your trainer to initial and date finished items.",
-              "Write goals and questions in it.",
-              "Tap Submit progress in the app after each training session."
+              "Use the Mitigation Training Checklist and Manual in HHR Toolbox as your training record.",
+              "Ask your trainer to sign off finished items.",
+              "Write goals and questions in the Submit progress notes.",
+              "Tap Submit progress after each training session."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-your-binder-your-responsibility"
+                "href": "#/manual/d7/m-d7-hhr-toolbox-is-your-training-record"
               }
             ]
           }
@@ -567,7 +568,7 @@
             "steps": [
               "Meet your supervisor at the end of week one.",
               "Review the checklist together.",
-              "Set goals for the 30-day list and write them in your binder.",
+              "Set goals for the 30-day list and write them in the Submit progress notes.",
               "Reviews continue quarterly or as needed.",
               "Reviews continue quarterly or as needed. If improvement is needed, management may write a Performance Action Plan."
             ],
@@ -900,7 +901,7 @@
               "Remove and bag porous materials (after homeowner OK).",
               "Clean, decontaminate, antimicrobial per label.",
               "Doff carefully, bag PPE, wash up.",
-              "Hydro Heroes rule: Cat 3 drywall gets a 2-foot cut MINIMUM, even if it looks fine."
+              "Hydro Heroes rule: Cat 3 drywall gets a 2-foot cut MINIMUM at 24 1/2 in, even if it looks fine. Go to 48 1/2 in for a 4-foot cut if the moisture map is higher."
             ],
             "links": [
               {
@@ -1090,7 +1091,7 @@
               "Cut shallow. Watch for wires and plumbing.",
               "Photograph; get the verbal OK before discarding.",
               "LVP flooring: normally removed and discarded in every category. Never detach, dry and reinstall it (one-way locking edges). \"We can attempt to save it, but we don't guarantee it.\"",
-              "Hydro Heroes rule: Drywall cut heights: Cat 1 or 2 with FIRM drywall: baseboard-height cut (for a 4 in baseboard, cut at 3 in) and the baseboard goes back on. SOFT drywall: 2 ft cut. Cat 3 or moldy/contaminated drywall: 2 ft MINIMUM. If the moisture map shows water above the cut, go higher.",
+              "Hydro Heroes rule: Drywall cut heights: Cat 1 or 2 with FIRM drywall: baseboard-height cut — measure the baseboard and cut at least 1/2 in below its height (4 in baseboard, cut at 3 1/2 in) and the baseboard goes back on. SOFT drywall: cut at 24 1/2 in. Cat 3 or moldy/contaminated drywall: 24 1/2 in MINIMUM. If the moisture map shows water above the cut, go higher (a 4 ft cut is at 48 1/2 in so the drywaller can hang the next sheet). Wall cuts end left and right on the center of a stud; ceiling cuts end halfway on a joist, clean and straight. Vacuum dust while cutting (HEPA vac at the blade); set up containment and lay down plastic first where you can.",
               "Hydro Heroes rule: LVP is normally removed and discarded in all categories. Never detach, dry and reinstall it. \"We can attempt to save it, but we don't guarantee it.\""
             ],
             "links": [
@@ -1115,11 +1116,12 @@
           "howto": {
             "steps": [
               "Pick the height from the rule and readings.",
-              "Mark both ends. Snap the chalk line.",
-              "Cut shallow along the line.",
+              "Mark both ends on the center of a stud (or a joist on a ceiling). Snap the chalk line.",
+              "Cut shallow along the line. HEPA vac at the blade; containment and plastic first where you can.",
               "Check the cavity. Photos.",
               "Verbal OK before discarding.",
-              "Hydro Heroes rule: Cut heights: Cat 1 or 2 firm drywall = baseboard-height cut (4 in baseboard, cut at 3 in). Soft = 2 ft. Cat 3 or moldy = 2 ft minimum. Higher if the moisture map shows it."
+              "End cuts on the center of a stud or joist. Keep them clean and straight.",
+              "Hydro Heroes rule: Cut heights: Cat 1 or 2 firm drywall = baseboard-height cut (4 in baseboard, cut at 3 1/2 in). Soft = 24 1/2 in. Cat 3 or moldy = 24 1/2 in minimum. A 4 ft cut is 48 1/2 in if the map is higher. End wall cuts on the center of a stud; ceiling cuts halfway on a joist. HEPA vac at the blade; containment and plastic first where you can."
             ],
             "links": [
               {
@@ -1191,7 +1193,7 @@
               "Review the 30-day list together.",
               "Show the skills they ask for.",
               "Agree on what to practice.",
-              "Write goals in the binder.",
+              "Write goals in the Submit progress notes.",
               "Reviews are quarterly or as needed. If improvement is needed, management may write a Performance Action Plan. Reviews do not guarantee a raise or bonus."
             ],
             "links": [

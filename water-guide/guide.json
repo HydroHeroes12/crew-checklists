@@ -3,7 +3,7 @@
  "id": "water-guide",
  "title": "IICRC Water Damage Guide",
  "subtitle": "Categories, materials & field Q&A",
- "version": "Hydro Heroes field reference v1 · Nov 27, 2026 (based on ANSI/IICRC S500, 5th Ed., 2021)",
+ "version": "Hydro Heroes field reference v1 · Nov 28, 2026 (based on ANSI/IICRC S500, 5th Ed., 2021)",
  "disclaimer": "This is a simplified field reference based on general IICRC S500 principles. It is not the official standard. Always follow the current ANSI/IICRC S500, the job's scope, and Benson's direction. Hydro Heroes is not affiliated with the IICRC.",
  "intro": [
   {
@@ -169,10 +169,13 @@
     [
      "rule",
      [
-      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-      "Category 1 or 2, drywall soft: 2-foot cut.",
-      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher."
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible."
      ]
     ],
     [
@@ -397,12 +400,19 @@
      "dry": "Remove baseboards and drill small holes in the wall cavity behind the base line, or use wall-cavity drying systems, then use air movement plus dehumidification. Map moisture with a meter so you know how high the water wicked.",
      "notes": "If drywall has to be cut, follow the Hydro Heroes cut rule below. Two-layer drywall and fire-rated assemblies dry slowly (Class 4).",
      "hh": [
-      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-      "Category 1 or 2, drywall soft: 2-foot cut.",
-      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
-     ]
+     ],
+     "img": {
+      "src": "water-guide/images/drywall-cut-heights.png",
+      "caption": "Hydro Heroes drywall cut heights. Wall cuts end on the center of a stud; ceiling cuts end halfway on a joist."
+     }
     },
     {
      "id": "plaster",
@@ -440,9 +450,12 @@
      "dry": "Pull the baseboards to open the wall cavity and get at the bottom plate. Number the back of each piece and stack them so they can be reinstalled.",
      "notes": "Taking baseboards off is often the cheapest way to let a wall dry without cutting drywall. If a cut is needed and the drywall is still firm, keep the baseboards: they reinstall over the baseboard-height cut.",
      "hh": [
-      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-      "Category 1 or 2, drywall soft: 2-foot cut.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
@@ -622,12 +635,19 @@
      "dry": "Dry the framing and cavity to their drying goals before rebuild.",
      "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses the company cut rule below.",
      "hh": [
-      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-      "Category 1 or 2, drywall soft: 2-foot cut.",
-      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
-     ]
+     ],
+     "img": {
+      "src": "water-guide/images/drywall-cut-heights.png",
+      "caption": "Hydro Heroes drywall cut heights. Wall cuts end on the center of a stud; ceiling cuts end halfway on a joist."
+     }
     },
     {
      "id": "plaster",
@@ -663,11 +683,14 @@
      "restore": "Solid wood trim can usually be cleaned and reinstalled. MDF or particleboard trim is usually discarded.",
      "clean": "Remove it, then clean and sanitize the pieces you're keeping.",
      "dry": "Removing the base opens the wall bottom for cleaning and drying.",
-     "notes": "Label pieces you're keeping on the back. If the drywall is still firm, the Hydro Heroes baseboard-height cut lets solid wood base reinstall over the cut. Soft drywall gets a 2-foot cut.",
+     "notes": "Label pieces you're keeping on the back. If the drywall is still firm, the Hydro Heroes baseboard-height cut lets solid wood base reinstall over the cut. Soft drywall gets a 2-foot cut at 24 1/2 inches.",
      "hh": [
-      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-      "Category 1 or 2, drywall soft: 2-foot cut.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+      "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
@@ -847,14 +870,21 @@
      "verdict": "Remove & discard",
      "tone": "bad",
      "restore": "Not restorable. Remove the contaminated drywall.",
-     "clean": "Flood cut at a 2-foot minimum (Hydro Heroes rule below), bag the debris, remove insulation, then clean and decontaminate the cavity and framing.",
+     "clean": "Flood cut at a 2-foot minimum (24 1/2 inches; or 48 1/2 inches for a 4-foot cut — Hydro Heroes rule below), bag the debris, remove insulation, then clean and decontaminate the cavity and framing.",
      "dry": "Dry the framing to its drying goal before rebuild.",
-     "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses a 2-foot minimum for Cat 3 regardless, and goes higher if the moisture map shows water above the cut.",
+     "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses a 2-foot minimum (24 1/2 inches) for Cat 3 regardless, and goes higher if the moisture map shows water above the cut (a 4-foot cut is at 48 1/2 inches).",
      "hh": [
-      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+      "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+      "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+      "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
-     ]
+     ],
+     "img": {
+      "src": "water-guide/images/drywall-cut-heights.png",
+      "caption": "Hydro Heroes drywall cut heights. Wall cuts end on the center of a stud; ceiling cuts end halfway on a joist."
+     }
     },
     {
      "id": "plaster",
@@ -892,8 +922,8 @@
      "dry": "Exposes the wall bottom for decontamination and drying.",
      "notes": "Document anything kept and why. In Cat 3 the drywall cut is a 2-foot minimum (Hydro Heroes rule), so the base won't hide the cut.",
      "hh": [
-      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher.",
+      "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+      "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
       "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
@@ -1082,10 +1112,13 @@
    ],
    "k": "base trim molding pull detach",
    "hh": [
-    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-    "Category 1 or 2, drywall soft: 2-foot cut.",
-    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher."
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+    "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+    "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+    "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+    "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible."
    ]
   },
   {
@@ -1100,10 +1133,13 @@
    ],
    "k": "flood cut height drywall cut line how high cut 2 foot",
    "hh": [
-    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-    "Category 1 or 2, drywall soft: 2-foot cut.",
-    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher.",
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+    "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+    "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+    "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+    "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible.",
     "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
    ]
   },
@@ -1265,7 +1301,7 @@
   {
    "id": "q29",
    "q": "Can I save drywall in Cat 2?",
-   "a": "Generally no. Drywall that absorbed Category 2 water is porous and gets removed. Cut it out using the Hydro Heroes cut rule (baseboard-height cut if the drywall is still firm, 2-foot cut if it is soft, 2-foot minimum if moldy, higher if the moisture map shows water above the cut), then clean and treat the cavity and dry the framing. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
+   "a": "Generally no. Drywall that absorbed Category 2 water is porous and gets removed. Cut it out using the Hydro Heroes cut rule (baseboard-height cut at least 1/2 inch below the baseboard if the drywall is still firm, 24 1/2 inches if it is soft, 24 1/2-inch minimum if moldy, or 48 1/2 inches for a 4-foot cut if the moisture map shows water above the cut). End wall cuts on the center of a stud. Then clean and treat the cavity and dry the framing. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat2-drywall"
    ],
@@ -1338,13 +1374,13 @@
   {
    "id": "q35",
    "q": "What about a sagging ceiling?",
-   "a": "It's a collapse hazard. Keep people out from under it. Relieve trapped water carefully with small drain holes and containers if safe, and usually remove the wet section. Popcorn texture may contain asbestos, so confirm the survey first.",
+   "a": "It's a collapse hazard. Keep people out from under it. Relieve trapped water carefully with small drain holes and containers if safe, and usually remove the wet section. When you cut a ceiling, end the cut halfway on a joist (a framing member) and keep the cuts clean and straight so the contractor after you has an easier job. Popcorn texture may contain asbestos, so confirm the survey first.",
    "links": [
     "cat1-ceilings",
     "cat2-ceilings",
     "cat3-ceilings"
    ],
-   "k": "ceiling bulge drop popcorn"
+   "k": "ceiling bulge drop popcorn joist framing"
   },
   {
    "id": "q36",
@@ -1472,51 +1508,60 @@
   {
    "id": "q48",
    "q": "How high do I cut the drywall?",
-   "a": "It depends on the category and whether the drywall is soft. The Hydro Heroes rule: in Cat 1 or Cat 2 with the drywall still firm, make a baseboard-height cut below the top of the baseboard (4-inch base, 3-inch cut). In Cat 1 or Cat 2 with soft drywall, cut at 2 feet. In Cat 3, or for moldy or contaminated drywall, cut at a 2-foot minimum regardless. If the moisture map shows water above the cut, go higher.",
+   "a": "It depends on the category and whether the drywall is soft. The Hydro Heroes rule: in Cat 1 or Cat 2 with the drywall still firm, measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches). In Cat 1 or Cat 2 with soft drywall, cut at 24 1/2 inches. In Cat 3, or for moldy or contaminated drywall, cut at a 2-foot minimum (24 1/2 inches) regardless. If the moisture map shows water above the cut, go higher (a 4-foot cut is at 48 1/2 inches). Wall cuts must end left and right on the center of a stud; ceiling cuts end halfway on a joist, with clean, straight cuts. Vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic first where feasible.",
    "links": [
     "cat1-drywall",
     "cat2-drywall",
     "cat3-drywall"
    ],
-   "k": "how high cut height drywall sheetrock 2 foot 3 inch baseboard cut flood cut firm soft",
+   "k": "how high cut height drywall sheetrock 2 foot 3 1/2 24 1/2 48 1/2 inch baseboard cut flood cut firm soft stud joist HEPA dust",
    "hh": [
-    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-    "Category 1 or 2, drywall soft: 2-foot cut.",
-    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher."
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+    "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+    "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+    "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+    "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible."
    ]
   },
   {
    "id": "q49",
    "q": "What is a baseboard-height cut?",
-   "a": "A Hydro Heroes method for Cat 1 or Cat 2 walls where the drywall is still firm (not soft). Detach the baseboards and cut the drywall below the top of the baseboard, for example at 3 inches behind a 4-inch base. The baseboard reinstalls over the cut. If the drywall is soft, cut at 2 feet instead. Cat 3 or moldy or contaminated drywall is always a 2-foot minimum.",
+   "a": "A Hydro Heroes method for Cat 1 or Cat 2 walls where the drywall is still firm (not soft). Detach the baseboards, measure the baseboard, and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches). The baseboard reinstalls over the cut. If the drywall is soft, cut at 24 1/2 inches instead. Cat 3 or moldy or contaminated drywall is always a 2-foot minimum (24 1/2 inches). End the cut on the center of a stud.",
    "links": [
     "cat1-baseboard",
     "cat1-drywall",
     "cat2-drywall"
    ],
-   "k": "baseboard cut base height 3 inch 4 inch cover cut reinstall firm",
+   "k": "baseboard cut base height 3 1/2 inch 4 inch cover cut reinstall firm",
    "hh": [
-    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
-    "Category 1 or 2, drywall soft: 2-foot cut.",
-    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher."
+    "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut. Measure the baseboard and cut at least 1/2 inch below its height (4-inch baseboard, cut at 3 1/2 inches), so the baseboard reinstalls over the cut.",
+    "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+    "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+    "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+    "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+    "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible."
    ]
   },
   {
    "id": "q50",
    "q": "Drywall is soft, how high do I cut?",
-   "a": "Soft drywall in Cat 1 or Cat 2 gets a 2-foot cut under the Hydro Heroes rule, not a baseboard-height cut. In Cat 3, or if it's moldy or contaminated, it's a 2-foot minimum regardless. If the moisture map shows water above 2 feet, go higher.",
+   "a": "Soft drywall in Cat 1 or Cat 2 gets a 2-foot cut at 24 1/2 inches under the Hydro Heroes rule, not a baseboard-height cut. In Cat 3, or if it's moldy or contaminated, it's a 2-foot minimum (24 1/2 inches) regardless. If the moisture map shows water above that, go higher (a 4-foot cut is at 48 1/2 inches).",
    "links": [
     "cat1-drywall",
     "cat2-drywall",
     "cat3-drywall"
    ],
-   "k": "soft mushy spongy crumbling drywall sheetrock how high cut 2 foot",
+   "k": "soft mushy spongy crumbling drywall sheetrock how high cut 2 foot 24 1/2 48 1/2",
    "hh": [
-    "Category 1 or 2, drywall soft: 2-foot cut.",
-    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher."
+    "Category 1 or 2, drywall soft: 2-foot cut at 24 1/2 inches.",
+    "Category 3, or drywall that is moldy or contaminated: 2-foot minimum (cut at 24 1/2 inches), regardless.",
+    "If the moisture map shows water above the cut, go higher. A 4-foot cut is at 48 1/2 inches, so the drywaller can easily hang the next sheet.",
+    "Wall cuts must always end left and right on the center of a stud (halfway on the stud) so the next crew can easily hang sheetrock.",
+    "Ceiling cuts always end on a framing member (halfway on a ceiling joist), with clean, straight cuts so the contractor after you has an easier job.",
+    "During all drywall cutting: vacuum dust while cutting (HEPA vac at the blade), set up containment, and lay down plastic before cutting where feasible."
    ]
   },
   {
