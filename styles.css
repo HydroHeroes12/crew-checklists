@@ -240,3 +240,14 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .howto-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .howto-links a{font-size:13px;font-weight:700;text-decoration:none;background:var(--sky);color:var(--royal);border-radius:8px;padding:6px 9px;min-height:32px;display:inline-flex;align-items:center}
 @media (max-width:420px){.howto{margin-left:0}}
+/* ---- landing tiles ---- */
+.tiles{display:grid;gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--skyb);border-radius:var(--r);padding:18px 44px 18px 18px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(7,15,28,.08);min-height:150px}
+.tile .tico{font-size:40px;width:64px;height:64px;border-radius:16px;background:var(--sky);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.tile .tt{font-weight:800;font-size:22px;color:var(--navy)}
+.tile .ts{font-size:14px;color:var(--muted)}
+.tile .tprog{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile .tp{background:var(--zebra);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:13px;color:var(--steel);font-weight:600}
+.tile .tp b{color:var(--royal)}
+.tile .go{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--muted)}
+.tile[data-group=training]{border-top-color:var(--royal)}

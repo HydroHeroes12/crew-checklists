@@ -32,3 +32,8 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Apps: ADP = clock in/out, breaks, timecards, pay stubs · Jobber = schedule/visits, job details, client info, notes · Clean Claims = job documentation (photos, rooms, moisture, equipment, drying logs, signatures).
 - Item edits, new items and every "How to" note live in `/workspace/crew-checklists-tools/appendix_to_json.py` (RENAME / INSERT_AFTER) and `howto_306090.py`; run `python3 appendix_to_json.py` to rebuild `checklists/onboarding.json`. Renamed items keep their old ids so saved progress carries over.
 - Each item has Date + a "Signed off by" dropdown (Joas Torres default, Ted Huestis, Benson Morales) stored in `hhc:state:onboarding` → `signoff`. The summary's Supervisor field uses the same list.
+
+## Landing page & groups (v12)
+- `#/` is the landing page with one big tile per group from `checklists/index.json` → `groups[]` (Field Tools, Training & Resources). Tiles show checklist progress.
+- `#/g/<groupId>` lists that group's sections. Each section's back link returns to its group.
+- To add a section: add an entry `{type, id, file, title, subtitle, icon[, short]}` to a group's `items`. For a placeholder use `{"title":..., "icon":..., "soon": true}`. Section routes, storage keys and deep links are unchanged.

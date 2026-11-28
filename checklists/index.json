@@ -1,42 +1,60 @@
 {
-  "hub": [
+  "_comment": "Landing page groups. Add a section by adding an entry to a group's items (type: checklist | handbook | guide). Use {\"title\",\"icon\",\"soon\":true} for a coming-soon placeholder.",
+  "groups": [
     {
-      "type": "checklist",
-      "id": "truck",
-      "file": "checklists/truck.json",
-      "title": "Truck Checklist",
-      "subtitle": "Daily truck readiness check",
-      "icon": "🚚"
+      "id": "field",
+      "title": "Field Tools",
+      "icon": "🧰",
+      "subtitle": "Truck checklist & IICRC water damage guide",
+      "items": [
+        {
+          "type": "checklist",
+          "id": "truck",
+          "file": "checklists/truck.json",
+          "title": "Truck Checklist",
+          "subtitle": "Daily truck readiness check",
+          "icon": "🚚",
+          "short": "Truck"
+        },
+        {
+          "type": "guide",
+          "id": "guide",
+          "file": "water-guide/guide.json",
+          "title": "IICRC Water Damage Guide",
+          "subtitle": "Cat 1-3 materials & field Q&A",
+          "icon": "💧"
+        },
+        {
+          "title": "Shop Checklist",
+          "icon": "🏭",
+          "soon": true
+        }
+      ]
     },
     {
-      "type": "handbook",
-      "id": "handbook",
-      "file": "handbook/handbook.json",
-      "title": "Employee Handbook",
-      "subtitle": "Policies, PTO, pay, safety & more",
-      "icon": "📘"
-    },
-    {
-      "type": "checklist",
-      "id": "onboarding",
-      "file": "checklists/onboarding.json",
-      "title": "30/60/90-Day Checklist",
-      "subtitle": "Mitigation Technician Training Checklist",
-      "icon": "🎓"
-    },
-    {
-      "type": "guide",
-      "id": "guide",
-      "file": "water-guide/guide.json",
-      "title": "IICRC Water Damage Guide",
-      "subtitle": "Cat 1-3 materials & field Q&A",
-      "icon": "💧"
-    }
-  ],
-  "comingSoon": [
-    {
-      "title": "Shop Checklist",
-      "icon": "🏭"
+      "id": "training",
+      "title": "Training & Resources",
+      "icon": "📚",
+      "subtitle": "30/60/90-Day training & Employee Handbook",
+      "items": [
+        {
+          "type": "checklist",
+          "id": "onboarding",
+          "file": "checklists/onboarding.json",
+          "title": "30/60/90-Day Checklist",
+          "subtitle": "Mitigation Technician Training Checklist",
+          "icon": "🎓",
+          "short": "30/60/90"
+        },
+        {
+          "type": "handbook",
+          "id": "handbook",
+          "file": "handbook/handbook.json",
+          "title": "Employee Handbook",
+          "subtitle": "Policies, PTO, pay, safety & more",
+          "icon": "📘"
+        }
+      ]
     }
   ]
 }

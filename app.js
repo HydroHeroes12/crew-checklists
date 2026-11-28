@@ -45,7 +45,11 @@
     allItems(cl).forEach(function (x) { total++; if (s.checked[x.item.id]) done++; if (s.low[x.item.id]) flagged++; });
     return { total: total, done: done, flagged: flagged, pct: total ? Math.round(done * 100 / total) : 0 }; }
   function getIndex() { return indexData ? Promise.resolve(indexData) : getJSON('checklists/index.json').then(function (d) { indexData = d; return d; }); }
-  function entry(id) { return getIndex().then(function (idx) { var e = idx.hub.filter(function (c) { return c.id === id; })[0]; if (!e) throw new Error('Not found: ' + id); return e; }); }
+  function entries(idx) { var out = []; idx.groups.forEach(function (g) { g.items.forEach(function (c) { if (!c.soon) out.push(c); }); }); return out; }
+  function entry(id) { return getIndex().then(function (idx) { var e = entries(idx).filter(function (c) { return c.id === id; })[0]; if (!e) throw new Error('Not found: ' + id); return e; }); }
+  function groupOf(id) { return ((indexData && indexData.groups) || []).filter(function (g) { return g.items.some(function (c) { return c.id === id; }); })[0]; }
+  function backToGroup(id) { var g = groupOf(id); return g ? '<a class="back" href="#/g/' + esc(g.id) + '">‹ ' + esc(g.title) + '</a>' : '<a class="back" href="#/">‹ Crew Hub</a>'; }
+  function cardHref(c) { return c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : '#/c/' + esc(c.id); }
   function getData(id) { if (cache[id]) return Promise.resolve(cache[id]); return entry(id).then(function (e) { return getJSON(e.file).then(function (d) { cache[id] = d; return d; }); }); }
   function clearHandlers() { APP.onclick = null; APP.oninput = null; APP.onchange = null; }
 
@@ -67,27 +71,46 @@
     window.scrollTo(0, 0);
     if (parts[0] === 'c' && parts[1]) {
       getData(parts[1]).then(function (cl) { parts[2] === 'summary' ? renderSummary(cl) : renderChecklist(cl); }).catch(showError);
+    } else if (parts[0] === 'g' && parts[1]) { renderGroup(parts[1]).catch(showError);
     } else { renderHome().catch(showError); }
   }
   function showError(e) { view = 'error'; APP.innerHTML = '<div class="hero"><h1>Something went wrong</h1><p class="sub">' + esc(e.message) + '</p><p><a href="#/">Back to the hub</a></p></div>'; console.warn(e); }
 
   // ---------- home hub ----------
+  function groupData(g) { return Promise.all(g.items.map(function (c) { return c.soon ? null : getData(c.id).catch(function () { return null; }); })); }
+  // Landing page: one big tile per group, with checklist progress on each tile.
   function renderHome() {
     clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
-      return Promise.all(idx.hub.map(function (c) { return getData(c.id).catch(function () { return null; }); })).then(function (datas) {
-        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Checklists, the employee handbook and field guides. Everything saves on this phone and works offline.</p></section><div class="list">';
-        idx.hub.forEach(function (c, i) {
+      return Promise.all(idx.groups.map(groupData)).then(function (all) {
+        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Everything saves on this phone and works offline.</p></section><div class="tiles">';
+        idx.groups.forEach(function (g, gi) {
+          var prog = '';
+          g.items.forEach(function (c, i) { var d = all[gi][i]; if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); prog += '<span class="tp" data-prog="' + esc(c.id) + '">' + esc(c.short || c.title) + ' <b>' + st.done + ' / ' + st.total + '</b></span>'; } });
+          html += '<a class="tile" data-group="' + esc(g.id) + '" href="#/g/' + esc(g.id) + '"><span class="tico" aria-hidden="true">' + esc(g.icon) + '</span><span class="tt">' + esc(g.title) + '</span><span class="ts">' + esc(g.subtitle || '') + '</span>' + (prog ? '<span class="tprog">' + prog + '</span>' : '') + '<span class="go" aria-hidden="true">›</span></a>';
+        });
+        html += '</div>' + a2hsCard() + '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
+        APP.innerHTML = html; bindA2hs(); document.title = 'HH Crew Hub · Hydro Heroes Restoration';
+      });
+    });
+  }
+  // Group page: the section cards in that group (same cards as the old hub list).
+  function renderGroup(gid) {
+    clearHandlers(); view = 'group:' + gid;
+    return getIndex().then(function (idx) {
+      var g = idx.groups.filter(function (x) { return x.id === gid; })[0]; if (!g) { location.hash = '#/'; return; }
+      return groupData(g).then(function (datas) {
+        var html = '<a class="back" href="#/">‹ Crew Hub</a><section class="hero"><h1>' + esc(g.icon) + ' ' + esc(g.title) + '</h1><p class="sub">' + esc(g.subtitle || '') + '</p></section><div class="list">';
+        g.items.forEach(function (c, i) {
+          if (c.soon) { html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; return; }
           var d = datas[i], meta = '', bar = '';
           if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); meta = st.done + ' / ' + st.total + ' done'; bar = '<div class="mini"><i style="width:' + st.pct + '%"></i></div>'; }
           if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date); }
           if (c.type === 'guide' && d) { meta = d.categories.length + ' categories · ' + d.qa.length + ' Q&amp;A'; }
-          var href = c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : '#/c/' + esc(c.id);
-          html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + href + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
+          html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + cardHref(c) + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
         });
-        (idx.comingSoon || []).forEach(function (c) { html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; });
-        html += '</div>' + a2hsCard() + '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-        APP.innerHTML = html; bindA2hs(); document.title = 'HH Crew Hub · Hydro Heroes Restoration';
+        html += '</div><p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
+        APP.innerHTML = html; document.title = g.title + ' · HH Crew Hub';
       });
     });
   }
@@ -111,7 +134,7 @@
     clearHandlers(); view = 'checklist:' + cl.id;
     var s = getState(cl.id);
     document.title = cl.title + ' · HH Crew Hub';
-    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
+    var h = backToGroup(cl.id);
     h += '<section class="hero"><h1>' + esc(cl.title) + '</h1><p class="sub">' + esc(cl.subtitle || '') + '</p>' +
       '<div class="big" aria-live="polite"><span class="n" id="doneN">0</span><span class="of">/ <span id="totalN">0</span></span><span class="pct" id="pctN">0%</span></div>' +
       '<div class="caption" id="caption"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>' +
@@ -310,7 +333,7 @@
     document.title = 'Employee Handbook · HH Crew Hub';
     var ids = {}; hb.chapters.forEach(function (ch) { ch.sections.forEach(function (s) { ids[s.id] = s; s.blocks.forEach(function (b) { if (b.type === 'h') ids[b.id] = s; }); }); });
     var open = hbOpen();
-    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
+    var h = backToGroup('handbook');
     h += '<section class="hero"><h1>' + esc(hb.title) + '</h1><p class="sub">' + esc(hb.docTitle) + '</p><p class="hb-ver">Version: <b>' + esc(hb.version) + '</b> · ' + esc(hb.date) + '</p></section>';
     h += '<div class="tools"><div class="search"><input id="hq" type="search" placeholder="Search the handbook…" autocomplete="off" aria-label="Search the handbook"><button id="hqx" aria-label="Clear search" hidden>×</button></div></div><p class="hb-count" id="hcount" hidden></p>';
     var q = QUICK.filter(function (x) { return ids[x.id]; });
@@ -406,7 +429,7 @@
     g.intro.forEach(function (b) { labels[b.id] = 'Basics · ' + b.title; });
     g.categories.forEach(function (c) { labels[c.id] = c.short + ' overview'; c.materials.forEach(function (m) { labels[c.id + '-' + m.id] = c.short + ' · ' + m.name; }); });
     var disc = '<div class="wg-disc" role="note"><b>⚠️ Field reference only.</b> ' + esc(g.disclaimer) + '</div>';
-    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
+    var h = backToGroup('guide');
     h += '<section class="hero"><h1>💧 ' + esc(g.title) + '</h1><p class="sub">' + esc(g.subtitle) + '</p><p class="hb-ver">' + esc(g.version) + '</p></section>' + disc;
     h += '<nav class="wg-nav" aria-label="Guide sections"><a href="#/guide/ask">🔎 Ask</a><a href="#/guide/basics">📖 Basics</a>' + g.categories.map(function (c) { return '<a class="' + c.color + '" href="#/guide/' + c.id + '">' + esc(c.short) + '</a>'; }).join('') + '</nav>';
     // Ask a question
