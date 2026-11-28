@@ -48,6 +48,64 @@
     return p;
   }
   function skey(id) { return multi(id) ? id + '@' + people(id).cur : id; }
+  var ROLES = ['Tech', 'Trainee', 'Trainer', 'Office'];
+  function getProfile() { return load('profile', null); }
+  function personKey() {
+    var pe = load('people:onboarding', null);
+    if (pe && pe.cur) return pe.cur;
+    var pr = getProfile();
+    return (pr && pr.key) || 'p1';
+  }
+  function applyProfile(pr) { // device profile + prefill truck / training fields
+    var prev = getProfile() || {}, next = {};
+    [prev, pr || {}].forEach(function (src) { Object.keys(src).forEach(function (k) { next[k] = src[k]; }); });
+    pr = next;
+    pr.key = pr.key || personKey() || 'p1';
+    save('profile', pr);
+    if (pr.name) { save('last:truck:tech', pr.name); save('last:onboarding:employee', pr.name); }
+    if (pr.startDate) save('last:onboarding:hireDate', pr.startDate);
+    var pe = load('people:onboarding', null) || { list: [], cur: pr.key };
+    var found = false;
+    pe.list.forEach(function (x) { if (x.key === pr.key) { x.name = pr.name || x.name; found = true; } });
+    if (!found) pe.list.unshift({ key: pr.key, name: pr.name || '' });
+    if (!pe.cur) pe.cur = pr.key;
+    save('people:onboarding', pe);
+    function patch(id) { var s = load('state:' + id, null); if (!s) return; s.fields = s.fields || {}; if (pr.name && !s.fields.employee) s.fields.employee = pr.name; if (pr.name && !s.fields.tech) s.fields.tech = pr.name; if (pr.startDate && !s.fields.hireDate) s.fields.hireDate = pr.startDate; save('state:' + id, s); }
+    patch('onboarding'); patch('onboarding@' + pr.key); patch('truck');
+  }
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SIZES = ['S','M','L','XL','2XL','3XL'];
+  function pad2(n) { return String(+n).padStart(2, '0'); }
+  function daysInMonth(m) { return [0,31,29,31,30,31,30,31,31,30,31,30,31][+m] || 31; }
+  function parseBirthday(s) { var p = String(s || '').split('-'); return { month: p[0] || '', day: p[1] || '' }; }
+  function knowYouComplete(pr) {
+    return !!(pr && pr.birthday && pr.candy && pr.drink && pr.tshirt && pr.sweatshirt && pr.emergency && pr.emergencyPhone);
+  }
+  function knowYouNotes(pr) {
+    return 'birthday=' + (pr.birthday || '') + ' candy=' + (pr.candy || '') + ' drink=' + (pr.drink || '') + ' tshirt=' + (pr.tshirt || '') + ' sweatshirt=' + (pr.sweatshirt || '') + ' emergency=' + (pr.emergency || '') + (pr.emergencyPhone ? ' emergencyPhone=' + pr.emergencyPhone : '');
+  }
+  function guessedReg() {
+    var pr = getProfile() || {}, pe = load('people:onboarding', null), cur = pe && pe.list.filter(function (x) { return x.key === pe.cur; })[0];
+    return {
+      name: pr.name || load('last:onboarding:employee', '') || load('last:truck:tech', '') || (cur && cur.name) || '',
+      role: pr.role || '', startDate: pr.startDate || load('last:onboarding:hireDate', '') || todayISO(), phone: pr.phone || '', key: pr.key || (pe && pe.cur) || 'p1',
+      birthday: pr.birthday || '', candy: pr.candy || '', drink: pr.drink || '', tshirt: pr.tshirt || '', sweatshirt: pr.sweatshirt || '',
+      emergency: pr.emergency || '', emergencyPhone: pr.emergencyPhone || ''
+    };
+  }
+  function manReads() { return load('manualRead:' + personKey(), {}); }
+  function manToggleRead(id) { var r = manReads(); if (r[id]) delete r[id]; else r[id] = todayISO(); save('manualRead:' + personKey(), r); return r; }
+  function manReadSummary(m) {
+    m = m || cache.manual;
+    var r = manReads(), all = m ? manItems(m) : [];
+    var total = all.length || 68, done = all.length ? all.filter(function (x) { return r[x.id]; }).length : Object.keys(r).length;
+    var ids = all.length ? all.filter(function (x) { return r[x.id]; }).map(function (x) { return x.id; }) : Object.keys(r).sort();
+    var pct = total ? Math.round(done * 100 / total) : 0, bySec = {};
+    if (m) m.sections.forEach(function (sec) { var n = (sec.items || []).length, d = (sec.items || []).filter(function (it) { return r[it.id]; }).length; bySec[sec.id] = { done: d, total: n, pct: n ? Math.round(d * 100 / n) : 0 }; });
+    return { done: done, total: total, pct: pct, ids: ids, bySec: bySec, line: 'Manual read: ' + done + ' / ' + total + ' (' + pct + '%)', short: 'Manual read: ' + done + ' / ' + total };
+  }
+  function manReadBadge(on) { return on ? '<span class="man-check" aria-label="Read">✓</span>' : '<span class="go" aria-hidden="true">›</span>'; }
+
 
   // ---------- info fields (top card + summary) ----------
   function infoFields(cl) { var ids = cl.infoFields; return summaryFields(cl).filter(function (f) { return !ids || ids.indexOf(f.id) >= 0; }); }
@@ -61,6 +119,13 @@
   function prefill(cl, s) {
     summaryFields(cl).forEach(function (f) {
       if (!s.fields[f.id] && f.type !== 'date' && !f.auto && f.remember !== false) s.fields[f.id] = load('last:' + cl.id + ':' + f.id, '');
+      var pr = getProfile();
+      // Device profile prefills this phone's person (and the truck tech). A newly added trainee on the same phone starts blank.
+      if (!s.fields[f.id] && pr) {
+        var mine = !multi(cl.id) || people(cl.id).cur === (pr.key || 'p1');
+        if ((f.id === 'tech' || (f.id === 'employee' && mine)) && pr.name) s.fields[f.id] = pr.name;
+        if (f.id === 'hireDate' && mine && pr.startDate) s.fields[f.id] = pr.startDate;
+      }
       if (!s.fields[f.id] && f.default === 'today') s.fields[f.id] = todayISO();
       if (f.other && s.fields[f.id] && (f.choices || []).indexOf(s.fields[f.id]) < 0) { s.fields[f.id + 'Other'] = s.fields[f.id]; s.fields[f.id] = f.other; } // old free-text value
       if (f.type === 'select' && !f.choose && !f.auto && (f.choices || []).indexOf(s.fields[f.id]) < 0) s.fields[f.id] = (f.choices || [''])[0];
@@ -147,8 +212,11 @@
       if (s.checked[id]) { var by = signedBy(cl, s, id); if (by) who[by] = 1; done.push('- ' + x.item.name + ' (' + itemMeta(cl, s, id).join(' · ') + ')'); st[id] = 'done|' + (s.date[id] || '') + '|' + by; }
       else { open.push('- ' + x.item.name); st[id] = 'open'; }
     });
+    var rs = manReadSummary();
+    st._manualRead = rs.ids;
     return { employee: F.employee, startDate: F.hireDate, phase: F.phase, submittedAt: at, signedOffBy: Object.keys(who).join(', '),
-      completed: rep.st.done + ' / ' + rep.st.total + ' (' + rep.st.pct + '%)', completedItems: L(done), openItems: L(open), notes: s.fields.notes || '', itemStatus: JSON.stringify(st) };
+      completed: rep.st.done + ' / ' + rep.st.total + ' (' + rep.st.pct + '%)', completedItems: L(done), openItems: L(open),
+      notes: rs.line + (s.fields.notes ? '\n' + s.fields.notes : ''), itemStatus: JSON.stringify(st) };
   }
   function postForm(action, body) { return fetch(action, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body }); }
   function enqueue(q) { var a = load('submitQueue', []); a.push(q); save('submitQueue', a); }
@@ -317,12 +385,14 @@
     var h = backToGroup('manual');
     h += '<section class="hero"><h1>📗 ' + esc(m.title || 'Training Manual') + '</h1><p class="sub">Open a section, then a topic. Search titles and text below.</p></section>' +
       (m.intro ? '<details class="sum-block man-intro"><summary><b>How to use this manual</b></summary><div class="man-body">' + md(m.intro) + '</div></details>' : '');
+    var rs = manReadSummary(m);
+    h += '<div class="man-prog"><div class="caption" id="manReadCap">' + esc(rs.line) + '</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + rs.pct + '"><i style="width:' + rs.pct + '%"></i></div></div>';
     if (last) h += '<a class="sum-block man-continue" href="' + manHref(last.sec, last) + '"><span class="man-kicker">Continue reading</span><b>' + esc(last.item.title) + '</b><span class="s">' + esc(last.sec.title) + '</span></a>';
     h += '<div class="tools"><div class="search"><input id="mq" type="search" placeholder="Search the manual…" autocomplete="off" aria-label="Search the training manual"><button id="mqx" aria-label="Clear search" hidden>×</button></div></div>';
     h += '<div id="msecs" class="list">';
     m.sections.forEach(function (sec) {
-      var n = (sec.items || []).length;
-      h += '<a class="cl-card" data-msec="' + esc(sec.id) + '" href="' + manHref(sec) + '"><span class="ico" aria-hidden="true">📗</span><div><div class="t">' + esc(sec.title) + '</div><div class="s">' + n + ' topic' + (n === 1 ? '' : 's') + '</div></div><span class="go" aria-hidden="true">›</span></a>';
+      var n = (sec.items || []).length, secR = rs.bySec[sec.id] || { done: 0, total: n, pct: 0 };
+      h += '<a class="cl-card" data-msec="' + esc(sec.id) + '" href="' + manHref(sec) + '"><span class="ico" aria-hidden="true">📗</span><div><div class="t">' + esc(sec.title) + '</div><div class="s">' + n + ' topic' + (n === 1 ? '' : 's') + ' · ' + secR.done + ' / ' + n + ' read</div><div class="mini"><i style="width:' + secR.pct + '%"></i></div></div><span class="go" aria-hidden="true">›</span></a>';
     });
     h += '</div><div id="mres" hidden></div>';
     APP.innerHTML = h;
@@ -333,7 +403,8 @@
       $('#msecs').hidden = true; $('#mres').hidden = false;
       if (!hits.length) { $('#mres').innerHTML = '<p class="wg-sub">No topics match “' + esc(q.trim()) + '”.</p>'; return; }
       $('#mres').innerHTML = '<p class="wg-sub">' + hits.length + ' topic' + (hits.length > 1 ? 's' : '') + ' for “' + esc(q.trim()) + '”</p>' + hits.map(function (r) {
-        return '<a class="cl-card man-hit" href="' + manHref(r.x.sec, r.x) + '"><div><div class="t">' + esc(r.x.item.title) + '</div><div class="s">' + esc(r.x.sec.title) + (r.x.item.summary ? ' · ' + esc(r.x.item.summary) : '') + '</div></div><span class="go" aria-hidden="true">›</span></a>';
+        var on = !!manReads()[r.x.id];
+        return '<a class="cl-card man-hit' + (on ? ' is-read' : '') + '" href="' + manHref(r.x.sec, r.x) + '"><div><div class="t">' + esc(r.x.item.title) + '</div><div class="s">' + esc(r.x.sec.title) + (r.x.item.summary ? ' · ' + esc(r.x.item.summary) : '') + '</div></div>' + manReadBadge(on) + '</a>';
       }).join('');
     }
     APP.oninput = function (e) { if (e.target.id === 'mq') show(e.target.value); };
@@ -345,9 +416,10 @@
     view = 'manual:' + sec.id; document.title = sec.title + ' · Training Manual';
     var h = '<a class="back" href="#/manual">‹ Training Manual</a>';
     h += '<section class="hero"><h1>' + esc(sec.title) + '</h1><p class="sub">' + (sec.items || []).length + ' topics</p></section><div class="list man-topics">';
+    var reads = manReads();
     (sec.items || []).forEach(function (it, i) {
-      var x = { sec: sec, item: it, id: it.id || ('m' + (i + 1)) };
-      h += '<a class="cl-card" data-mitem="' + esc(x.id) + '" href="' + manHref(sec, x) + '"><div><div class="t">' + esc(it.title) + '</div>' + (it.summary ? '<div class="s">' + esc(it.summary) + '</div>' : '') + '</div><span class="go" aria-hidden="true">›</span></a>';
+      var x = { sec: sec, item: it, id: it.id || ('m' + (i + 1)) }, on = !!reads[x.id];
+      h += '<a class="cl-card' + (on ? ' is-read' : '') + '" data-mitem="' + esc(x.id) + '" href="' + manHref(sec, x) + '"><div><div class="t">' + esc(it.title) + '</div>' + (it.summary ? '<div class="s">' + esc(it.summary) + '</div>' : '') + '</div>' + manReadBadge(on) + '</a>';
     });
     APP.innerHTML = h + '</div>';
   }
@@ -365,6 +437,8 @@
     h += '<article class="man-topic" id="man-' + esc(hit.id) + '"><p class="man-kicker">' + esc(hit.sec.title) + ' · ' + (idx + 1) + ' of ' + all.length + '</p>';
     h += '<h1>' + esc(hit.item.title) + '</h1>';
     if (hit.item.summary) h += '<p class="sub">' + esc(hit.item.summary) + '</p>';
+    var readOn = manReads()[hit.id];
+    h += '<button class="btn' + (readOn ? ' wide big-read on' : ' bolt wide big-read') + '" id="markRead" aria-pressed="' + (readOn ? 'true' : 'false') + '">' + (readOn ? 'Read ✓ <span class="s">' + esc(fmtDay(readOn)) + ' · tap to undo</span>' : 'Mark as read') + '</button>';
     h += '<div class="man-body">' + md(parts.body) + '</div>';
     h += (hit.item.images || []).map(manImg).join('');
     if (parts.q) h += '<details class="man-q sum-block"><summary><b>Check your understanding</b><span class="s"> Trainer questions — tap to open</span></summary><div class="man-body">' + md(parts.q) + '</div></details>';
@@ -372,6 +446,13 @@
     h += '<nav class="man-pn">' + (prev ? '<a class="btn" href="' + manHref(prev.sec, prev) + '">‹ Prev<span class="s">' + esc(prev.item.title) + '</span></a>' : '<span></span>') +
       (next ? '<a class="btn" href="' + manHref(next.sec, next) + '">Next ›<span class="s">' + esc(next.item.title) + '</span></a>' : '<span></span>') + '</nav></article>';
     APP.innerHTML = h;
+    APP.onclick = function (e) {
+      var t = e.target.closest('#markRead'); if (!t) return;
+      var rec = manToggleRead(hit.id)[hit.id];
+      t.className = 'btn ' + (rec ? 'wide big-read on' : 'bolt wide big-read');
+      t.setAttribute('aria-pressed', rec ? 'true' : 'false');
+      t.innerHTML = rec ? 'Read ✓ <span class="s">' + esc(fmtDay(rec)) + ' · tap to undo</span>' : 'Mark as read';
+    };
   }
   function addManualLinks(cl) { // 'Read in manual' on checklist items that have a manual entry — deep-links to the topic page
     getManual().then(function (m) {
@@ -391,9 +472,195 @@
   }
 
 
+  // ---------- first-run registration + How to use this app ----------
+  function knowYouFieldsHtml(pr) {
+    var b = parseBirthday(pr.birthday), max = b.month ? daysInMonth(b.month) : 31, dh = '<option value="">Day…</option>', i;
+    for (i = 1; i <= max; i++) { var v = pad2(i); dh += '<option value="' + v + '"' + (b.day === v ? ' selected' : '') + '>' + i + '</option>'; }
+    return '<label class="fld" data-fl="birthday">Birthday <span class="fld-hint">(month and day only — no year)</span><span class="fld-pair"><select id="regBMonth" aria-label="Birth month"><option value="">Month…</option>' +
+      MONTHS.map(function (name, i) { var v = pad2(i + 1); return '<option value="' + v + '"' + (b.month === v ? ' selected' : '') + '>' + name + '</option>'; }).join('') +
+      '</select><select id="regBDay" aria-label="Birth day">' + dh + '</select></span></label>' +
+      '<label class="fld" data-fl="candy">Favorite candy bar / snack<input id="regCandy" type="text" autocomplete="off" placeholder="Candy bar or snack" value="' + esc(pr.candy || '') + '"></label>' +
+      '<label class="fld" data-fl="drink">Favorite drink<input id="regDrink" type="text" autocomplete="off" placeholder="Drink" value="' + esc(pr.drink || '') + '"></label>' +
+      '<label class="fld" data-fl="tshirt">T-shirt size<select id="regTshirt"><option value="">Choose a size…</option>' + SIZES.map(function (x) { return '<option' + (pr.tshirt === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld" data-fl="sweatshirt">Sweatshirt size<select id="regSweatshirt"><option value="">Choose a size…</option>' + SIZES.map(function (x) { return '<option' + (pr.sweatshirt === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld" data-fl="emergency">Emergency contact name<input id="regEmerName" type="text" autocomplete="off" placeholder="Contact name" value="' + esc(pr.emergency || '') + '"></label>' +
+      '<label class="fld" data-fl="emergencyPhone">Emergency contact phone<input id="regEmerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contact phone" value="' + esc(pr.emergencyPhone || '') + '"></label>';
+  }
+  function bindBirthdayDays() {
+    var mo = $('#regBMonth'), dy = $('#regBDay'); if (!mo || !dy) return;
+    mo.addEventListener('change', function () {
+      var keep = dy.value, max = daysInMonth(mo.value), h = '<option value="">Day…</option>', i;
+      for (i = 1; i <= max; i++) { var v = pad2(i); h += '<option value="' + v + '"' + (keep === v ? ' selected' : '') + '>' + i + '</option>'; }
+      dy.innerHTML = h; if (+keep > max) dy.value = '';
+    });
+  }
+  function profileFormHtml(pr, title, sub, withKnowYou) {
+    return '<section class="hero"><h1>' + esc(title) + '</h1><p class="sub">' + esc(sub) + '</p><div class="form" id="regForm">' +
+      '<label class="fld" data-fl="name">Full name<input id="regName" type="text" autocomplete="name" placeholder="Your full name" value="' + esc(pr.name) + '"></label>' +
+      '<label class="fld" data-fl="role">Role<select id="regRole"><option value="">Choose a role…</option>' + ROLES.map(function (r) { return '<option' + (pr.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld" data-fl="startDate">Start date<input id="regStart" type="date" value="' + esc(pr.startDate || todayISO()) + '"></label>' +
+      '<label class="fld" data-fl="phone">Phone <span class="fld-hint">(optional)</span><input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" value="' + esc(pr.phone) + '"></label>' +
+      (withKnowYou ? knowYouFieldsHtml(pr) : '') +
+      '</div><p class="info-msg" id="infoMsg" hidden></p></section>';
+  }
+  function readVal(id, fallback) { var el = $('#' + id); return el ? (el.value || '').trim() : (fallback || ''); }
+  function readProfileForm() {
+    var prev = getProfile() || {}, g = guessedReg(), month = $('#regBMonth') && $('#regBMonth').value, day = $('#regBDay') && $('#regBDay').value, birthday;
+    if ($('#regBMonth') || $('#regBDay')) birthday = (month && day) ? (pad2(month) + '-' + pad2(day)) : '';
+    else birthday = g.birthday || '';
+    return {
+      name: readVal('regName', g.name), role: readVal('regRole', g.role), startDate: readVal('regStart', g.startDate) || todayISO(), phone: readVal('regPhone', g.phone),
+      key: prev.key || g.key || 'p1', birthday: birthday, candy: readVal('regCandy', g.candy), drink: readVal('regDrink', g.drink),
+      tshirt: readVal('regTshirt', g.tshirt), sweatshirt: readVal('regSweatshirt', g.sweatshirt),
+      emergency: readVal('regEmerName', g.emergency), emergencyPhone: readVal('regEmerPhone', g.emergencyPhone)
+    };
+  }
+  function validateProfileForm(needCore, needKnowYou) {
+    if (needCore === undefined) needCore = !!$('#regName');
+    if (needKnowYou === undefined) needKnowYou = !!$('#regBMonth') || !!$('#regCandy');
+    var pr = readProfileForm(), miss = [];
+    if (needCore) { if (!pr.name) miss.push(['name', 'Full name']); if (!pr.role) miss.push(['role', 'Role']); }
+    if (needKnowYou) {
+      if (!pr.birthday) miss.push(['birthday', 'Birthday']);
+      if (!pr.candy) miss.push(['candy', 'Favorite candy bar / snack']);
+      if (!pr.drink) miss.push(['drink', 'Favorite drink']);
+      if (!pr.tshirt) miss.push(['tshirt', 'T-shirt size']);
+      if (!pr.sweatshirt) miss.push(['sweatshirt', 'Sweatshirt size']);
+      if (!pr.emergency) miss.push(['emergency', 'Emergency contact name']);
+      if (!pr.emergencyPhone) miss.push(['emergencyPhone', 'Emergency contact phone']);
+    }
+    $all('.fld.missing', APP).forEach(function (e) { e.classList.remove('missing'); });
+    var msg = $('#infoMsg');
+    if (miss.length) {
+      miss.forEach(function (m) { var l = APP.querySelector('[data-fl="' + m[0] + '"]'); if (l) l.classList.add('missing'); });
+      if (msg) { msg.hidden = false; msg.textContent = 'Please fill in: ' + miss.map(function (m) { return m[1]; }).join(', ') + '.'; }
+      var fi = APP.querySelector('.fld.missing input, .fld.missing select'); if (fi) fi.focus();
+      return null;
+    }
+    if (msg) msg.hidden = true;
+    return pr;
+  }
+  function postProfileToTraining(pr, kind) { // training form only; no new form. kind is REGISTRATION or PROFILE UPDATE
+    getSubmitCfg().then(function (cfg) {
+      var c = (cfg || {}).onboarding || {}; if (!c.formAction) return;
+      getJSON('checklists/onboarding.json').then(function (cl) {
+        cache[cl.id] = cl;
+        var s = getState(cl.id); s.fields = s.fields || {}; s.fields.employee = pr.name; s.fields.hireDate = pr.startDate;
+        var data = payload(cl, s, buildReport(cl, s));
+        data.employee = pr.name; data.startDate = pr.startDate; data.phase = autoPhase(pr.startDate) || data.phase;
+        data.notes = kind + ' role=' + pr.role + ' phone=' + (pr.phone || '') + ' ' + knowYouNotes(pr);
+        var body = new URLSearchParams(); Object.keys(c.fields || {}).forEach(function (k) { if (c.fields[k] && data[k] !== undefined) body.append(c.fields[k], data[k]); });
+        var q = { id: 'q' + Date.now(), skey: skey(cl.id), cl: cl.id, action: c.formAction, body: body.toString(), at: Date.now() };
+        var hello = kind === 'REGISTRATION';
+        if (navigator.onLine === false) { enqueue(q); toast(hello ? ('Welcome, ' + pr.name + '. Saved, will send when back online.') : 'Saved, will send when back online.'); return; }
+        postForm(q.action, q.body).then(function () { toast(hello ? ('Welcome, ' + pr.name + ' — sent to the office') : 'Saved — sent to the office'); },
+          function () { enqueue(q); toast(hello ? ('Welcome, ' + pr.name + '. Saved, will send later.') : 'Saved, will send later.'); });
+      }).catch(function () {});
+    });
+  }
+  function postRegistration(pr) { postProfileToTraining(pr, 'REGISTRATION'); }
+  function postProfileUpdate(pr) { postProfileToTraining(pr, 'PROFILE UPDATE'); }
+  function renderRegister() {
+    clearHandlers(); view = 'register'; document.title = 'Welcome · HHR Toolbox';
+    var pr = guessedReg();
+    APP.innerHTML = profileFormHtml(pr, 'Welcome to HHR Toolbox', 'Tell us who you are. This is saved on this phone — there is no password — and it fills in your name on the Truck Checklist, the Training Checklist, and the Training Manual.') +
+      '<div class="actions"><button class="btn bolt wide big-submit" id="regSave">Save and continue</button></div><p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
+    APP.onclick = function (e) {
+      if (!e.target.closest || !e.target.closest('#regSave')) return;
+      var next = validateProfileForm(true, false); if (!next) return;
+      applyProfile(next);
+      if (!knowYouComplete(getProfile())) { save('pendingReg', true); location.hash = '#/about'; return; }
+      if (load('pendingReg')) { postRegistration(next); save('pendingReg', false); }
+      location.hash = load('tourSeen') ? '#/' : '#/howto';
+    };
+  }
+  function renderKnowYou() {
+    if (!getProfile()) { renderRegister(); return; }
+    if (knowYouComplete(getProfile()) && !load('pendingReg')) { renderMe(); return; }
+    clearHandlers(); view = 'about'; document.title = 'Get to know you · HHR Toolbox';
+    var pr = guessedReg();
+    APP.innerHTML = '<a class="back" href="#/register">‹ Name and role</a>' +
+      '<section class="hero"><h1>Get to know you</h1><p class="sub">A few details for the office — your birthday, favorites, shirt sizes, and who to call in an emergency. All of these are required before you can use the app. Saved on this phone (no password). We never ask for your Social Security number, home address, or banking information.</p>' +
+      '<div class="form" id="knowForm">' + knowYouFieldsHtml(pr) + '</div><p class="info-msg" id="infoMsg" hidden></p></section>' +
+      '<div class="actions"><button class="btn bolt wide big-submit" id="knowSave">Save and continue</button></div>' +
+      '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
+    bindBirthdayDays();
+    APP.onclick = function (e) {
+      if (!e.target.closest || !e.target.closest('#knowSave')) return;
+      var next = validateProfileForm(false, true); if (!next) return;
+      applyProfile(next);
+      if (load('pendingReg')) { postRegistration(next); save('pendingReg', false); }
+      else postProfileUpdate(next);
+      location.hash = load('tourSeen') ? '#/' : '#/howto';
+    };
+  }
+  function renderMe() {
+    if (!getProfile()) { renderRegister(); return; }
+    if (!knowYouComplete(getProfile())) { renderKnowYou(); return; }
+    clearHandlers(); view = 'me'; document.title = 'Me · HHR Toolbox';
+    var pr = guessedReg();
+    APP.innerHTML = '<a class="back" href="#/">‹ HHR Toolbox</a>' +
+      profileFormHtml(pr, 'Me', 'This is the profile saved on this phone. It fills in the Truck and Training checklists. Birthday, favorites, shirt sizes, and emergency contact are for the office.', true) +
+      '<div class="actions"><button class="btn bolt wide" id="regSave">Save</button></div>' +
+      '<p class="fld-hint" style="margin:12px 14px">Training more than one person on this phone? Open the Training Checklist — the switcher is tucked under Trainee info.</p>';
+    bindBirthdayDays();
+    APP.onclick = function (e) {
+      if (!e.target.closest || !e.target.closest('#regSave')) return;
+      var next = validateProfileForm(true, true); if (!next) return;
+      applyProfile(next); postProfileUpdate(next); location.hash = '#/';
+    };
+  }
+  var TOUR = [
+    { ico: '🏠', t: 'Home & sections', b: 'The home screen has two groups. <b>Field Tools</b> holds the Truck Checklist and the IICRC Water Damage Guide. <b>Training & Resources</b> holds the Training Checklist, the Training Manual, and the Employee Handbook. Everything saves on this phone and works without signal.' },
+    { ico: '🚚', t: 'Truck Checklist', b: 'For each item, tap the green <b>✓</b> if the minimum is on the truck, or the red <b>✗</b> if it is not (you can add a note, like “only 10 air movers”). Fill in your name and the truck at the top, then tap <b>Submit</b> to send the check to the office. You can also text it.' },
+    { ico: '🎓', t: 'Training Checklist', b: 'This is your 7 / 30 / 90-day training list. Check off items as you learn them, have your trainer sign off, and tap <b>Submit progress</b> after each session so the office has your latest. Your name and start date come from the profile you just set.' },
+    { ico: '📗', t: 'Training Manual', b: 'Open a section, then a topic. Read it, then tap the big <b>Mark as read</b> button (it turns into “Read ✓” with the date; tap again to undo). Your reading progress shows on the manual home and on the Training Checklist. Search finds topics by title or text.' },
+    { ico: '📘', t: 'IICRC guide & handbook', b: 'The <b>IICRC Water Damage Guide</b> has categories, material cards, and an Ask a Question search for the field. The <b>Employee Handbook</b> has pay, PTO, vehicles, and company policy. Hydro Heroes rules are labeled as company rules, not IICRC requirements.' },
+    { ico: '⚡', t: 'Add to your home screen', b: 'Add HHR Toolbox to your home screen so it opens like an app and keeps working offline. <b>iPhone:</b> Safari → Share → Add to Home Screen. <b>Android:</b> Chrome menu → Install app / Add to Home screen. Already added? You are set. You can open this tour any time from “How to use this app” on the home screen.' }
+  ];
+  function renderTour() {
+    clearHandlers(); view = 'howto'; document.title = 'How to use this app · HHR Toolbox';
+    var h = '<a class="back" href="#/">‹ HHR Toolbox</a><section class="hero"><h1>How to use HHR Toolbox</h1><p class="sub">Swipe the cards, or use Next. Tap Skip or Done when you are ready.</p></section>';
+    h += '<div class="tour" id="tour"><div class="tour-track" id="tourTrack">';
+    TOUR.forEach(function (c, i) { h += '<article class="tour-card" data-t="' + i + '"><div class="tico">' + c.ico + '</div><h2>' + esc(c.t) + '</h2><p>' + c.b + '</p><p class="tour-n">' + (i + 1) + ' / ' + TOUR.length + '</p></article>'; });
+    h += '</div></div><div class="tour-dots" id="tourDots">' + TOUR.map(function (_, i) { return '<button class="tour-dot' + (i === 0 ? ' on' : '') + '" data-t="' + i + '" aria-label="Card ' + (i + 1) + '"></button>'; }).join('') + '</div>';
+    h += '<div class="tour-nav"><button class="btn" id="tourPrev" hidden>‹ Back</button><button class="btn bolt" id="tourNext">Next ›</button></div>';
+    h += '<button class="btn wide" id="tourSkip">Skip</button>';
+    APP.innerHTML = h;
+    var track = $('#tourTrack'), i = 0;
+    function go(n) {
+      i = Math.max(0, Math.min(TOUR.length - 1, n));
+      var card = track.querySelector('[data-t="' + i + '"]'); if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      $all('.tour-dot', APP).forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      $('#tourPrev').hidden = i === 0;
+      $('#tourNext').textContent = i === TOUR.length - 1 ? 'Done' : 'Next ›';
+      $('#tourSkip').hidden = i === TOUR.length - 1;
+    }
+    if (track) track.addEventListener('scroll', function () {
+      var w = track.clientWidth || 1, mid = track.scrollLeft + w / 2, at = Math.round(track.scrollLeft / w);
+      var cards = $all('.tour-card', track); cards.forEach(function (c) { var r = c.getBoundingClientRect(), tr = track.getBoundingClientRect(); if (r.left - tr.left < w / 2 && r.right - tr.left > w / 2) at = +c.dataset.t; });
+      if (at !== i) { i = at; $all('.tour-dot', APP).forEach(function (d, j) { d.classList.toggle('on', j === i); }); $('#tourPrev').hidden = i === 0; $('#tourNext').textContent = i === TOUR.length - 1 ? 'Done' : 'Next ›'; $('#tourSkip').hidden = i === TOUR.length - 1; }
+    }, { passive: true });
+    function done() { save('tourSeen', true); location.hash = '#/'; }
+    APP.onclick = function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.id === 'tourNext') { if (i >= TOUR.length - 1) done(); else go(i + 1); }
+      else if (t.id === 'tourPrev') go(i - 1);
+      else if (t.id === 'tourSkip') done();
+      else if (t.classList.contains('tour-dot')) go(+t.dataset.t);
+    };
+  }
+
+
   // ---------- router ----------
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    if (!getProfile() && parts[0] !== 'register') { renderRegister(); return; }
+    if (parts[0] === 'register') { renderRegister(); return; }
+    if (getProfile() && !knowYouComplete(getProfile()) && parts[0] !== 'about') { renderKnowYou(); return; }
+    if (parts[0] === 'about') { renderKnowYou(); return; }
+    if (parts[0] === 'me') { renderMe(); return; }
+    if (parts[0] === 'howto') { renderTour(); return; }
     if (parts[0] === 'handbook') {
       if (view === 'handbook' && parts[1]) { jumpTo(parts[1]); return; }
       window.scrollTo(0, 0);
@@ -429,7 +696,10 @@
     clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
       return Promise.all(idx.groups.map(groupData)).then(function (all) {
-        var html = '<section class="hero"><h1>HHR Toolbox</h1><p class="sub">Everything saves on this phone and works offline.</p></section><div class="tiles">';
+        var pr = getProfile();
+        var html = '<section class="hero"><h1>HHR Toolbox</h1><p class="sub">Everything saves on this phone and works offline.</p>' +
+          (pr && pr.name ? '<p class="me-line"><a class="me-link" href="#/me">Me · ' + esc(pr.name) + '</a></p>' : '') + '</section>';
+        html += '<a class="howto-link" href="#/howto">❓ How to use this app</a><div class="tiles">';
         idx.groups.forEach(function (g, gi) {
           var prog = '';
           g.items.forEach(function (c, i) { var d = all[gi][i]; if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); prog += '<span class="tp" data-prog="' + esc(c.id) + '">' + esc(c.short || c.title) + ' <b>' + st.done + ' / ' + st.total + '</b></span>'; } });
@@ -486,7 +756,9 @@
       '<div class="big" aria-live="polite"><span class="n" id="doneN">0</span><span class="of">/ <span id="totalN">0</span></span><span class="pct" id="pctN">0%</span></div>' +
       '<div class="caption" id="caption"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>' +
       '<div class="flags" id="flags"></div>' + (has(cl, 'yesno') ? '<p class="yn-hint">Do we have it? Tap <b class="y">✓</b> if the minimum is on the truck, <b class="n">✗</b> if not (add a note).</p>' : '') +
-      '<div class="ready" id="ready"><span class="bolt" aria-hidden="true">⚡</span><strong>' + esc(cl.readyMessage || 'All done!') + '</strong><p>' + (has(cl, 'yesno') ? 'Every item has ✓. Nice work!' : 'Every item is checked. Nice work!') + '</p><a class="btn primary wide" href="#/c/' + esc(cl.id) + '/summary" style="display:block;text-decoration:none">View summary &amp; share</a></div></section>';
+      '<div class="ready" id="ready"><span class="bolt" aria-hidden="true">⚡</span><strong>' + esc(cl.readyMessage || 'All done!') + '</strong><p>' + (has(cl, 'yesno') ? 'Every item has ✓. Nice work!' : 'Every item is checked. Nice work!') + '</p><a class="btn primary wide" href="#/c/' + esc(cl.id) + '/summary" style="display:block;text-decoration:none">View summary &amp; share</a></div>' +
+      ((cl.manualLinks || cl.id === 'onboarding') ? '<p class="man-read-line"><a href="#/manual">' + esc(manReadSummary().short) + '</a></p>' : '') +
+      '</section>';
     h += infoCardHtml(cl, s);
     h += '<div class="tools"><div class="search"><input id="q" type="search" placeholder="Search items…" autocomplete="off" aria-label="Search items"><button id="qx" aria-label="Clear search" hidden>×</button></div>' +
       '<button class="btn" id="expandAll">Expand all</button><button class="btn" id="collapseAll">Collapse all</button></div>';
@@ -629,6 +901,7 @@
     lines.push((cl.submit ? 'Time: ' : 'Date: ') + fmtDate(Date.now()));
     if (cl.submitNotes && s.fields[cl.submitNotes.id]) lines.push(cl.submitNotes.label.replace(/ \(optional\)/, '') + ': ' + s.fields[cl.submitNotes.id]);
     lines.push((has(cl, 'yesno') ? 'Have it (✓): ' : 'Checked: ') + st.done + ' / ' + st.total + ' (' + st.pct + '%)');
+    if (cl.manualLinks || cl.id === 'onboarding') lines.push(manReadSummary().line);
     var flagged = [], unchecked = [];
     if (has(cl, 'yesno')) {
       allItems(cl).forEach(function (x) { var it = x.item, f = { it: it, cat: x.cat, note: s.note[it.id] || '' };

@@ -52,3 +52,10 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - IICRC guide: Hydro Heroes air-mover counts (one per wet room, plus 50–70 sq ft wet floor / 100–150 sq ft wet wall or ceiling above 2 ft, plus one per 18-inch-or-greater wall offset/inset).
 - Truck: chain-of-custody forms item removed (saved state dropped). Hydro sensor stick was already removed in v17.
 - Submit posts to the live Google Forms in `checklists/submit.json`.
+
+## v19 (Nov 27, 2026)
+- Training Manual topics can be marked as read (per employee, same profile as the Training Checklist). Progress shows on the manual home (overall + per section), on topic lists and search, and as a “Manual read: X / 68” line on the Training Checklist.
+- Training Submit (same Google Form): Notes starts with “Manual read: X / 68 (NN%)”; itemStatus includes “_manualRead”: [“m-id”,…]. Share text includes the line.
+- First-run Welcome screen (name, role, start date, optional phone) saved as the device profile; prefills truck / training / manual. After that, a required “Get to know you” step (birthday month+day, favorite candy/snack, favorite drink, T-shirt size, sweatshirt size, emergency contact name and phone — no SSN, address, or banking). No skip; must finish before using the app. Existing users who registered without these are prompted on next open. “Me” on the landing page edits the full profile.
+- Registration posts to the training Google Form as Notes “REGISTRATION role=… phone=… birthday=… candy=… drink=… tshirt=… sweatshirt=… emergency=… emergencyPhone=…”. Editing via Me posts a single “PROFILE UPDATE …” notes row. Offline queue applies.
+- “How to use HHR Toolbox” tour (6 swipeable cards) after Get to know you, and a permanent “How to use this app” link on the landing page.

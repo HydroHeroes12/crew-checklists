@@ -47,20 +47,20 @@
           "short": "Training"
         },
         {
-          "type": "handbook",
-          "id": "handbook",
-          "file": "handbook/handbook.json",
-          "title": "Employee Handbook",
-          "subtitle": "Policies, PTO, pay, safety & more",
-          "icon": "📘"
-        },
-        {
           "type": "manual",
           "id": "manual",
           "file": "training-manual/manual.json",
           "title": "Training Manual",
           "subtitle": "Step-by-step how-tos with photos",
           "icon": "📗"
+        },
+        {
+          "type": "handbook",
+          "id": "handbook",
+          "file": "handbook/handbook.json",
+          "title": "Employee Handbook",
+          "subtitle": "Policies, PTO, pay, safety & more",
+          "icon": "📘"
         }
       ]
     }
