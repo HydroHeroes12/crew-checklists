@@ -1,0 +1,499 @@
+{
+  "id": "truck",
+  "title": "Truck Checklist",
+  "subtitle": "Daily truck readiness check",
+  "icon": "🚚",
+  "version": "2026-11-27",
+  "readyMessage": "Truck ready!",
+  "categories": [
+    {
+      "id": "drying-equipment",
+      "name": "Drying Equipment",
+      "items": [
+        {
+          "id": "drying-equip-air-movers-more-if-space",
+          "name": "Air movers (more if space)",
+          "qty": "15-20"
+        },
+        {
+          "id": "drying-equip-dehus",
+          "name": "Dehus",
+          "qty": "3"
+        },
+        {
+          "id": "drying-equip-air-scrubbers",
+          "name": "Air Scrubbers",
+          "qty": "2"
+        },
+        {
+          "id": "drying-equip-air-scrubber-filter-16x16",
+          "name": "Air Scrubber Filter 16X16",
+          "qty": "1"
+        },
+        {
+          "id": "drying-equip-drymatic-heater",
+          "name": "Drymatic Heater",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "extraction",
+      "name": "Extraction",
+      "items": [
+        {
+          "id": "extraction-shop-vac",
+          "name": "Shop Vac",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "power-electrical",
+      "name": "Power & Electrical",
+      "items": [
+        {
+          "id": "power-electr-power-box",
+          "name": "Power Box",
+          "qty": "1"
+        },
+        {
+          "id": "power-electr-extension-cords-50-foot-with-three-plugs",
+          "name": "Extension Cords 50 Foot with three plugs",
+          "qty": "3"
+        },
+        {
+          "id": "power-electr-charged-batteries",
+          "name": "Charged Batteries",
+          "qty": "3"
+        }
+      ]
+    },
+    {
+      "id": "moisture-meters-inspection-tools",
+      "name": "Moisture Meters & Inspection Tools",
+      "items": [
+        {
+          "id": "moisture-met-protractor-moisture-meter-with-screws",
+          "name": "Protractor, moisture meter, with screws",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-met-infrared-camera",
+          "name": "Infrared Camera",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-met-flashlight",
+          "name": "Flashlight",
+          "qty": "1"
+        },
+        {
+          "id": "moisture-met-hydro-sensor-stick",
+          "name": "Hydro Sensor Stick",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "containment-plastic",
+      "name": "Containment & Plastic",
+      "items": [
+        {
+          "id": "containment--zip-poles",
+          "name": "Zip Poles",
+          "qty": "8 Poles"
+        },
+        {
+          "id": "containment--zippers",
+          "name": "Zippers",
+          "qty": "6"
+        },
+        {
+          "id": "containment--6-mil-plastic-10x100",
+          "name": "6 Mil Plastic 10X100",
+          "qty": "1 Roll"
+        },
+        {
+          "id": "containment--painters-plastic",
+          "name": "Painters Plastic",
+          "qty": "1 Roll"
+        },
+        {
+          "id": "containment--lay-flat",
+          "name": "Lay Flat",
+          "qty": "1 Roll"
+        },
+        {
+          "id": "containment--painters-tape",
+          "name": "Painters Tape",
+          "qty": "2 Rolls"
+        },
+        {
+          "id": "containment--vinyl-tape",
+          "name": "Vinyl Tape",
+          "qty": "2 Rolls"
+        },
+        {
+          "id": "containment--double-sided",
+          "name": "Double Sided",
+          "qty": "2 Rolls"
+        },
+        {
+          "id": "containment--staples-standard",
+          "name": "Staples Standard",
+          "qty": "1 Box"
+        }
+      ]
+    },
+    {
+      "id": "antimicrobials-chemicals-sealers",
+      "name": "Antimicrobials, Chemicals & Sealers",
+      "items": [
+        {
+          "id": "antimicrobia-decon-30",
+          "name": "Decon 30",
+          "qty": "2 Gallons"
+        },
+        {
+          "id": "antimicrobia-shockwave-measuring-cup",
+          "name": "Shockwave & Measuring Cup",
+          "qty": "1 Gallon"
+        },
+        {
+          "id": "antimicrobia-benefect-wipes",
+          "name": "Benefect Wipes",
+          "qty": "1 Box"
+        },
+        {
+          "id": "antimicrobia-clorox-wipes",
+          "name": "Clorox Wipes",
+          "qty": "1"
+        },
+        {
+          "id": "antimicrobia-kilz-cans",
+          "name": "Kilz Cans",
+          "qty": "4"
+        },
+        {
+          "id": "antimicrobia-cordless-sprayer-red-box",
+          "name": "Cordless Sprayer (red box)",
+          "qty": "1"
+        },
+        {
+          "id": "antimicrobia-pump-up-sprayer",
+          "name": "Pump-Up Sprayer",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "ppe",
+      "name": "PPE",
+      "items": [
+        {
+          "id": "ppe-gloves-large",
+          "name": "Gloves Large",
+          "qty": "2 Boxes"
+        },
+        {
+          "id": "ppe-n95-masks",
+          "name": "N95 Masks",
+          "qty": "1 Box"
+        },
+        {
+          "id": "ppe-respirator-mold-vapor-cartridges",
+          "name": "Respirator Mold/Vapor Cartridges",
+          "qty": "3"
+        },
+        {
+          "id": "ppe-body-suits",
+          "name": "Body Suits",
+          "qty": "3 XL/3 XXL"
+        },
+        {
+          "id": "ppe-booties",
+          "name": "Booties",
+          "qty": "1 Box"
+        },
+        {
+          "id": "ppe-ear-plugs",
+          "name": "Ear Plugs",
+          "qty": "6 Pair Min"
+        },
+        {
+          "id": "ppe-safety-glasses",
+          "name": "Safety Glasses",
+          "qty": "2 Pair"
+        }
+      ]
+    },
+    {
+      "id": "asbestos-mold-testing-supplies",
+      "name": "Asbestos & Mold Testing Supplies",
+      "items": [
+        {
+          "id": "asbestos-mol-sample-kit-checklist",
+          "name": "Sample Kit / Checklist",
+          "qty": "1"
+        },
+        {
+          "id": "asbestos-mol-sample-bags-labels",
+          "name": "Sample Bags & Labels",
+          "qty": "10"
+        },
+        {
+          "id": "asbestos-mol-chain-of-custody-forms",
+          "name": "Chain of Custody Forms",
+          "qty": "5"
+        }
+      ]
+    },
+    {
+      "id": "cleaning-debris",
+      "name": "Cleaning & Debris",
+      "items": [
+        {
+          "id": "cleaning-deb-hepa-vac",
+          "name": "Hepa Vac",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-hepa-vac-bags",
+          "name": "Hepa Vac Bags",
+          "qty": "2"
+        },
+        {
+          "id": "cleaning-deb-trash-bag-boxes",
+          "name": "Trash Bag Boxes",
+          "qty": "2 Boxes"
+        },
+        {
+          "id": "cleaning-deb-brooms",
+          "name": "Brooms",
+          "qty": "2"
+        },
+        {
+          "id": "cleaning-deb-dust-pans",
+          "name": "Dust Pans",
+          "qty": "2"
+        },
+        {
+          "id": "cleaning-deb-floor-brush",
+          "name": "Floor Brush",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-round-brush",
+          "name": "Round Brush",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-swiffer-mops",
+          "name": "Swiffer Mops",
+          "qty": "1"
+        },
+        {
+          "id": "cleaning-deb-swiffer-pads",
+          "name": "Swiffer Pads",
+          "qty": "2"
+        }
+      ]
+    },
+    {
+      "id": "contents-handling",
+      "name": "Contents Handling",
+      "items": [
+        {
+          "id": "contents-han-furniture-blocks",
+          "name": "Furniture Blocks",
+          "qty": "2 Sheets"
+        },
+        {
+          "id": "contents-han-sliders",
+          "name": "Sliders",
+          "qty": "4"
+        }
+      ]
+    },
+    {
+      "id": "demo-hand-tools",
+      "name": "Demo & Hand Tools",
+      "items": [
+        {
+          "id": "demo-hand-to-a-frame-ladder",
+          "name": "A Frame Ladder",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-platform-ladder",
+          "name": "Platform Ladder",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-gutster-demo-bar",
+          "name": "Gutster Demo Bar",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-pry-bars",
+          "name": "Pry Bars",
+          "qty": "2"
+        },
+        {
+          "id": "demo-hand-to-hammers",
+          "name": "Hammers",
+          "qty": "2"
+        },
+        {
+          "id": "demo-hand-to-sawzall",
+          "name": "Sawzall",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-ket-saw",
+          "name": "Ket Saw",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-drill-set-2",
+          "name": "Drill Set (2)",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-drill-bits",
+          "name": "Drill bits",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-sander",
+          "name": "Sander",
+          "qty": "2"
+        },
+        {
+          "id": "demo-hand-to-sanding-pads",
+          "name": "Sanding Pads",
+          "qty": "1 Case"
+        },
+        {
+          "id": "demo-hand-to-stapler",
+          "name": "Stapler",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-chalk-line",
+          "name": "Chalk Line",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-tape-measure",
+          "name": "Tape Measure",
+          "qty": "1"
+        },
+        {
+          "id": "demo-hand-to-paint-brushes-roller",
+          "name": "Paint Brushes/roller",
+          "qty": "2"
+        }
+      ]
+    },
+    {
+      "id": "tool-pouch",
+      "name": "Tool Pouch",
+      "items": [
+        {
+          "id": "tool-pouch-tool-pouch",
+          "name": "Tool Pouch",
+          "qty": "1"
+        },
+        {
+          "id": "tool-pouch-hook-knife",
+          "name": "Hook Knife",
+          "qty": "1"
+        },
+        {
+          "id": "tool-pouch-razor-blade",
+          "name": "Razor Blade",
+          "qty": "1"
+        },
+        {
+          "id": "tool-pouch-door-popper",
+          "name": "Door Popper",
+          "qty": "1"
+        },
+        {
+          "id": "tool-pouch-screw-driver",
+          "name": "Screw Driver",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "paperwork-admin",
+      "name": "Paperwork & Admin",
+      "items": [
+        {
+          "id": "paperwork-ad-lock-boxes",
+          "name": "Lock Boxes",
+          "qty": "3"
+        },
+        {
+          "id": "paperwork-ad-binder-with-job-forms-10-pages-each",
+          "name": "Binder with Job Forms (10 pages each)",
+          "qty": "1"
+        },
+        {
+          "id": "paperwork-ad-commercial-insurance-holders",
+          "name": "Commercial Insurance holders",
+          "qty": "1"
+        },
+        {
+          "id": "paperwork-ad-business-cards",
+          "name": "Business cards",
+          "qty": "1 Box"
+        },
+        {
+          "id": "paperwork-ad-giveaway-folders-adverts",
+          "name": "Giveaway folders (adverts)",
+          "qty": "10"
+        },
+        {
+          "id": "paperwork-ad-print-copy-of-employee-handbook-sop",
+          "name": "Print copy of employee handbook + SOP",
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "safety-vehicle",
+      "name": "Safety & Vehicle",
+      "items": [
+        {
+          "id": "safety-vehic-first-aid-kit",
+          "name": "First Aid Kit",
+          "qty": "1"
+        },
+        {
+          "id": "safety-vehic-fire-extinguisher",
+          "name": "Fire Extinguisher",
+          "qty": "1"
+        },
+        {
+          "id": "safety-vehic-caution-tape",
+          "name": "Caution Tape",
+          "qty": "1"
+        },
+        {
+          "id": "safety-vehic-hand-sanitizer",
+          "name": "Hand Sanitizer",
+          "qty": "In Cab"
+        },
+        {
+          "id": "safety-vehic-fuel-level",
+          "name": "Fuel Level",
+          "qty": "3/4 or More"
+        }
+      ]
+    }
+  ]
+}

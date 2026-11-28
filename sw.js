@@ -1,0 +1,30 @@
+/* Offline cache for HH Checklists. Bump VERSION when files change. */
+var VERSION = 'hhc-v4-2026-11-27-estimator-brand';
+var ASSETS = [
+  './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
+  'checklists/index.json', 'checklists/truck.json',
+  'icons/logo-header.png', 'icons/favicon-64.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+/* Network-first for checklist data (so list edits show up), cache-first for everything else. */
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  var isData = /\/checklists\/[^/]+\.json$/.test(new URL(req.url).pathname);
+  if (isData || req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (res) {
+      var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); return res;
+    }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('index.html'); }); }));
+  } else {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (r) {
+      return r || fetch(req).then(function (res) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); return res; });
+    }));
+  }
+});

@@ -1,0 +1,21 @@
+{
+  "checklists": [
+    {
+      "id": "truck",
+      "file": "checklists/truck.json",
+      "title": "Truck Checklist",
+      "subtitle": "Daily truck readiness check",
+      "icon": "🚚"
+    }
+  ],
+  "comingSoon": [
+    {
+      "title": "Shop Checklist",
+      "icon": "🏭"
+    },
+    {
+      "title": "Job Scope Sheet",
+      "icon": "📋"
+    }
+  ]
+}
