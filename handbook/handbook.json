@@ -1,0 +1,1791 @@
+{
+ "id": "handbook",
+ "title": "Employee Handbook",
+ "docTitle": "Hydro Heroes – Water Damage Experts Employee Handbook",
+ "version": "HHR Employee Handbook 20260820",
+ "date": "August 20, 2026",
+ "source": "Google Drive: HHR Employee Handbook 20260820.pdf",
+ "chapters": [
+  {
+   "id": "ch-welcome",
+   "title": "Welcome",
+   "intro": [],
+   "sections": [
+    {
+     "id": "s-welcome-to-hydro-heroes-water-damage-experts",
+     "title": "Welcome to Hydro Heroes – Water Damage Experts!",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "We’re glad to have you on the team! Our company was built on hard work, integrity, and the drive to help people when they need it most. Every job we take on carries our reputation – and we take pride in doing things the right way, every time."
+      },
+      {
+       "type": "p",
+       "html": "This handbook will give you a clear understanding of how we operate, what’s expected, and what you can expect from us in return. We believe in teamwork, accountability, and professionalism – because when we show up strong, our customers feel it. We expect dedication, accountability, and pride in your work – and in return, we invest in your growth and success."
+      },
+      {
+       "type": "p",
+       "html": "Welcome aboard. Let’s get to work."
+      }
+     ]
+    },
+    {
+     "id": "s-about-this-handbook",
+     "title": "About This Handbook",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "This employee handbook outlines Hydro Heroes’ guidelines, policies, and procedures. It’s designed to help you understand how we operate and what’s expected as part of our team."
+      },
+      {
+       "type": "p",
+       "html": "If you have any questions or need clarification on any section, please speak to your supervisor. Hydro Heroes reserves the right to revise, update, or make exceptions to these policies at any time."
+      },
+      {
+       "type": "p",
+       "html": "All employees are required to read and sign the Employee Handbook Acknowledgment Form, confirming they have received, understand, and agree to follow company policies. Violation of company policies or procedures may result in disciplinary action, up to and including termination."
+      }
+     ]
+    },
+    {
+     "id": "s-employment-relationship",
+     "title": "Employment Relationship",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "The policies and procedures outlined in this handbook are not intended to be interpreted or construed as a contract of employment or a guarantee of continued employment. No verbal or written communication from any employee, supervisor, or manager constitutes a contract, assurance, or guarantee of employment unless it is expressly stated in writing and signed by an authorized company official."
+      },
+      {
+       "type": "p",
+       "html": "Employment with Hydro Heroes is entered into voluntarily, and either the employee or the company may terminate the relationship at any time, for any lawful reason. Any false or misleading information provided on an employment application or during the hiring process is grounds for immediate dismissal."
+      }
+     ]
+    },
+    {
+     "id": "s-evaluation-period",
+     "title": "Evaluation Period",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "All new employees at Hydro Heroes begin with a 90-day introductory period. This time allows both the employee and the company to evaluate performance, attendance, attitude, and overall fit with our team and culture."
+      },
+      {
+       "type": "p",
+       "html": "During this period, management will provide feedback and guidance as needed. If, at any point, it becomes clear that the position is not a good fit – either for the employee or for the company – employment may be ended at any time. Likewise, the employee may choose to leave at any time during this period."
+      },
+      {
+       "type": "p",
+       "html": "Successful completion of the evaluation period does not guarantee continued employment, as all employment with Hydro Heroes remains at-will."
+      }
+     ]
+    },
+    {
+     "id": "s-equal-employment-opportunity",
+     "title": "Equal Employment Opportunity",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes is an equal opportunity employer. We make employment decisions based on merit, qualifications, and business needs – never on the basis of race, color, religion, sex, gender identity, sexual orientation, national origin, age, disability, veteran status, or any other characteristics protected by law."
+      },
+      {
+       "type": "p",
+       "html": "We’re committed to providing a workplace where everyone is treated with respect and given a fair chance to succeed. Any employee who feels they have been subjected to discrimination or harassment should report it immediately to their supervisor or management. All complaints will be taken seriously and handled promptly."
+      }
+     ]
+    },
+    {
+     "id": "s-harassment-and-workplace-conduct",
+     "title": "Harassment and Workplace Conduct",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes maintains a zero-tolerance policy for harassment, discrimination, or any form of inappropriate conduct in the workplace. Every employee has the right to work in an environment that is professional, respectful, and free from intimidation or hostility."
+      },
+      {
+       "type": "p",
+       "html": "Harassment includes verbal, physical, or visual conduct that creates an offensive, intimidating, or hostile work environment – including unwanted comments, jokes, gestures, or physical contact related to sex, race, religion, age, disability, or any protected status."
+      },
+      {
+       "type": "p",
+       "html": "Any employee who experiences or witnesses behavior that violates this policy should report it immediately to their supervisor or management. Reports will be investigated promptly and confidentiality to the extent possible. Retaliation against anyone who makes a complaint or participates in an investigation is strictly prohibited."
+      },
+      {
+       "type": "p",
+       "html": "Violation of this policy may result in disciplinary action, up to and including termination."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-introduction-culture",
+   "title": "Introduction & Culture",
+   "intro": [
+    {
+     "type": "p",
+     "html": "At Hydro Heroes, we believe that every person we work with – whether an employee, customer, or partner – deserves to be treated like family. That means showing respect, compassion, and genuine care in every interaction. We support one another, celebrate together, and face challenges as a team. By fostering a family-driven culture, we create trust, loyalty, and a sense of purpose that extends far beyond the job site. When we take care of our people, they take care of our customers – and that’s what makes the Hydro Heroes difference."
+    }
+   ],
+   "sections": [
+    {
+     "id": "s-core-focus",
+     "title": "Core Focus",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Providing the highest quality service by hiring and developing the best people in the industry."
+      }
+     ]
+    },
+    {
+     "id": "s-mission-statement",
+     "title": "Mission Statement",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "At Hydro Heroes, we protect our customers' homes and health by providing fast, expert water damage and mold cleanup. We prioritize transparency, clear communication, and education, ensuring homeowners understand their options and receive the highest level of service."
+      },
+      {
+       "type": "p",
+       "html": "We serve our customers by prioritizing their health, saving their homes from further damage, and providing 5-star service. Our expert team handles every water damage and mold cleanup challenge with speed, care, and a commitment to restoring homes with confidence."
+      }
+     ]
+    },
+    {
+     "id": "s-our-core-values-h-e-r-o-e-s",
+     "title": "Our Core Values: H.E.R.O.E.S.",
+     "blocks": [
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>H — Happy to Help:</b> We help customers &amp; coworkers with a smile on our face."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>E — Eager to Learn:</b> We develop &amp; improve ourselves, personally &amp; professionally."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>R — Ready for Battle:</b> We are ready for any challenge at any time."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>O — #1 Mentality:</b> We strive to master our craft and be the best."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>E — Examples in our Community:</b> We are leaders and strive to uplift those around us."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "<b>S — Solutions Focused:</b> We are innovative and believe that there is a solution to every problem."
+      },
+      {
+       "type": "p",
+       "html": "This is just the beginning. As you continue your journey with Hydro Heroes, you’ll learn more about our processes, safety protocols, and the benefits we offer to our employees. But at the core of everything we do, it’s our values that guide you."
+      },
+      {
+       "type": "p",
+       "html": "We’re thrilled you’re here, and we’re confident you'll make a meaningful contribution to the success of our team. Remember, the work you do is critical, and it’s done best when you uphold our shared values."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-operating-standards",
+   "title": "Operating Standards",
+   "intro": [
+    {
+     "type": "p",
+     "html": "Hydro Heroes is committed to conducting all business affairs honestly and with integrity. This commitment applies to our relationships with customers, vendors, competitors, and one another. Every employee is expected to uphold the high standards of personal and professional ethics and to follow company policies and procedures."
+    }
+   ],
+   "sections": [
+    {
+     "id": "s-standards-of-conduct",
+     "title": "Standards of Conduct",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Our rules, practices, and policies concerning conduct and behavior are essential to the continued success of Hydro Heroes. Employees must never engage in or encourage conduct that is dishonest, unethical, or inconsistent with the company’s values. No employee should cause, pressure, or influence another person to act in such a manner – whether through suggestion, inducement, or coercion."
+      },
+      {
+       "type": "p",
+       "html": "Confidentiality is a key part of our professionalism. Employees must not share company, employee, customer or competitor information with any outside individual business, or entity without prior approval from their manager."
+      },
+      {
+       "type": "p",
+       "html": "Every employee is responsible for reporting any dishonest or unethical behavior they observe. Failure to report such conduct, or knowingly submitting false information, is itself a violation of these standards. Retaliation against anyone who, in good faith, reports a suspected violation will not be tolerated and may result in disciplinary action, up to and including dismissal."
+      }
+     ]
+    },
+    {
+     "id": "s-employee-conduct-and-work-performance",
+     "title": "Employee Conduct and Work Performance",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Every employee at Hydro Heroes represents the company – both on and off the job. Hydro Heroes expects all team members to demonstrate professionalism, respect, and accountability in their work and interactions."
+      },
+      {
+       "type": "p",
+       "html": "Employees are expected to:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Perform their duties efficiently, safely, and to the best of their ability."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Be respectful and cooperative with coworkers, customers, and vendors."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Follow directions from supervisors and adhere to company policies."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Maintain a clean, organized, and safe work environment."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Protect company property and equipment from damage, loss, or misuse."
+      },
+      {
+       "type": "p",
+       "html": "Poor performance, disruptive behavior, insubordination, or neglect of duties will not be tolerated. Employees who fail to meet performance or conduct expectations may face disciplinary action, up to and including termination. The use of foul language, horseplay, or unprofessional behavior on-site will not be tolerated. Safety procedures must be followed at all times, and documentation should be completed accurately, even during after-hours response."
+      },
+      {
+       "type": "h",
+       "id": "h-customer-interaction-and-communication",
+       "html": "Customer Interaction and Communication"
+      },
+      {
+       "type": "p",
+       "html": "How we communicate with customers is just as important as the work we perform. Every interaction – from the first phone call to the final walkthrough – should reflect professionalism, respect, and empathy. Our customers are often stressed or upset when they call us, and it’s our job to provide reassurance, clear communication, and dependable service."
+      },
+      {
+       "type": "p",
+       "html": "Employees are expected to:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Greet customers respectfully and identify themselves and the company."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Listen carefully, speak clearly, and avoid technical jargon when possible."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Keep customers informed about the status of the job, expected timelines, and any changes that may occur."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Never argue, raise voices, or speak disrespectfully to customers, coworkers, or subcontractors."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Refer any disputes, complaints, or pricing discussions to a supervisor or"
+      },
+      {
+       "type": "p",
+       "html": "manager. Company phones, emails, and text messages should always be used with professionalism. Slang, sarcasm, or unprofessional language has no place in customer communications – written or verbal."
+      },
+      {
+       "type": "h",
+       "id": "h-privacy-and-property-respect",
+       "html": "Privacy and Property Respect"
+      },
+      {
+       "type": "p",
+       "html": "When working in a customer’s home or business, employees are expected to treat the property and its occupants with the highest level of respect. We are guests in their space – act accordingly."
+      },
+      {
+       "type": "p",
+       "html": "Employees must take care to protect flooring, furniture, and personal belongings from damage. Do not move or handle customer items unless necessary for the job, and always use caution and respect when doing so. If any damage occurs, it must be reported to a supervisor immediately."
+      },
+      {
+       "type": "p",
+       "html": "Customer information – including addresses, phone numbers, photos, job details, or any other personal information – is confidential and may not be disclosed outside of legitimate business purposes. Taking photos or videos on-site for any reason other than job documentation (without customer approval) is strictly prohibited."
+      },
+      {
+       "type": "p",
+       "html": "Professionalism means leaving every job site and every customer with confidence that Hydro Heroes handled their emergency with care, honesty, and respect."
+      },
+      {
+       "type": "h",
+       "id": "h-appearance-and-professionalism",
+       "html": "Appearance and Professionalism"
+      },
+      {
+       "type": "p",
+       "html": "Employees are expected to maintain a neat, clean, and professional appearance while on the job. Uniforms or company-branded apparel must be worn when required, kept in good condition, and free of stains, tears, or excessive wear. Clothing, accessories, or visible tattoos that could be considered offensive, unsafe, or unprofessional are not permitted while representing the company. Personal hygiene should be maintained at all times."
+      }
+     ]
+    },
+    {
+     "id": "s-work-hours-schedule-and-attendance",
+     "title": "Work Hours, Schedule, and Attendance",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Consistent attendance and punctuality are essential to keeping Hydro Heroes running smoothly. Every team member is expected to report to work on time, ready to perform their duties, and to complete their scheduled shifts as assigned."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes operates as a 24/7 emergency disaster response company. Because emergencies don’t wait for regular business hours, all employees must remain available for after-hours or weekend calls when scheduled or requested. The standard rotation period is one week at a time, including weekends and holidays. Participation in the on-call rotation and emergency response is mandatory, and reliability during these times is critical to our reputation and customer trust."
+      },
+      {
+       "type": "p",
+       "html": "If you’re unable to report for work or will be late, you must notify your supervisor as soon as possible – preferably before your shift begins. Failure to provide notice may be treated as an unexcused absence. Repeated tardiness, missed calls, or failure to respond to an emergency assignment may result in disciplinary action, up to and including termination."
+      },
+      {
+       "type": "p",
+       "html": "From time to time, Hydro Heroes may declare an “All Hands on Deck” situation for large-scale emergencies or high-demand events. During these times, all available employees are expected to assist as directed."
+      },
+      {
+       "type": "p",
+       "html": "Employees who respond to an on-call job will receive a bonus in addition to their regular pay. The amount and structure of this bonus are determined by management and may vary depending on job type and company needs. Employees are expected to remain available for work during their scheduled hours unless prior arrangements have been made. Leaving early, arriving late, or taking excessive breaks without approval is not acceptable."
+      },
+      {
+       "type": "h",
+       "id": "h-emergency-response-conduct",
+       "html": "Emergency Response Conduct"
+      },
+      {
+       "type": "p",
+       "html": "When responding to an emergency call, employees of Hydro Heroes are representing the company at a critical time for our customers. We take pride in responding as quickly as possible – typically within 60 minutes of the customer’s call. Every minute counts in a disaster – rapid response is a key part of what sets us apart."
+      },
+      {
+       "type": "p",
+       "html": "Remember – how we handle emergencies defines our reputation. Be the calm in the chaos."
+      },
+      {
+       "type": "h",
+       "id": "h-mandatory-meetings",
+       "html": "Mandatory Meetings"
+      },
+      {
+       "type": "p",
+       "html": "Company meetings are an important part of communication and accountability at Hydro Heroes. Attendance at all scheduled meetings – including safety meetings, training sessions, and team meetings – is mandatory unless prior approval for absence is granted by management."
+      },
+      {
+       "type": "p",
+       "html": "These meetings ensure that every employee receives up-to-date information on policies, procedures, and expectations. Failure to attend required meetings without approval may result in disciplinary action. Employees are expected to arrive on time, prepared, and ready to participate."
+      },
+      {
+       "type": "h",
+       "id": "h-personal-calls-and-cell-phone-use",
+       "html": "Personal Calls and Cell Phone Use"
+      },
+      {
+       "type": "p",
+       "html": "Personal phone calls, texting, or use of social media during work hours should be limited to emergencies or brief situations that do not interfere with job duties. Phones must remain on silent or vibrate mode during work hours and must not disrupt work activities."
+      },
+      {
+       "type": "p",
+       "html": "Use of personal phones while driving company vehicles or equipment is strictly prohibited. All phones must remain hands-free. Excessive personal phone use or distractions on the job may result in disciplinary action."
+      }
+     ]
+    },
+    {
+     "id": "s-attendance-and-punctuality",
+     "title": "Attendance and Punctuality",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Reliable attendance is essential to the success of Hydro Heroes. Every employee is expected to report to work on time, prepared, and ready to perform assigned duties."
+      },
+      {
+       "type": "h",
+       "id": "h-reporting-and-notification-requirements",
+       "html": "Reporting and Notification Requirements"
+      },
+      {
+       "type": "p",
+       "html": "Employees must communicate clearly with their supervisors regarding attendance."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employees are expected to report to their supervisor at least 60 minutes before their scheduled start time if any issue may affect their availability or start time."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "If an unexpected delay occurs, the employee must notify their supervisor no later than 15 minutes before their scheduled start time."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Failure to notify management before a shift begins will be considered an unexcused absence or tardy."
+      },
+      {
+       "type": "h",
+       "id": "h-late-policy",
+       "html": "Late Policy"
+      },
+      {
+       "type": "p",
+       "html": "Punctuality is a professional standard at Hydro Heroes."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employees who arrive five (5) minutes past their scheduled start time are considered late."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employees arriving 15 minutes or more past their scheduled start time will be considered significantly tardy, and if it becomes consistent, disciplinary action will be accelerated."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Consistent lateness disrupts team operations and customer scheduling and will not be tolerated."
+      },
+      {
+       "type": "h",
+       "id": "h-no-call-no-show",
+       "html": "No-Call/No-Show"
+      },
+      {
+       "type": "p",
+       "html": "Failure to report for work or notify a supervisor may result in disciplinary action, up to and including termination."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "A single no-call/no-show may be grounds for dismissal depending on the circumstances."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "If an employee is absent for three (3) consecutive days without notifying their supervisor or management, Hydro Heroes may, at its discretion, consider the employee to have voluntarily resigned employment, effective as of the first day of absence."
+      },
+      {
+       "type": "h",
+       "id": "h-breaks",
+       "html": "Breaks"
+      },
+      {
+       "type": "p",
+       "html": "All hourly workers are entitled to rest breaks and meal periods within certain parameters. Salary workers may take breaks and meal periods as appropriate to their workflow, but are not entitled to these same protections. Any concerns about rest periods for salaried employees should be brought to management attention."
+      },
+      {
+       "type": "h",
+       "id": "h-rest-breaks",
+       "html": "Rest Breaks"
+      },
+      {
+       "type": "p",
+       "html": "Employees are entitled to a paid rest period of at least 10 minutes for every 4 hours worked. Employees cannot be required to work more than 3 hours without a rest break; however, employees may voluntarily work more than three hours between rest periods if they prefer. In most cases, \"mini\" rest breaks totaling 10 minutes over a 4-hour period may be substituted."
+      },
+      {
+       "type": "p",
+       "html": "Employees do not have the right to waive their rest breaks. Supervisors are to explicitly offer rest breaks at appropriate intervals while on job sites. All rest breaks must be taken in a company vehicle or in the company breakroom."
+      },
+      {
+       "type": "h",
+       "id": "h-meal-periods",
+       "html": "Meal Periods"
+      },
+      {
+       "type": "p",
+       "html": "Employees working more than 5 hours in a shift are entitled to a 30-minute, unpaid meal period. This meal period must start between the second and fifth hour of the shift. Meal periods are unpaid unless the employee is required to remain on duty or is called back to work. If an employee is unable to leave a job site due to business interest, the meal period must be paid. Employees working more than 3 hours beyond their scheduled shift are entitled to an additional unpaid 30-minute meal period. Supervisors may pre-assign meal break times to ensure coverage."
+      },
+      {
+       "type": "p",
+       "html": "As an employer, Hydro Heroes agrees to waive meal periods for any employees who desire it, as permitted under Washington state law. An employee choosing to take a meal break may not receive any retaliatory response from supervisors or peers, nor receive any negative comments relating to meal breaks during performance reviews, so long as their meal breaks are taken inside the referenced hours and do not exceed 30 minutes. An employee who has waived their meal period breaks may revoke their waiver at any time by emailing their request to <a href=\"mailto:admin@callhydroheroes.com\" rel=\"noopener\">admin@callhydroheroes.com</a>."
+      }
+     ]
+    },
+    {
+     "id": "s-vehicles",
+     "title": "Vehicles",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Employees trusted with company vehicles are expected to operate them safely, responsibly, and in full compliance with all traffic laws. Company vehicles represent Hydro Heroes on the road – drive as if every customer is watching, because they often are."
+      },
+      {
+       "type": "p",
+       "html": "Only authorized employees with a valid driver’s license may operate company vehicles. Vehicles are to be used strictly for company business unless otherwise approved by management. Smoking, vaping, and the use of alcohol, drugs, or any substance that may impair driving ability are strictly prohibited while operating a company vehicle."
+      },
+      {
+       "type": "p",
+       "html": "There is zero tolerance for unsafe or unlawful driving behavior. All employees must obey posted speed limits, traffic signals, and all other laws of the road at all times. Seat belts must be worn by every driver and passenger whenever the vehicle is in motion – no exceptions. Use of handheld phones or texting while driving is strictly prohibited. Any citation, accident, or report of reckless driving will result in disciplinary action, up to and including termination."
+      },
+      {
+       "type": "p",
+       "html": "Drivers are responsible for reporting any mechanical issues or damage immediately and following all maintenance and inspection requirements. At the end of each workday, vehicles must be refueled to at least three-quarters of a tank before being returned to the shop. If an employee does not have access to a company fuel card and the vehicle’s tank is below this level, they must notify a supervisor immediately so arrangements can be made."
+      },
+      {
+       "type": "p",
+       "html": "Any traffic violations, accidents, or misuse of company vehicles must be reported to a supervisor right away. Failure to follow these guidelines may result in suspension of driving privileges, disciplinary action, or termination."
+      },
+      {
+       "type": "h",
+       "id": "h-company-vehicle-inspections-and-cleanliness-weekly",
+       "html": "Company Vehicle Inspections and Cleanliness (Weekly)"
+      },
+      {
+       "type": "p",
+       "html": "All company vehicles are subject to a weekly inspection and cleanliness check. Drivers must:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Remove trash and debris; keep interiors and cargo areas tidy."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Secure tools/equipment and report missing or damaged items."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Note warning lights, unusual noises, tire conditions, fluids, and any damage."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Log findings and submit issues to a supervisor the same day."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Turn in any business receipts (if applicable). Failure to maintain vehicle cleanliness or to report defects promptly may result in disciplinary action and loss of driving privileges."
+      },
+      {
+       "type": "h",
+       "id": "h-using-personal-vehicles-for-company-business",
+       "html": "Using Personal Vehicles for Company Business"
+      },
+      {
+       "type": "p",
+       "html": "Employees who use their personal vehicles for company business must have current registration, insurance, and a valid driver’s license. Personal vehicles are expected to be maintained in safe working condition and operated responsibly at all times. Mileage for approved business use will be reimbursed at the company’s standard rate. Before using a personal vehicle for work purposes, employees must obtain prior approval from their supervisor."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes is not responsible for damage, wear and tear, traffic violations, or accidents involving an employee’s personal vehicle. In such cases, the employee’s personal auto insurance will be considered the primary coverage."
+      }
+     ]
+    },
+    {
+     "id": "s-safety-and-accident-reporting",
+     "title": "Safety and Accident Reporting",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Safety is everyone’s responsibility at Hydro Heroes. We expect every employee to follow safe work practices and use common sense to prevent injuries and accidents. Safety rules apply to all work sites, vehicles, and company facilities – no exceptions."
+      },
+      {
+       "type": "p",
+       "html": "All personal protective equipment (PPE) required for a job is provided by Hydro Heroes and must be worn at all times, in accordance with company policy, job-specific requirements, and applicable state laws and safety regulations. Employees are responsible for maintaining their PPE in good condition and using it correctly. Equipment and safety devices must be used only as intended and should never be tampered with, bypassed, or removed. This includes guards, covers, warning labels, and lockout/tagout devices."
+      },
+      {
+       "type": "p",
+       "html": "Any damaged or malfunctioning tools, equipment, or safety gear must be reported to a supervisor immediately and removed from service until repaired or replaced. Any employee who knowingly violates safety rules or fails to report unsafe practices may face disciplinary action up to and including termination."
+      },
+      {
+       "type": "p",
+       "html": "Employees must promptly report all unsafe conditions, near misses, injuries, or accidents to their supervisor, no matter how minor they seem. Prompt reporting ensures a quick response, proper documentation, and compliance with safety requirements."
+      }
+     ]
+    },
+    {
+     "id": "s-job-site-safety-standards",
+     "title": "Job Site Safety Standards",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Every Hydro Heroes job site must be maintained in a safe, organized, and professional condition at all times. Each employee is responsible for following safety procedures and keeping their work area free of hazards that could cause injury to themselves, coworkers, or customers."
+      },
+      {
+       "type": "h",
+       "id": "h-general-job-site-safety-expectations",
+       "html": "General Job Site Safety Expectations"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Keep all walkways, stairs, and work areas free of trip hazards such as cords, hoses, tools, and debris."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Use ladders and scaffolding properly – never stand on the top rung or use makeshift climbing devices."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Mark wet areas, holes, or other potential hazards with cones, signage, or tape"
+      },
+      {
+       "type": "p",
+       "html": "as appropriate."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Secure power cords, air lines, and extension cords to prevent tripping or electrical hazards."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Never block emergency exits or fire extinguishers."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Keep all tools and equipment clean, maintained, and stored properly when not in use."
+      },
+      {
+       "type": "h",
+       "id": "h-job-site-conduct",
+       "html": "Job Site Conduct"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "No eating, smoking, or vaping inside customer properties or work zones."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Follow any posted job-specific safety instructions or hazard signage."
+      },
+      {
+       "type": "p",
+       "html": "A clean and well-organized job site prevents accidents, protects company reputation, and reflects the professionalism Hydro Heroes is known for."
+      }
+     ]
+    },
+    {
+     "id": "s-company-property-tools-and-equipment-care",
+     "title": "Company Property, Tools, and Equipment Care",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes provides specialty tools, equipment, and materials necessary to perform work safely and efficiently. Every employee is responsible for handling company property with care, using it only for its intended purpose, and maintaining it in good condition. All tools must be properly maintained, cleaned, and returned to their designated location after each use. Tools, machinery, and restoration equipment provided by Hydro Heroes are to be used only for company business and by authorized personnel."
+      },
+      {
+       "type": "p",
+       "html": "Employees should not expect privacy when using company property, including electronic devices, email, or internal systems. All communications and data created, stored, or sent on company systems are considered company property and may be reviewed or monitored as necessary."
+      },
+      {
+       "type": "p",
+       "html": "Employees are financially responsible for company tools or equipment that are lost, stolen, or damaged due to negligence or misuse. Company property is an investment in quality and safety – treat it like your own."
+      },
+      {
+       "type": "h",
+       "id": "h-company-financial-tools",
+       "html": "Company Financial Tools"
+      },
+      {
+       "type": "p",
+       "html": "Petty cash, company credit cards, gift cards, funds, and prepaid accounts are provided for approved business expenses only. These funds are not to be used for personal purchases under any circumstances. Receipts for all transactions must be turned in promptly and in accordance with company policy."
+      },
+      {
+       "type": "p",
+       "html": "Employees are expected to safeguard all cards and cash assigned to them and to notify management immediately of any loss, theft, misuse, falsification, or unauthorized charges. Any misuse may result in disciplinary action – including termination – and may lead to legal consequences or personal liability for repayment."
+      },
+      {
+       "type": "h",
+       "id": "h-business-travel-and-meal-reimbursement",
+       "html": "Business Travel and Meal Reimbursement"
+      },
+      {
+       "type": "p",
+       "html": "When employees are required to travel for business on behalf of Hydro Heroes, the company will:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Compensate the employee for their regular workday at their standard rate of pay"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Cover the reasonable cost of travel to and from the work destination, including fuel, mileage, flights, or other approved transportation"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Cover the reasonable cost of meals during business travel, up to $50 per person, per day"
+      },
+      {
+       "type": "p",
+       "html": "Meal costs should reflect standard restaurant pricing and remain within the daily allowance. The company will not reimburse or cover the cost of alcoholic beverages, bar tabs, or non-essential extras."
+      },
+      {
+       "type": "p",
+       "html": "Receipts for all meals and travel-related expenses must be itemized and submitted with notes identifying the trip or purpose of travel. Any unauthorized or excessive expenses will be the employee’s responsibility."
+      },
+      {
+       "type": "h",
+       "id": "h-personal-property-and-locks",
+       "html": "Personal Property and Locks"
+      },
+      {
+       "type": "p",
+       "html": "Employees are not permitted to install or use personal locks on company-owned lockers, storage areas, vehicles, or equipment. All company property must remain accessible to management at all times."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes assumes no liability for personal property brought onto company premises – including parking areas, vehicles, or job sites. Employees bring personal belongings to work at their own risk. To avoid loss or damage, employees are encouraged to keep valuables secured in their personal vehicles or at home."
+      },
+      {
+       "type": "p",
+       "html": "All company property, financial tools, and records must be returned immediately upon request or upon termination of employment. Hydro Heroes reserves the right to inspect or recover any company-owned property or data at any time."
+      },
+      {
+       "type": "h",
+       "id": "h-office-supplies-and-equipment",
+       "html": "Office Supplies and Equipment"
+      },
+      {
+       "type": "p",
+       "html": "All office supplies, including computers, printers, phones, paper, and other materials, are provided for business purposes only. Employees are expected to use these resources responsibly and to avoid unnecessary waste."
+      },
+      {
+       "type": "p",
+       "html": "Office equipment and supplies are not to be removed from Hydro Heroes premises without management approval. Copying, printing, or scanning for personal use is prohibited unless authorized."
+      },
+      {
+       "type": "p",
+       "html": "Any issues with office equipment – such as printer malfunctions or shortages of materials – should be reported to management promptly for service or restocking."
+      }
+     ]
+    },
+    {
+     "id": "s-substance-abuse-policy",
+     "title": "Substance Abuse Policy",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes works to maintain a safe and efficient work environment for all individuals associated with our company. This policy applies to all employees (except where noted in this policy or where it is inconsistent with applicable law) and applicants for employment, including drug testing policy. Failure to abide by any provision in this policy will result in disciplinary action up to and including termination."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes will contest the eligibility for unemployment or other benefits of persons who fail or refuse to cooperate in tests described in this policy. A violation of any aspect of this policy may also result in reduced or denied workers’ compensation benefits."
+      },
+      {
+       "type": "h",
+       "id": "h-smoking-and-tobacco-use",
+       "html": "Smoking and Tobacco Use"
+      },
+      {
+       "type": "p",
+       "html": "To protect the health of all employees, smoking, nicotine vaporizer (vaping or vapes) and smokeless tobacco, are never permitted in company buildings, facilities, or vehicles. Smoking is never permitted in areas where there is sensitive or hazardous material. Smoking, vaping, and/or smokeless tobacco are never permitted in the presence of customers."
+      },
+      {
+       "type": "p",
+       "html": "This policy applies to other tobacco products, such as chewing tobacco."
+      },
+      {
+       "type": "h",
+       "id": "h-prescription-and-over-the-counter-medications",
+       "html": "Prescription and Over-the-Counter Medications"
+      },
+      {
+       "type": "p",
+       "html": "An employee who uses prescription or over-the-counter drugs that may impair the employee’s ability to safely perform the job, or that may affect the safety or well-being of others, must notify a supervisor of such use immediately before starting or resuming work."
+      },
+      {
+       "type": "h",
+       "id": "h-company-events-and-alcohol-consumption",
+       "html": "Company Events and Alcohol Consumption"
+      },
+      {
+       "type": "p",
+       "html": "Alcohol may be consumed at company-sponsored events only in moderation and with professionalism. Employees must always remember they are representing Hydro Heroes and are expected to behave responsibly. The company is not legally liable for actions taken by employees who consume alcohol at or after company events. Driving or operating any vehicle or equipment after consuming alcohol is strictly prohibited."
+      },
+      {
+       "type": "p",
+       "html": "Violation of this policy may result in disciplinary action. Safety and professionalism go hand in hand – there is no room for impairment on the job."
+      },
+      {
+       "type": "h",
+       "id": "h-substance-related-misconduct",
+       "html": "Substance-Related Misconduct"
+      },
+      {
+       "type": "p",
+       "html": "The following conduct is strictly prohibited and will result in disciplinary action up to and including termination:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Possession, sale and/or use of drugs on Hydro Heroes premises, while on Hydro Heroes or work-related travel, or while on Hydro Heroes business."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Failure to notify Hydro Heroes of a conviction under any criminal drug or alcohol statute within five days of the conviction."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Possession and/or consumption of alcoholic beverages or being under the influence of alcohol during work hours, or while operating a Hydro Heroes vehicle (or while operating a personal vehicle in connection with the performance of Hydro Heroes business), or while performing job functions other than at the employee’s home."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Being under the influence of drugs while on duty, on Hydro Heroes premises, on Hydro Heroes time, while in uniform, while on Hydro Heroes business, or while operating a Hydro Heroes vehicle (or while operating a personal vehicle in connection with the performance of Hydro Heroes business)."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Refusing to cooperate with any and all tests required by this policy. (This includes, but is not limited to, tampering with, or attempting to tamper with, a specimen sample, using chemicals or other ingredients to mask or otherwise cover up the presence of metabolites, drugs or alcohol in a specimen, or providing a blood or urine specimen that was produced by anyone other than the employee being tested)."
+      },
+      {
+       "type": "p",
+       "html": "Employees who test positive have seven (7) working days, from notice of their results, to request that a portion of their original specimen be re-tested at their own expense by a mutually agreeable laboratory. If the retest is negative, employees/applicants will be reimbursed for the cost of the retest. Employees and applicants who test positive will be given written notice of their test results, including the substances for which they have tested, if so requested."
+      },
+      {
+       "type": "h",
+       "id": "h-reporting-substance-abuse",
+       "html": "Reporting Substance Abuse"
+      },
+      {
+       "type": "p",
+       "html": "Employees are asked to report when they observe or are informed, and have reasonable grounds to believe, that another employee is under the influence of alcohol or drugs while on duty, on Hydro Heroes premises, on Hydro Heroes time, while in uniform, while on Hydro Heroes business, or while operating a Hydro Heroes vehicle (or while operating a personal vehicle in connection with the performance of Hydro Heroes business)."
+      },
+      {
+       "type": "p",
+       "html": "In order to implement this policy, Hydro Heroes will:"
+      },
+      {
+       "type": "li",
+       "level": 2,
+       "html": "subject applicants to a drug and/or alcohol test;"
+      },
+      {
+       "type": "li",
+       "level": 2,
+       "html": "test employees reasonably suspected of using drugs or alcohol in violation of this policy;"
+      },
+      {
+       "type": "li",
+       "level": 2,
+       "html": "discipline or discharge employees who test positive or otherwise violate this policy;"
+      },
+      {
+       "type": "li",
+       "level": 2,
+       "html": "randomly or periodically test employees, where lawful; and"
+      },
+      {
+       "type": "li",
+       "level": 2,
+       "html": "test employees after an accident."
+      },
+      {
+       "type": "p",
+       "html": "In order to enforce this policy, Hydro Heroes reserves the right to conduct searches of Hydro Heroes property or reasonable search of employees and/or their personal property, and to implement other measures necessary to deter and detect abuse of this policy. Any employee who refuses to consent to reasonable searches may be expelled from the property and subjected to discipline, up to and including termination."
+      }
+     ]
+    },
+    {
+     "id": "s-violence-and-weapons-policy",
+     "title": "Violence and Weapons Policy",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes has zero tolerance for violence, threats, intimidation, or harassment of any kind in the workplace. Employees must conduct themselves in a professional and respectful manner at all times."
+      }
+     ]
+    },
+    {
+     "id": "s-weapons",
+     "title": "Weapons",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "While Washington permits the carrying of concealed weapons, firearms, or other deadly weapons, possession of such weapons while performing work duties, on company property, or while operating company vehicles or equipment is strictly prohibited, unless approved in writing by management. This includes firearms, knives, or any other dangerous items."
+      },
+      {
+       "type": "p",
+       "html": "Employees choosing to carry a concealed weapon must comply with Washington Concealed Carry laws. Unauthorized possession of weapons may also result in disciplinary action or legal consequences, including termination."
+      },
+      {
+       "type": "p",
+       "html": "Management will promptly and thoroughly investigate any reported misconduct. Approved employees must follow all rules and regulations, use equipment properly, and maintain professional conduct at all times."
+      }
+     ]
+    },
+    {
+     "id": "s-violence-or-threats",
+     "title": "Violence or Threats",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Any act or threat of violence – whether verbal, written, or physical – must be reported immediately to a supervisor or management. All reports will be taken seriously and investigated promptly."
+      },
+      {
+       "type": "p",
+       "html": "Violation of this policy may result in disciplinary action, up to and including termination, and may also lead to legal consequences."
+      }
+     ]
+    },
+    {
+     "id": "s-workplace-security-and-emergency-procedures",
+     "title": "Workplace Security and Emergency Procedures",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes is committed to maintaining a secure and prepared workplace. Every employee shares responsibility for ensuring the safety and security of our staff, equipment, and customer properties."
+      },
+      {
+       "type": "h",
+       "id": "h-security-awareness",
+       "html": "Security Awareness"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Always secure company vehicles, tools, and job sites before leaving."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Lock doors and gates at the end of the workday and report any suspicious activity, theft, or vandalism immediately to management."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Do not allow unauthorized persons access to company property, job sites, or"
+      },
+      {
+       "type": "p",
+       "html": "confidential information."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Company keys, access cards, and security codes must not be duplicated or shared without authorization"
+      },
+      {
+       "type": "h",
+       "id": "h-emergency-procedures",
+       "html": "Emergency Procedures"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "In the event of a fire, natural disaster, violent incident, or other emergency,"
+      },
+      {
+       "type": "p",
+       "html": "remain calm and follow emergency or evacuation instructions."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Know the location of emergency exits, fire extinguishers, and first aid kits at all times."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Evacuate the building or job site immediately if instructed to do so and proceed to the designated meeting point for accountability."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Report any injury, unsafe condition, or security concern as soon as possible."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Contact 911 immediately for serious emergencies, followed by notifying a supervisor or manager."
+      },
+      {
+       "type": "p",
+       "html": "Every employee should take workplace safety and emergency preparedness seriously as part of protecting yourself, your coworkers, and our customers."
+      },
+      {
+       "type": "h",
+       "id": "h-severe-weather-and-emergency-conditions",
+       "html": "Severe Weather and Emergency Conditions"
+      },
+      {
+       "type": "p",
+       "html": "Because Hydro Heroes provides emergency restoration services, we are often called upon to respond during severe weather or hazardous conditions. Employees are expected to use good judgment and prioritize safety but must also remain available when emergency calls arise."
+      },
+      {
+       "type": "p",
+       "html": "If travel to work or a job site is unsafe, employees must contact their supervisor immediately for instructions. Management will determine whether operations will continue, adjust schedules, or assign alternative duties. When severe weather occurs during work hours, employees should follow supervisor instructions and all established safety procedures. Hydro Heroes reserves the right to adjust shifts or schedules to ensure coverage for emergency response needs."
+      }
+     ]
+    },
+    {
+     "id": "s-confidentiality-and-data-protection",
+     "title": "Confidentiality and Data Protection",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Protecting confidential information is critical to the integrity and success of Hydro Heroes. During employment, employees may have access to sensitive information about the company, its customers, vendors, and other employees. This information must be handled with the highest level of care and discretion."
+      },
+      {
+       "type": "h",
+       "id": "h-confidential-information-includes",
+       "html": "Confidential information includes"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Customer names, addresses, phone numbers, and payment details"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Insurance policy numbers, claim information, and adjuster correspondence"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Job documentation, estimates, photos, and project reports"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Company financials, pricing structures, vendor agreements, and internal strategies"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employee records, pay information, or personal data"
+      },
+      {
+       "type": "h",
+       "id": "h-employee-responsibilities",
+       "html": "Employee Responsibilities"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Use confidential information only for legitimate business purposes."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Do not share, copy, or disclose company, customer, or employee information without written authorization from management."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Secure all paperwork, photos, and digital files – especially when working off-site or within customer homes."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Return or delete all confidential data immediately upon termination or at management’s request."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employees must provide management with access to any and all passwords, codes, or login credentials used for company business, including email, documentation software, and devices. Refusal to provide access may result in termination."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Confidential or proprietary information must never be used for personal benefit or financial gain, or shared in any way that could harm Hydro Heroes or its reputation."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Report any suspected data breach, unauthorized disclosure, or lost device immediately to management."
+      }
+     ]
+    },
+    {
+     "id": "s-conflicts-of-interest",
+     "title": "Conflicts of Interest",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Employees of Hydro Heroes are expected to act in the best interest of the company at all times. Decisions, relationships, or outside activities must never interfere with an employee’s loyalty, job performance, or the company’s reputation."
+      },
+      {
+       "type": "h",
+       "id": "h-examples-of-potential-conflicts",
+       "html": "Examples of potential conflicts"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Performing restoration, cleaning, or construction work outside of the company without prior written approval."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Directing customers, vendors, or subcontractors toward personal businesses, friends, or family members."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Accepting gifts, payments, discounts, or favors from vendors or customers in"
+      },
+      {
+       "type": "p",
+       "html": "exchange for special treatment (small tokens such as snacks, promotional items, or holiday treats may be accepted only if their value is minimal and the gesture is customary)."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Using company time, tools, vehicles, or confidential information for personal projects or financial gain."
+      },
+      {
+       "type": "p",
+       "html": "Employees are required to disclose any potential conflict of interest to management as soon as it arises. Hydro Heroes will review the situation and determine if corrective action is necessary. Employees are prohibited from offering or providing gifts to customers, adjusters, or vendors that could be interpreted as an attempt to gain special treatment or favorable consideration."
+      },
+      {
+       "type": "p",
+       "html": "Failure to disclose a conflict – or attempting to conceal one – may result in disciplinary action, up to and including termination."
+      }
+     ]
+    },
+    {
+     "id": "s-solicitations-and-contributions",
+     "title": "Solicitations and Contributions",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "To maintain a professional and distraction-free workplace, employees of Hydro Heroes may not solicit or distribute materials during working hours or in work areas without prior management approval. This includes selling products, promoting outside businesses, collecting donations, or distributing flyers for personal, charitable, or political causes."
+      },
+      {
+       "type": "p",
+       "html": "Outside vendors, salespeople, or non-employees are not permitted to solicit or distribute materials on company property at any time without written authorization from management."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes supports community involvement and charitable giving but requires that any fundraising, volunteer drives, or company-sponsored contributions be approved in advance by management. Unauthorized solicitations or collections may result in disciplinary action."
+      },
+      {
+       "type": "p",
+       "html": "Employees are encouraged to bring forward community causes or charitable opportunities they’d like the company to consider – we take pride in supporting local efforts that align with our values and mission."
+      }
+     ]
+    },
+    {
+     "id": "s-employee-suggestions-and-improvements",
+     "title": "Employee Suggestions and Improvements",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes values the ideas and input of its employees. Employees are encouraged to share suggestions for improving safety, efficiency, training tools, processes, or customer service. Suggestions can be submitted directly to a supervisor, manager, or ownership at any time."
+      },
+      {
+       "type": "p",
+       "html": "Management will review all reasonable recommendations and implement feasible ideas when appropriate. Continuous improvement is a shared responsibility – everyone contributes to maintaining high standards for restoration work and how we serve our customers."
+      },
+      {
+       "type": "h",
+       "id": "h-team-values",
+       "html": "Team Values"
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes values open communication, teamwork, and mutual respect among all employees. We believe that a positive work environment depends on professionalism, honesty, and a shared commitment to doing things the right way. Every employee plays a role in maintaining a culture built on trust, accountability, and integrity."
+      },
+      {
+       "type": "p",
+       "html": "Supervisors are expected to lead by example, communicate clearly, and support their teams. Employees are encouraged to bring forward questions, ideas, or concerns to their supervisor or management without fear of retaliation."
+      },
+      {
+       "type": "p",
+       "html": "If an employee has a concern involving their direct supervisor and does not feel comfortable addressing it with them, they are welcome – and encouraged – to take the matter further up the leadership chain to another manager, department head, or member of ownership. Open communication ensures fairness and keeps problems from escalating into bigger issues."
+      },
+      {
+       "type": "p",
+       "html": "Working together with respect and transparency helps Hydro Heroes maintain the strong reputation our customers count on."
+      },
+      {
+       "type": "h",
+       "id": "h-disciplinary-guidelines",
+       "html": "Disciplinary Guidelines"
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes expects every employee to uphold company values, follow established policies, and perform their duties professionally. When these expectations are not met, disciplinary action may be taken to correct behavior and maintain consistency and safety in the workplace. Actions include:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Verbal Warning – A conversation between management and the employee to address the issue."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Written Warning – Formal documentation of the violation and required improvements."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Final Warning or Suspension – A final opportunity to correct behavior before termination."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Termination – Employment may be ended immediately for serious or repeated violations."
+      },
+      {
+       "type": "p",
+       "html": "Depending on the severity of the offense, management reserves the right to bypass any steps in this process and move directly to suspension or termination."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-employee-orientation-and",
+   "title": "Employee Orientation and Employment Documentation",
+   "intro": [
+    {
+     "type": "p",
+     "html": "Hydro Heroes requires all new employees to complete onboarding documentation prior to beginning work. These documents ensure compliance with legal requirements and establish clear expectations for employment."
+    }
+   ],
+   "sections": [
+    {
+     "id": "s-required-employment-documentation",
+     "title": "Required Employment Documentation",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Before starting work, every employee must complete and submit all required forms, including but not limited to:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Federal and state tax forms (W-4 and applicable state forms)"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "I-9 Employment Eligibility Verification"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Direct deposit authorization (if applicable)"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Emergency contact information"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Any additional forms required for compliance or company records"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-compensation-and-classification",
+   "title": "Compensation and Classification",
+   "intro": [],
+   "sections": [
+    {
+     "id": "s-employment-classification",
+     "title": "Employment Classification",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "All employees of Hydro Heroes are classified according to their position and work schedule. These classifications help determine eligibility for benefits, overtime pay, and other employment terms."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Full-Time Employees: Regularly scheduled to work more than 35 hours per week and eligible for applicable company benefits."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Part-Time Employees: Regularly scheduled to work less than 35 hours per week. Part-time employees are not eligible for full-time benefits."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Temporary Employees: Hired for a specific project, season, or limited period of time. Temporary employment may be ended at any time with or without notice."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Exempt/Salaried Employees: Paid on a salary basis and not eligible for overtime pay under federal and state wage laws."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Non-Exempt/Hourly Employees: Paid on an hourly basis and eligible for overtime pay for all hours worked over 40 in a workweek."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Subcontractors (1099): Independent contractors are not considered employees and are not eligible for employee benefits, overtime, or protections under this handbook."
+      }
+     ]
+    },
+    {
+     "id": "s-hours-of-work",
+     "title": "Hours of Work",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Normal business hours for Hydro Heroes are Monday through Friday, 8:00 a.m. to 5:00 p.m., or until the job is completed. Because we operate a 24/7 emergency response company, work hours may vary depending on customer needs, project timelines, and emergency call volume."
+      },
+      {
+       "type": "p",
+       "html": "All employees are expected to remain flexible and available to meet company demands. Disaster work is unpredictable, and our customers rely on us to respond quickly and professionally – day or night."
+      }
+     ]
+    },
+    {
+     "id": "s-recording-time",
+     "title": "Recording Time",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "All employees are required to accurately record their work hours each day for payroll tracking and job-specific documentation. This is done in ADP."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Employees must clock in and out for each shift and for any unpaid breaks."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Time entries must reflect actual hours worked – falsifying time records is grounds for termination."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Supervisors review and approve timesheets prior to payroll submission."
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "The owners of Hydro Heroes process payroll based on verified time entries."
+      },
+      {
+       "type": "p",
+       "html": "Failure to record time accurately or repeated errors may result in disciplinary action."
+      },
+      {
+       "type": "h",
+       "id": "h-regular-pay",
+       "html": "Regular Pay"
+      },
+      {
+       "type": "p",
+       "html": "Employees are paid for all hours worked as recorded through the company’s approved timekeeping system. Pay rates are established at the time of hire and are based on position, experience, and level of responsibility."
+      },
+      {
+       "type": "p",
+       "html": "Hourly employees are compensated for each hour worked within their scheduled shift, excluding unpaid meal periods. Salaried employees receive a fixed rate of pay in accordance with their employment classification, regardless of the number of hours worked in a given week, as outlined by applicable wage and hour laws."
+      },
+      {
+       "type": "p",
+       "html": "All time worked must be accurately recorded and approved by a supervisor. Working off the clock, rounding time, or falsifying time records is strictly prohibited and may result in disciplinary action, up to and including termination."
+      },
+      {
+       "type": "p",
+       "html": "Employees are paid on a biweekly schedule via direct deposit. Each pay period covers the previous two weeks of work. Deductions for taxes and other legally required withholdings are automatically applied."
+      },
+      {
+       "type": "p",
+       "html": "In compliance with state and federal regulations, Hydro Heroes will honor all court-ordered or government-mandated wage garnishments, including child support, tax levies, or other lawful deductions. Employees will be notified when a garnishment order is received, and deductions will continue until the obligation is satisfied or the order is released."
+      },
+      {
+       "type": "p",
+       "html": "Pay rates are individualized. Hydro Heroes strongly discourages the sharing or comparison of wages among employees, as pay is determined based on experience, skill level, performance, and role-specific responsibilities. While employees have the right to discuss their wages under federal law, Hydro Heroes strongly discourages sharing wage or salary information among coworkers. Employees are expected to maintain professionalism and discretion regarding compensation details to prevent misunderstandings or workplace conflict."
+      },
+      {
+       "type": "h",
+       "id": "h-overtime-pay",
+       "html": "Overtime Pay"
+      },
+      {
+       "type": "p",
+       "html": "Non-exempt (hourly) employees are paid one and one-half (1.5) times their regular hourly rate for all hours worked over 40 in a single workweek."
+      },
+      {
+       "type": "p",
+       "html": "Overtime must be approved by a supervisor in advance whenever possible; however, emergency response situations may require overtime without prior notice. Employees who are on call and response to an emergency job after 6pm are eligible for both the applicable on-call bonus and overtime pay if overtime thresholds are met. Hours worked on a job before 6:00 p.m. and continues past that time are considered regular working hours, not on-call emergency hours. On-call pay applies only to calls received after 6:00 p.m., Monday through Thursday, or on weekends."
+      },
+      {
+       "type": "p",
+       "html": "This structure ensures fairness and clarity in compensation while recognizing the demands of after-hours emergency work."
+      },
+      {
+       "type": "h",
+       "id": "h-monitoring-jobs-outside-normal-business-hours",
+       "html": "Monitoring Jobs Outside Normal Business Hours"
+      },
+      {
+       "type": "p",
+       "html": "As part of Hydro Heroes’ 24/7 emergency response operations, certain jobs require after-hours monitoring – including checking equipment, adjusting drying plans, or ensuring job site stability during off-hours."
+      },
+      {
+       "type": "p",
+       "html": "Employees assigned to after-hours monitoring must follow supervisor instructions and document time accurately. Failure to properly monitor assigned jobs or accurately record time may result in disciplinary action."
+      },
+      {
+       "type": "p",
+       "html": "Employees assigned to the on-call rotation are responsible for completing monitoring visits as needed. These visits are considered a regular part of the on-call role and are not paid for as on-call response time unless specifically approved and documented as an emergency response requiring immediate action."
+      },
+      {
+       "type": "p",
+       "html": "Employees are expected to respond promptly and complete all required monitoring with professionalism and accuracy. Proper documentation – including photos, moisture readings, and job notes in Housecall Pro – must be completed for every monitoring visit."
+      },
+      {
+       "type": "p",
+       "html": "Monitoring is an essential part of maintaining job quality and customer satisfaction. When you are on call, it is your responsibility to help ensure every project continues progressing safely and effectively, even after normal business hours."
+      }
+     ]
+    },
+    {
+     "id": "s-salary-and-wage-increases",
+     "title": "Salary and Wage Increases",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes reviews employee performance on an ongoing basis and conducts formal evaluations quarterly or as needed. Wage or salary increases are determined based on individual performance, company profitability, and management discretion."
+      },
+      {
+       "type": "p",
+       "html": "Pay increases are not automatic or guaranteed. Exceptional performance, reliability, and professionalism are recognized and rewarded when appropriate."
+      },
+      {
+       "type": "p",
+       "html": "If a position is restructured, reassigned, or responsibilities are reduced or eliminated, there may be a direct impact on the employee’s pay scale or rate of pay. Compensation is based on job duties and level of responsibility, and adjustments will reflect any significant changes in role or performance expectations."
+      },
+      {
+       "type": "p",
+       "html": "Promotions or role changes may result in an increase or decrease in pay, depending on the nature of the new position and its responsibilities. Compensation will always align with the scope, accountability, and expectations of the assigned role."
+      },
+      {
+       "type": "p",
+       "html": "When changes to pay occur, they will be discussed and documented between management and the employee before taking effect. If mutual agreement cannot be reached, employment may be terminated due to the company’s inability to meet the requested compensation or the employee’s decline to accept the revised rate of pay."
+      },
+      {
+       "type": "p",
+       "html": "All compensation decisions are made at the sole discretion of Hydro Heroes management, in accordance with applicable wage and labor laws."
+      },
+      {
+       "type": "p",
+       "html": "By continuing employment after any approved change in compensation, the employee acknowledges their understanding and acceptance of the new rate of pay."
+      }
+     ]
+    },
+    {
+     "id": "s-bonus-plans",
+     "title": "Bonus Plans",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Bonus programs at Hydro Heroes are discretionary and may be awarded by ownership based on company performance, individual contributions, or special circumstances."
+      },
+      {
+       "type": "p",
+       "html": "On-call bonuses are issued separately according to company policies and may vary based on the type of response or work performed. All bonuses are determined at the sole discretion of management and are not guaranteed."
+      },
+      {
+       "type": "p",
+       "html": "Bonuses are considered a reward for active employment and contribution to the company. Employees who resign, are terminated, or are otherwise no longer employed by Hydro Heroes at the time a bonus is issued may not be eligible to receive any pending or unpaid bonus, regardless of work performed."
+      }
+     ]
+    },
+    {
+     "id": "s-performance-reviews",
+     "title": "Performance Reviews",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Performance reviews are conducted by company ownership, management, or the employee’s direct supervisor on a quarterly basis or as needed. Reviews provide an opportunity to discuss goals, overall performance, and potential advancement within the company."
+      },
+      {
+       "type": "p",
+       "html": "These evaluations help recognize strong performance, address areas for improvement, and ensure alignment with company values and expectations."
+      },
+      {
+       "type": "p",
+       "html": "When areas for improvement are identified, management may develop a Performance Action Plan outlining specific expectations and corrective actions. The plan is designed to help employees improve and succeed in their role, but continued deficiencies or lack of progress may lead to further disciplinary action, including termination."
+      },
+      {
+       "type": "p",
+       "html": "Employee wages or salary may be affected by performance, particularly when issues of attendance, reliability, or work quality impact company operations or customer satisfaction."
+      },
+      {
+       "type": "p",
+       "html": "While performance reviews may influence compensation decisions, they do not guarantee a raise or bonus. Any wage or salary adjustments remain at the sole discretion of Hydro Heroes management."
+      },
+      {
+       "type": "p",
+       "html": "Performance reviews are an important part of personal and professional development, and employees are encouraged to actively participate in the process with openness and accountability."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-benefits-and-pto",
+   "title": "Benefits and PTO",
+   "intro": [],
+   "sections": [
+    {
+     "id": "s-vacation-and-sick-leave-paid-time-off",
+     "title": "Vacation and Sick Leave (Paid Time Off)",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Vacation time must be requested at least two (2) weeks in advance using the company’s scheduling system. Approval is not guaranteed and will generally be granted based on seniority and workload. Major holidays will be considered for time off, but they’re high-demand dates and approvals are limited."
+      },
+      {
+       "type": "p",
+       "html": "PTO is paid out only upon voluntary resignation with proper two-week notice. Employees who are terminated or who fail to provide notice will forfeit any unused vacation time."
+      },
+      {
+       "type": "p",
+       "html": "New employees are not eligible for vacation during their first year of employment; however, they are eligible for sick leave, which accrues at one hour for every 40 hours worked. Under Washington law, this sick leave can be used for: routine/preventative care, acute illness, and establishing personal safety from domestic violence/stalking situations (including time spent in court) for oneself or on behalf of a dependent."
+      },
+      {
+       "type": "p",
+       "html": "Employees who are absent for more than three consecutive workdays due to illness or injury may be required to provide a doctor’s note or medical documentation verifying their condition and expected return-to-work date."
+      }
+     ]
+    },
+    {
+     "id": "s-additional-sick-days-and-extended-medical-leave",
+     "title": "Additional Sick Days and Extended Medical Leave",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "While Hydro Heroes is exempt from the Family and Medical Leave act, extended medical absences beyond six days may qualify for an unpaid medical leave of absence through Hydro Heroes company policy, up to 12 weeks, with appropriate documentation and approval."
+      },
+      {
+       "type": "p",
+       "html": "Employees experiencing chronic medical needs that require more time away from work may be eligible for Washington state’s Paid Family Medical Leave program. In general, employees are eligible for PFML if they have been consistently employed at at least 24 hours a week and are experiencing any of the following:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "The birth, adoption, or foster care placement of a minor child into their care"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Pregnancy or other major health condition"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Major medical condition of a family member"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Military deployment of a spouse or caregiving for a wounded family member"
+      },
+      {
+       "type": "p",
+       "html": "PFML leave is paid out at 80% of an employee’s wage, typically lasting for 12 weeks of work. This leave must be taken in at least 8 hour increments. Other benefits may be affected; employees are advised to discuss potential needs for PFML as far in advance as possible."
+      },
+      {
+       "type": "p",
+       "html": "Due to Hydro Heroes small size, jobs are not guaranteed following a PFML event. Hydro Heroes will make reasonable efforts to reinstate employees returning from medical leave to a suitable position; however, the same position or schedule cannot be guaranteed."
+      },
+      {
+       "type": "p",
+       "html": "During any medical leave, employees do not accrue seniority or PTO. Documentation from a licensed healthcare provider is required for all medical leaves."
+      }
+     ]
+    },
+    {
+     "id": "s-bereavement-leave-unpaid",
+     "title": "Bereavement Leave (Unpaid)",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Employees may take up to three (3) days of unpaid leave in the event of the death of an immediate family member, which includes a spouse, parent, child, sibling, grandparent, grandchild, or in-law."
+      },
+      {
+       "type": "p",
+       "html": "Additional time off may be approved by management on a case-by-case basis, using available Paid Time Off (PTO) if desired."
+      },
+      {
+       "type": "p",
+       "html": "Employees should notify their supervisor as soon as possible when bereavement is needed so scheduling and workload adjustments can be made."
+      }
+     ]
+    },
+    {
+     "id": "s-training-certification",
+     "title": "Training & Certification",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes may, at its discretion, pay for certain optional certifications or training programs. When applicable, employees may be required to sign a separate Training Repayment Agreement outlining repayment obligations if the employee voluntarily resigns within a specified period."
+      },
+      {
+       "type": "p",
+       "html": "Any repayment obligation will be prorated and handled outside of payroll. No deductions will be made from wages unless permitted by Washington law and authorized in writing. Required job training will not be subject to repayment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch-separation-of-employment",
+   "title": "Separation of Employment",
+   "intro": [
+    {
+     "type": "p",
+     "html": "Employment with Hydro Heroes is at-will, meaning either the employee or the company may terminate employment at any time, with or without cause or notice, as permitted by law."
+    },
+    {
+     "type": "p",
+     "html": "When employment ends – whether voluntarily or involuntarily – the employee is responsible for returning all company property, including keys, uniforms, tools, equipment, access cards, documents, and any other items issued by Hydro Heroes. Failure to return company property may result in the cost of replacement being deducted from the employee’s final pay as allowed by law."
+    },
+    {
+     "type": "p",
+     "html": "All final wages, including earned overtime and bonuses (if applicable), will be processed and provided according to state and federal law."
+    }
+   ],
+   "sections": [
+    {
+     "id": "s-job-abandonment",
+     "title": "Job Abandonment",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Failure to report for work or contact a supervisor for three consecutive scheduled workdays will be considered job abandonment and treated as a voluntary resignation. The effective date of termination will be the first missed day of work."
+      }
+     ]
+    },
+    {
+     "id": "s-voluntary-resignation",
+     "title": "Voluntary Resignation",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Employees who choose to resign are required to provide a minimum of two (2) weeks’ written notice to management."
+      },
+      {
+       "type": "p",
+       "html": "Employees who resign without proper notice, fail to return company property, or abandon their position may forfeit any remaining accrued Paid Time Off (PTO)."
+      },
+      {
+       "type": "p",
+       "html": "Employees who provide proper notice and leave in good standing will receive payment for any unused, accrued PTO in their final paycheck."
+      },
+      {
+       "type": "p",
+       "html": "Hydro Heroes appreciates professional courtesy when an employee chooses to leave the company. Providing notice allows management to plan for scheduling, customer commitments, and workload adjustments."
+      }
+     ]
+    },
+    {
+     "id": "s-performance-based-release",
+     "title": "Performance-Based Release",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Hydro Heroes maintains high expectations for performance, reliability, and conduct. Employment may be terminated at any time if an employee fails to meet established performance standards, cannot perform the essential functions of their position, or fails to respond to prior disciplinary actions or coaching."
+      },
+      {
+       "type": "p",
+       "html": "Progressive discipline is not guaranteed. The company reserves the right to terminate employment immediately for continued substandard performance or conduct that jeopardizes safety, customer satisfaction, or company reputation."
+      }
+     ]
+    },
+    {
+     "id": "s-other-forms-of-separation",
+     "title": "Other Forms of Separation",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "In certain circumstances, separation may occur for reasons beyond performance or conduct. These may include:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Job elimination or restructuring due to business needs"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Layoffs or reductions in force resulting from changes in workload or company direction"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Mutual separation where both the employee and company agree it is in the best interests of both parties to part ways"
+      },
+      {
+       "type": "p",
+       "html": "In such cases, Hydro Heroes will make every effort to communicate decisions respectfully and clearly."
+      }
+     ]
+    },
+    {
+     "id": "s-termination-procedures",
+     "title": "Termination Procedures",
+     "blocks": [
+      {
+       "type": "p",
+       "html": "Upon employment termination, employees must complete all checkout requirements on or before their final day, including:"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Returning all company property (keys, uniforms, tools, equipment, and documentation)"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Clearing personal items from company vehicles, lockers, or work areas"
+      },
+      {
+       "type": "li",
+       "level": 1,
+       "html": "Ensuring all digital accounts, passwords, and company data are turned over to management"
+      },
+      {
+       "type": "p",
+       "html": "The final paycheck will include all earned wages and any applicable PTO payout (if eligible). Paychecks will be direct deposited unless the employee requests to pick up their check in person, in which case arrangements can be made with management."
+      },
+      {
+       "type": "p",
+       "html": "An exit interview may be offered at management’s discretion to gather feedback and ensure a smooth transition."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

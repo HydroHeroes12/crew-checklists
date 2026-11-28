@@ -1,7 +1,7 @@
 {
-  "name": "Hydro Heroes Crew Checklists",
+  "name": "Hydro Heroes Crew Hub",
   "short_name": "HH Checklists",
-  "description": "Hydro Heroes Restoration field checklists: Saving Homes at Lightning Speed!",
+  "description": "Hydro Heroes Restoration crew hub: truck checklist, employee handbook, 30/60/90-day checklist",
   "id": "./",
   "start_url": ".",
   "scope": ".",

@@ -1,21 +1,34 @@
 {
-  "checklists": [
+  "hub": [
     {
+      "type": "checklist",
       "id": "truck",
       "file": "checklists/truck.json",
       "title": "Truck Checklist",
       "subtitle": "Daily truck readiness check",
       "icon": "🚚"
+    },
+    {
+      "type": "handbook",
+      "id": "handbook",
+      "file": "handbook/handbook.json",
+      "title": "Employee Handbook",
+      "subtitle": "Policies, PTO, pay, safety & more",
+      "icon": "📘"
+    },
+    {
+      "type": "checklist",
+      "id": "onboarding",
+      "file": "checklists/onboarding.json",
+      "title": "30/60/90-Day Checklist",
+      "subtitle": "Mitigation Technician Training Checklist",
+      "icon": "🎓"
     }
   ],
   "comingSoon": [
     {
       "title": "Shop Checklist",
       "icon": "🏭"
-    },
-    {
-      "title": "Job Scope Sheet",
-      "icon": "📋"
     }
   ]
 }

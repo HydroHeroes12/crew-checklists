@@ -495,5 +495,21 @@
         }
       ]
     }
+  ],
+  "itemFields": [
+    "qty",
+    "low"
+  ],
+  "summaryFields": [
+    {
+      "id": "tech",
+      "label": "Tech name",
+      "placeholder": "Your name"
+    },
+    {
+      "id": "truck",
+      "label": "Truck name / number",
+      "placeholder": "e.g. Truck 2"
+    }
   ]
 }

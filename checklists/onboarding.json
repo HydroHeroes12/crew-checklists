@@ -1,0 +1,298 @@
+{
+  "id": "onboarding",
+  "title": "30/60/90-Day Checklist",
+  "subtitle": "Mitigation Technician Training Checklist",
+  "icon": "🎓",
+  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025",
+  "readyMessage": "Training complete!",
+  "itemFields": [
+    "date",
+    "initials"
+  ],
+  "summaryFields": [
+    {
+      "id": "employee",
+      "label": "Employee name",
+      "placeholder": "Employee name"
+    },
+    {
+      "id": "supervisor",
+      "label": "Supervisor",
+      "placeholder": "Supervisor name"
+    },
+    {
+      "id": "hireDate",
+      "label": "Hire date",
+      "type": "date"
+    }
+  ],
+  "categories": [
+    {
+      "id": "d7",
+      "name": "First 7 Days – Orientation & Core Basics",
+      "items": [
+        {
+          "id": "d7-complete-new-hire-paperwork-orientation",
+          "name": "Complete new hire paperwork & orientation"
+        },
+        {
+          "id": "d7-set-up-housecall-pro-logins-and-complete-hcp-clo",
+          "name": "Set up Housecall Pro logins and complete HCP clock-in/job-time procedures"
+        },
+        {
+          "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
+          "name": "Review on-call rotation and daily check-in process"
+        },
+        {
+          "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
+          "name": "Safety Overview: PPE, respirator, warehouse layout & organization"
+        },
+        {
+          "id": "d7-dress-code-standards",
+          "name": "Dress code standards"
+        },
+        {
+          "id": "d7-on-time-daily",
+          "name": "On time daily"
+        },
+        {
+          "id": "d7-review-truck-setup-organization-and-trash-dispos",
+          "name": "Review truck setup, organization, and trash disposal procedures"
+        },
+        {
+          "id": "d7-operational-company-apps-matterport-clean-claims",
+          "name": "Operational Company Apps – Matterport, Clean Claims, etc"
+        },
+        {
+          "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
+          "name": "Identify basic equipment: dehumidifier, air mover/scrubber"
+        },
+        {
+          "id": "d7-observe-equipment-decontamination-and-cleaning",
+          "name": "Observe equipment decontamination and cleaning"
+        },
+        {
+          "id": "d7-learn-basic-communication-soft-skills",
+          "name": "Learn basic communication & soft skills"
+        },
+        {
+          "id": "d7-maintain-personal-tools",
+          "name": "Maintain personal tools"
+        },
+        {
+          "id": "d7-accurately-read-tape-measure",
+          "name": "Accurately read tape measure"
+        },
+        {
+          "id": "d7-your-binder-your-responsibility",
+          "name": "Your binder, your responsibility"
+        },
+        {
+          "id": "d7-learn-water-extraction-and-apply-antimicrobial-s",
+          "name": "Learn water extraction and apply antimicrobial (supervised)"
+        },
+        {
+          "id": "d7-main-water-shut-off",
+          "name": "MAIN WATER SHUT OFF"
+        },
+        {
+          "id": "d7-observe-content-manipulation-and-daily-cleanup-r",
+          "name": "Observe content manipulation and daily cleanup routines"
+        },
+        {
+          "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
+          "name": "Supervisor review and goal setting for 30-Day plan"
+        }
+      ]
+    },
+    {
+      "id": "d30",
+      "name": "30-Day Checklist – Field Skills & Equipment Use",
+      "items": [
+        {
+          "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
+          "name": "Perform full truck setup and daily restock – fuel & maverick rules"
+        },
+        {
+          "id": "d30-perform-final-job-cleaning-post-mitigation",
+          "name": "Perform final job cleaning (post-mitigation)"
+        },
+        {
+          "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
+          "name": "Use moisture meter to capture readings & monitoring"
+        },
+        {
+          "id": "d30-use-thermal-camera-to-locate-water-migration",
+          "name": "Use thermal camera to locate water migration"
+        },
+        {
+          "id": "d30-perform-water-extraction-steam-cleaning-with-too",
+          "name": "Perform water extraction/steam cleaning with tools independently"
+        },
+        {
+          "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+          "name": "Mix and apply antimicrobial appropriately / RMR application"
+        },
+        {
+          "id": "d30-move-and-protect-contents-during-mitigation-furn",
+          "name": "Move and protect contents during mitigation / furniture blocks"
+        },
+        {
+          "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+          "name": "Set up air movers, dehumidifiers, and air scrubbers"
+        },
+        {
+          "id": "d30-perform-dehumidifier-line-setup-and-draining",
+          "name": "Perform dehumidifier line setup and draining"
+        },
+        {
+          "id": "d30-perform-hole-drilling-at-baseboard-height",
+          "name": "Perform hole drilling at baseboard height"
+        },
+        {
+          "id": "d30-set-up-containment-and-negative-air-layflat",
+          "name": "Set up containment and negative air layflat"
+        },
+        {
+          "id": "d30-complete-category-3-cleaning-with-supervision",
+          "name": "Complete Category 3 cleaning (with supervision)"
+        },
+        {
+          "id": "d30-specialty-equipment-operation",
+          "name": "Specialty equipment operation"
+        },
+        {
+          "id": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+          "name": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
+        },
+        {
+          "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
+          "name": "Safely operate trucks – reversing, trailers & hitches"
+        },
+        {
+          "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
+          "name": "Operating extraction truck – dump, clean & antimicrobial"
+        },
+        {
+          "id": "d30-disposal-procedures",
+          "name": "Disposal procedures"
+        },
+        {
+          "id": "d30-hydro-matterport-final-documentation",
+          "name": "Hydro, Matterport, final documentation"
+        },
+        {
+          "id": "d30-detach-baseboards-doors-and-hardware",
+          "name": "Detach baseboards, doors, and hardware"
+        },
+        {
+          "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
+          "name": "Detach and cut carpet and drywall correctly"
+        },
+        {
+          "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+          "name": "Mark and cut drywall at correct height / Chalk line"
+        },
+        {
+          "id": "d30-review-cut-materials-checklist-for-job-documenta",
+          "name": "Review cut materials checklist for job documentation"
+        },
+        {
+          "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
+          "name": "Supervisor evaluation & readiness for 60-Day skill stage"
+        }
+      ]
+    },
+    {
+      "id": "d90",
+      "name": "90-Day Checklist – Full Field Readiness & Independence",
+      "items": [
+        {
+          "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
+          "name": "Perform full crawlspace entry, inspection, and cleanup safely"
+        },
+        {
+          "id": "d90-execute-carpet-cleaning-and-extraction-wand-and-",
+          "name": "Execute carpet cleaning and extraction (wand and portable)"
+        },
+        {
+          "id": "d90-operate-and-drive-box-truck-safely-including-par",
+          "name": "Operate and drive box truck safely (including parking and fueling)"
+        },
+        {
+          "id": "d90-put-chains-on-truck-tires-correctly-for-winter-c",
+          "name": "Put chains on truck tires correctly for winter conditions"
+        },
+        {
+          "id": "d90-perform-sketching-of-property-layout",
+          "name": "Perform sketching of property layout"
+        },
+        {
+          "id": "d90-upload-proper-photo-documentation-to-clean-claim",
+          "name": "Upload proper photo documentation to Clean Claims"
+        },
+        {
+          "id": "d90-record-daily-moisture-readings-in-hydro",
+          "name": "Record daily moisture readings in Hydro"
+        },
+        {
+          "id": "d90-collect-and-submit-hydro-samples-correctly",
+          "name": "Collect and submit hydro samples correctly"
+        },
+        {
+          "id": "d90-write-thorough-job-notes-for-each-visit",
+          "name": "Write thorough job notes for each visit"
+        },
+        {
+          "id": "d90-complete-room-scope-sheets-accurately",
+          "name": "Complete room scope sheets accurately"
+        },
+        {
+          "id": "d90-communicate-with-customers-clearly-and-professio",
+          "name": "Communicate with customers clearly and professionally"
+        },
+        {
+          "id": "d90-perform-complete-job-setup-in-hcp",
+          "name": "Perform complete job setup in HCP"
+        },
+        {
+          "id": "d90-obtain-and-upload-start-work-authorization",
+          "name": "Obtain and upload Start Work Authorization"
+        },
+        {
+          "id": "d90-obtain-and-upload-health-questionnaire",
+          "name": "Obtain and upload Health Questionnaire"
+        },
+        {
+          "id": "d90-safely-back-up-a-trailer-and-connect-disconnect-",
+          "name": "Safely back up a trailer and connect/disconnect hitch"
+        },
+        {
+          "id": "d90-maintain-truck-cleanliness-and-organization",
+          "name": "Maintain truck cleanliness and organization"
+        },
+        {
+          "id": "d90-complete-containment-teardown-and-final-job-clea",
+          "name": "Complete containment teardown and final job cleanup independently"
+        },
+        {
+          "id": "d90-review-moisture-logs-and-verify-data-accuracy",
+          "name": "Review moisture logs and verify data accuracy"
+        },
+        {
+          "id": "d90-demonstrate-proper-photo-angles-labels-and-file-",
+          "name": "Demonstrate proper photo angles, labels, and file naming"
+        },
+        {
+          "id": "d90-review-communication-protocols",
+          "name": "Review communication protocols"
+        },
+        {
+          "id": "d90-supervisor-field-evaluation-for-independent-read",
+          "name": "Supervisor field evaluation for independent readiness"
+        }
+      ],
+      "note": "Focus: advanced documentation, customer service, job setup, and field logistics"
+    }
+  ]
+}

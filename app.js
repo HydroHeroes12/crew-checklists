@@ -1,11 +1,14 @@
-/* Hydro Heroes Crew Checklists — plain JS, no build step.
-   Checklists are JSON files listed in checklists/index.json. */
+/* Hydro Heroes Crew Hub: plain JS, no build step.
+   The hub lists separate facets from checklists/index.json. Each facet has its own data file and
+   its own localStorage key, and they never share content:
+     Truck Checklist   -> checklists/truck.json       -> hhc:state:truck
+     30/60/90 Checklist-> checklists/onboarding.json  -> hhc:state:onboarding
+     Employee Handbook -> handbook/handbook.json      -> hhc:handbook:open (read-only, UI state only) */
 (function () {
   'use strict';
   var APP = document.getElementById('app');
   var PREFIX = 'hhc:';
-  var cache = {};           // loaded checklist JSON by id
-  var indexData = null;
+  var cache = {}, indexData = null, view = null;
 
   // ---------- helpers ----------
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -16,56 +19,54 @@
   function save(key, val) { try { localStorage.setItem(PREFIX + key, JSON.stringify(val)); } catch (e) {} }
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
   function fmtDate(ts) { var d = new Date(ts); return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
-  function newState() { return { checked: {}, qty: {}, low: {}, open: {}, startedAt: Date.now(), updatedAt: Date.now() }; }
-  function getState(id) { var s = load('state:' + id, null); if (!s) { s = newState(); } ['checked', 'qty', 'low', 'open'].forEach(function (k) { s[k] = s[k] || {}; }); return s; }
+  function fmtDay(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) + '/' + p[0] : iso; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function newState() { return { checked: {}, qty: {}, low: {}, date: {}, initials: {}, open: {}, fields: {}, startedAt: Date.now(), updatedAt: Date.now() }; }
+  function getState(id) { var s = load('state:' + id, null) || newState(); ['checked', 'qty', 'low', 'date', 'initials', 'open', 'fields'].forEach(function (k) { s[k] = s[k] || {}; });
+    if (s.tech && !s.fields.tech) s.fields.tech = s.tech; if (s.truck && !s.fields.truck) s.fields.truck = s.truck; return s; }
   function putState(id, s) { s.updatedAt = Date.now(); save('state:' + id, s); }
   function allItems(cl) { var out = []; cl.categories.forEach(function (c) { c.items.forEach(function (it) { out.push({ cat: c, item: it }); }); }); return out; }
-  function stats(cl, s) {
-    var total = 0, done = 0, flagged = 0;
+  function has(cl, f) { return (cl.itemFields || []).indexOf(f) >= 0; }
+  function stats(cl, s) { var total = 0, done = 0, flagged = 0;
     allItems(cl).forEach(function (x) { total++; if (s.checked[x.item.id]) done++; if (s.low[x.item.id]) flagged++; });
-    return { total: total, done: done, flagged: flagged, pct: total ? Math.round(done * 100 / total) : 0 };
-  }
-  function getChecklist(id) {
-    if (cache[id]) return Promise.resolve(cache[id]);
-    return getIndex().then(function (idx) {
-      var entry = idx.checklists.filter(function (c) { return c.id === id; })[0];
-      if (!entry) throw new Error('Checklist not found: ' + id);
-      return getJSON(entry.file).then(function (cl) { cache[id] = cl; return cl; });
-    });
-  }
+    return { total: total, done: done, flagged: flagged, pct: total ? Math.round(done * 100 / total) : 0 }; }
   function getIndex() { return indexData ? Promise.resolve(indexData) : getJSON('checklists/index.json').then(function (d) { indexData = d; return d; }); }
+  function entry(id) { return getIndex().then(function (idx) { var e = idx.hub.filter(function (c) { return c.id === id; })[0]; if (!e) throw new Error('Not found: ' + id); return e; }); }
+  function getData(id) { if (cache[id]) return Promise.resolve(cache[id]); return entry(id).then(function (e) { return getJSON(e.file).then(function (d) { cache[id] = d; return d; }); }); }
+  function clearHandlers() { APP.onclick = null; APP.oninput = null; APP.onchange = null; }
 
   // ---------- router ----------
   function route() {
-    var h = location.hash.replace(/^#\/?/, '');
-    var parts = h.split('/').filter(Boolean);
+    var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    if (parts[0] === 'handbook') {
+      if (view === 'handbook' && parts[1]) { jumpTo(parts[1]); return; }
+      window.scrollTo(0, 0);
+      getData('handbook').then(function (hb) { renderHandbook(hb); if (parts[1]) jumpTo(parts[1]); }).catch(showError);
+      return;
+    }
     window.scrollTo(0, 0);
     if (parts[0] === 'c' && parts[1]) {
-      getChecklist(parts[1]).then(function (cl) { parts[2] === 'summary' ? renderSummary(cl) : renderChecklist(cl); }).catch(showError);
-    } else {
-      renderHome().catch(showError);
-    }
+      getData(parts[1]).then(function (cl) { parts[2] === 'summary' ? renderSummary(cl) : renderChecklist(cl); }).catch(showError);
+    } else { renderHome().catch(showError); }
   }
-  function showError(e) { APP.innerHTML = '<div class="hero"><h1>Something went wrong</h1><p class="sub">' + esc(e.message) + '</p><p><a href="#/">Back to checklists</a></p></div>'; console.warn(e); }
+  function showError(e) { view = 'error'; APP.innerHTML = '<div class="hero"><h1>Something went wrong</h1><p class="sub">' + esc(e.message) + '</p><p><a href="#/">Back to the hub</a></p></div>'; console.warn(e); }
 
-  // ---------- home ----------
+  // ---------- home hub ----------
   function renderHome() {
-    APP.onclick = null; APP.oninput = null;
+    clearHandlers(); view = 'home';
     return getIndex().then(function (idx) {
-      return Promise.all(idx.checklists.map(function (c) { return getChecklist(c.id).catch(function () { return null; }); })).then(function (lists) {
-        var html = '<section class="hero"><h1>Crew Checklists</h1><p class="sub">Pick a checklist. Your progress saves on this phone, even offline.</p></section>';
-        html += '<h2>Checklists</h2><div class="list">';
-        idx.checklists.forEach(function (c, i) {
-          var cl = lists[i], st = cl ? stats(cl, getState(c.id)) : { done: 0, total: 0, pct: 0 };
-          html += '<a class="cl-card" href="#/c/' + esc(c.id) + '"><span class="ico" aria-hidden="true">' + esc(c.icon || '✅') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle || '') + ' · ' + st.done + ' / ' + st.total + ' done</div><div class="mini"><i style="width:' + st.pct + '%"></i></div></div><span class="go" aria-hidden="true">›</span></a>';
+      return Promise.all(idx.hub.map(function (c) { return getData(c.id).catch(function () { return null; }); })).then(function (datas) {
+        var html = '<section class="hero"><h1>Crew Hub</h1><p class="sub">Checklists and the employee handbook. Everything saves on this phone and works offline.</p></section><div class="list">';
+        idx.hub.forEach(function (c, i) {
+          var d = datas[i], meta = '', bar = '';
+          if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); meta = st.done + ' / ' + st.total + ' done'; bar = '<div class="mini"><i style="width:' + st.pct + '%"></i></div>'; }
+          if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date); }
+          var href = c.type === 'handbook' ? '#/handbook' : '#/c/' + esc(c.id);
+          html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + href + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
         });
-        (idx.comingSoon || []).forEach(function (c) {
-          html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>';
-        });
+        (idx.comingSoon || []).forEach(function (c) { html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; });
         html += '</div>' + a2hsCard() + '<p class="foot">Hydro Heroes Restoration · Centralia, WA</p>';
-        APP.innerHTML = html;
-        bindA2hs();
-        document.title = 'HH Checklists · Hydro Heroes Restoration';
+        APP.innerHTML = html; bindA2hs(); document.title = 'HH Crew Hub · Hydro Heroes Restoration';
       });
     });
   }
@@ -81,15 +82,15 @@
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; var b = $('#installBtn'); if (b) b.hidden = false; });
   function bindA2hs() {
     var x = $('#a2hsX'); if (x) x.onclick = function () { save('a2hsHidden', true); $('#a2hs').remove(); };
-    var b = $('#installBtn');
-    if (b) { if (deferredPrompt) b.hidden = false; b.onclick = function () { if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.finally(function () { deferredPrompt = null; b.hidden = true; }); }; }
+    var b = $('#installBtn'); if (b) { if (deferredPrompt) b.hidden = false; b.onclick = function () { if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.finally(function () { deferredPrompt = null; b.hidden = true; }); }; }
   }
 
-  // ---------- checklist ----------
+  // ---------- checklist (truck, 30/60/90, future ones) ----------
   function renderChecklist(cl) {
+    clearHandlers(); view = 'checklist:' + cl.id;
     var s = getState(cl.id);
-    document.title = cl.title + ' · HH Checklists';
-    var h = '<a class="back" href="#/">‹ All checklists</a>';
+    document.title = cl.title + ' · HH Crew Hub';
+    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
     h += '<section class="hero"><h1>' + esc(cl.title) + '</h1><p class="sub">' + esc(cl.subtitle || '') + '</p>' +
       '<div class="big" aria-live="polite"><span class="n" id="doneN">0</span><span class="of">/ <span id="totalN">0</span></span><span class="pct" id="pctN">0%</span></div>' +
       '<div class="caption" id="caption"></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>' +
@@ -99,32 +100,35 @@
       '<button class="btn" id="expandAll">Expand all</button><button class="btn" id="collapseAll">Collapse all</button></div>';
     cl.categories.forEach(function (c) {
       h += '<section class="section" data-cat="' + esc(c.id) + '"><button class="sec-head" aria-expanded="false"><span class="chev" aria-hidden="true">▶</span><span class="title">' + esc(c.name) + '</span><span class="count"></span><span class="done" aria-label="Section complete">✓</span></button><div class="sec-bar"><i></i></div><ul class="items">';
+      if (c.note) h += '<li class="sec-note">' + esc(c.note) + '</li>';
       c.items.forEach(function (it) {
+        var extra = '';
+        if (has(cl, 'qty')) extra += '<label class="qty">Qty on truck <input data-f="qty" type="number" inputmode="numeric" min="0" step="1" aria-label="Qty on truck for ' + esc(it.name) + '"></label>';
+        if (has(cl, 'low')) extra += '<button class="low" aria-pressed="false">Low / Missing</button>';
+        if (has(cl, 'date')) extra += '<label class="qty">Date <input data-f="date" type="date" aria-label="Date for ' + esc(it.name) + '"></label>';
+        if (has(cl, 'initials')) extra += '<label class="qty">Sup initials <input data-f="initials" class="ini" maxlength="4" autocapitalize="characters" aria-label="Supervisor initials for ' + esc(it.name) + '"></label>';
         h += '<li class="item" data-id="' + esc(it.id) + '"><div class="row"><button class="check" role="checkbox" aria-checked="false" aria-label="' + esc(it.name) + '">✓</button>' +
           '<div class="label"><div class="name">' + esc(it.name) + '</div>' + (it.qty ? '<div class="req">Qty required: <b>' + esc(it.qty) + '</b></div>' : '') + '</div></div>' +
-          '<div class="extra"><label class="qty">Qty on truck <input type="number" inputmode="numeric" min="0" step="1" aria-label="Qty on truck for ' + esc(it.name) + '"></label><button class="low" aria-pressed="false">Low / Missing</button></div></li>';
+          (extra ? '<div class="extra">' + extra + '</div>' : '') + '</li>';
       });
       h += '</ul></section>';
     });
     h += '<div class="sticky-cta"><a class="btn primary wide" href="#/c/' + esc(cl.id) + '/summary" style="display:block;text-align:center;text-decoration:none">Finish &amp; summary ›</a></div>';
-    h += '<div class="actions"><button class="btn danger wide" id="resetBtn">Start new check</button></div><p class="foot">Started ' + esc(fmtDate(s.startedAt)) + ' · saved on this phone</p>';
+    h += '<div class="actions"><button class="btn danger wide" id="resetBtn">Start new check</button></div><p class="foot">Started ' + esc(fmtDate(s.startedAt)) + ' · saved on this phone' + (cl.version ? '<br>Source: ' + esc(cl.version) : '') + '</p>';
     APP.innerHTML = h;
-
-    // initial state
     $all('.item', APP).forEach(function (li) {
-      var id = li.dataset.id;
-      setItem(li, !!s.checked[id], !!s.low[id]);
-      var inp = $('input', li); if (s.qty[id] !== undefined && s.qty[id] !== '') inp.value = s.qty[id];
+      var id = li.dataset.id; setItem(li, !!s.checked[id], !!s.low[id]);
+      $all('input[data-f]', li).forEach(function (inp) { var v = s[inp.dataset.f][id]; if (v !== undefined && v !== '') inp.value = v; });
     });
     $all('.section', APP).forEach(function (sec) { setOpen(sec, !!s.open[sec.dataset.cat]); });
     refresh(cl, s, true);
 
-    // events (delegated)
     APP.onclick = function (e) {
       var t = e.target.closest('button'); if (!t) return;
       var li = t.closest('.item'), sec = t.closest('.section');
       if (t.classList.contains('check')) {
         var id = li.dataset.id; s.checked[id] = !s.checked[id]; if (!s.checked[id]) delete s.checked[id];
+        if (s.checked[id] && has(cl, 'date') && !s.date[id]) { s.date[id] = todayISO(); $('input[data-f="date"]', li).value = s.date[id]; }
         setItem(li, !!s.checked[id], !!s.low[id]); putState(cl.id, s); refresh(cl, s);
         if (navigator.vibrate && s.checked[id]) navigator.vibrate(10);
       } else if (t.classList.contains('low')) {
@@ -133,19 +137,18 @@
       } else if (t.classList.contains('sec-head')) {
         var open = !sec.classList.contains('open'); setOpen(sec, open); s.open[sec.dataset.cat] = open; putState(cl.id, s);
       } else if (t.id === 'expandAll' || t.id === 'collapseAll') {
-        var o = t.id === 'expandAll';
-        $all('.section', APP).forEach(function (x) { setOpen(x, o); s.open[x.dataset.cat] = o; }); putState(cl.id, s);
+        var o = t.id === 'expandAll'; $all('.section', APP).forEach(function (x) { setOpen(x, o); s.open[x.dataset.cat] = o; }); putState(cl.id, s);
       } else if (t.id === 'resetBtn') {
-        if (confirm('Start a new check? This clears all checks, quantities and Low/Missing flags for this checklist.')) {
-          var keep = { tech: s.tech, truck: s.truck }; var ns = newState(); ns.tech = keep.tech; ns.truck = keep.truck;
-          putState(cl.id, ns); toast('New check started'); renderChecklist(cl);
+        if (confirm('Start a new check? This clears everything entered on this checklist.')) {
+          var ns = newState(); ns.fields = s.fields; putState(cl.id, ns); toast('New check started'); renderChecklist(cl);
         }
       } else if (t.id === 'qx') { $('#q').value = ''; filter(''); }
     };
     APP.oninput = function (e) {
       if (e.target.id === 'q') { filter(e.target.value); return; }
-      var li = e.target.closest('.item'); if (!li) return;
-      var v = e.target.value; if (v === '') delete s.qty[li.dataset.id]; else s.qty[li.dataset.id] = v;
+      var li = e.target.closest('.item'), f = e.target.dataset.f; if (!li || !f) return;
+      var v = f === 'initials' ? e.target.value.toUpperCase() : e.target.value;
+      if (v === '') delete s[f][li.dataset.id]; else s[f][li.dataset.id] = v;
       putState(cl.id, s);
     };
     function filter(q) {
@@ -161,7 +164,7 @@
   function setItem(li, on, flag) {
     li.classList.toggle('on', on); li.classList.toggle('flag', flag);
     $('.check', li).setAttribute('aria-checked', on ? 'true' : 'false');
-    $('.low', li).setAttribute('aria-pressed', flag ? 'true' : 'false');
+    var low = $('.low', li); if (low) low.setAttribute('aria-pressed', flag ? 'true' : 'false');
   }
   function setOpen(sec, open) { sec.classList.toggle('open', open); $('.sec-head', sec).setAttribute('aria-expanded', open ? 'true' : 'false'); }
   function refresh(cl, s, initial) {
@@ -172,7 +175,7 @@
     $('#flags').textContent = st.flagged ? '⚠ ' + st.flagged + ' item' + (st.flagged > 1 ? 's' : '') + ' marked Low / Missing' : '';
     var wasReady = $('#ready').classList.contains('show');
     $('#ready').classList.toggle('show', st.done === st.total && st.total > 0);
-    if (!initial && !wasReady && st.done === st.total) { toast('⚡ ' + (cl.readyMessage || 'All done!')); }
+    if (!initial && !wasReady && st.done === st.total) toast('⚡ ' + (cl.readyMessage || 'All done!'));
     cl.categories.forEach(function (c) {
       var sec = $('.section[data-cat="' + c.id + '"]', APP); if (!sec) return;
       var d = c.items.filter(function (it) { return s.checked[it.id]; }).length;
@@ -183,82 +186,169 @@
   }
 
   // ---------- summary ----------
+  function summaryFields(cl) { return cl.summaryFields || [{ id: 'name', label: 'Name' }]; }
   function buildReport(cl, s) {
-    var st = stats(cl, s), flagged = [], unchecked = [];
-    allItems(cl).forEach(function (x) {
-      var it = x.item, onTruck = s.qty[it.id];
-      if (s.low[it.id]) flagged.push({ it: it, cat: x.cat, onTruck: onTruck });
-      else if (!s.checked[it.id]) unchecked.push({ it: it, cat: x.cat, onTruck: onTruck });
-    });
-    var lines = [];
-    lines.push('Hydro Heroes Restoration: ' + cl.title);
-    lines.push('Tech: ' + (s.tech || '(not entered)'));
-    lines.push('Truck: ' + (s.truck || '(not entered)'));
+    var st = stats(cl, s), lines = [];
+    lines.push('Hydro Heroes Restoration: ' + cl.title + (cl.subtitle && cl.id !== 'truck' ? ' (' + cl.subtitle + ')' : ''));
+    summaryFields(cl).forEach(function (f) { var v = s.fields[f.id]; lines.push(f.label + ': ' + (v ? (f.type === 'date' ? fmtDay(v) : v) : '(not entered)')); });
     lines.push('Date: ' + fmtDate(Date.now()));
     lines.push('Checked: ' + st.done + ' / ' + st.total + ' (' + st.pct + '%)');
-    lines.push('');
-    function line(f) {
-      var bits = [];
-      if (f.it.qty) bits.push('need ' + f.it.qty);
-      if (f.onTruck !== undefined && f.onTruck !== '') bits.push('have ' + f.onTruck);
-      return '- ' + f.it.name + (bits.length ? ' (' + bits.join(', ') + ')' : '');
+    var flagged = [], unchecked = [];
+    if (has(cl, 'low')) {
+      allItems(cl).forEach(function (x) { var it = x.item, f = { it: it, cat: x.cat, onTruck: s.qty[it.id] };
+        if (s.low[it.id]) flagged.push(f); else if (!s.checked[it.id]) unchecked.push(f); });
+      var line = function (f) { var b = []; if (f.it.qty) b.push('need ' + f.it.qty); if (f.onTruck !== undefined && f.onTruck !== '') b.push('have ' + f.onTruck); return '- ' + f.it.name + (b.length ? ' (' + b.join(', ') + ')' : ''); };
+      lines.push(''); lines.push('LOW / MISSING (' + flagged.length + '):');
+      if (flagged.length) flagged.forEach(function (f) { lines.push(line(f)); }); else lines.push('- None');
+      if (unchecked.length) { lines.push(''); lines.push('NOT CHECKED (' + unchecked.length + '):'); unchecked.forEach(function (f) { lines.push(line(f)); }); }
+    } else {
+      cl.categories.forEach(function (c) {
+        var d = c.items.filter(function (it) { return s.checked[it.id]; });
+        lines.push(''); lines.push(c.name.toUpperCase() + ' (' + d.length + ' / ' + c.items.length + ')');
+        c.items.forEach(function (it) {
+          var meta = []; if (s.date[it.id]) meta.push(fmtDay(s.date[it.id])); if (s.initials[it.id]) meta.push(s.initials[it.id]);
+          lines.push((s.checked[it.id] ? '[x] ' : '[ ] ') + it.name + (meta.length ? ' (' + meta.join(', ') + ')' : ''));
+          if (!s.checked[it.id]) unchecked.push({ it: it, cat: c });
+        });
+      });
     }
-    lines.push('LOW / MISSING (' + flagged.length + '):');
-    if (flagged.length) flagged.forEach(function (f) { lines.push(line(f)); }); else lines.push('- None');
-    if (unchecked.length) { lines.push(''); lines.push('NOT CHECKED (' + unchecked.length + '):'); unchecked.forEach(function (f) { lines.push(line(f)); }); }
     if (st.done === st.total) { lines.push(''); lines.push('⚡ ' + (cl.readyMessage || 'All done!')); }
     return { text: lines.join('\n'), flagged: flagged, unchecked: unchecked, st: st };
   }
   function renderSummary(cl) {
-    APP.onclick = null; APP.oninput = null;
+    clearHandlers(); view = 'summary:' + cl.id;
     var s = getState(cl.id);
-    if (!s.tech) s.tech = load('lastTech', '');
-    if (!s.truck) s.truck = load('lastTruck', '');
+    summaryFields(cl).forEach(function (f) { if (!s.fields[f.id] && f.type !== 'date') s.fields[f.id] = load('last:' + cl.id + ':' + f.id, ''); });
     document.title = 'Summary · ' + cl.title;
     var h = '<a class="back" href="#/c/' + esc(cl.id) + '">‹ Back to checklist</a>';
-    h += '<section class="hero"><h1>' + esc(cl.title) + ' summary</h1><p class="sub" id="when"></p><div class="form">' +
-      '<label>Tech name<input id="tech" autocomplete="name" placeholder="Your name" value="' + esc(s.tech || '') + '"></label>' +
-      '<label>Truck name / number<input id="truck" placeholder="e.g. Truck 2" value="' + esc(s.truck || '') + '"></label></div></section>';
-    h += '<div id="sumBody"></div>';
+    h += '<section class="hero"><h1>' + esc(cl.title) + ' summary</h1><p class="sub" id="when"></p><div class="form">';
+    summaryFields(cl).forEach(function (f) { h += '<label>' + esc(f.label) + '<input data-sf="' + esc(f.id) + '" type="' + (f.type || 'text') + '" placeholder="' + esc(f.placeholder || '') + '" value="' + esc(s.fields[f.id] || '') + '"></label>'; });
+    h += '</div></section><div id="sumBody"></div>';
     h += '<div class="actions"><button class="btn bolt wide" id="shareBtn">📤 Share with the office</button><button class="btn wide" id="copyBtn">Copy text</button></div>';
     h += '<details class="sum-block"><summary><b>Message preview</b></summary><pre class="share" id="preview"></pre></details>';
     APP.innerHTML = h;
     function draw() {
       var r = buildReport(cl, s);
       $('#when').textContent = fmtDate(Date.now()) + ' · started ' + fmtDate(s.startedAt);
-      function li(f) { return '<li><b>' + esc(f.it.name) + '</b> <span style="color:var(--muted)">· ' + esc(f.cat.name) + '</span><br><span style="font-size:13px;color:var(--muted)">Need ' + esc(f.it.qty || '—') + ' · On truck ' + esc(f.onTruck !== undefined && f.onTruck !== '' ? f.onTruck : '—') + '</span></li>'; }
-      var b = '<div class="sum-block"><div class="stat"><div><b>' + r.st.done + ' / ' + r.st.total + '</b><span>Checked</span></div><div><b>' + r.st.pct + '%</b><span>Complete</span></div><div><b style="color:var(--warn)">' + r.flagged.length + '</b><span>Low / Missing</span></div></div></div>';
-      b += '<div class="sum-block"><h3>⚠ Low / Missing</h3>' + (r.flagged.length ? '<ul>' + r.flagged.map(li).join('') + '</ul>' : '<p class="none">Nothing flagged.</p>') + '</div>';
-      if (r.unchecked.length) b += '<details class="sum-block"><summary><b>Not checked yet (' + r.unchecked.length + ')</b></summary><ul>' + r.unchecked.map(li).join('') + '</ul></details>';
-      $('#sumBody').innerHTML = b; $('#preview').textContent = r.text;
-      return r;
+      var b = '<div class="sum-block"><div class="stat"><div><b>' + r.st.done + ' / ' + r.st.total + '</b><span>Checked</span></div><div><b>' + r.st.pct + '%</b><span>Complete</span></div>' +
+        (has(cl, 'low') ? '<div><b style="color:var(--warn)">' + r.flagged.length + '</b><span>Low / Missing</span></div>' : '<div><b>' + (r.st.total - r.st.done) + '</b><span>Remaining</span></div>') + '</div></div>';
+      if (has(cl, 'low')) {
+        var li = function (f) { return '<li><b>' + esc(f.it.name) + '</b> <span style="color:var(--muted)">· ' + esc(f.cat.name) + '</span><br><span style="font-size:13px;color:var(--muted)">Need ' + esc(f.it.qty || '—') + ' · On truck ' + esc(f.onTruck !== undefined && f.onTruck !== '' ? f.onTruck : '—') + '</span></li>'; };
+        b += '<div class="sum-block"><h3>⚠ Low / Missing</h3>' + (r.flagged.length ? '<ul>' + r.flagged.map(li).join('') + '</ul>' : '<p class="none">Nothing flagged.</p>') + '</div>';
+        if (r.unchecked.length) b += '<details class="sum-block"><summary><b>Not checked yet (' + r.unchecked.length + ')</b></summary><ul>' + r.unchecked.map(li).join('') + '</ul></details>';
+      } else {
+        cl.categories.forEach(function (c) {
+          var d = c.items.filter(function (it) { return s.checked[it.id]; }).length;
+          b += '<details class="sum-block"' + (d && d < c.items.length ? ' open' : '') + '><summary><b>' + esc(c.name) + ' · ' + d + ' / ' + c.items.length + '</b></summary><ul class="sum-list">' +
+            c.items.map(function (it) { var on = !!s.checked[it.id]; var meta = [s.date[it.id] ? fmtDay(s.date[it.id]) : '', s.initials[it.id] || ''].filter(Boolean).join(' · ');
+              return '<li class="' + (on ? 'ok' : 'todo') + '">' + (on ? '✅ ' : '⬜ ') + esc(it.name) + (meta ? ' <span style="color:var(--muted);font-size:13px">(' + esc(meta) + ')</span>' : '') + '</li>'; }).join('') + '</ul></details>';
+        });
+      }
+      $('#sumBody').innerHTML = b; $('#preview').textContent = r.text; return r;
     }
     draw();
-    $('#tech').addEventListener('input', function (e) { s.tech = e.target.value.trim(); save('lastTech', s.tech); putState(cl.id, s); draw(); });
-    $('#truck').addEventListener('input', function (e) { s.truck = e.target.value.trim(); save('lastTruck', s.truck); putState(cl.id, s); draw(); });
-    $('#shareBtn').onclick = function () {
-      var text = draw().text;
-      if (navigator.share) {
-        navigator.share({ title: cl.title + ' summary', text: text }).catch(function (err) { if (err && err.name !== 'AbortError') copy(text); });
-      } else { copy(text); }
-    };
+    APP.oninput = function (e) { var f = e.target.dataset.sf; if (!f) return; s.fields[f] = e.target.value.trim(); save('last:' + cl.id + ':' + f, s.fields[f]); putState(cl.id, s); draw(); };
+    $('#shareBtn').onclick = function () { var text = draw().text;
+      if (navigator.share) navigator.share({ title: cl.title + ' summary', text: text }).catch(function (err) { if (err && err.name !== 'AbortError') copy(text); });
+      else copy(text); };
     $('#copyBtn').onclick = function () { copy(draw().text); };
   }
   function copy(text) {
-    function fallback() {
-      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-      ta.remove(); toast(ok ? 'Copied! Paste it into a text to the office.' : 'Copy failed. Long-press the preview to copy.');
-    }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast('Copied! Paste it into a text to the office.'); }, fallback);
-    else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); toast(ok ? 'Copied! Paste it into a text to the office.' : 'Copy failed. Long-press the preview to copy.'); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast('Copied! Paste it into a text to the office.'); }, fallback); else fallback();
+  }
+
+  // ---------- employee handbook (read-only) ----------
+  var QUICK = [ // topic -> section/subsection id; a card is shown only if that id exists in handbook.json
+    { label: 'Paid Time Off', icon: '🌴', id: 's-vacation-and-sick-leave-paid-time-off' },
+    { label: 'Pay schedule', icon: '💵', id: 'h-regular-pay' },
+    { label: 'Overtime', icon: '⏱️', id: 'h-overtime-pay' },
+    { label: 'Holidays', icon: '🎉', id: 's-holidays' },
+    { label: 'Attendance & call-in', icon: '📞', id: 'h-reporting-and-notification-requirements' },
+    { label: 'Safety & PPE', icon: '🦺', id: 's-safety-and-accident-reporting' },
+    { label: 'Vehicle use', icon: '🚐', id: 's-vehicles' },
+    { label: 'Dress code', icon: '👕', id: 'h-appearance-and-professionalism' }
+  ];
+  function hbOpen() { return load('handbook:open', {}); }
+  function renderHandbook(hb) {
+    clearHandlers(); view = 'handbook';
+    document.title = 'Employee Handbook · HH Crew Hub';
+    var ids = {}; hb.chapters.forEach(function (ch) { ch.sections.forEach(function (s) { ids[s.id] = s; s.blocks.forEach(function (b) { if (b.type === 'h') ids[b.id] = s; }); }); });
+    var open = hbOpen();
+    var h = '<a class="back" href="#/">‹ Crew Hub</a>';
+    h += '<section class="hero"><h1>' + esc(hb.title) + '</h1><p class="sub">' + esc(hb.docTitle) + '</p><p class="hb-ver">Version: <b>' + esc(hb.version) + '</b> · ' + esc(hb.date) + '</p></section>';
+    h += '<div class="tools"><div class="search"><input id="hq" type="search" placeholder="Search the handbook…" autocomplete="off" aria-label="Search the handbook"><button id="hqx" aria-label="Clear search" hidden>×</button></div></div><p class="hb-count" id="hcount" hidden></p>';
+    var q = QUICK.filter(function (x) { return ids[x.id]; });
+    h += '<div id="hbTop"><h2>Most-asked topics</h2><div class="quick">' + q.map(function (x) { return '<a class="qcard" href="#/handbook/' + esc(x.id) + '"><span aria-hidden="true">' + x.icon + '</span>' + esc(x.label) + '</a>'; }).join('') + '</div>';
+    h += '<h2>Table of contents</h2><nav class="toc">' + hb.chapters.map(function (ch, i) {
+      return '<details class="toc-ch"><summary>' + (i + 1) + '. ' + esc(ch.title) + ' <span>' + ch.sections.length + '</span></summary><ul>' + ch.sections.map(function (s) { return '<li><a href="#/handbook/' + esc(s.id) + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ul></details>';
+    }).join('') + '</nav></div>';
+    hb.chapters.forEach(function (ch, i) {
+      h += '<section class="hb-ch" id="' + esc(ch.id) + '"><h2 class="ch-title">' + (i + 1) + '. ' + esc(ch.title) + '</h2>';
+      if (ch.intro.length) h += '<div class="hb-intro">' + blocksHtml(ch.intro) + '</div>';
+      ch.sections.forEach(function (s) {
+        h += '<section class="section hb-sec' + (open[s.id] ? ' open' : '') + '" id="' + esc(s.id) + '" data-sec="' + esc(s.id) + '"><button class="sec-head" aria-expanded="' + (open[s.id] ? 'true' : 'false') + '"><span class="chev" aria-hidden="true">▶</span><span class="title">' + esc(s.title) + '</span></button><div class="items hb-body">' + blocksHtml(s.blocks) + '</div></section>';
+      });
+      h += '</section>';
+    });
+    h += '<p class="foot">' + esc(hb.source) + '<br>Questions about a policy? Ask your supervisor.</p>';
+    APP.innerHTML = h;
+    APP.onclick = function (e) {
+      var t = e.target.closest('.sec-head'); if (!t) return;
+      var sec = t.closest('.hb-sec'), o = !sec.classList.contains('open'); setOpen(sec, o);
+      var st = hbOpen(); if (o) st[sec.dataset.sec] = true; else delete st[sec.dataset.sec]; save('handbook:open', st);
+    };
+    APP.oninput = function (e) { if (e.target.id === 'hq') hbSearch(e.target.value); };
+    $('#hqx').onclick = function () { $('#hq').value = ''; hbSearch(''); };
+  }
+  function blocksHtml(blocks) {
+    var out = '', inList = 0;
+    blocks.forEach(function (b) {
+      if (b.type === 'li') { if (!inList) { out += '<ul>'; inList = 1; } out += '<li class="lv' + (b.level || 1) + '">' + b.html + '</li>'; return; }
+      if (inList) { out += '</ul>'; inList = 0; }
+      out += b.type === 'h' ? '<h4 id="' + esc(b.id) + '">' + b.html + '</h4>' : '<p>' + b.html + '</p>';
+    });
+    if (inList) out += '</ul>';
+    return out;
+  }
+  function jumpTo(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var sec = el.classList.contains('hb-sec') ? el : el.closest('.hb-sec');
+    if (sec && !sec.classList.contains('open')) { setOpen(sec, true); var st = hbOpen(); st[sec.dataset.sec] = true; save('handbook:open', st); }
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600); }, 30);
+  }
+  function hbSearch(q) {
+    q = q.trim().toLowerCase(); $('#hqx').hidden = !q; $('#hbTop').hidden = !!q;
+    $all('mark.hl', APP).forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+    $all('.hb-body', APP).forEach(function (b) { b.normalize(); });
+    var n = 0, open = hbOpen();
+    $all('.hb-ch', APP).forEach(function (ch) {
+      var any = false;
+      $all('.hb-sec', ch).forEach(function (sec) {
+        var m = !q || sec.textContent.toLowerCase().indexOf(q) >= 0;
+        sec.classList.toggle('hide', !m); if (m) { any = true; if (q) n++; }
+        if (q && m) { setOpen(sec, true); highlight($('.hb-body', sec), q); highlight($('.title', sec), q); } else if (!q) setOpen(sec, !!open[sec.dataset.sec]);
+      });
+      var intro = $('.hb-intro', ch); var im = intro && (!q || intro.textContent.toLowerCase().indexOf(q) >= 0);
+      if (intro) { intro.hidden = !im; if (q && im) { highlight(intro, q); any = true; } }
+      ch.hidden = !any;
+    });
+    var c = $('#hcount'); c.hidden = !q; c.textContent = n ? n + ' section' + (n > 1 ? 's' : '') + ' match “' + q + '”' : 'No sections match “' + q + '”';
+  }
+  function highlight(root, q) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], node;
+    while ((node = w.nextNode())) if (node.nodeValue.toLowerCase().indexOf(q) >= 0) nodes.push(node);
+    nodes.forEach(function (tn) {
+      var txt = tn.nodeValue, low = txt.toLowerCase(), frag = document.createDocumentFragment(), i = 0, j;
+      while ((j = low.indexOf(q, i)) >= 0) { frag.appendChild(document.createTextNode(txt.slice(i, j))); var m = document.createElement('mark'); m.className = 'hl'; m.textContent = txt.slice(j, j + q.length); frag.appendChild(m); i = j + q.length; }
+      frag.appendChild(document.createTextNode(txt.slice(i))); tn.parentNode.replaceChild(frag, tn);
+    });
   }
 
   // ---------- boot ----------
   window.addEventListener('hashchange', route);
   route();
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); }); });
-  }
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); }); });
 })();
