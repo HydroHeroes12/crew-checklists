@@ -6,18 +6,46 @@
   "version": "2026-11-27",
   "readyMessage": "Truck ready!",
   "itemFields": [
-    "low"
+    "yesno"
   ],
+  "removedIds": [
+    "moisture-met-hydro-sensor-stick",
+    "asbestos-mol-chain-of-custody-forms"
+  ],
+  "infoCard": "Check info",
+  "submit": true,
+  "submitLabel": "Submit",
+  "submitWarnUnanswered": true,
+  "submitNewCheck": true,
   "summaryFields": [
     {
       "id": "tech",
-      "label": "Tech name",
-      "placeholder": "Your name"
+      "label": "Filled out by",
+      "placeholder": "Your name",
+      "required": true,
+      "remember": true
     },
     {
       "id": "truck",
-      "label": "Truck name / number",
-      "placeholder": "e.g. Truck 2"
+      "label": "Truck",
+      "type": "select",
+      "choose": "Choose a truck…",
+      "choices": [
+        "Big Box Truck",
+        "Small Box Truck",
+        "Large Extraction Truck",
+        "Other"
+      ],
+      "other": "Other",
+      "otherPlaceholder": "Which truck?",
+      "required": true,
+      "remember": false
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "date",
+      "default": "today"
     }
   ],
   "categories": [
@@ -52,12 +80,12 @@
         },
         {
           "id": "extraction-shop-vac",
-          "name": "Shop Vac",
+          "name": "Shop Vac (Ridgid)",
           "qty": "1"
         },
         {
           "id": "cleaning-deb-hepa-vac",
-          "name": "Hepa Vac",
+          "name": "HEPA Vac (Green)",
           "qty": "1"
         },
         {
@@ -120,11 +148,6 @@
         {
           "id": "moisture-met-flashlight",
           "name": "Flashlight",
-          "qty": "1"
-        },
-        {
-          "id": "moisture-met-hydro-sensor-stick",
-          "name": "Hydro Sensor Stick",
           "qty": "1"
         }
       ]
@@ -314,11 +337,6 @@
           "id": "asbestos-mol-sample-bags-labels",
           "name": "Sample Bags & Labels",
           "qty": "10"
-        },
-        {
-          "id": "asbestos-mol-chain-of-custody-forms",
-          "name": "Chain of Custody Forms",
-          "qty": "5"
         }
       ]
     },

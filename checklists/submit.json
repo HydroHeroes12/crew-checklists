@@ -1,0 +1,31 @@
+{
+  "_readme": "Google Form endpoints for Submit. formAction is the form's /formResponse URL; fields are the question entry IDs. If formAction is empty, Submit opens the share sheet (or copies) instead. Do not change entry IDs without checking the live form HTML.",
+  "truck": {
+    "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSfdKb3R15Ybah1G3IG6t0qSmKVc3zK_Ew51QeVqB0j0rmc_7w/formResponse",
+    "fields": {
+      "name": "entry.552121463",
+      "truck": "entry.761380113",
+      "date": "entry.937099138",
+      "submittedAt": "entry.382694969",
+      "score": "entry.353958709",
+      "missing": "entry.810040480",
+      "notes": "entry.691996902",
+      "unanswered": "entry.326888510"
+    }
+  },
+  "onboarding": {
+    "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSfbf7uW-ZN4F--YCQnV7jYgsSOFJHnIRO4Dax7bGJz8cm7ZgQ/formResponse",
+    "fields": {
+      "employee": "entry.861964168",
+      "startDate": "entry.1680595505",
+      "phase": "entry.1949462514",
+      "submittedAt": "entry.595211807",
+      "signedOffBy": "entry.1862430225",
+      "completed": "entry.1270883333",
+      "completedItems": "entry.932078292",
+      "openItems": "entry.1389193398",
+      "notes": "entry.670977074",
+      "itemStatus": "entry.2077445956"
+    }
+  }
+}

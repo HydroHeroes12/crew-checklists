@@ -1,5 +1,5 @@
 {
-  "_comment": "Landing page groups. Add a section by adding an entry to a group's items (type: checklist | handbook | guide). Use {\"title\",\"icon\",\"soon\":true} for a coming-soon placeholder.",
+  "_comment": "Landing page groups. Add a section by adding an entry to a group's items (type: checklist | handbook | guide | manual). Use {\"title\",\"icon\",\"soon\":true} for a coming-soon placeholder.",
   "groups": [
     {
       "id": "field",
@@ -35,16 +35,16 @@
       "id": "training",
       "title": "Training & Resources",
       "icon": "📚",
-      "subtitle": "30/60/90-Day training & Employee Handbook",
+      "subtitle": "Training checklist, training manual & Employee Handbook",
       "items": [
         {
           "type": "checklist",
           "id": "onboarding",
           "file": "checklists/onboarding.json",
-          "title": "30/60/90-Day Checklist",
+          "title": "Training Checklist",
           "subtitle": "Mitigation Technician Training Checklist",
           "icon": "🎓",
-          "short": "30/60/90"
+          "short": "Training"
         },
         {
           "type": "handbook",
@@ -53,6 +53,14 @@
           "title": "Employee Handbook",
           "subtitle": "Policies, PTO, pay, safety & more",
           "icon": "📘"
+        },
+        {
+          "type": "manual",
+          "id": "manual",
+          "file": "training-manual/manual.json",
+          "title": "Training Manual",
+          "subtitle": "Step-by-step how-tos with photos",
+          "icon": "📗"
         }
       ]
     }

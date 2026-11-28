@@ -152,6 +152,18 @@
     ],
     [
      "li",
+     "<b>Before you discard anything:</b> get the homeowner's verbal OK and note it in Clean Claims. Hydro Heroes uses the company rule below."
+    ],
+    [
+     "rule",
+     [
+      "Before discarding ANY material (LVP, carpet, pad, drywall, insulation, cabinets, contents or anything else), the tech gets a verbal understanding from the homeowner that the material is going to be discarded.",
+      "Note it in Clean Claims: who agreed and when, along with photos of the material taken before removal.",
+      "This applies in every category, even when the material is obviously ruined (moldy, swollen or contaminated)."
+     ]
+    ],
+    [
+     "li",
      "<b>Cutting drywall:</b> when wet drywall has to come out, the IICRC doesn't set a fixed cut height. It comes from your moisture map and the restorer's judgment. Hydro Heroes uses the company rule below."
     ],
     [
@@ -165,7 +177,14 @@
     ],
     [
      "li",
-     "<b>Air movement:</b> move air across wet surfaces to speed evaporation."
+     "<b>Air movement:</b> move air across wet surfaces to speed evaporation. Hydro Heroes uses the company air-mover counts below."
+    ],
+    [
+     "rule",
+     [
+      "About one air mover per wet room, plus roughly one per 50–70 sq ft of wet floor and one per 100–150 sq ft of wet wall or ceiling above 2 feet.",
+      "Add one air mover for every wall offset or inset of 18 inches or greater."
+     ]
     ],
     [
      "li",
@@ -276,7 +295,10 @@
      "restore": "Usually restorable when the water was clean at the source, it was caught quickly, and the carpet is not delaminated, stained or bleeding dye. Replace carpet that is delaminated, badly stained or shrunk.",
      "clean": "Extract thoroughly with a weighted or high-suction tool. An antimicrobial is usually not needed for true Cat 1. Clean after drying if needed.",
      "dry": "In-place drying (floating the carpet or drying on top) is only an option for Category 1. If you need to dry the subfloor or the pad has to come out, lift the carpet back, remove the pad, and dry the carpet and subfloor separately.",
-     "notes": "Do not dry in place over hardwood or other Class 4 floors. Pull the carpet back so the floor underneath can dry. Re-stretch and re-seam per carpet-install practice when done."
+     "notes": "Do not dry in place over hardwood or other Class 4 floors. Pull the carpet back so the floor underneath can dry. Re-stretch and re-seam per carpet-install practice when done.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "pad",
@@ -286,7 +308,10 @@
      "restore": "Can sometimes be saved in Cat 1 when it was wet briefly and only part of it is wet. Replace pad that is old or crumbling, has a plastic (poly) skin that traps water, or is in a spot where the carpet has to be pulled to dry the subfloor anyway.",
      "clean": "Extract hard. Usually no antimicrobial for true Cat 1.",
      "dry": "Dry with the carpet if you are drying in place, or replace with like kind and quality if it is removed. Verify the subfloor under it is dry.",
-     "notes": "Pad is cheap compared with the drying time it costs. If there's any doubt it will dry quickly or that the water was clean, replace it per the S500 and the restorer's judgment. Document the reason."
+     "notes": "Pad is cheap compared with the drying time it costs. If there's any doubt it will dry quickly or that the water was clean, replace it per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "hardwood",
@@ -296,7 +321,10 @@
      "restore": "Solid hardwood can often be saved with specialty drying, even if it cups. Do not sand or refinish until the wood is back to its dry standard; cupping often relaxes as it dries.",
      "clean": "Wipe up and extract surface water right away, including between boards with a hard-floor extraction tool.",
      "dry": "This is Class 4 (deeply held water). Use floor-drying mats or panels, dehumidification, and gentle heat. Read with a pin or pinless wood meter against unaffected boards in the same home. Drying takes longer than drywall or carpet.",
-     "notes": "Take photos and readings of cupping or crowning every day. Removing a few boards may be needed to reach saturated subfloor. Decide on replacement only after it's dry and stable per the S500 and the restorer's judgment. Document the reason."
+     "notes": "Take photos and readings of cupping or crowning every day. Removing a few boards may be needed to reach saturated subfloor. Decide on replacement only after it's dry and stable per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "laminate",
@@ -306,7 +334,10 @@
      "restore": "Laminate with a fiberboard (HDF) core usually swells at the edges and is not restorable once that happens. Engineered wood may be dried if the layers are not delaminating.",
      "clean": "Extract surface water right away.",
      "dry": "Floating floors trap water underneath. Usually some or all of the floor has to come up so the subfloor can dry. Engineered floors may be dried like hardwood if they're stable.",
-     "notes": "Check whether the homeowner has spare boxes (matching later is hard). Photograph edge swelling before removal."
+     "notes": "Check whether the homeowner has spare boxes (matching later is hard). Photograph edge swelling before removal.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "vinyl",
@@ -319,7 +350,8 @@
      "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back.",
      "hh": [
       "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
-      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -340,7 +372,10 @@
      "restore": "Usually restorable. Replace it if it is swollen, delaminated, soft, or the OSB edges have broken down.",
      "clean": "Extract any standing water. Cat 1 usually doesn't need an antimicrobial.",
      "dry": "Dry from both sides when possible (from above with coverings removed, and from the crawlspace or basement below). Use air movement plus dehumidification; floor mats help with layered floors.",
-     "notes": "Read with a wood meter against an unaffected area and record it daily. OSB swells more than plywood and may not flatten back out."
+     "notes": "Read with a wood meter against an unaffected area and record it daily. OSB swells more than plywood and may not flatten back out.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "concrete",
@@ -365,7 +400,8 @@
       "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
       "Category 1 or 2, drywall soft: 2-foot cut.",
       "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -376,7 +412,10 @@
      "restore": "Usually restorable. Remove it if the plaster has lost its grip on the lath (bulging, loose keys) or is crumbling.",
      "clean": "Wipe or extract surface water.",
      "dry": "Class 4. Plaster is dense and dries slowly. Use dehumidification plus air movement, and give it time. Read against unaffected plaster with the same meter.",
-     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Plaster and wall texture in older homes are common asbestos materials, and paint on plaster may contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Plaster and wall texture in older homes are common asbestos materials, and paint on plaster may contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "insulation",
@@ -386,7 +425,10 @@
      "restore": "Fiberglass batts that are only damp along the edge can sometimes dry, but saturated batts lose R-value and hold water against framing, so they are usually removed. Wet blown-in cellulose or loose fill clumps and is usually removed.",
      "clean": "Bag and remove wet insulation carefully.",
      "dry": "Once the insulation is out, dry the wall or ceiling cavity and the framing.",
-     "notes": "Old vermiculite (gray-brown pebbles) may contain asbestos. Stop and ask Benson before touching it."
+     "notes": "Old vermiculite (gray-brown pebbles) may contain asbestos. Stop and ask Benson before touching it.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "baseboard",
@@ -400,7 +442,8 @@
      "hh": [
       "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
       "Category 1 or 2, drywall soft: 2-foot cut.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -411,7 +454,12 @@
      "restore": "Solid wood boxes and doors are usually restorable. Particleboard or MDF that has swollen or lost strength is not, and the cabinet or panel gets replaced.",
      "clean": "Empty the cabinets and wipe them down.",
      "dry": "Remove toe kicks and, if needed, drill or remove the bottom panel to ventilate the space under the cabinets. Direct airflow and dehumidify. Check the wall behind and the subfloor under.",
-     "notes": "Countertops often have to come off if the base cabinets are replaced. Note this for the estimate per the S500 and the restorer's judgment. Document the reason."
+     "notes": "Countertops often have to come off if the base cabinets are replaced. Note this for the estimate per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Kitchen cabinets: always try to save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label them, photograph them, and store them.",
+      "Vanities: saving the face plates isn't usually expected. Decide case by case.",
+      "Before discarding: get the homeowner's verbal OK that the cabinets or vanity are going to be discarded, even when they're moldy or swollen. Note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "framing",
@@ -431,7 +479,10 @@
      "restore": "Drywall ceilings that are sound and not sagging may dry in place. Sagging, bulging or water-loaded ceilings are a collapse hazard and are usually removed.",
      "clean": "Do not walk under a sagging ceiling. Relieve trapped water carefully with small drain holes and containers if it's safe.",
      "dry": "Dry from below. Check the insulation above, which is often the reason the ceiling stays wet.",
-     "notes": "Popcorn or acoustic ceiling texture is a common asbestos material. Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age)."
+     "notes": "Popcorn or acoustic ceiling texture is a common asbestos material. Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age).",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "contents",
@@ -441,7 +492,10 @@
      "restore": "Most contents wet with clean water are restorable if dried quickly. Watch for dye bleed, rust stains, and swelling in particleboard furniture.",
      "clean": "Move contents out of the wet area, or put furniture on blocks or tabs and foil to protect carpet and the furniture legs.",
      "dry": "Dry upholstery and textiles quickly. Pack-out may be needed to dry the structure.",
-     "notes": "Photograph and inventory anything damaged before moving or disposing of it. Customer approval comes before throwing anything out."
+     "notes": "Photograph and inventory anything damaged before moving or disposing of it. Customer approval comes before throwing anything out.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     }
    ]
   },
@@ -466,7 +520,10 @@
      "restore": "Carpet wet with Category 2 water may be restorable, but not by drying in place. The pad comes out, and the carpet is cleaned and sanitized. Replace it if it's delaminated, stained, odorous, or the water sat long enough to worsen.",
      "clean": "Remove the pad. Hot-water extraction cleaning of the carpet with an appropriate cleaning agent and antimicrobial, following the label's dwell time. Clean and treat the subfloor.",
      "dry": "Dry the carpet off the floor or after the subfloor is cleaned and dry. Then reinstall with new pad.",
-     "notes": "In-place drying is a Cat 1 method only. If you can't clean it properly, replace it per the S500 and the restorer's judgment. Document the reason."
+     "notes": "In-place drying is a Cat 1 method only. If you can't clean it properly, replace it per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "pad",
@@ -476,7 +533,10 @@
      "restore": "Remove and discard. Pad that absorbed Category 2 water is not considered restorable.",
      "clean": "Clean the subfloor where the pad was, then apply antimicrobial as appropriate.",
      "dry": "Dry the subfloor, then install new pad of like kind and quality.",
-     "notes": "Bag the pad as you pull it, to limit dripping and odor through the house."
+     "notes": "Bag the pad as you pull it, to limit dripping and odor through the house.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "hardwood",
@@ -486,7 +546,10 @@
      "restore": "Surface contamination on a sealed finish can be cleaned, but Cat 2 water that soaked into seams and under the boards is hard to clean. Boards may have to be removed to clean and dry the subfloor.",
      "clean": "Clean the surface with a detergent and apply an antimicrobial appropriate for wood finishes. Address seams and edges.",
      "dry": "Specialty drying (Class 4) for any boards that stay. Dry the exposed subfloor.",
-     "notes": "This is a judgment call. Photograph, take readings, and get Benson's direction before deciding per the S500 and the restorer's judgment. Document the reason."
+     "notes": "This is a judgment call. Photograph, take readings, and get Benson's direction before deciding per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "laminate",
@@ -496,7 +559,10 @@
      "restore": "Usually removed. Contaminated water gets under floating floors and into fiberboard cores, which can't be cleaned.",
      "clean": "Remove the flooring and underlayment, then clean and treat the subfloor.",
      "dry": "Dry the subfloor to its drying goal before new flooring.",
-     "notes": "Engineered wood is also usually removed in Cat 2 because of water under the floor."
+     "notes": "Engineered wood is also usually removed in Cat 2 because of water under the floor.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "vinyl",
@@ -509,7 +575,8 @@
      "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back.",
      "hh": [
       "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
-      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -530,7 +597,10 @@
      "restore": "Usually restorable once cleaned. Replace it if swollen, delaminated or soft.",
      "clean": "Clean with detergent, rinse/extract, and apply antimicrobial.",
      "dry": "Dry from both sides if possible.",
-     "notes": "Pay attention where the wall bottom plates meet the subfloor. Contamination collects there."
+     "notes": "Pay attention where the wall bottom plates meet the subfloor. Contamination collects there.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "concrete",
@@ -555,7 +625,8 @@
       "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
       "Category 1 or 2, drywall soft: 2-foot cut.",
       "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -566,7 +637,10 @@
      "restore": "Plaster is denser than drywall. Surface contamination may be cleanable, but plaster that's deteriorated or soaked with contaminated water is usually removed.",
      "clean": "Clean and treat surfaces that stay. Remove failed sections.",
      "dry": "Class 4 drying for what remains.",
-     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Older plaster and paint may also contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Older plaster and paint may also contain lead. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "insulation",
@@ -576,7 +650,10 @@
      "restore": "Remove and discard insulation wet with Category 2 water.",
      "clean": "Bag it carefully, then clean and treat the cavity.",
      "dry": "Dry the cavity and framing.",
-     "notes": "Vermiculite insulation may contain asbestos. Stop and ask Benson."
+     "notes": "Vermiculite insulation may contain asbestos. Stop and ask Benson.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "baseboard",
@@ -590,7 +667,8 @@
      "hh": [
       "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
       "Category 1 or 2, drywall soft: 2-foot cut.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -601,7 +679,12 @@
      "restore": "Particleboard or MDF that absorbed Category 2 water is usually not restorable. Solid wood can usually be cleaned, sanitized and dried.",
      "clean": "Remove toe kicks and bottoms as needed to clean the space underneath, then apply antimicrobial.",
      "dry": "Ventilate and dry under the cabinets and the wall behind them.",
-     "notes": "Sinks and dishwashers (common Cat 2 sources) often wet the cabinet base first. Check there."
+     "notes": "Sinks and dishwashers (common Cat 2 sources) often wet the cabinet base first. Check there.",
+     "hh": [
+      "Kitchen cabinets: always try to save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label them, photograph them, and store them.",
+      "Vanities: saving the face plates isn't usually expected. Decide case by case.",
+      "Before discarding: get the homeowner's verbal OK that the cabinets or vanity are going to be discarded, even when they're moldy or swollen. Note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "framing",
@@ -621,7 +704,10 @@
      "restore": "A Category 2 leak from above (for example a washer or dishwasher upstairs) soaks into ceiling drywall and insulation. These are usually removed.",
      "clean": "Remove wet porous materials, then clean and treat the framing above.",
      "dry": "Dry the joists and cavity.",
-     "notes": "Collapse hazard if sagging. Popcorn texture: confirm the asbestos survey first."
+     "notes": "Collapse hazard if sagging. Popcorn texture: confirm the asbestos survey first.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "contents",
@@ -631,7 +717,10 @@
      "restore": "Hard non-porous items can be cleaned and sanitized. Upholstered furniture and rugs may be cleaned professionally depending on the item and exposure. Mattresses, pillows and similar items are usually discarded.",
      "clean": "Clean and sanitize salvageable items; send specialty items (rugs, documents, electronics) to the right vendor if appropriate.",
      "dry": "Dry items quickly after cleaning.",
-     "notes": "Photo inventory everything before disposal and get the customer's approval."
+     "notes": "Photo inventory everything before disposal and get the customer's approval.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     }
    ]
   },
@@ -657,7 +746,10 @@
      "restore": "Not restorable. Carpet saturated with Category 3 water is removed and replaced.",
      "clean": "Contain the area, then cut, roll and bag the carpet. Clean and decontaminate the subfloor, apply antimicrobial.",
      "dry": "Dry the subfloor and structure after cleaning.",
-     "notes": "Wear full PPE. Keep contaminated material moving straight out of the house on a set path."
+     "notes": "Wear full PPE. Keep contaminated material moving straight out of the house on a set path.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "pad",
@@ -667,7 +759,10 @@
      "restore": "Not restorable. Remove and discard.",
      "clean": "Bag it as you remove it. Clean and decontaminate the subfloor underneath.",
      "dry": "Dry the subfloor after cleaning.",
-     "notes": "Watch for tack strip and staples. Puncture wounds while handling sewage-contaminated material are a real infection risk."
+     "notes": "Watch for tack strip and staples. Puncture wounds while handling sewage-contaminated material are a real infection risk.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "hardwood",
@@ -677,7 +772,10 @@
      "restore": "Hardwood saturated with Category 3 water is usually removed, because contamination gets between and under the boards where it can't be cleaned. A brief surface-only exposure on a sealed floor is a judgment call.",
      "clean": "Remove the boards, then clean and decontaminate the subfloor.",
      "dry": "Dry the subfloor and joists.",
-     "notes": "Get Benson's direction on anything that isn't clear-cut per the S500 and the restorer's judgment. Document the reason."
+     "notes": "Get Benson's direction on anything that isn't clear-cut per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "laminate",
@@ -687,7 +785,10 @@
      "restore": "Remove and discard.",
      "clean": "Remove the underlayment too, then clean and decontaminate the subfloor.",
      "dry": "Dry the subfloor after cleaning.",
-     "notes": "Bag the debris and keep the containment path clean."
+     "notes": "Bag the debris and keep the containment path clean.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "vinyl",
@@ -700,7 +801,8 @@
      "notes": "Resilient flooring (vinyl, sheet goods, old tile) and its mastic installed in 1980 or earlier is treated as asbestos-containing in Washington until a survey shows otherwise. Do not tear it out until the survey is back. With Cat 3 there's pressure to tear out fast, but the survey still comes first.",
      "hh": [
       "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
-      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+      "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -711,7 +813,10 @@
      "restore": "Glazed tile surfaces can be cleaned, but grout and anything under the tile that absorbed sewage usually can't. If contaminated water got under the tile, the tile and backer usually have to come out.",
      "clean": "Detergent clean, flush, extract and decontaminate the surfaces that stay.",
      "dry": "Class 4 drying for what stays.",
-     "notes": "When in doubt about what's under the tile, take it out and document the reason per the S500 and the restorer's judgment. Document the reason."
+     "notes": "When in doubt about what's under the tile, take it out and document the reason per the S500 and the restorer's judgment. Document the reason.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "subfloor",
@@ -721,7 +826,10 @@
      "restore": "Exposed subfloor can stay if it can be thoroughly cleaned and decontaminated and is structurally sound. Replace it if swollen, delaminated, soft, or not cleanable.",
      "clean": "Detergent clean and flush (low-pressure or pressure washing may be appropriate), collect the wastewater, then apply antimicrobial.",
      "dry": "Dry from both sides if possible.",
-     "notes": "Collect wastewater and dispose of it properly (usually down a sanitary sewer drain). Don't let it run into unaffected areas."
+     "notes": "Collect wastewater and dispose of it properly (usually down a sanitary sewer drain). Don't let it run into unaffected areas.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "concrete",
@@ -744,7 +852,8 @@
      "notes": "The IICRC doesn't set a fixed cut height. Per the S500 it's the restorer's judgment based on the moisture map, so document the reason. Hydro Heroes uses a 2-foot minimum for Cat 3 regardless, and goes higher if the moisture map shows water above the cut.",
      "hh": [
       "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -755,7 +864,10 @@
      "restore": "Plaster and lath soaked with Category 3 water are usually removed.",
      "clean": "Clean and decontaminate the framing behind after removal.",
      "dry": "Dry the framing.",
-     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Demolition of old plaster is a common asbestos and lead exposure. Confirm before you swing a bar. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height."
+     "notes": "Before cutting, sanding, scraping or tearing out, confirm the asbestos survey covers this material (WA requires one regardless of the building's age). Demolition of old plaster is a common asbestos and lead exposure. Confirm before you swing a bar. The Hydro Heroes drywall cut rule is written for drywall. Plaster and lath don't cut cleanly, so ask Benson how to handle the cut height.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "insulation",
@@ -765,7 +877,10 @@
      "restore": "Remove and discard.",
      "clean": "Bag it carefully, then clean and decontaminate the cavity.",
      "dry": "Dry the cavity and framing.",
-     "notes": "Crawlspace insulation after a sewage leak is Cat 3 too. Plan PPE and containment for that space."
+     "notes": "Crawlspace insulation after a sewage leak is Cat 3 too. Plan PPE and containment for that space.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "baseboard",
@@ -778,7 +893,8 @@
      "notes": "Document anything kept and why. In Cat 3 the drywall cut is a 2-foot minimum (Hydro Heroes rule), so the base won't hide the cut.",
      "hh": [
       "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-      "If the moisture map shows water above the cut, go higher."
+      "If the moisture map shows water above the cut, go higher.",
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
      ]
     },
     {
@@ -789,7 +905,12 @@
      "restore": "Particleboard or MDF that absorbed Category 3 water is discarded. Solid wood cabinets that can be fully cleaned may be saved, but often they come out to reach the contaminated wall and floor behind them.",
      "clean": "Remove as needed for access, then clean and decontaminate everything that remains.",
      "dry": "Dry the wall and subfloor behind and under.",
-     "notes": "Get Benson's direction before keeping any cabinetry in a Cat 3 loss."
+     "notes": "Get Benson's direction before keeping any cabinetry in a Cat 3 loss.",
+     "hh": [
+      "Kitchen cabinets: always try to save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label them, photograph them, and store them.",
+      "Vanities: saving the face plates isn't usually expected. Decide case by case.",
+      "Before discarding: get the homeowner's verbal OK that the cabinets or vanity are going to be discarded, even when they're moldy or swollen. Note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "framing",
@@ -799,7 +920,10 @@
      "restore": "Usually restorable once it's exposed and thoroughly cleaned and decontaminated. Replace members that are deteriorated or can't be cleaned.",
      "clean": "Detergent clean (damp-wipe or low-pressure wash), flush the joints and bottom plates, then apply antimicrobial. Collect the wastewater.",
      "dry": "Dry to the drying goal before closing up the wall.",
-     "notes": "Bottom plates and where the plate meets the subfloor need extra attention."
+     "notes": "Bottom plates and where the plate meets the subfloor need extra attention.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "ceilings",
@@ -809,7 +933,10 @@
      "restore": "Ceilings soaked by a Category 3 source (like a sewage or drain line leak from above) are removed.",
      "clean": "Remove wet porous materials, then clean and decontaminate the framing above.",
      "dry": "Dry the joists and cavity.",
-     "notes": "Wear eye protection and a respirator when working overhead. Popcorn texture: confirm the asbestos survey first."
+     "notes": "Wear eye protection and a respirator when working overhead. Popcorn texture: confirm the asbestos survey first.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     },
     {
      "id": "contents",
@@ -819,7 +946,10 @@
      "restore": "Porous items that absorbed Category 3 water (upholstered furniture, mattresses, pillows, stuffed toys, particleboard furniture, food) are usually discarded. Hard, non-porous items can be cleaned and disinfected.",
      "clean": "Clean and disinfect salvageable non-porous items. Some textiles may be salvageable by a specialty vendor.",
      "dry": "Dry cleaned items.",
-     "notes": "Photo inventory every item before disposal and get the customer's approval. Insurance needs the list."
+     "notes": "Photo inventory every item before disposal and get the customer's approval. Insurance needs the list.",
+     "hh": [
+      "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+     ]
     }
    ]
   }
@@ -828,20 +958,26 @@
   {
    "id": "q01",
    "q": "Can I save Cat 2 carpet pad?",
-   "a": "No. Carpet pad that absorbed Category 2 water is removed and discarded. Clean and treat the subfloor, dry it, and install new pad of like kind and quality.",
+   "a": "No. Carpet pad that absorbed Category 2 water is removed and discarded. Clean and treat the subfloor, dry it, and install new pad of like kind and quality. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat2-pad"
    ],
-   "k": "cushion gray water save keep reuse"
+   "k": "cushion gray water save keep reuse",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q02",
    "q": "Can I save Cat 2 carpet?",
-   "a": "Sometimes. The pad comes out, and the carpet can be cleaned by hot-water extraction with an antimicrobial (per label) and dried, then reinstalled over new pad. Replace it if it's delaminated, stained, smelly, or the water sat long enough to worsen. No in-place drying for Cat 2.",
+   "a": "Sometimes. The pad comes out, and the carpet can be cleaned by hot-water extraction with an antimicrobial (per label) and dried, then reinstalled over new pad. Replace it if it's delaminated, stained, smelly, or the water sat long enough to worsen. No in-place drying for Cat 2. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat2-carpet"
    ],
-   "k": "gray water save keep clean"
+   "k": "gray water save keep clean",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q03",
@@ -856,12 +992,15 @@
   {
    "id": "q04",
    "q": "Can I save Cat 3 carpet?",
-   "a": "No. Carpet and pad saturated with Category 3 water are removed and discarded. Clean and decontaminate the subfloor, then dry.",
+   "a": "No. Carpet and pad saturated with Category 3 water are removed and discarded. Clean and decontaminate the subfloor, then dry. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat3-carpet",
     "cat3-pad"
    ],
-   "k": "black water sewage save keep"
+   "k": "black water sewage save keep",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q05",
@@ -952,7 +1091,7 @@
   {
    "id": "q13",
    "q": "When do I flood cut and how high?",
-   "a": "Cut when drywall has to come out: contaminated by Cat 2 or 3, moldy, or Cat 1 drywall that's sagging, deteriorated, or can't dry in place. The IICRC doesn't set a fixed height (it comes from moisture mapping and the restorer's judgment), so Hydro Heroes uses the company rule below. Document the reason and your readings.",
+   "a": "Cut when drywall has to come out: contaminated by Cat 2 or 3, moldy, or Cat 1 drywall that's sagging, deteriorated, or can't dry in place. The IICRC doesn't set a fixed height (it comes from moisture mapping and the restorer's judgment), so Hydro Heroes uses the company rule below. Document the reason and your readings. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-drywall",
     "cat2-drywall",
@@ -964,7 +1103,8 @@
     "Category 1 or 2, drywall still firm (not soft): detach the baseboards and make a baseboard-height cut BELOW the top of the baseboard. Example: 4-inch baseboard, cut at 3 inches, so the baseboard reinstalls over the cut.",
     "Category 1 or 2, drywall soft: 2-foot cut.",
     "Category 3, or drywall that is moldy or contaminated: 2-foot minimum, regardless.",
-    "If the moisture map shows water above the cut, go higher."
+    "If the moisture map shows water above the cut, go higher.",
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
    ]
   },
   {
@@ -1007,11 +1147,14 @@
   {
    "id": "q18",
    "q": "Can I save Cat 1 carpet pad?",
-   "a": "Sometimes. It can be dried if it was wet briefly, only partly wet, and isn't old, crumbling, or skinned with plastic. If the carpet has to be pulled to dry the subfloor anyway, replacing the pad is usually smarter.",
+   "a": "Sometimes. It can be dried if it was wet briefly, only partly wet, and isn't old, crumbling, or skinned with plastic. If the carpet has to be pulled to dry the subfloor anyway, replacing the pad is usually smarter. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-pad"
    ],
-   "k": "cushion clean water save keep"
+   "k": "cushion clean water save keep",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q19",
@@ -1037,7 +1180,7 @@
   {
    "id": "q21",
    "q": "Do I have to pull LVP or vinyl flooring?",
-   "a": "Usually, yes. Vinyl traps water underneath. Under the Hydro Heroes rule, LVP is normally removed and discarded in every category. Never detach, dry and reinstall it, because the click-lock joints are usually one-way and get damaged. Glued sheet vinyl usually has to come up to dry the subfloor. Confirm the asbestos survey before removing older resilient flooring.",
+   "a": "Usually, yes. Vinyl traps water underneath. Under the Hydro Heroes rule, LVP is normally removed and discarded in every category. Never detach, dry and reinstall it, because the click-lock joints are usually one-way and get damaged. Glued sheet vinyl usually has to come up to dry the subfloor. Confirm the asbestos survey before removing older resilient flooring. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-vinyl",
     "cat2-vinyl",
@@ -1046,7 +1189,8 @@
    "k": "lvp lvt vinyl plank sheet linoleum",
    "hh": [
     "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
-    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee.",
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
    ]
   },
   {
@@ -1109,31 +1253,40 @@
   {
    "id": "q28",
    "q": "Can I save drywall from a Cat 1 leak?",
-   "a": "Often. Single-layer drywall that's sound (no sagging or crumbling) can be dried in place by pulling the baseboards, venting the cavity, and using air plus dehus. Remove it if it's sagging, deteriorated, or soaked insulation behind it has to come out.",
+   "a": "Often. Single-layer drywall that's sound (no sagging or crumbling) can be dried in place by pulling the baseboards, venting the cavity, and using air plus dehus. Remove it if it's sagging, deteriorated, or soaked insulation behind it has to come out. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-drywall"
    ],
-   "k": "sheetrock gypsum clean water save"
+   "k": "sheetrock gypsum clean water save",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q29",
    "q": "Can I save drywall in Cat 2?",
-   "a": "Generally no. Drywall that absorbed Category 2 water is porous and gets removed. Cut it out using the Hydro Heroes cut rule (baseboard-height cut if the drywall is still firm, 2-foot cut if it is soft, 2-foot minimum if moldy, higher if the moisture map shows water above the cut), then clean and treat the cavity and dry the framing.",
+   "a": "Generally no. Drywall that absorbed Category 2 water is porous and gets removed. Cut it out using the Hydro Heroes cut rule (baseboard-height cut if the drywall is still firm, 2-foot cut if it is soft, 2-foot minimum if moldy, higher if the moisture map shows water above the cut), then clean and treat the cavity and dry the framing. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat2-drywall"
    ],
-   "k": "sheetrock gypsum gray water"
+   "k": "sheetrock gypsum gray water",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q30",
    "q": "Do I have to remove wet insulation?",
-   "a": "Saturated insulation is usually removed. It loses R-value and holds water against the framing. In Cat 2 and Cat 3 it's always removed and discarded. Vermiculite may contain asbestos, so stop and ask Benson.",
+   "a": "Saturated insulation is usually removed. It loses R-value and holds water against the framing. In Cat 2 and Cat 3 it's always removed and discarded. Vermiculite may contain asbestos, so stop and ask Benson. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-insulation",
     "cat2-insulation",
     "cat3-insulation"
    ],
-   "k": "batt fiberglass blown cellulose"
+   "k": "batt fiberglass blown cellulose",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q31",
@@ -1149,13 +1302,18 @@
   {
    "id": "q32",
    "q": "Can particleboard cabinets be saved?",
-   "a": "Swollen or weakened particleboard or MDF isn't restorable in any category, and it's discarded when it absorbed Cat 2 or 3 water. Solid wood cabinets usually can be saved in Cat 1 and often in Cat 2.",
+   "a": "Swollen or weakened particleboard or MDF isn't restorable in any category, and it's discarded when it absorbed Cat 2 or 3 water. Solid wood cabinets usually can be saved in Cat 1 and often in Cat 2. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-cabinets",
     "cat2-cabinets",
     "cat3-cabinets"
    ],
-   "k": "cabinet box mdf particle board toe kick"
+   "k": "cabinet box mdf particle board toe kick",
+   "hh": [
+    "Kitchen cabinets: always try to save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label them, photograph them, and store them.",
+    "Vanities: saving the face plates isn't usually expected. Decide case by case.",
+    "Before discarding: get the homeowner's verbal OK that the cabinets or vanity are going to be discarded, even when they're moldy or swollen. Note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q33",
@@ -1191,21 +1349,27 @@
   {
    "id": "q36",
    "q": "What do I do with upholstered furniture in Cat 3?",
-   "a": "Porous items that absorbed Category 3 water (upholstered furniture, mattresses, pillows, stuffed toys) are usually discarded. Photo inventory everything and get the customer's approval before disposal.",
+   "a": "Porous items that absorbed Category 3 water (upholstered furniture, mattresses, pillows, stuffed toys) are usually discarded. Photo inventory everything and get the customer's approval before disposal. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat3-contents"
    ],
-   "k": "couch sofa mattress contents discard throw out"
+   "k": "couch sofa mattress contents discard throw out",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q37",
    "q": "Can I throw out the customer's stuff?",
-   "a": "Not without documenting it and getting approval. Photograph and inventory every item, note why it isn't salvageable, and get the customer's OK (and Benson's) before disposal.",
+   "a": "Not without documenting it and getting approval. Photograph and inventory every item, note why it isn't salvageable, and get the customer's OK (and Benson's) before disposal. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-contents",
     "cat3-contents"
    ],
-   "k": "discard dispose contents inventory"
+   "k": "discard dispose contents inventory",
+   "hh": [
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
   },
   {
    "id": "q38",
@@ -1240,11 +1404,15 @@
   {
    "id": "q41",
    "q": "Should I extract first or set fans?",
-   "a": "Extract first, every time. Pulling out liquid water is much faster and cheaper than evaporating it. Then set air movement and dehumidification.",
+   "a": "Extract first, every time. Pulling out liquid water is much faster and cheaper than evaporating it. Then set air movers and dehumidification using the Hydro Heroes air-mover counts below.",
    "links": [
     "b-drying"
    ],
-   "k": "extraction wand fans air movers first"
+   "k": "extraction wand fans air movers first how many count 50 70 sq ft offset inset 18 inch wall",
+   "hh": [
+    "About one air mover per wet room, plus roughly one per 50–70 sq ft of wet floor and one per 100–150 sq ft of wet wall or ceiling above 2 feet.",
+    "Add one air mover for every wall offset or inset of 18 inches or greater."
+   ]
   },
   {
    "id": "q42",
@@ -1354,7 +1522,7 @@
   {
    "id": "q51",
    "q": "Can we save LVP?",
-   "a": "We can attempt it, but we don't guarantee it. Hydro Heroes normally removes and discards LVP in every category. Never pull it up to dry and reinstall, because the click-lock joints are usually one-way and get damaged. If the customer wants to try saving it, dry it in place from below or at the perimeter, document it, and tell them there's no guarantee.",
+   "a": "We can attempt it, but we don't guarantee it. Hydro Heroes normally removes and discards LVP in every category. Never pull it up to dry and reinstall, because the click-lock joints are usually one-way and get damaged. If the customer wants to try saving it, dry it in place from below or at the perimeter, document it, and tell them there's no guarantee. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when) with photos before removal (Hydro Heroes rule).",
    "links": [
     "cat1-vinyl",
     "cat2-vinyl",
@@ -1363,7 +1531,41 @@
    "k": "save keep reuse lvp lvt vinyl plank click lock reinstall dry in place",
    "hh": [
     "LVP (click-lock vinyl plank) is normally removed and discarded, in every category. Never detach, dry and reinstall it: the click-lock joints are usually one-way and get damaged when the planks come up.",
-    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee."
+    "We can attempt to save it, but we don't guarantee it. If the customer wants to try, dry it in place (from below through the subfloor or crawlspace, or at the perimeter with the baseboards off), document it, and tell the customer there's no guarantee.",
+    "Before discarding: get the homeowner's verbal OK that this material is going to be discarded, and note it in Clean Claims (who agreed, when) with photos before removal."
+   ]
+  },
+  {
+   "id": "q52",
+   "q": "Can I throw away materials without asking?",
+   "a": "No. Before discarding any material (LVP, carpet, pad, drywall, insulation, cabinets, contents or anything else), get a verbal understanding from the homeowner that it's going to be discarded, even when it's obviously ruined, moldy or swollen. Note it in Clean Claims (who agreed and when) and take photos before removal.",
+   "links": [
+    "b-drying",
+    "cat1-contents",
+    "cat3-contents",
+    "cat1-cabinets"
+   ],
+   "k": "throw away toss discard trash dump tear out without asking homeowner customer owner permission approval ok verbal agree consent",
+   "hh": [
+    "Before discarding ANY material (LVP, carpet, pad, drywall, insulation, cabinets, contents or anything else), the tech gets a verbal understanding from the homeowner that the material is going to be discarded.",
+    "Note it in Clean Claims: who agreed and when, along with photos of the material taken before removal.",
+    "This applies in every category, even when the material is obviously ruined (moldy, swollen or contaminated)."
+   ]
+  },
+  {
+   "id": "q53",
+   "q": "Do we save cabinet face plates?",
+   "a": "Kitchen cabinets: yes, always try. Remove the face plates (face frames) carefully, label them, photograph them, and store them so the cabinets can be rebuilt. Vanities: it isn't usually expected; decide case by case. Either way, get the homeowner's verbal OK before anything is discarded and note it in Clean Claims.",
+   "links": [
+    "cat1-cabinets",
+    "cat2-cabinets",
+    "cat3-cabinets"
+   ],
+   "k": "face plate plates faceplate face frame cabinet cabinets kitchen vanity bathroom save keep rebuild store label",
+   "hh": [
+    "Kitchen cabinets: always try to save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label them, photograph them, and store them.",
+    "Vanities: saving the face plates isn't usually expected. Decide case by case.",
+    "Before discarding: get the homeowner's verbal OK that the cabinets or vanity are going to be discarded, even when they're moldy or swollen. Note it in Clean Claims (who agreed, when) with photos before removal."
    ]
   }
  ]

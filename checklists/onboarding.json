@@ -1,6 +1,7 @@
 {
   "id": "onboarding",
-  "title": "30/60/90-Day Checklist",
+  "title": "Training Checklist",
+  "manualLinks": true,
   "subtitle": "Mitigation Technician Training Checklist",
   "icon": "🎓",
   "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app)",
@@ -14,11 +15,29 @@
     "Ted Huestis",
     "Benson Morales"
   ],
+  "people": true,
+  "infoCard": "Trainee info",
+  "infoFields": [
+    "employee",
+    "hireDate",
+    "phase"
+  ],
+  "submit": true,
+  "submitLabel": "Submit progress",
+  "submitHint": "Submit after each training session. Each submission sends your full progress, so the office always has your latest.",
+  "submitNotes": {
+    "id": "notes",
+    "label": "Notes for the office (optional)",
+    "type": "textarea",
+    "placeholder": "What you worked on today, questions, anything to follow up"
+  },
   "summaryFields": [
     {
       "id": "employee",
       "label": "Employee name",
-      "placeholder": "Employee name"
+      "placeholder": "Your full name",
+      "required": true,
+      "remember": false
     },
     {
       "id": "supervisor",
@@ -32,8 +51,21 @@
     },
     {
       "id": "hireDate",
-      "label": "Hire date",
-      "type": "date"
+      "label": "Start date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "type": "select",
+      "choices": [
+        "30-Day",
+        "60-Day",
+        "90-Day"
+      ],
+      "auto": "phase",
+      "autoFrom": "hireDate"
     }
   ],
   "idAliases": {
@@ -55,13 +87,17 @@
           "name": "Complete new hire paperwork & orientation",
           "howto": {
             "steps": [
-              "Bring your photo ID, Social Security card or work-authorization documents, and your bank info for direct deposit.",
-              "Fill out the new hire forms the office gives you (tax forms, I-9, emergency contact, handbook acknowledgment).",
-              "Read the Employee Handbook and ask about anything that isn't clear.",
-              "Walk through orientation with your trainer: the shop, the trucks, who to call, and what a normal day looks like.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Bring photo ID, SS card or work documents, and bank info.",
+              "Complete W-4 and state tax forms, I-9, direct deposit, emergency contact, and any other form the office gives you.",
+              "Read the Employee Handbook and sign the acknowledgment.",
+              "Know: your first 90 days are an introductory period (at-will employment).",
+              "Walk the shop and trucks with your trainer. Ask questions."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-complete-new-hire-paperwork-orientation"
+              },
               {
                 "label": "Required Employment Documentation",
                 "href": "#/handbook/s-required-employment-documentation"
@@ -78,14 +114,17 @@
           "name": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures",
           "howto": {
             "steps": [
-              "Get your login invites for ADP, Jobber and Clean Claims from the office (check your email and texts).",
-              "Install each app on your phone, sign in, and turn on notifications.",
-              "ADP is for clocking in and out. Jobber is for your schedule, visits, job details, client info and notes. Clean Claims is for job documentation.",
-              "Practice a clock-in and clock-out in ADP with your trainer watching.",
-              "Never share your passwords or log in as someone else.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "ADP = time clock. Jobber = schedule, job details, notes. Clean Claims = job documentation.",
+              "Install all three on your phone. Turn on notifications.",
+              "Practice an ADP clock-in and clock-out with your trainer.",
+              "Never share a password or log in as someone else. Management must be able to access company-business logins.",
+              "Falsifying time is grounds for termination."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-set-up-adp-jobber-clean-claims-logins"
+              },
               {
                 "label": "Recording Time",
                 "href": "#/handbook/s-recording-time"
@@ -98,14 +137,17 @@
           "name": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs",
           "howto": {
             "steps": [
-              "Clock in in ADP when your shift starts, and clock out when it ends.",
-              "Clock out and back in for unpaid meal breaks the way your trainer shows you. Paid rest breaks follow the handbook.",
-              "Open your timecard and check that each day's hours are right. Tell your supervisor right away if something is wrong.",
-              "Find your pay stubs in ADP.",
-              "Never work off the clock or clock in for someone else.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Clock in at shift start, out at shift end. Never work off the clock or for someone else.",
+              "Over 5 hours = 30-minute unpaid meal period, starting between hour 2 and hour 5. If you cannot leave the site, it is paid.",
+              "Paid rest break: 10 minutes per 4 hours, in a company vehicle or breakroom.",
+              "Overtime = 1.5x over 40 hours a week. Get approval when you can.",
+              "Check your timecard weekly. Pay is biweekly by direct deposit. Report errors to your supervisor."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-demonstrate-adp-app"
+              },
               {
                 "label": "Recording Time",
                 "href": "#/handbook/s-recording-time"
@@ -126,13 +168,18 @@
           "name": "Review on-call rotation and daily check-in process",
           "howto": {
             "steps": [
-              "Ask your supervisor for the current on-call rotation and when your turns are.",
-              "Learn how the daily check-in works: when, how, and who you check in with.",
-              "When you're on call, keep your phone charged and on, and stay close enough to respond.",
-              "Know who to call if you can't reach the person on the schedule.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "On-call rotation: one week at a time, including weekends and holidays. It is mandatory.",
+              "Response goal: typically within 60 minutes of the customer's call.",
+              "Phone charged, on and loud. Stay close enough to respond.",
+              "Document every monitoring visit in Jobber: photos, moisture readings, notes.",
+              "Emergency response after 6 p.m. earns the on-call bonus and overtime if over 40 hours.",
+              "Check in with your supervisor every day. Cannot reach them? Call the next one: Joas, Ted, then Benson."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-review-on-call-rotation-and-daily-check-in-proce"
+              },
               {
                 "label": "Monitoring jobs after hours",
                 "href": "#/handbook/h-monitoring-jobs-outside-normal-business-hours"
@@ -149,13 +196,18 @@
           "name": "Safety Overview: PPE, respirator, warehouse layout & organization",
           "howto": {
             "steps": [
-              "Learn where PPE is kept: gloves, eye protection, respirators, suits, boot covers.",
-              "Get fit-tested for your respirator and learn how to put it on, seal-check it, and clean it.",
-              "Walk the warehouse: where equipment, chemicals, consumables and trash go.",
-              "Know where the first aid kit, eyewash and fire extinguisher are, and how to report an injury.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Find PPE in the shop and truck: gloves, glasses, N95, cartridges, suits, booties.",
+              "Get fit-tested. Seal-check your respirator every time you put it on.",
+              "Know where the first aid kit, extinguisher, exits and meeting point are.",
+              "Report every injury, near miss or unsafe condition to your supervisor, even minor.",
+              "Never remove or bypass guards or safety devices. Report damaged gear and take it out of service.",
+              "Emergency: 911 first, then your supervisor."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-safety-overview-ppe-respirator-warehouse-layout-"
+              },
               {
                 "label": "Safety & Accident Reporting",
                 "href": "#/handbook/s-safety-and-accident-reporting"
@@ -172,12 +224,17 @@
           "name": "Dress code standards",
           "howto": {
             "steps": [
-              "Wear the company shirt or uniform, clean and in good shape.",
-              "Wear sturdy work boots and the right PPE for the job.",
-              "Show up clean and presentable. You're in customers' homes.",
-              "Check the handbook for the full standard."
+              "Company apparel when required: clean, no stains or tears.",
+              "Sturdy closed-toe work boots. Boot covers on customers' floors.",
+              "Wear required PPE.",
+              "Nothing offensive, unsafe or unprofessional while representing the company.",
+              "Keep up your hygiene."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-dress-code-standards"
+              },
               {
                 "label": "Appearance & professionalism",
                 "href": "#/handbook/h-appearance-and-professionalism"
@@ -190,12 +247,18 @@
           "name": "On time daily",
           "howto": {
             "steps": [
-              "Be ready to work at your start time, not just arriving.",
-              "If something might make you late, tell your supervisor at least 60 minutes before your start time.",
-              "For an unexpected delay, tell your supervisor at least 15 minutes before your start.",
-              "Clock in in ADP when you start."
+              "Be ready to work at your start time.",
+              "Possible problem: tell your supervisor 60+ minutes before your start.",
+              "Unexpected delay: tell them at least 15 minutes before your start.",
+              "Late = 5 minutes past start. Significantly tardy = 15 minutes or more.",
+              "No-call/no-show can lead to termination. 3 days with no notice may be treated as resignation.",
+              "Unsafe to travel? Call your supervisor."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-on-time-daily"
+              },
               {
                 "label": "Attendance & Punctuality",
                 "href": "#/handbook/s-attendance-and-punctuality"
@@ -212,13 +275,18 @@
           "name": "Review truck setup, organization, and trash disposal procedures",
           "howto": {
             "steps": [
-              "Walk the truck with your trainer and learn where everything goes.",
-              "Put tools and equipment back in the same spot every time so anyone can find them.",
-              "Keep trash bagged and out of the cab, and dump it where your trainer shows you.",
-              "Use the Truck Checklist in this app to check the truck.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Walk the truck by section: Drying, Moisture Backpack, Power, Containment, Chemicals, PPE, Tools, Paperwork and Safety.",
+              "Backpack: Protimeter, thermal camera, 360 tripod camera, inspection kit.",
+              "Vacs: Ridgid shop vac, green HEPA vac.",
+              "Same spot every time. Trash bagged, out of the cab.",
+              "Use the Truck Checklist daily. Fuel at 3/4 tank or more.",
+              "Company vehicles: company business only."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-review-truck-setup-organization-and-trash-dispos"
+              },
               {
                 "label": "Truck Checklist",
                 "href": "#/c/truck"
@@ -235,13 +303,16 @@
           "name": "Operational Company Apps – ADP, Jobber and Clean Claims",
           "howto": {
             "steps": [
-              "ADP: clock in/out, breaks, timecards and pay stubs.",
-              "Jobber: your schedule and visits, job details, client info and job notes.",
-              "Clean Claims: job documentation, including photos, rooms, moisture readings, equipment, drying logs and signatures (work authorizations, certificates of completion).",
-              "Show your trainer you can open a job in Jobber and find the same job in Clean Claims.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "ADP = time. Jobber = schedule, client, notes. Clean Claims = rooms, readings, equipment, photos, signatures.",
+              "Open a job in Jobber, then find it in Clean Claims. Match address and client.",
+              "HHR Toolbox = checklists, handbook, guide."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-operational-company-apps"
+              }
+            ]
           }
         },
         {
@@ -249,12 +320,16 @@
           "name": "Install the HHR Toolbox app on your phone (Add to Home Screen)",
           "howto": {
             "steps": [
-              "Open the HHR Toolbox link in your phone's browser (Safari on iPhone, Chrome on Android).",
-              "iPhone: tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app or Add to Home screen.",
-              "Open it once with signal so it saves for offline use.",
-              "Show your trainer the icon on your home screen."
+              "Open the link in Safari (iPhone) or Chrome (Android).",
+              "iPhone: Share > Add to Home Screen. Android: menu > Install app / Add to Home screen.",
+              "Open it once with signal so it works offline.",
+              "Show your trainer the icon."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-install-crew-hub-app"
+              },
               {
                 "label": "HHR Toolbox home",
                 "href": "#/"
@@ -267,12 +342,16 @@
           "name": "Find company policies in the Employee Handbook (HHR Toolbox app)",
           "howto": {
             "steps": [
-              "Open the Employee Handbook card in the HHR Toolbox.",
-              "Use the search box to find a topic (try 'PTO' or 'overtime').",
-              "Use Most-asked topics or the table of contents to jump to a section.",
-              "Show your trainer how you'd find the attendance and PTO rules."
+              "Open the Employee Handbook card.",
+              "Search a word like \"PTO\" or use the table of contents.",
+              "Vacation: request 2+ weeks ahead, no vacation in first year. Sick leave: 1 hour per 40 hours worked.",
+              "3+ days absent for illness may need a doctor's note."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-find-policies-employee-handbook"
+              },
               {
                 "label": "Employee Handbook",
                 "href": "#/handbook"
@@ -289,13 +368,17 @@
           "name": "Identify basic equipment: dehumidifier, air mover/scrubber",
           "howto": {
             "steps": [
-              "Dehumidifier: pulls water out of the air. Learn the models we use and how to read the display.",
-              "Air mover: pushes air across wet surfaces to speed up evaporation.",
-              "Air scrubber: filters the air (HEPA) and can create negative air with layflat ducting.",
-              "Point to each one on the truck or in the shop and say what it does.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Air mover = pushes air over wet surfaces.",
+              "Dehumidifier = removes water from the air.",
+              "Air scrubber = HEPA-filters air; creates negative air with layflat.",
+              "Drymatic heater = adds heat when your trainer approves.",
+              "GFCI power, cords off wet floors."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-identify-basic-equipment-dehumidifier-air-mover-"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -308,13 +391,16 @@
           "name": "Observe equipment decontamination and cleaning",
           "howto": {
             "steps": [
-              "Watch how equipment is wiped down and cleaned after each job, especially after Cat 2 or 3 jobs.",
-              "Note which cleaner or antimicrobial is used, and follow the label.",
-              "Learn how filters are checked and replaced on scrubbers and dehus.",
-              "Clean equipment goes back on the truck or shelf, ready for the next job.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Wipe down and clean after every job; fuller decon after Cat 2 or 3.",
+              "Follow the product label (Decon 30, Shockwave, Benefect).",
+              "Check and replace filters and HEPA bags.",
+              "Clean gear on the truck. Dirty gear out of service."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-observe-equipment-decontamination-and-cleaning"
+              },
               {
                 "label": "IICRC guide: categories of water",
                 "href": "#/guide/b-categories"
@@ -327,13 +413,19 @@
           "name": "Learn basic communication & soft skills",
           "howto": {
             "steps": [
-              "Introduce yourself and the company when you arrive.",
-              "Listen first, and be calm and kind. Customers are often stressed after a loss.",
-              "Explain what you're doing in plain words, and don't promise what insurance will cover.",
-              "If you don't know, say you'll find out, then follow up with your supervisor.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Greet and identify yourself and the company.",
+              "Listen first. Plain words, no jargon.",
+              "Update the customer on timeline and changes.",
+              "Never argue or raise your voice.",
+              "Do not discuss coverage or pricing. Refer to a supervisor.",
+              "Do not know? Say you will find out and follow up.",
+              "Customer info and job photos are confidential. No photos on-site except for job documentation unless the customer approves."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-learn-basic-communication-soft-skills"
+              },
               {
                 "label": "Customer interaction & communication",
                 "href": "#/handbook/h-customer-interaction-and-communication"
@@ -346,12 +438,17 @@
           "name": "Maintain personal tools",
           "howto": {
             "steps": [
-              "Keep your tools clean, dry and in your bag or bin.",
-              "Replace dull blades and worn-out tools before they cause problems.",
-              "Label your personal tools.",
-              "Report broken company tools to your supervisor."
+              "Clean, dry tools in your bag.",
+              "Replace dull blades and worn tools.",
+              "Label your own tools.",
+              "Company tools: back in their spot, company use only, report broken ones now.",
+              "No personal locks on company property."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-maintain-personal-tools"
+              },
               {
                 "label": "Tools & equipment care",
                 "href": "#/handbook/s-company-property-tools-and-equipment-care"
@@ -364,12 +461,17 @@
           "name": "Accurately read tape measure",
           "howto": {
             "steps": [
-              "Learn the marks: inches, then 1/2, 1/4, 1/8 and 1/16.",
-              "Hook the end tab on the edge, or push it against a surface (the tab slides to stay accurate).",
-              "Read and say measurements out loud, like '10 feet 3 and 1/2 inches'.",
-              "Practice measuring a room and a wet area, and check against your trainer's numbers."
+              "Marks: 1/2, 1/4, 1/8, 1/16. Longer line = bigger fraction.",
+              "Hook the tab on an edge or push it on a surface.",
+              "Say it out loud: feet, inches and fraction.",
+              "Order: length, width, height. Record right away."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-accurately-read-tape-measure"
+              }
+            ]
           }
         },
         {
@@ -377,12 +479,17 @@
           "name": "Your binder, your responsibility",
           "howto": {
             "steps": [
-              "Keep your training binder with you and in good shape.",
-              "Bring it to training sessions and supervisor reviews.",
-              "Ask your trainer to initial or date the parts you finish.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Bring the binder to every session and review.",
+              "Ask your trainer to initial and date finished items.",
+              "Write goals and questions in it.",
+              "Tap Submit progress in the app after each training session."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-your-binder-your-responsibility"
+              }
+            ]
           }
         },
         {
@@ -390,13 +497,16 @@
           "name": "Learn water extraction and apply antimicrobial (supervised)",
           "howto": {
             "steps": [
-              "Wear the right PPE first.",
-              "Extract standing water before setting equipment. Use slow, overlapping passes until little water comes up.",
-              "Apply antimicrobial only when your trainer says to, and follow the label for mixing, dwell time and PPE.",
-              "Always work supervised at this stage.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "PPE on. Check power before wading into water.",
+              "Extract first, slow overlapping passes.",
+              "Antimicrobial only when told, follow the label.",
+              "Supervised only at this stage."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-learn-water-extraction-and-apply-antimicrobial-s"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -413,13 +523,18 @@
           "name": "MAIN WATER SHUT OFF",
           "howto": {
             "steps": [
-              "Find the main shut-off on every job. Common spots are the crawlspace, garage, basement, near the water heater, or the meter box at the street.",
-              "Turn the valve clockwise (or a quarter turn for a ball valve) to shut it off.",
-              "Check that the water has stopped by opening a faucet.",
-              "Tell the customer where it is and that it's off.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Find the main on every job: crawlspace, garage, basement, near the water heater, or the street meter box.",
+              "Ball valve = quarter turn across the pipe. Gate valve = clockwise.",
+              "Open a faucet to confirm water has stopped.",
+              "Tell the customer. Note the location in Jobber and Clean Claims.",
+              "Stuck valve? Do not force it. Call your supervisor."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-main-water-shut-off"
+              }
+            ]
           }
         },
         {
@@ -427,12 +542,17 @@
           "name": "Observe content manipulation and daily cleanup routines",
           "howto": {
             "steps": [
-              "Watch how contents are moved, blocked up or padded to protect them and the floor.",
-              "Photograph contents before moving them.",
-              "Watch the end-of-day routine: cords tidy, walkways clear, trash out, equipment checked.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Photograph contents before moving.",
+              "Move or block up items. Use care. Report damage immediately.",
+              "Nothing is thrown out without the homeowner's verbal OK noted in Clean Claims.",
+              "End of day: cords tidy, walkways clear, trash out, equipment checked, site secured.",
+              "Hydro Heroes rule: Before discarding ANY material or content, even something obviously ruined, get the homeowner's verbal understanding that it will be thrown away. Note who agreed and when in Clean Claims, with photos taken before removal."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-observe-content-manipulation-and-daily-cleanup-r"
+              },
               {
                 "label": "IICRC guide: contents (Cat 1)",
                 "href": "#/guide/cat1-contents"
@@ -445,12 +565,17 @@
           "name": "Supervisor review and goal setting for 30-Day plan",
           "howto": {
             "steps": [
-              "Meet with your supervisor at the end of your first week.",
-              "Go over this checklist: what's done and what needs more practice.",
-              "Set your goals for the 30-day list.",
-              "Ask questions and write your goals in your binder."
+              "Meet your supervisor at the end of week one.",
+              "Review the checklist together.",
+              "Set goals for the 30-day list and write them in your binder.",
+              "Reviews continue quarterly or as needed.",
+              "Reviews continue quarterly or as needed. If improvement is needed, management may write a Performance Action Plan."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d7/m-d7-supervisor-review-and-goal-setting-for-30-day-pl"
+              },
               {
                 "label": "Performance Reviews",
                 "href": "#/handbook/s-performance-reviews"
@@ -466,16 +591,20 @@
       "items": [
         {
           "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
-          "name": "Perform full truck setup and daily restock – fuel & maverick rules",
+          "name": "Perform full truck setup and daily restock – Fuel & company credit card rules",
           "howto": {
             "steps": [
-              "Run the Truck Checklist in the HHR Toolbox every day.",
-              "Restock anything low or missing before you leave the shop.",
-              "Follow the fuel rules in the handbook.",
-              "Follow the fuel card ('maverick') rules your trainer shows you.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Run the Truck Checklist daily. Restock before you leave.",
+              "Refuel to at least 3/4 tank at the end of the day, before returning to the shop.",
+              "Not authorized for a company credit card and under 3/4? Tell a supervisor right away.",
+              "Company credit card (authorized employees only): use it for fuel and job materials, never personal purchases; keep receipts; report a lost card now.",
+              "Seat belts, no handheld phone, no smoking/vaping/alcohol/drugs in company vehicles."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-full-truck-setup-and-daily-restock-fuel-"
+              },
               {
                 "label": "Truck Checklist",
                 "href": "#/c/truck"
@@ -492,12 +621,17 @@
           "name": "Complete the Truck Checklist in the HHR Toolbox app",
           "howto": {
             "steps": [
-              "Open Truck Checklist in the HHR Toolbox.",
-              "Check each item, enter quantities, and tap Low / Missing for anything short.",
-              "Tap Finish & summary, enter your name and truck, then share it with the office.",
-              "Restock flagged items or tell your supervisor."
+              "Open Truck Checklist. Check each item: green check or red X.",
+              "Red X opens a note: say what is wrong and how many you need.",
+              "Enter your name, the truck, and the date.",
+              "Tap Submit.",
+              "Restock or tell your supervisor."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-complete-truck-checklist-crew-hub"
+              },
               {
                 "label": "Truck Checklist",
                 "href": "#/c/truck"
@@ -510,14 +644,17 @@
           "name": "Perform final job cleaning (post-mitigation)",
           "howto": {
             "steps": [
-              "Pull equipment only after the drying goals are met and documented.",
-              "Remove all debris, tape, plastic and floor protection.",
-              "HEPA vacuum and wipe down the work area.",
-              "Take final photos in Clean Claims.",
-              "Walk the job with the customer if your supervisor asks.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Equipment out only after drying goals are met and documented.",
+              "Remove debris, tape, plastic, floor protection.",
+              "HEPA vacuum and wipe down.",
+              "Final photos in Clean Claims. Get signatures if asked.",
+              "Customer walk-through if your supervisor asks."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-final-job-cleaning-post-mitigation"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -530,13 +667,17 @@
           "name": "Use moisture meter to capture readings & monitoring",
           "howto": {
             "steps": [
-              "Take a dry standard reading on the same material in an unaffected area first.",
-              "Read the wet materials and mark your reading points so you can read the same spots each visit.",
-              "Use the same meter and scale every time.",
-              "Record readings in Clean Claims each visit.",
-              "Compare readings to the drying goal."
+              "Dry standard first, same material, unaffected area.",
+              "Mark reading points. Read the same spots each visit.",
+              "Same meter and scale every time.",
+              "Photograph the meter next to the spot.",
+              "Log in Clean Claims. Compare to the goal."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-use-moisture-meter-to-capture-readings-monitorin"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -553,12 +694,16 @@
           "name": "Use thermal camera to locate water migration",
           "howto": {
             "steps": [
-              "Scan walls, ceilings and floors for cool spots, which can mean evaporating moisture.",
-              "A thermal camera doesn't measure moisture. Always confirm a spot with a moisture meter.",
-              "Follow the pattern to find where the water traveled.",
-              "Save thermal images with matching regular photos in Clean Claims."
+              "Scan from a few feet back for cool spots.",
+              "Camera finds it, meter confirms it.",
+              "Follow the pattern of the water.",
+              "Save thermal and normal photos together in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-use-thermal-camera-to-locate-water-migration"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -571,13 +716,17 @@
           "name": "Perform water extraction/steam cleaning with tools independently",
           "howto": {
             "steps": [
-              "Pick the right tool: a wand for carpet, a hard-floor tool for hard surfaces, or a weighted extractor if you have one.",
-              "Make slow, overlapping passes until little water comes up.",
-              "Check the extractor's recovery tank and empty it properly.",
-              "Clean tools after use.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Right tool for the surface.",
+              "Slow, overlapping passes.",
+              "Cat 1 carpet can dry in place. Cat 2 pad comes out. Cat 3 carpet and pad are removed and discarded (after the homeowner's verbal OK).",
+              "Empty tanks where allowed. Clean tools.",
+              "Hydro Heroes rule: Before any carpet or pad is discarded, get the homeowner's verbal OK and note it in Clean Claims, with photos before removal."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-water-extraction-steam-cleaning-with-too"
+              },
               {
                 "label": "IICRC guide: Cat 1 carpet",
                 "href": "#/guide/cat1-carpet"
@@ -594,14 +743,19 @@
           "name": "Mix and apply antimicrobial appropriately / RMR application",
           "howto": {
             "steps": [
-              "Read the product label first. The label is the rule for mixing, dwell time and PPE.",
-              "Clean the surface before treating it. Antimicrobial doesn't replace cleaning.",
-              "Mix at the label rate and apply evenly with the sprayer.",
-              "Follow the RMR application steps your trainer shows you.",
-              "Note what you applied, where, and when.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Read the label first. It is the rule.",
+              "Clean first, then treat. Mix antimicrobials at the label rate and apply evenly.",
+              "RMR-86 is a ready-to-use mold stain remover used AFTER mold is removed and cleaned, only to treat remaining stains. Do not dilute it. It does not kill mold.",
+              "Shake well. Spray from 6-8 inches until thoroughly covered. Dwell at least 15 seconds. Reapply if stain remains. Rinse well.",
+              "Do not use on fabrics, carpets, metals, ductwork, mechanicals, or untested colored/painted surfaces. Pre-test first.",
+              "Ventilate. In confined spaces add a fan and layflat. PPE: hooded chemical suit, full-face respirator with P100 organic vapor/acid-gas cartridges, gloves, eye and face protection.",
+              "Do not mix with other chemicals (contact with acids can release toxic gas). Log what, where and when in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap"
+              },
               {
                 "label": "IICRC guide: Category 2",
                 "href": "#/guide/cat2"
@@ -618,13 +772,17 @@
           "name": "Move and protect contents during mitigation / furniture blocks",
           "howto": {
             "steps": [
-              "Photograph contents before you move them.",
-              "Move items out of the wet area, or lift furniture onto blocks or foam pads.",
-              "Protect finished surfaces and keep walkways clear.",
-              "Never throw anything out without customer approval and photos.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Photograph first.",
+              "Move out of the wet area or lift on blocks, pads, sliders.",
+              "Protect finishes. Keep walkways clear.",
+              "No discard without verbal OK noted in Clean Claims, photos before removal.",
+              "Hydro Heroes rule: Before discarding ANY material, even if it is moldy or swollen, get the homeowner's verbal understanding that it is being thrown away, and note it in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-move-and-protect-contents-during-mitigation-furn"
+              },
               {
                 "label": "IICRC guide: contents",
                 "href": "#/guide/cat1-contents"
@@ -637,14 +795,18 @@
           "name": "Set up air movers, dehumidifiers, and air scrubbers",
           "howto": {
             "steps": [
-              "Extract first, then set equipment.",
-              "Point air movers across wet surfaces, close to the wall and angled along it.",
-              "Size dehumidifiers to the room and class of water, and place them where the air circulates.",
-              "Use air scrubbers where there's demo dust or contamination.",
-              "Log equipment in Clean Claims.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Extract first.",
+              "Air movers near walls, angled along them, same direction.",
+              "Hydro Heroes rule: add one air mover for every wall offset or inset of 18 inches or greater, in addition to the per-room and square-foot counts.",
+              "Dehus sized to class and room, doors closed.",
+              "Scrubbers for dust and contamination.",
+              "GFCI, cords off wet floors. Log equipment in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber"
+              },
               {
                 "label": "IICRC guide: classes",
                 "href": "#/guide/b-classes"
@@ -661,13 +823,17 @@
           "name": "Perform dehumidifier line setup and draining",
           "howto": {
             "steps": [
-              "Run the drain hose to a sink, tub, drain or bucket, downhill with no kinks.",
-              "Secure the hose so it can't pop out.",
-              "Check the pump and drain on every visit.",
-              "Drain and coil the hose before moving the unit.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Hose downhill to a drain. No kinks.",
+              "Secure the end.",
+              "Check pump and drain every visit.",
+              "Drain and coil before moving."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-dehumidifier-line-setup-and-draining"
+              }
+            ]
           }
         },
         {
@@ -675,14 +841,17 @@
           "name": "Perform hole drilling at baseboard height",
           "howto": {
             "steps": [
-              "Remove or pull back the baseboard first.",
-              "Drill small holes behind where the baseboard sits, so they'll be covered when it goes back on.",
-              "Space holes the way your trainer shows you (usually one per stud bay).",
-              "Watch for wires and pipes. Check the asbestos survey before drilling.",
-              "Aim airflow into the holes to dry the wall cavity.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Check the asbestos survey first.",
+              "Pull back the baseboard.",
+              "Small holes behind the baseboard, about one per stud bay.",
+              "Watch for wires and pipes.",
+              "Aim air in. Photos before and after."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-hole-drilling-at-baseboard-height"
+              },
               {
                 "label": "IICRC guide: Cat 1 drywall",
                 "href": "#/guide/cat1-drywall"
@@ -699,13 +868,17 @@
           "name": "Set up containment and negative air layflat",
           "howto": {
             "steps": [
-              "Build plastic walls with poles and tape to seal the work area from the rest of the house.",
-              "Add a zip door for entry.",
-              "Set an air scrubber inside, ducting the exhaust out of the containment with layflat to create negative air.",
-              "Check that the plastic pulls in slightly, which means negative pressure.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Poles, plastic, tape to seal the work area.",
+              "Zip door for entry.",
+              "Scrubber inside, layflat exhaust out.",
+              "Plastic pulls in = negative pressure.",
+              "Seal vents. Check seals each visit."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-set-up-containment-and-negative-air-layflat"
+              },
               {
                 "label": "IICRC guide: Cat 3",
                 "href": "#/guide/cat3"
@@ -722,14 +895,18 @@
           "name": "Complete Category 3 cleaning (with supervision)",
           "howto": {
             "steps": [
-              "Put on full Cat 3 PPE before you go in.",
-              "Contain the area, and keep the customer and pets out.",
-              "Remove porous materials that absorbed the water, and bag them.",
-              "Clean, decontaminate, and apply antimicrobial to what stays, and collect the wastewater.",
-              "Doff PPE carefully and wash up.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Full Cat 3 PPE: gloves, eye protection, respirator, coveralls, boots.",
+              "Contain. Keep people and pets out.",
+              "Remove and bag porous materials (after homeowner OK).",
+              "Clean, decontaminate, antimicrobial per label.",
+              "Doff carefully, bag PPE, wash up.",
+              "Hydro Heroes rule: Cat 3 drywall gets a 2-foot cut MINIMUM, even if it looks fine."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-complete-category-3-cleaning-with-supervision"
+              },
               {
                 "label": "IICRC guide: Category 3",
                 "href": "#/guide/cat3"
@@ -746,12 +923,17 @@
           "name": "Specialty equipment operation",
           "howto": {
             "steps": [
-              "Learn each specialty unit we use (for example hardwood floor mats, wall-cavity drying, or heat) from your trainer.",
-              "Read the manufacturer's setup and safety steps.",
-              "Set it up under supervision and monitor it every visit.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Learn each unit from your trainer.",
+              "Read manufacturer's steps.",
+              "Check circuit load.",
+              "Set up supervised. Monitor every visit.",
+              "Log it in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-specialty-equipment-operation"
+              },
               {
                 "label": "IICRC guide: Class 4",
                 "href": "#/guide/b-classes"
@@ -764,14 +946,18 @@
           "name": "Perform basic mold cleanup using HEPA vacuum / proper PPE",
           "howto": {
             "steps": [
-              "Wear the right PPE, including a fit-tested respirator.",
-              "Contain the area and run negative air if your supervisor says to.",
-              "HEPA vacuum, then damp-wipe and clean surfaces. Remove growth; don't just spray it.",
-              "Bag debris before you leave the containment.",
-              "Stop and call your supervisor if it's bigger than expected.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Call Benson for visible mold, strong odor, health concerns, bigger scope.",
+              "PPE with fit-tested respirator.",
+              "Contain; negative air if directed.",
+              "HEPA vacuum, damp wipe, remove growth.",
+              "Bag before leaving. Drywall: 2 ft minimum.",
+              "Hydro Heroes rule: Moldy drywall gets a 2-foot cut MINIMUM. Before it is discarded, get the homeowner's verbal OK and note it in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro"
+              },
               {
                 "label": "IICRC guide: mold (S520)",
                 "href": "#/guide/b-s520"
@@ -784,13 +970,17 @@
           "name": "Safely operate trucks – reversing, trailers & hitches",
           "howto": {
             "steps": [
-              "Walk around the truck before you move it.",
-              "Use a spotter when backing whenever you can.",
-              "Check the hitch, pin, chains and lights before towing.",
-              "Follow all traffic laws and vehicle rules.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Walk around the truck first.",
+              "Spotter for backing.",
+              "Check hitch, pin, chains, lights before towing.",
+              "Seat belts always. No handheld phone.",
+              "Report any violation, accident or mechanical issue right away."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-safely-operate-trucks-reversing-trailers-hitches"
+              },
               {
                 "label": "Vehicles",
                 "href": "#/handbook/s-vehicles"
@@ -803,12 +993,18 @@
           "name": "Operating extraction truck – dump, clean & antimicrobial",
           "howto": {
             "steps": [
-              "Learn how to start, run and shut down the truck-mount.",
-              "Dump the waste tank only where allowed (usually a sanitary sewer drain), never on the ground or into a storm drain.",
-              "Clean and treat the tank and hoses after contaminated jobs.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Check hoses, fuel/power, water and tank level first.",
+              "Dump only at approved sanitary sewer sites.",
+              "Never on the ground or in a storm drain.",
+              "Clean and treat tank and hoses after contaminated jobs.",
+              "Report leaks or damage."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-operating-extraction-truck-dump-clean-antimicrob"
+              }
+            ]
           }
         },
         {
@@ -816,13 +1012,19 @@
           "name": "Disposal procedures",
           "howto": {
             "steps": [
-              "Bag wet and contaminated debris, and keep Cat 3 debris sealed.",
-              "Take debris straight out on a clean path.",
-              "Dispose of it where your supervisor tells you.",
-              "Don't disturb or toss suspect asbestos materials without the survey and Benson's OK.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Verbal OK first; note in Clean Claims; photos before removal.",
+              "Bag wet and contaminated debris; Cat 3 sealed.",
+              "Straight out on a clean path.",
+              "Dispose where your supervisor says.",
+              "Suspect asbestos: stop, survey and Benson's OK.",
+              "LVP flooring is normally discarded in every category, with the homeowner's OK noted first.",
+              "Hydro Heroes rule: Applies to every material in every water category. No exceptions, even for a moldy or swollen vanity or cabinet."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-disposal-procedures"
+              },
               {
                 "label": "IICRC guide: asbestos & lead",
                 "href": "#/guide/b-asbestos"
@@ -835,14 +1037,17 @@
           "name": "Clean Claims final documentation",
           "howto": {
             "steps": [
-              "In Clean Claims, finish final photos of every room.",
-              "Enter final moisture readings that show the drying goals were met.",
+              "Final photos of every room.",
+              "Final readings meet goals.",
               "Record equipment removal.",
-              "Get the certificate of completion or other signatures your supervisor asks for.",
-              "Check that nothing is missing before you leave the job.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Get signatures.",
+              "Check nothing is missing."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-clean-claims-final-documentation"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -855,13 +1060,18 @@
           "name": "Detach baseboards, doors, and hardware",
           "howto": {
             "steps": [
-              "Score the caulk and paint line with a utility knife.",
-              "Pry gently with a flat bar against a putty knife or shim, to protect the wall.",
-              "Number the back of each piece and stack it safely.",
-              "Bag and label door hardware and screws.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Score the caulk and paint line.",
+              "Pry gently with a putty knife against the wall.",
+              "Number the back of each piece.",
+              "Bag and label hardware.",
+              "Save kitchen cabinet face plates.",
+              "Hydro Heroes rule: Kitchen cabinets: always save the face plates for the rebuild. Vanities: not usually expected. Before discarding any cabinet or vanity, get the homeowner's verbal OK and note it in Clean Claims."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-detach-baseboards-doors-and-hardware"
+              },
               {
                 "label": "IICRC guide: baseboards",
                 "href": "#/guide/cat1-baseboard"
@@ -874,13 +1084,20 @@
           "name": "Detach and cut carpet and drywall correctly",
           "howto": {
             "steps": [
-              "Carpet: pull it from the tack strip at a corner, cut it into rolls you can carry, and bag pad per the category.",
-              "Drywall: mark the cut height (see the Hydro Heroes cut rule), cut along the line, and remove it carefully.",
-              "Watch for wires and plumbing, and confirm the asbestos survey first.",
-              "Photograph before, during and after in Clean Claims.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Survey first.",
+              "Carpet: pull from tack strip, cut into rolls.",
+              "Drywall: pick the height by rule and moisture map.",
+              "Cut shallow. Watch for wires and plumbing.",
+              "Photograph; get the verbal OK before discarding.",
+              "LVP flooring: normally removed and discarded in every category. Never detach, dry and reinstall it (one-way locking edges). \"We can attempt to save it, but we don't guarantee it.\"",
+              "Hydro Heroes rule: Drywall cut heights: Cat 1 or 2 with FIRM drywall: baseboard-height cut (for a 4 in baseboard, cut at 3 in) and the baseboard goes back on. SOFT drywall: 2 ft cut. Cat 3 or moldy/contaminated drywall: 2 ft MINIMUM. If the moisture map shows water above the cut, go higher.",
+              "Hydro Heroes rule: LVP is normally removed and discarded in all categories. Never detach, dry and reinstall it. \"We can attempt to save it, but we don't guarantee it.\""
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-detach-and-cut-carpet-and-drywall-correctly"
+              },
               {
                 "label": "IICRC guide: drywall cut rule",
                 "href": "#/guide/cat2-drywall"
@@ -897,13 +1114,18 @@
           "name": "Mark and cut drywall at correct height / Chalk line",
           "howto": {
             "steps": [
-              "Pick the cut height using the Hydro Heroes cut rule and your moisture readings.",
-              "Mark the height at both ends of the wall, and snap a chalk line between them.",
-              "Cut along the line with a utility knife or oscillating tool, staying shallow to avoid wires and pipes.",
-              "Keep the line straight and level so the rebuild goes in clean.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Pick the height from the rule and readings.",
+              "Mark both ends. Snap the chalk line.",
+              "Cut shallow along the line.",
+              "Check the cavity. Photos.",
+              "Verbal OK before discarding.",
+              "Hydro Heroes rule: Cut heights: Cat 1 or 2 firm drywall = baseboard-height cut (4 in baseboard, cut at 3 in). Soft = 2 ft. Cat 3 or moldy = 2 ft minimum. Higher if the moisture map shows it."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin"
+              },
               {
                 "label": "IICRC guide: drywall cut rule",
                 "href": "#/guide/cat1-drywall"
@@ -920,13 +1142,19 @@
           "name": "Review cut materials checklist for job documentation",
           "howto": {
             "steps": [
-              "Go over the cut materials checklist with your trainer.",
               "List each material removed, by room, with measurements.",
-              "Take matching photos in Clean Claims.",
-              "This list drives what the insurance carrier pays, so be complete.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Take matching photos.",
+              "Record the homeowner's OK and date.",
+              "Match scope and map.",
+              "Take matching samples for rebuild from removed or discarded material: 1 ft x 1 ft carpet (with pad if relevant), a flooring piece, 6 in x 6 in drywall (note thickness), and trim. Bag, label address/room/material, photo with tape measure, note in Clean Claims, deliver to the shop. Do not cut suspect material until asbestos is cleared.",
+              "Hydro Heroes rule: No material is discarded without the homeowner's verbal OK noted in Clean Claims."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-review-cut-materials-checklist-for-job-documenta"
+              }
+            ]
           }
         },
         {
@@ -934,13 +1162,16 @@
           "name": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)",
           "howto": {
             "steps": [
-              "Open the IICRC Water Damage Guide card in the HHR Toolbox.",
-              "Read the Basics, then the Category 1, 2 and 3 sections.",
-              "Open a material card to see if it's restorable, plus cleaning, drying and notes.",
-              "Use Ask a question: type a few words, like 'Cat 2 pad'.",
-              "Not finding it? Tap Ask Benson."
+              "Open the IICRC guide in the app.",
+              "Read Basics and Cat 1, 2, 3.",
+              "Open a material card.",
+              "Use Ask a question; tap Ask Benson if not found."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-use-iicrc-guide-ask-a-question"
+              },
               {
                 "label": "IICRC Water Damage Guide",
                 "href": "#/guide"
@@ -957,12 +1188,17 @@
           "name": "Supervisor evaluation & readiness for 60-Day skill stage",
           "howto": {
             "steps": [
-              "Meet with your supervisor to go over the 30-day list.",
-              "Show the skills they ask to see.",
-              "Agree on what to keep practicing.",
-              "Write your next goals in your binder."
+              "Review the 30-day list together.",
+              "Show the skills they ask for.",
+              "Agree on what to practice.",
+              "Write goals in the binder.",
+              "Reviews are quarterly or as needed. If improvement is needed, management may write a Performance Action Plan. Reviews do not guarantee a raise or bonus."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d30/m-d30-supervisor-evaluation-readiness-for-60-day-skill"
+              },
               {
                 "label": "Performance Reviews",
                 "href": "#/handbook/s-performance-reviews"
@@ -981,13 +1217,17 @@
           "name": "Perform full crawlspace entry, inspection, and cleanup safely",
           "howto": {
             "steps": [
-              "Before you go in, check for hazards: standing water, sewage, live wires, pests, sharp debris and poor air.",
-              "Wear the right PPE, and make sure someone knows you're down there.",
-              "Inspect the vapor barrier, insulation, framing and plumbing, and take photos in Clean Claims.",
-              "Remove wet or contaminated materials, then clean and set drying equipment as directed.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Check hazards: water, sewage, wires, pests, debris, air.",
+              "Tell someone you are going in.",
+              "Full PPE.",
+              "Inspect and photograph vapor barrier, insulation, framing, plumbing.",
+              "Do not disturb suspect asbestos. Call Benson."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-perform-full-crawlspace-entry-inspection-and-cle"
+              },
               {
                 "label": "IICRC guide: PPE & safety",
                 "href": "#/guide/b-ppe"
@@ -1004,13 +1244,16 @@
           "name": "Execute carpet cleaning and extraction (wand and portable)",
           "howto": {
             "steps": [
-              "Pre-vacuum, and pre-treat spots and traffic areas.",
-              "Extract with slow, overlapping passes, with the wand or portable extractor.",
-              "Don't over-wet. Finish with dry (vacuum-only) passes.",
-              "Set air movers to dry, and put furniture back on pads.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Pre-vacuum, pre-treat.",
+              "Slow overlapping passes.",
+              "Do not over-wet; finish with dry passes.",
+              "Air movers on. Furniture on pads."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-execute-carpet-cleaning-and-extraction-wand-and-"
+              },
               {
                 "label": "IICRC guide: Cat 2 carpet",
                 "href": "#/guide/cat2-carpet"
@@ -1023,13 +1266,18 @@
           "name": "Operate and drive box truck safely (including parking and fueling)",
           "howto": {
             "steps": [
-              "Know the truck's height and width, and watch for low clearances.",
-              "Allow extra stopping distance, and take wide turns.",
-              "Park where it's legal and safe, and use a spotter when backing.",
-              "Refuel per company rules.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Know height and width.",
+              "Extra stopping distance. Wide turns.",
+              "Spotter when backing.",
+              "Refuel to 3/4 at end of day.",
+              "Seat belt, no handheld phone.",
+              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs, report any accident or problem right away."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-operate-and-drive-box-truck-safely-including-par"
+              },
               {
                 "label": "Vehicles",
                 "href": "#/handbook/s-vehicles"
@@ -1042,14 +1290,18 @@
           "name": "Put chains on truck tires correctly for winter conditions",
           "howto": {
             "steps": [
-              "Practice in the shop before you need it.",
-              "Pull over somewhere safe and flat, set the brake, and turn on your hazards.",
-              "Drape the chains over the drive tires, fasten the inside then the outside, and tighten.",
-              "Drive a short distance, then re-tighten.",
-              "Follow chain laws and speed limits.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Practice in the shop.",
+              "Safe flat spot, brake on, hazards on.",
+              "Drape, fasten inside then outside, tighten.",
+              "Drive a bit, re-tighten.",
+              "Follow chain laws and speed limits."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-put-chains-on-truck-tires-correctly-for-winter-c"
+              }
+            ]
           }
         },
         {
@@ -1057,13 +1309,17 @@
           "name": "Perform sketching of property layout",
           "howto": {
             "steps": [
-              "Measure each affected room (length, width, ceiling height) plus doors and openings.",
-              "Sketch the rooms in the order they connect, and label them.",
-              "Mark the wet areas and moisture reading points.",
-              "Use the tool or app your trainer shows you.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Measure every affected room.",
+              "Sketch in order, and label.",
+              "Mark wet areas and reading points.",
+              "Add to Clean Claims."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-perform-sketching-of-property-layout"
+              }
+            ]
           }
         },
         {
@@ -1071,12 +1327,16 @@
           "name": "Upload proper photo documentation to Clean Claims",
           "howto": {
             "steps": [
-              "Take photos of the outside of the house with the address, the source of loss, and each room before work starts.",
-              "Photograph damage, moisture readings (with meter in view), demo, equipment and final condition.",
-              "Upload to the right job and room in Clean Claims.",
-              "Check that the photos are clear and labeled."
+              "Exterior with address, source, each room.",
+              "Damage, readings, demo, equipment, final.",
+              "Upload to the right job and room.",
+              "Check clear and labeled."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-upload-proper-photo-documentation-to-clean-claim"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -1089,12 +1349,16 @@
           "name": "Record daily moisture readings in Clean Claims",
           "howto": {
             "steps": [
-              "Read the same marked points with the same meter each visit.",
-              "Record readings in Clean Claims, by room and material.",
-              "Record temperature and humidity inside, outside, and at the dehu exhaust.",
-              "Compare to the drying goals, and tell your supervisor if drying stalls."
+              "Same points, same meter.",
+              "Record by room and material.",
+              "Temp and humidity: inside, outside, dehu exhaust.",
+              "Compare to goals. Tell your supervisor if it stalls."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-record-daily-moisture-readings-in-clean-claims"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -1107,13 +1371,20 @@
           "name": "Understand what needs to be tested for asbestos before work starts",
           "howto": {
             "steps": [
-              "Before any demo or disturbing materials, check whether the home needs an asbestos survey. Washington (L&I) requires a good-faith survey before suspect materials are disturbed.",
-              "Know the common suspect materials: drywall, joint compound and texture, popcorn ceilings, vinyl flooring and its mastic, insulation like vermiculite, plaster, pipe wrap, and siding or roofing.",
-              "Never cut, sand or tear out suspect materials until Benson (our accredited inspector) has tested and cleared them. Don't take samples yourself.",
-              "A result under 1% does not mean no precautions are needed. Follow Benson's direction.",
-              "If you're unsure, stop and call Benson. Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Check for a survey before any demo.",
+              "Know the suspect materials.",
+              "Do not disturb until Benson has tested and cleared them.",
+              "Techs never take asbestos samples. Benson does.",
+              "Result under 1% is not \"no precautions.\" Follow Benson.",
+              "Sample Kit on the truck is for MATCHING samples for reconstruction, not asbestos. After the material is cleared and coming out: cut (for example) 1 ft x 1 ft carpet with pad if relevant, a flooring piece, 6 in x 6 in drywall with thickness noted, and trim. Bag, label with address/room/material, photo with a tape measure, note in Clean Claims, deliver to the shop/rebuild team.",
+              "Do not cut suspect material for a matching sample until asbestos is cleared.",
+              "Hydro Heroes rule: Benson is the accredited inspector. Techs must understand what needs testing before work starts and must NOT take asbestos samples. A result under 1% never means \"no precautions\"; WA L&I safe-work procedures can still apply."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-understand-asbestos-testing-before-work"
+              },
               {
                 "label": "IICRC guide: asbestos & lead",
                 "href": "#/guide/b-asbestos"
@@ -1126,12 +1397,17 @@
           "name": "Write thorough job notes for each visit in Jobber",
           "howto": {
             "steps": [
-              "In Jobber, write a note for every visit before you leave.",
-              "Include who was there, what you did, what you found, and any problems.",
-              "Note the customer's questions and what you told them.",
-              "Write clearly enough that someone else could pick up the job tomorrow."
+              "Write a Jobber note every visit, before you leave.",
+              "Who, what, findings, problems.",
+              "Customer questions and your answers.",
+              "Clear enough for someone else to pick up."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-write-thorough-job-notes-for-each-visit"
+              }
+            ]
           }
         },
         {
@@ -1139,12 +1415,16 @@
           "name": "Complete room scope sheets accurately",
           "howto": {
             "steps": [
-              "Go room by room and list affected materials and measurements.",
-              "Note what was removed, cleaned, or dried in place.",
-              "Match the scope sheet to your photos and readings.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Room by room list: materials and measurements.",
+              "Removed, cleaned or dried in place.",
+              "Match photos and readings."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-complete-room-scope-sheets-accurately"
+              }
+            ]
           }
         },
         {
@@ -1152,12 +1432,16 @@
           "name": "Communicate with customers clearly and professionally",
           "howto": {
             "steps": [
-              "Explain each step before you do it, and what happens next.",
-              "Tell the customer when you'll be back.",
-              "Don't talk about insurance coverage. Send those questions to the office.",
-              "Be respectful of their home and belongings."
+              "Explain steps and next steps.",
+              "Say when you will be back.",
+              "No coverage talk. Send to the office.",
+              "Respect the home. Keep info confidential."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-communicate-with-customers-clearly-and-professio"
+              },
               {
                 "label": "Customer interaction & communication",
                 "href": "#/handbook/h-customer-interaction-and-communication"
@@ -1174,12 +1458,16 @@
           "name": "Perform complete job setup in Jobber",
           "howto": {
             "steps": [
-              "In Jobber, check the client's name, address and contact info.",
-              "Confirm the job details and schedule the visits.",
-              "Add notes about access, pets, or anything the crew needs to know.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Check name, address, contact.",
+              "Confirm details, schedule visits.",
+              "Add access and pet notes."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-perform-complete-job-setup-in-jobber"
+              }
+            ]
           }
         },
         {
@@ -1187,13 +1475,16 @@
           "name": "Perform complete job setup in Clean Claims",
           "howto": {
             "steps": [
-              "Create or open the job in Clean Claims.",
-              "Add the rooms and affected areas.",
-              "Enter the category and class, initial readings and equipment.",
-              "Upload starting photos and get the needed signatures.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Create or open the job.",
+              "Add rooms.",
+              "Enter category, class, readings, equipment.",
+              "Upload photos. Get signatures."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-perform-complete-job-setup-in-clean-claims"
+              },
               {
                 "label": "IICRC guide: categories",
                 "href": "#/guide/b-categories"
@@ -1210,13 +1501,17 @@
           "name": "Obtain and upload Start Work Authorization in Clean Claims",
           "howto": {
             "steps": [
-              "Explain the authorization to the customer in plain words before work starts.",
-              "Have the customer sign the start work authorization in Clean Claims.",
-              "Check that it saved to the right job.",
-              "Don't start work without it unless your supervisor says so.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Explain in plain words.",
+              "Customer signs in Clean Claims.",
+              "Check it saved to the right job.",
+              "No work without it unless your supervisor says."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-obtain-and-upload-start-work-authorization"
+              }
+            ]
           }
         },
         {
@@ -1224,12 +1519,15 @@
           "name": "Obtain and upload Health Questionnaire in Clean Claims",
           "howto": {
             "steps": [
-              "Ask the customer to fill out the health questionnaire before work starts.",
-              "Save it in Clean Claims on the right job.",
-              "Tell your supervisor about any health concerns (for example, breathing problems, pregnancy, infants, or someone with a weak immune system).",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Ask before work starts.",
+              "Save it in Clean Claims.",
+              "Tell your supervisor about concerns."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-obtain-and-upload-health-questionnaire"
+              },
               {
                 "label": "IICRC guide: when to escalate",
                 "href": "#/guide/b-s520"
@@ -1242,13 +1540,17 @@
           "name": "Safely back up a trailer and connect/disconnect hitch",
           "howto": {
             "steps": [
-              "Use a spotter.",
-              "Move the steering wheel the opposite way you want the trailer to go, with small corrections.",
-              "Connect: lower the coupler onto the ball, latch it, put the pin in, then cross the chains and plug in the lights.",
-              "Test the lights, and do the steps in reverse to disconnect.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Spotter.",
+              "Small steering corrections; hand at the bottom of the wheel.",
+              "Connect: coupler, latch, pin, chains, lights.",
+              "Test lights. Disconnect in reverse.",
+              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs, report any accident or problem right away."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-safely-back-up-a-trailer-and-connect-disconnect-"
+              },
               {
                 "label": "Vehicles",
                 "href": "#/handbook/s-vehicles"
@@ -1261,12 +1563,16 @@
           "name": "Maintain truck cleanliness and organization",
           "howto": {
             "steps": [
-              "Clean out trash and debris at the end of each day.",
-              "Put every tool and supply back in its spot.",
-              "Do the weekly vehicle inspection, and report problems the same day.",
+              "Daily: trash out, tools back.",
+              "Weekly inspection: tidy, secure tools, lights, noises, tires, fluids, damage.",
+              "Report findings the same day.",
               "Use the Truck Checklist."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-maintain-truck-cleanliness-and-organization"
+              },
               {
                 "label": "Vehicle inspections & cleanliness",
                 "href": "#/handbook/h-company-vehicle-inspections-and-cleanliness-weekly"
@@ -1283,13 +1589,16 @@
           "name": "Complete containment teardown and final job cleanup independently",
           "howto": {
             "steps": [
-              "Confirm with your supervisor that the work is done and verified.",
-              "HEPA vacuum and wipe down the plastic before taking it down.",
-              "Fold the plastic inward, bag it, and remove the poles and tape.",
-              "Do the final cleaning and take photos in Clean Claims.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Supervisor OK first.",
+              "HEPA vacuum and wipe the plastic.",
+              "Fold inward, bag.",
+              "Final clean and photos."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-complete-containment-teardown-and-final-job-clea"
+              },
               {
                 "label": "IICRC guide: mold (S520)",
                 "href": "#/guide/b-s520"
@@ -1302,12 +1611,16 @@
           "name": "Review moisture logs in Clean Claims and verify data accuracy",
           "howto": {
             "steps": [
-              "In Clean Claims, check that each visit has readings for every point.",
-              "Look for typos, missing days, and readings that don't make sense.",
-              "Confirm the final readings meet the drying goals before equipment comes out.",
-              "Fix or flag errors with your supervisor."
+              "Check all points each visit.",
+              "Look for typos and gaps.",
+              "Confirm goals met before pulling equipment.",
+              "Flag errors."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-review-moisture-logs-and-verify-data-accuracy"
+              },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
@@ -1320,13 +1633,17 @@
           "name": "Demonstrate proper photo angles, labels, and file naming in Clean Claims",
           "howto": {
             "steps": [
-              "Take a wide shot of each room from the doorway, then close-ups of the damage.",
-              "Show the meter reading in the photo next to the spot you're reading.",
-              "Label photos by room and what they show, in Clean Claims.",
-              "Follow the Hydro Heroes naming style your trainer shows you.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Wide shot from the doorway.",
+              "Close-ups of damage.",
+              "Meter in frame.",
+              "Label: room - view - detail."
             ],
-            "links": []
+            "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-demonstrate-proper-photo-angles-labels-and-file-"
+              }
+            ]
           }
         },
         {
@@ -1334,12 +1651,16 @@
           "name": "Review communication protocols",
           "howto": {
             "steps": [
-              "Know who to contact for what: your supervisor, the office, and on-call.",
-              "Learn when to call versus text, and how fast you need to respond.",
-              "Know what to do in an emergency on the job.",
-              "Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way."
+              "Know who to call for what.",
+              "Call for urgent, text for routine.",
+              "911 first for serious emergencies, then your supervisor.",
+              "Report injuries and near misses right away."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-review-communication-protocols"
+              },
               {
                 "label": "Reporting & notification",
                 "href": "#/handbook/h-reporting-and-notification-requirements"
@@ -1356,11 +1677,16 @@
           "name": "Supervisor field evaluation for independent readiness",
           "howto": {
             "steps": [
-              "Your supervisor watches you run a job from start to finish.",
-              "Show safe work, correct setup, complete documentation in Clean Claims, and good customer communication.",
-              "Go over the results together and agree on next steps."
+              "Run a job start to finish.",
+              "Show safety, setup, documentation, communication.",
+              "Review results; agree on next steps.",
+              "Reviews are quarterly or as needed. If improvement is needed, management may write a Performance Action Plan. Reviews can affect pay but never guarantee a raise or bonus."
             ],
             "links": [
+              {
+                "label": "Read in the Training Manual",
+                "href": "#/manual/d90/m-d90-supervisor-field-evaluation-for-independent-read"
+              },
               {
                 "label": "Performance Reviews",
                 "href": "#/handbook/s-performance-reviews"

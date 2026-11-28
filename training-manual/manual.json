@@ -1,0 +1,908 @@
+{
+ "title": "Hydro Heroes Restoration Training Manual",
+ "version": "Draft 1",
+ "updated": "2026-11-27",
+ "intro": "# Welcome to the Hydro Heroes Training Manual\n\nThis manual goes with the Training Checklist in the HHR Toolbox. Every item on the checklist has a section here, in the same order: **First 7 Days**, **30-Day**, and **90-Day**.\n\n## How a trainer uses it\n1. Read the section out loud together, or have the new hire read it first.\n2. Show it in real life: on the truck, in the shop, or on a job.\n3. Ask the **Check your understanding** questions. Expected answers are in parentheses for the trainer.\n4. When the new hire understands it and can do it, sign off the item on the Training Checklist (Joas Torres, Ted Huestis or Benson Morales).\n\n## Labels you will see\n- **Hydro Heroes rule** means a company rule we set. It is not an IICRC requirement. It applies even when a standard says \"judgment\" or \"recommended.\"\n- **Company policy (Employee Handbook)** means the rule is written in the Employee Handbook. The policy is spelled out right in the section, so nobody has to look it up.\n- **Hydro Heroes default** means the handbook or the checklist did not give a specific, so this is our current working default. Benson will confirm or change it.\n\n## Hydro Heroes rules at a glance\n- **Drywall cuts:** Cat 1 or 2 with firm drywall: baseboard-height cut (4 in baseboard, cut at 3 in) and the baseboard goes back on. Soft drywall: 2 ft cut. Cat 3, or moldy/contaminated drywall: 2 ft minimum. If the moisture map shows water higher, go higher.\n- **LVP (luxury vinyl plank):** normally removed and discarded in every category. Never detach, dry and reinstall it (the locking edges are one-way). \"We can attempt to save it, but we don't guarantee it.\"\n- **Before discarding ANY material,** even a moldy or swollen vanity or cabinet, get the homeowner's verbal understanding that it is being thrown away, and note who agreed and when in Clean Claims, with photos taken before removal.\n- **Kitchen cabinets:** always save the face plates (face frames) for the rebuild. Vanities: not usually expected.\n- **Asbestos:** Benson is the accredited inspector. Techs must understand what needs testing before work starts and must NOT take samples. A result under 1% never means \"no precautions\"; Washington L&I safe-work procedures can still apply.\n- **Apps:** clock in and out in ADP. Jobber is for the schedule and job notes. Clean Claims is for documentation: rooms, measurements, moisture readings, equipment and photos. The HHR Toolbox holds the checklists, handbook and guide.\n\n## A note about the IICRC\nThe IICRC S500 is the national standard for water damage restoration. This manual paraphrases its general ideas in plain words and is **not** the standard. Hydro Heroes is not affiliated with the IICRC. When this manual and the official standard seem to disagree, ask Benson.\n\n*Draft 1, written November 27, 2026. Benson will go through it and correct it.*\n",
+ "sections": [
+  {
+   "id": "d7",
+   "title": "First 7 Days – Orientation & Core Basics",
+   "items": [
+    {
+     "id": "m-d7-complete-new-hire-paperwork-orientation",
+     "checklistItemId": "d7-complete-new-hire-paperwork-orientation",
+     "title": "Complete new hire paperwork & orientation",
+     "summary": "Turn in your required paperwork, read the Employee Handbook, and walk through orientation with your trainer.",
+     "body": "### What it is\nBefore you work a shift, every new hire completes the required employment forms and goes through orientation. Orientation is the first walk-through of the shop, the trucks, who to call, and what a normal day looks like.\n\n### Why it matters\nWe cannot put you on the schedule or on payroll until the forms are done. The handbook is also where the rules that protect you (pay, breaks, safety) and the rules we hold you to (attendance, conduct) are written down.\n\n### How we do it\n1. Bring your photo ID, your Social Security card or work-authorization documents, and your bank information for direct deposit.\n2. Complete the forms the office gives you: federal and state tax forms (W-4 and the Washington forms that apply), I-9 Employment Eligibility Verification, direct deposit authorization if you want it, emergency contact information, and any other compliance form the office hands you.\n3. Read the Employee Handbook (in the HHR Toolbox app, and a printed copy with the SOP is in every truck). Sign the handbook acknowledgment.\n4. Know the 90-day evaluation period: every new hire starts with a 90-day introductory period. It lets you and the company see whether the fit is good. Employment stays at-will, and finishing the 90 days does not guarantee continued employment.\n5. Learn the company values, H.E.R.O.E.S.: Happy to Help, Eager to Learn, Ready for Battle, #1 Mentality, Examples in our Community, Solutions Focused.\n6. Walk the shop and trucks with your trainer. Learn who to call and what a normal day looks like.\n7. Ask your trainer (Joas, Ted or Benson) for the Hydro Heroes way, and write your questions in your binder.\n\n### Common mistakes\n- Starting work before the forms are in.\n- Skimming the handbook and signing without reading.\n- Not asking questions because you do not want to look new. Asking is expected.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which forms must be turned in before you start? (W-4 and state forms, I-9, direct deposit if used, emergency contact, others the office gives you.)\n2. How long is the introductory period, and does finishing it guarantee a job? (90 days; no, employment is at-will.)\n3. Name the H.E.R.O.E.S. values. (Happy to Help, Eager to Learn, Ready for Battle, #1 Mentality, Examples in our Community, Solutions Focused.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-set-up-adp-jobber-clean-claims-logins",
+     "checklistItemId": "d7-set-up-adp-jobber-clean-claims-logins",
+     "title": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures",
+     "summary": "Get logged in to ADP, Jobber and Clean Claims on your phone, and clock in and out in ADP with your trainer watching.",
+     "body": "### What it is\nYou use three company apps every day. ADP is your time clock and pay records. Jobber is your schedule, visits, job details, client info and notes. Clean Claims is where we document the job: rooms, measurements, moisture readings, equipment, photos and signatures.\n\n### Why it matters\nHours that are not recorded in ADP are hours we cannot pay correctly. Documentation that is not in Clean Claims is documentation the insurance carrier will not pay for. If it is not in the app, it did not happen.\n\n### How we do it\n1. Watch your email and texts for login invites from the office for ADP, Jobber and Clean Claims.\n2. Install each app on your phone, sign in, and turn on notifications.\n3. In ADP, practice a clock-in and a clock-out with your trainer watching.\n4. In Jobber, open today's schedule and open one job.\n5. In Clean Claims, open the same job and find the rooms and photos area.\n6. Never share your password and never log in as someone else. The handbook requires you to give management access to the logins you use for company business, and refusal can lead to termination.\n7. Add the HHR Toolbox icon to your home screen too (see the install item).\n\n### Common mistakes\n- Letting a coworker clock you in or out. Falsifying time records is grounds for termination.\n- Using your personal email for the app login when the invite went to another address. Ask the office.\n- Leaving notifications off and missing schedule changes.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What is each app for? (ADP time; Jobber schedule, job details and notes; Clean Claims documentation.)\n2. Can a coworker clock you in if you are running late? (No. Never.)\n3. Where do you look first to see where you are going tomorrow? (Jobber schedule.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-demonstrate-adp-app",
+     "checklistItemId": "d7-demonstrate-adp-app",
+     "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs",
+     "summary": "Clock in and out accurately in ADP, handle breaks and meals correctly, and know where your timecard and pay stubs are.",
+     "body": "### What it is\nADP is the official record of the hours you worked. It drives your paycheck, your overtime, and our job costing.\n\n### Why it matters\nWashington wage law and the handbook both say hours must be recorded accurately. Mistakes cost you money or cost the company money, and falsifying time is grounds for termination.\n\n### How we do it\n1. Clock in when your shift starts and clock out when it ends.\n2. Meal period: if you work more than 5 hours you get a 30-minute unpaid meal period that starts between the second and fifth hour of your shift. Clock out and back in for it, unless you are required to stay on duty or cannot leave the job site. In that case the meal period is paid, so tell your supervisor and do not clock out. If you work more than 3 hours past your scheduled shift you get a second unpaid 30-minute meal period. Supervisors may pre-assign meal times for coverage. Meal waivers are allowed under Washington law; to revoke a waiver, email admin@callhydroheroes.com.\n3. Rest breaks are paid: at least 10 minutes for every 4 hours worked, and you cannot be required to work more than 3 hours without a rest break. Mini breaks totaling 10 minutes per 4 hours may be substituted. You cannot waive rest breaks. Rest breaks are taken in a company vehicle or the company breakroom.\n4. Overtime: hourly employees are paid 1.5 times their regular rate for hours over 40 in a workweek. Get overtime approved by your supervisor in advance when you can. Emergency calls may require overtime without notice.\n5. Pay is biweekly by direct deposit and covers the previous two weeks of work.\n6. Open your timecard each week. If a day is wrong, tell your supervisor right away. Supervisors review and approve timesheets before payroll.\n7. Find your pay stubs in ADP and show your trainer where they are.\n\n### Common mistakes\n- Working off the clock, even \"just a few minutes.\" That is prohibited.\n- Rounding your own time.\n- Forgetting to clock back in after a meal period.\n- Taking a rest break on a customer's porch or in their house instead of in the company vehicle or breakroom.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. When does the 30-minute meal period have to start? (Between the second and fifth hour of the shift, if the shift is over 5 hours.)\n2. You cannot leave the job site for lunch. Paid or unpaid? (Paid.)\n3. How much rest break do you get? (10 paid minutes per 4 hours.)\n4. How often are we paid, and how? (Biweekly, direct deposit.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-review-on-call-rotation-and-daily-check-in-proce",
+     "checklistItemId": "d7-review-on-call-rotation-and-daily-check-in-proce",
+     "title": "Review on-call rotation and daily check-in process",
+     "summary": "Learn how the on-call week works, how fast we respond, and how you check in each day.",
+     "body": "### What it is\nHydro Heroes is a 24/7 emergency response company. Everyone takes a turn on call. The standard rotation is one week at a time, including weekends and holidays. Participation is mandatory.\n\n### Why it matters\nA customer with water coming through the ceiling at 2 a.m. is counting on us. Responding quickly, typically within 60 minutes of the customer's call, is what sets us apart.\n\n### How we do it\n1. Ask your supervisor for the current on-call rotation and when your turns are.\n2. When you are on call: keep your phone charged, on, and loud. Stay close enough to the shop and your truck to respond within 60 minutes of the customer's call.\n3. Employees who respond to an on-call job get a bonus on top of regular pay. Management sets the amount.\n4. On-call monitoring visits (checking equipment, adjusting the drying plan, making sure the site is stable) are part of the on-call role. Document each one with photos, moisture readings and notes in Jobber. They are not paid as on-call response time unless a supervisor approves and documents an emergency response.\n5. Responding to an emergency after 6 p.m.: you are eligible for both the on-call bonus and overtime if you pass 40 hours in the workweek. Work that starts before 6 p.m. and runs past it counts as regular working time.\n6. Hydro Heroes default for the daily check-in: each workday, before your start time, text or call your supervisor with where you are headed, anything that will make you late, and any job problems. At the end of the day, make sure your Jobber notes and Clean Claims entries are done.\n7. Know who to call if you cannot reach the person on the schedule: the next supervisor in this order, Joas Torres, Ted Huestis, Benson Morales.\n8. Sometimes we declare \"All Hands on Deck\" for large emergencies. Everyone available helps as directed.\n\n### Common mistakes\n- Silencing your phone while on call.\n- Doing a monitoring visit and not documenting it.\n- Leaving town without telling your supervisor on your on-call week.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How long is a standard on-call rotation? (One week, including weekends and holidays.)\n2. How quickly do we aim to respond? (Typically within 60 minutes of the customer's call.)\n3. What must you document on an after-hours monitoring visit? (Photos, moisture readings and notes in Jobber.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-safety-overview-ppe-respirator-warehouse-layout-",
+     "checklistItemId": "d7-safety-overview-ppe-respirator-warehouse-layout-",
+     "title": "Safety Overview: PPE, respirator, warehouse layout & organization",
+     "summary": "Know where PPE lives, get fit-tested for your respirator, learn the warehouse layout, and know how to report an injury.",
+     "body": "### What it is\nSafety rules apply on every job site, in every vehicle and in the shop, no exceptions. Hydro Heroes provides the PPE a job requires, and you wear it.\n\n### Why it matters\nRestoration work puts you around contaminated water, mold, dust, electricity and sometimes asbestos. A small safety habit at the start of the job protects you for a career.\n\n### How we do it\n1. Learn where PPE is kept: gloves, safety glasses, N95 masks, respirator cartridges, body suits and booties. (They are also stocked on every truck.)\n2. Get fit-tested for your respirator. Learn how to put it on, do a seal check every time, and clean and store it. Hydro Heroes default: half-mask respirator with the cartridges the truck checklist lists (mold/vapor). Your trainer will confirm which cartridge fits which task.\n3. Walk the warehouse: where equipment, chemicals, consumables and trash go. Return everything to its spot after use.\n4. Know the location of the first aid kit, fire extinguisher, exits and eyewash, and the designated meeting point in an emergency. The truck carries a first aid kit and a fire extinguisher too.\n5. Report to your supervisor promptly: all unsafe conditions, near misses, injuries or accidents, no matter how minor they seem.\n6. Never tamper with, bypass or remove guards, covers, warning labels, or lockout/tagout devices. Damaged tools or safety gear get reported right away and taken out of service until fixed or replaced.\n7. Job site basics: keep walkways, stairs and work areas clear of cords, hoses and debris; mark wet areas and holes with cones, signs or tape; secure cords; never block exits or extinguishers; no eating, smoking or vaping inside customer properties or work zones.\n8. Serious emergency: call 911 first, then your supervisor or manager.\n\n### Common mistakes\n- Skipping the respirator seal check because \"it is just a quick job.\"\n- Not reporting a near miss because nobody got hurt.\n- Walking into standing water when the power may be on.\n- Eating or vaping inside a customer's home.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Who provides PPE and when do you wear it? (Hydro Heroes provides it; you wear it whenever the job requires it.)\n2. What do you do after an injury, even a small one? (Report it to your supervisor promptly.)\n3. Who do you call first in a serious emergency? (911, then your supervisor.)\n4. Can you eat a snack in the customer's kitchen? (No eating, smoking or vaping inside customer properties or work zones.)",
+     "images": [
+      {
+       "src": "images/photo-resp.jpg",
+       "caption": "A half-mask respirator. A fit-tested respirator and a seal check every time are required.",
+       "credit": "Kent Madsen, CC BY-SA 2.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/ppe-order.png",
+       "caption": "Cat 3 PPE: put on in this order, take off carefully.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-dress-code-standards",
+     "checklistItemId": "d7-dress-code-standards",
+     "title": "Dress code standards",
+     "summary": "Show up clean, in company apparel, in sturdy boots and the right PPE. You are a guest in a customer's home.",
+     "body": "### What it is\nThe dress code is how customers recognize us and trust us at the door. It also keeps you safe.\n\n### Why it matters\nPeople call us on one of the worst days of their year. A clean, professional crew calms them down before you say a word.\n\n### How we do it\n1. Wear company-branded apparel when required. Keep it in good condition, free of stains, tears and excessive wear.\n2. Wear sturdy, closed-toe work boots. Hydro Heroes default: leather or heavy synthetic boots that cover the ankle; no sandals, sneakers with mesh, or open toes. Bring boot covers (booties) for customer floors.\n3. Wear the PPE the job requires: safety glasses, gloves, suit, respirator.\n4. Clothing, accessories or visible tattoos that could be considered offensive, unsafe or unprofessional are not allowed while representing the company.\n5. Keep up your personal hygiene. You will be working in people's homes, close to them and their families.\n6. Keep your company shirt for work. Change out of a contaminated suit or shirt before you get in the cab for the ride home.\n\n### Common mistakes\n- Wearing the company shirt for something that stains it, then wearing it to a job.\n- Coming from a Cat 3 area into a clean part of the home without changing boot covers.\n- Forgetting boot covers on a customer's floors.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What does the handbook say about clothing that could be offensive? (Not allowed while representing the company.)\n2. What do you put over your boots on a customer's clean floor? (Boot covers / booties.)\n3. What is the dress code for boots? (Sturdy closed-toe work boots.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-on-time-daily",
+     "checklistItemId": "d7-on-time-daily",
+     "title": "On time daily",
+     "summary": "Be ready to work at your start time. Tell your supervisor early if anything might make you late.",
+     "body": "### What it is\nOn time means ready to work when your shift starts, not walking in the door at that minute.\n\n### Why it matters\nCustomers schedule around us, crews depend on each other, and lateness has consequences under the handbook.\n\n### How we do it\n1. Be at the shop and ready to work at your start time, with your phone charged and your boots on.\n2. Heads-up rule: if anything may affect your availability or start time, tell your supervisor at least 60 minutes before your scheduled start.\n3. Unexpected delay: notify your supervisor no later than 15 minutes before your scheduled start.\n4. Late means arriving 5 minutes or more past your start time. Arriving 15 minutes or more late is significantly tardy, and if it becomes a pattern, discipline is accelerated.\n5. No-call/no-show: not reporting for work and not notifying your supervisor can lead to discipline up to termination. One no-call/no-show may be grounds for dismissal depending on the circumstances. Three consecutive days absent without notice may be treated as voluntary resignation effective the first day of absence.\n6. Failing to notify management before a shift begins counts as an unexcused absence or tardy.\n7. If it is unsafe to travel (severe weather), contact your supervisor right away for instructions.\n8. Clock in in ADP when you start.\n\n### Common mistakes\n- Texting \"running late\" after your start time has passed.\n- Assuming a coworker will cover for you.\n- Clocking in before you are actually ready to work, or after you have already been working.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How early must you warn your supervisor of a possible problem? (60 minutes before your start time.)\n2. What is the latest you can report an unexpected delay? (15 minutes before your start time.)\n3. How many minutes past the start time counts as late? (5.)\n4. What happens after three days absent with no notice? (It may be treated as a voluntary resignation.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-review-truck-setup-organization-and-trash-dispos",
+     "checklistItemId": "d7-review-truck-setup-organization-and-trash-dispos",
+     "title": "Review truck setup, organization, and trash disposal procedures",
+     "summary": "Walk the truck with your trainer, learn where everything goes, and keep it that way.",
+     "body": "### What it is\nEvery truck is set up the same way so anyone can find any tool in the dark. The HHR Toolbox Truck Checklist lists everything, grouped by section.\n\n### Why it matters\nA missing air scrubber filter or tape roll can turn a one-trip job into a two-trip job. Knowing where things go also protects you from digging in the wrong bin around sharp tools.\n\n### How we do it\n1. Walk the truck with your trainer. The checklist sections are: Drying & Extraction Equipment, Moisture Meter Backpack, Power & Meters, Containment, Chemicals & Cleaning, PPE & Consumables, Tools, and Paperwork & Safety.\n2. Moisture Meter Backpack: the backpack, the Protimeter moisture meter with screws, the thermal camera, the 360 tripod camera, and the inspection tool kit. (Hydro sensor sticks are no longer carried.)\n3. Vacuums: the Ridgid shop vac and the green HEPA vac with spare HEPA bags.\n4. Put every tool and supply back in the same place after every use. Keep trash bagged and out of the cab. Dump it where your trainer shows you (default: bagged and taken to the shop dumpster unless your supervisor says otherwise; Cat 3 and suspect asbestos material is never put in the shop dumpster without Benson's direction).\n5. Use the Truck Checklist in the HHR Toolbox. Tap a green check or a red X on each item, and a red X opens a note. Enter your name, pick the truck and tap Submit.\n6. Fuel level on the checklist: three-quarters of a tank or more.\n7. Weekly: remove trash and debris, keep interiors and cargo areas tidy, secure tools and equipment, and note warning lights, noises, tires, fluids and damage. Report findings to a supervisor the same day.\n8. Company vehicles are for company business only unless management approves otherwise.\n\n### Common mistakes\n- Tossing wet tools in the cab.\n- Putting a tool back \"just anywhere.\"\n- Leaving trash in the cab overnight.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which item section holds the thermal camera? (Moisture Meter Backpack.)\n2. What fuel level must the truck show? (3/4 tank or more.)\n3. What does a red X on the truck checklist do? (Opens a note so you can say what is wrong.)",
+     "images": [
+      {
+       "src": "images/photo-shopvac.jpg",
+       "caption": "A wet/dry shop vac. We carry the Ridgid shop vac and a green HEPA vac.",
+       "credit": "Nynexman4464, CC BY-SA 2.5, via Wikimedia Commons"
+      },
+      {
+       "src": "images/photo-hepa.jpg",
+       "caption": "A HEPA vacuum is used for dust, mold and demo cleanup.",
+       "credit": "Environmental Protection Agency, public domain, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-operational-company-apps",
+     "checklistItemId": "d7-operational-company-apps",
+     "title": "Operational Company Apps – ADP, Jobber and Clean Claims",
+     "summary": "Show that you can open a job in Jobber and find the same job in Clean Claims, and explain what lives in each app.",
+     "body": "### What it is\nADP, Jobber and Clean Claims each have a different job. Knowing which app holds what saves time and avoids duplicate or missing records.\n\n### Why it matters\nInsurance carriers pay for what is documented. Customers and crews both depend on good schedule and job notes.\n\n### How we do it\n1. ADP: clock in/out, breaks, timecard, pay stubs.\n2. Jobber: your schedule and visits, job details, client info, access notes and job notes. Write a note for every visit before you leave.\n3. Clean Claims: job documentation: rooms, measurements, moisture readings, equipment, drying logs, photos, and signatures (work authorizations, certificates of completion).\n4. Show your trainer how to open a job in Jobber and find the same job in Clean Claims. Match the address and client name.\n5. HHR Toolbox: the truck checklist, training checklist, handbook and IICRC guide. It does not replace the three apps above.\n\n### Common mistakes\n- Putting moisture readings in a Jobber note instead of Clean Claims.\n- Writing visit notes in Clean Claims only. The next person on the job reads Jobber first.\n- Opening the wrong job with a similar address.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which app is the time clock? (ADP.)\n2. Where do moisture readings go? (Clean Claims.)\n3. Where do visit notes go? (Jobber.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-install-crew-hub-app",
+     "checklistItemId": "d7-install-crew-hub-app",
+     "title": "Install the HHR Toolbox app on your phone (Add to Home Screen)",
+     "summary": "Put the HHR Toolbox on your phone's home screen so it works even without signal.",
+     "body": "### What it is\nThe HHR Toolbox is our crew app. It holds the Truck Checklist, Training Checklist, Training Manual, Employee Handbook and IICRC Water Damage Guide.\n\n### Why it matters\nCrawlspaces and basements often have no signal. Once the app is installed and opened, it keeps working offline.\n\n### How we do it\n1. Open the HHR Toolbox link in your phone's browser (Safari on iPhone, Chrome on Android).\n2. iPhone: tap Share, then Add to Home Screen. Android: tap the three-dot menu, then Install app or Add to Home screen.\n3. Open the app once with signal so it saves for offline use.\n4. Show your trainer the icon on your home screen.\n5. Check the app is up to date. If you see a message that a new version is ready, accept it.\n\n### Common mistakes\n- Only bookmarking the page, which does not work offline.\n- Installing, but never opening it with signal first.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you tap on an iPhone to install it? (Share, then Add to Home Screen.)\n2. Why open it once with signal? (So it saves for offline use.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-find-policies-employee-handbook",
+     "checklistItemId": "d7-find-policies-employee-handbook",
+     "title": "Find company policies in the Employee Handbook (HHR Toolbox app)",
+     "summary": "Use the handbook search to find any company policy fast.",
+     "body": "### What it is\nThe Employee Handbook is in the HHR Toolbox. It has the attendance, pay, PTO, safety, vehicle and conduct rules.\n\n### Why it matters\nNot knowing a rule is not an excuse, and most questions can be answered in under a minute with search.\n\n### How we do it\n1. Open the Employee Handbook card in the app.\n2. Use the search box to find a topic (try \"PTO\" or \"overtime\").\n3. Use Most-asked topics or the table of contents to jump to a section.\n4. Know the PTO basics: vacation must be requested at least two weeks in advance through the scheduling system and is not guaranteed. New employees are not eligible for vacation in their first year, but do earn sick leave at one hour for every 40 hours worked. Washington sick leave can be used for routine or preventive care, acute illness, and personal safety situations such as domestic violence or stalking, for yourself or a dependent. More than three consecutive days absent for illness or injury may require a doctor's note.\n5. Show your trainer how you would find the attendance and PTO rules.\n\n### Common mistakes\n- Asking a coworker for a policy when the handbook has the exact wording.\n- Assuming a rule from your last job applies here.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How far ahead must vacation be requested? (At least two weeks.)\n2. How does sick leave accrue? (One hour for every 40 hours worked.)\n3. Show me how to find the overtime policy. (Search \"overtime.\")",
+     "images": []
+    },
+    {
+     "id": "m-d7-identify-basic-equipment-dehumidifier-air-mover-",
+     "checklistItemId": "d7-identify-basic-equipment-dehumidifier-air-mover-",
+     "title": "Identify basic equipment: dehumidifier, air mover/scrubber",
+     "summary": "Point to each basic drying machine and say what it does.",
+     "body": "### What it is\nDrying equipment does three jobs: move air over wet surfaces (air movers), remove the water from the air (dehumidifiers), and clean the air (air scrubbers).\n\n### Why it matters\nThe right machines in the right places dry a structure in days. The wrong setup leaves hidden moisture that turns into mold.\n\n### How we do it\n1. Air mover: a high-velocity fan that pushes air across wet surfaces to speed evaporation. Our trucks carry 15-20.\n2. Dehumidifier (\"dehu\"): pulls the evaporated water out of the air so it does not soak back into materials. Learn the models we use and read the display. Our trucks carry 3.\n3. Air scrubber: a HEPA filtration machine for demo dust or contamination. With layflat ducting it can pull air out and create negative air. We carry 2 and a spare 16x16 filter.\n4. Drymatic heater: adds heat for faster drying in the right situations. Ask your trainer when it is approved.\n5. Point to each one on the truck or in the shop and say what it does. Know where its power switch, filter, and drain are.\n6. Always check cords before use and use GFCI-protected power. Keep connections off wet floors.\n\n### Common mistakes\n- Calling an air scrubber a dehumidifier. It filters air; it does not remove humidity.\n- Plugging many machines into one wet cord.\n- Using a damaged cord.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What is the difference between an air mover and a dehumidifier? (Air movers speed evaporation; the dehu removes water from the air.)\n2. What does an air scrubber do? (HEPA-filters the air and can create negative air with layflat duct.)\n3. What cord safety rule applies on a wet job? (GFCI-protected power, connections off the floor.)",
+     "images": [
+      {
+       "src": "images/photo-dehu.jpg",
+       "caption": "A portable dehumidifier. Ours are larger commercial units, but they do the same job.",
+       "credit": "V.B.Speranza, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/equipment-placement.png",
+       "caption": "Air movers and dehu in a room, plan view.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-observe-equipment-decontamination-and-cleaning",
+     "checklistItemId": "d7-observe-equipment-decontamination-and-cleaning",
+     "title": "Observe equipment decontamination and cleaning",
+     "summary": "Watch how equipment is cleaned and decontaminated between jobs, especially after Cat 2 and Cat 3.",
+     "body": "### What it is\nEquipment that touched contaminated materials must be cleaned before it goes into another customer's home.\n\n### Why it matters\nWe never carry one customer's contamination to another.\n\n### How we do it\n1. Watch how equipment is wiped down and cleaned after each job. After Cat 2 or Cat 3 jobs, expect a full wipe, decon spray and wash.\n2. Note which antimicrobial or cleaner is used. The truck carries Decon 30, Shockwave and Benefect wipes. Always follow the product label.\n3. Learn how filters are checked and replaced on scrubbers and dehumidifiers. Replace HEPA vac bags when the unit calls for it, and bag the old ones.\n4. Wear gloves and eye protection while cleaning. Wash your hands afterward.\n5. Clean equipment goes back on the truck or shelf, ready for the next job. Equipment that cannot be cleaned is taken out of service and reported.\n\n### Common mistakes\n- Putting a dirty machine on the truck \"to clean later.\"\n- Mixing cleaners. Follow the label.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Why clean equipment between jobs? (So we do not carry contamination from one home to another.)\n2. Which products are on the truck for cleaning? (Decon 30, Shockwave, Benefect wipes.)",
+     "images": [
+      {
+       "src": "images/photo-hepa.jpg",
+       "caption": "HEPA vacuum used to clean up dust. Filters and bags are checked and replaced as part of cleaning.",
+       "credit": "Environmental Protection Agency, public domain, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-learn-basic-communication-soft-skills",
+     "checklistItemId": "d7-learn-basic-communication-soft-skills",
+     "title": "Learn basic communication & soft skills",
+     "summary": "Introduce yourself, listen first, explain in plain words, and never promise what insurance will cover.",
+     "body": "### What it is\nCustomers are often scared or upset. How we communicate is as important as the work.\n\n### Why it matters\nCustomers remember how you treated them far longer than they remember what you did.\n\n### How we do it\n1. Greet customers respectfully and identify yourself and the company when you arrive.\n2. Listen carefully first. Speak clearly and avoid technical jargon.\n3. Keep customers informed about the status of the job, expected timelines, and any changes.\n4. Never argue, raise your voice, or speak disrespectfully to customers, coworkers or subcontractors.\n5. Do not discuss insurance coverage or promise what will be covered. Send disputes, complaints, pricing discussions and coverage questions to a supervisor or manager.\n6. Company phones, emails and texts are always professional. No slang or sarcasm. No foul language or horseplay on-site.\n7. If you do not know, say \"I will find out,\" then follow up with your supervisor.\n8. Customer information (addresses, phone numbers, photos, job details) is confidential. Taking photos or video on-site for anything other than job documentation, without customer approval, is prohibited. Never share it outside legitimate business purposes.\n\n### Common mistakes\n- Making a coverage promise to be nice.\n- Talking in restoration jargon the customer does not understand.\n- Venting about the job within hearing of the customer.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you say if a customer asks, \"Will insurance pay for this?\" (I do not handle coverage; the office will help you with that.)\n2. Whom do pricing disputes go to? (A supervisor or manager.)\n3. What should you do first when you arrive? (Greet, identify yourself and the company.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-maintain-personal-tools",
+     "checklistItemId": "d7-maintain-personal-tools",
+     "title": "Maintain personal tools",
+     "summary": "Keep your own tools clean, sharp, labeled and in your bag.",
+     "body": "### What it is\nYour hand tools are your craft. Company property is also your responsibility.\n\n### Why it matters\nSharp, clean tools cut straighter and safer. The handbook makes employees financially responsible for company tools lost, stolen or damaged by negligence or misuse.\n\n### How we do it\n1. Keep tools clean, dry and in your bag or bin.\n2. Replace dull blades (utility knife, razor, multi-tool) and worn-out tools before they cause problems.\n3. Label your personal tools.\n4. Return company tools to their designated location after each use. Keep them for company business only.\n5. Report broken or malfunctioning company tools to your supervisor immediately. Remove them from service until repaired or replaced.\n6. Do not put personal locks on company lockers, storage, vehicles or equipment. Management must have access.\n7. If you lose a company key, card or code, tell management right away.\n\n### Common mistakes\n- Using a dull blade and forcing the cut.\n- Leaving tools in a customer's home.\n- Using company tools for side work.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do with a broken company tool? (Report it immediately and take it out of service.)\n2. Who is financially responsible for tools lost through negligence? (The employee.)\n3. Can you put your own lock on a truck compartment? (No.)",
+     "images": [
+      {
+       "src": "images/photo-knife.jpg",
+       "caption": "A retractable utility knife. Change blades often.",
+       "credit": "J.C. Fields, CC BY-SA 3.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-accurately-read-tape-measure",
+     "checklistItemId": "d7-accurately-read-tape-measure",
+     "title": "Accurately read tape measure",
+     "summary": "Read a tape measure to the sixteenth of an inch and say measurements out loud correctly.",
+     "body": "### What it is\nEvery scope sheet, sketch, cut and equipment count depends on accurate measurements.\n\n### Why it matters\nWrong measurements mean wrong cuts, wrong equipment counts and wrong insurance estimates.\n\n### How we do it\n1. Learn the marks: inches, then 1/2, 1/4, 1/8 and 1/16. The longer the line, the larger the fraction.\n2. Hook the end tab on an edge, or push the tab against a surface. The tab slides to stay accurate.\n3. Read and say measurements out loud, like \"10 feet 3 and 1/2 inches.\"\n4. Measure floor length and width, wall length, and ceiling height. Measure doors and openings.\n5. Practice measuring a room and a wet area with your trainer and compare numbers. Write dimensions in the same order every time: length, width, height.\n6. Record measurements right away in Clean Claims or your sketch. Do not trust memory.\n\n### Common mistakes\n- Using the tab hook on an inside corner and forgetting to subtract.\n- Rounding sloppily.\n- Measuring once and moving on.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What is 4 marks past the 2-inch line on a 1/8 scale? (2 and 4/8, which is 2 and 1/2 inches.)\n2. Why does the tape tip move? (To account for its own thickness whether you hook or push.)\n3. How should you say 123.5 inches? (10 feet 3 and 1/2 inches.)",
+     "images": [
+      {
+       "src": "images/tape-measure.png",
+       "caption": "Marks on a tape: the longer the line, the larger the fraction.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-tape.jpg",
+       "caption": "A classic tape measure.",
+       "credit": "Junkyardsparkle, CC0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-your-binder-your-responsibility",
+     "checklistItemId": "d7-your-binder-your-responsibility",
+     "title": "Your binder, your responsibility",
+     "summary": "Keep your training binder with you and get your trainer to initial and date each completed item.",
+     "body": "### What it is\nYour binder is the paper record of your training and goals. It travels with you to every review.\n\n### Why it matters\nIt proves what you have learned. A well-kept binder makes the 30, 60 and 90-day reviews quick.\n\n### How we do it\n1. Keep the binder with you, clean and dry.\n2. Bring it to every training session and supervisor review.\n3. Ask your trainer (Joas Torres, Ted Huestis or Benson Morales) to initial and date each part you finish.\n4. Write your goals for the next 30 days in it.\n5. Write down questions as they come up. Bring them to your next review.\n6. In the HHR Toolbox, use the Training Checklist to mark items done and the \"Signed off by\" dropdown. Tap Submit progress after each training session.\n\n### Common mistakes\n- Leaving it in the truck and losing it.\n- Not having your trainer initial things until the end of the quarter.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Who can sign off items? (Joas Torres, Ted Huestis, Benson Morales.)\n2. When do you tap Submit progress? (After each training session.)",
+     "images": []
+    },
+    {
+     "id": "m-d7-learn-water-extraction-and-apply-antimicrobial-s",
+     "checklistItemId": "d7-learn-water-extraction-and-apply-antimicrobial-s",
+     "title": "Learn water extraction and apply antimicrobial (supervised)",
+     "summary": "Learn to pull standing water first, under supervision, and apply antimicrobial only when your trainer says to.",
+     "body": "### What it is\nExtraction is physically removing liquid water from floors and materials. It comes before any drying equipment.\n\n### Why it matters\nRemoving liquid water is far faster than evaporating it. Good extraction cuts drying time and equipment.\n\n### How we do it\n1. Put on the right PPE first. Check for electrical hazards before walking in standing water.\n2. Extract standing water before setting equipment. Use slow, overlapping passes until little water comes up.\n3. Watch the recovery tank and empty it where your trainer says.\n4. Apply antimicrobial only when your trainer says to, and follow the product label for mixing, dwell time and PPE. The label is the law for registered products.\n5. Always work supervised at this stage.\n6. Photograph before and after, and note what you did in Jobber.\n\n### Common mistakes\n- Setting fans before extracting.\n- Using antimicrobial instead of cleaning.\n- Walking into standing water where power may be on.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Why extract first? (Removing liquid is much faster than evaporating it.)\n2. Who decides the antimicrobial rate? (The product label.)\n3. Can you apply antimicrobial on your own in week one? (No; supervised only.)",
+     "images": [
+      {
+       "src": "images/photo-fema_cleanup.jpg",
+       "caption": "A crew member in PPE working in a flooded building.",
+       "credit": "Michael Raphael, public domain, via Wikimedia Commons"
+      },
+      {
+       "src": "images/drying-order.png",
+       "caption": "Order of operations. Extraction comes before equipment.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-main-water-shut-off",
+     "checklistItemId": "d7-main-water-shut-off",
+     "title": "MAIN WATER SHUT OFF",
+     "summary": "On every water job, find the main shut-off, turn it off, confirm the water stopped, and tell the customer.",
+     "body": "### What it is\nThe main water shut-off is the valve that stops all water into the building. Finding it first stops the source of the loss.\n\n### Why it matters\nA job where the water is still running is not a drying job, it is a flooding job. You also protect the customer's home and our crew.\n\n### How we do it\n1. Find the main shut-off on every job. Common spots: the crawlspace, garage, basement, near the water heater, or the meter box at the street.\n2. Ball valve: a quarter turn. Handle across the pipe = closed. Gate (wheel) valve: turn clockwise to close.\n3. Do not force a stuck or corroded valve. Call your supervisor.\n4. Check that the water has stopped by opening a faucet.\n5. Tell the customer where the main is and that it is off. Write the location in Jobber and Clean Claims.\n6. Use the street meter box shut-off only if your supervisor says so and the city allows it.\n7. If the source is a supply line you can isolate (a fixture shut-off under a sink), use that and leave the rest of the house on.\n\n### Common mistakes\n- Forcing a valve and breaking it.\n- Forgetting to tell the customer where it is.\n- Assuming the leak is stopped without confirming.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which direction closes a gate valve? (Clockwise.)\n2. How do you confirm the water is off? (Open a faucet.)\n3. Name three common places for a main shut-off. (Crawlspace, garage, basement, water heater, meter box.)",
+     "images": [
+      {
+       "src": "images/water-shutoff.png",
+       "caption": "Ball valve and gate valve: how to tell open from closed.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-observe-content-manipulation-and-daily-cleanup-r",
+     "checklistItemId": "d7-observe-content-manipulation-and-daily-cleanup-r",
+     "title": "Observe content manipulation and daily cleanup routines",
+     "summary": "Watch how contents are moved and protected, and how a job site is left each night.",
+     "body": "### What it is\nContent manipulation is moving, blocking up or padding furniture and belongings so they are protected and the floor can be worked on.\n\n### Why it matters\nCustomers are trusting us with their things. Damage or loss here causes complaints and claims.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Before discarding ANY material or content, even something obviously ruined, get the homeowner's verbal understanding that it will be thrown away. Note who agreed and when in Clean Claims, with photos taken before removal.\n\n### How we do it\n1. Watch how contents are moved out of the wet area, blocked up on furniture blocks or foam pads, or covered.\n2. Photograph contents before moving them.\n3. Do not move or handle customer items unless necessary for the job, and use care when you do. Report any damage to a supervisor immediately.\n4. Photos and videos on-site are for job documentation only unless the customer approves otherwise.\n5. Watch the end-of-day routine: cords tidy and off wet floors, walkways clear, trash out, equipment checked, doors locked and secured.\n6. Contents that cannot be saved: nothing is thrown out until the homeowner gives a verbal OK.\n\n### Common mistakes\n- Moving valuables without photos.\n- Leaving cords across a hallway overnight.\n- Assuming ruined means ok to throw away.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do before moving contents? (Photograph them.)\n2. What must happen before anything is discarded? (Homeowner verbal OK, noted in Clean Claims, photos before removal.)\n3. What goes in the end-of-day checklist? (Cords tidy, walkways clear, trash out, equipment checked, site secured.)",
+     "images": [
+      {
+       "src": "images/discard-flow.png",
+       "caption": "Before you discard anything.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d7-supervisor-review-and-goal-setting-for-30-day-pl",
+     "checklistItemId": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
+     "title": "Supervisor review and goal setting for 30-Day plan",
+     "summary": "Meet your supervisor at the end of week one, review the checklist, and set goals for the next 30 days.",
+     "body": "### What it is\nA short sit-down to see what is done, what needs practice, and what you will focus on next.\n\n### Why it matters\nGoals keep your training on track, and feedback this early prevents bad habits.\n\n### How we do it\n1. Meet with your supervisor at the end of your first week.\n2. Go over this checklist together: what is signed off, what needs more practice.\n3. Set your goals for the 30-day list.\n4. Write the goals in your binder.\n5. Performance reviews continue quarterly or as needed. They are a chance to discuss goals, performance and advancement.\n6. Ask questions. Tell them what you need.\n7. Performance reviews (Employee Handbook): done by ownership, management or your direct supervisor quarterly or as needed, to discuss goals, performance and advancement. If improvement is needed, management may write a Performance Action Plan with specific expectations. Reviews can influence pay but do not guarantee a raise or bonus.\n\n### Common mistakes\n- Skipping the review because it was a busy week.\n- Setting goals that are too vague.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. When does this meeting happen? (End of your first week.)\n2. How often are performance reviews after training? (Quarterly or as needed.)",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "d30",
+   "title": "30-Day Checklist – Field Skills & Equipment Use",
+   "items": [
+    {
+     "id": "m-d30-perform-full-truck-setup-and-daily-restock-fuel-",
+     "checklistItemId": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
+     "title": "Perform full truck setup and daily restock – Fuel & company credit card rules",
+     "summary": "Check and restock the truck every day, and follow the fuel rules: back to the shop with at least 3/4 of a tank.",
+     "body": "### What it is\nEvery day you make sure the truck has the right equipment, tools and consumables, and enough fuel.\n\n### Why it matters\nA truck that is stocked and fueled means the first call of the day is not delayed by a trip to the shop or a gas station.\n\n### How we do it\n1. Run the Truck Checklist in the HHR Toolbox every day. Tap a green check for OK or a red X for anything short or broken.\n2. Restock anything low or missing before you leave the shop. Minimums on the checklist are minimums, not goals.\n3. Fuel rule (Employee Handbook): at the end of each workday, refuel the vehicle to at least three-quarters of a tank before returning it to the shop.\n4. If you are not authorized for a company credit card and the tank is below three-quarters, notify a supervisor immediately so arrangements can be made.\n5. The truck checklist also lists \"Fuel Level: 3/4 or more.\"\n6. Company credit card (Hydro Heroes default, based on the handbook company-funds policy and Benson's direction): authorized employees get a company credit card. Use it for fuel and for purchasing job materials when needed, never for personal purchases. Keep the receipt and turn it in promptly. Report a lost or stolen card to management immediately. The handbook says company cards, funds and prepaid accounts are for approved business expenses only, and misuse can lead to termination and personal liability.\n7. Report any warning lights, noises, tire issues or damage the same day.\n8. No smoking, vaping, alcohol or drugs in a company vehicle. Seat belts on everyone, always. No handheld phone while driving.\n\n### Common mistakes\n- Returning the truck on a quarter tank and \"meaning to\" fill it.\n- Using the company credit card for a snack, lunch or any personal item.\n- Checking a box without actually looking.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What fuel level must the truck be at when it returns to the shop? (At least 3/4 tank.)\n2. What do you do if you are not authorized for a company credit card and the tank is low? (Notify a supervisor right away.)\n3. Can you buy lunch on the company credit card? (No. Authorized use is fuel and job materials only; turn in receipts.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-complete-truck-checklist-crew-hub",
+     "checklistItemId": "d30-complete-truck-checklist-crew-hub",
+     "title": "Complete the Truck Checklist in the HHR Toolbox app",
+     "summary": "Complete and submit the Truck Checklist in the HHR Toolbox: green check, red X, name, truck, Submit.",
+     "body": "### What it is\nThe Truck Checklist is our daily truck-readiness check. It lists every item and the minimum we carry.\n\n### Why it matters\nThe office sees which trucks were checked and what is low or missing. A missed item on one truck becomes a delay on someone's emergency call.\n\n### How we do it\n1. Open Truck Checklist in the HHR Toolbox.\n2. Go section by section. Tap the green check if the item is there at or above the minimum, or the red X if it is short or missing.\n3. A red X opens a note. Say what is wrong and how many you need (for example \"Air scrubber filter 16x16, none on truck\").\n4. Moisture Meter Backpack section: the backpack, Protimeter moisture meter with screws, thermal camera, 360 tripod camera, and inspection tool kit.\n5. Drying & Extraction: Ridgid shop vac and green HEPA vac with spare HEPA bags. (No hydro sensor stick.)\n6. Fill in who you are, which truck (Big Box Truck, Small Box Truck, Large Extraction Truck, or Other), and the date.\n7. Tap Submit. The app will warn you if any item is unanswered.\n8. Restock flagged items or tell your supervisor.\n\n### Common mistakes\n- Tapping green on everything without looking.\n- Submitting the wrong truck.\n- Not writing what is missing in the red X note.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What does a red X do? (Opens a note.)\n2. Which truck options are listed? (Big Box, Small Box, Large Extraction, Other.)\n3. Name two things in the Moisture Meter Backpack. (Any of: Protimeter, thermal camera, 360 tripod camera, inspection tool kit, backpack.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-perform-final-job-cleaning-post-mitigation",
+     "checklistItemId": "d30-perform-final-job-cleaning-post-mitigation",
+     "title": "Perform final job cleaning (post-mitigation)",
+     "summary": "When drying goals are met and documented, pull equipment, clear debris and plastic, HEPA vacuum, and take final photos.",
+     "body": "### What it is\nThe final cleaning is the last visit on a mitigation job: equipment out, work area clean, final documentation done.\n\n### Why it matters\nThis is the customer's last impression of us, and the carrier looks at final photos and readings before paying.\n\n### How we do it\n1. Pull equipment only after the drying goals are met and documented in Clean Claims.\n2. Remove all debris, tape, plastic and floor protection.\n3. HEPA vacuum and wipe down the work area, working top to bottom.\n4. Put furniture back where the customer wants it, using pads or blocks as needed.\n5. Take final photos in Clean Claims, room by room.\n6. Walk the job with the customer if your supervisor asks, and get any signature (certificate of completion) required.\n7. Clean your tools and equipment before loading them onto the truck.\n\n### Common mistakes\n- Pulling equipment because it \"feels dry.\"\n- Leaving tape residue or staples.\n- Forgetting final photos.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. When can equipment come out? (When drying goals are met and documented.)\n2. What tool do you clean the area with last? (HEPA vacuum and wipe down.)\n3. Where do final photos go? (Clean Claims, by room.)",
+     "images": [
+      {
+       "src": "images/drying-order.png",
+       "caption": "Last step: drying goals met, then remove equipment.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-use-moisture-meter-to-capture-readings-monitorin",
+     "checklistItemId": "d30-use-moisture-meter-to-capture-readings-monitorin",
+     "title": "Use moisture meter to capture readings & monitoring",
+     "summary": "Take a dry standard first, mark your reading points, use the same meter and scale every visit, and log it in Clean Claims.",
+     "body": "### What it is\nA moisture meter tells you how wet a material is. Readings are only useful when you can compare them against a dry standard and against yesterday.\n\n### Why it matters\nReadings tell us where the water went, when drying is done, and whether we can remove equipment. They are also proof for the carrier.\n\n### How we do it\n1. Take a dry standard reading on the same material in an unaffected area first. That is what \"dry\" means in this house.\n2. Use our Protimeter with screws. Match the scale to the material (wood scale for wood, the correct drywall/building-material scale for drywall).\n3. Read the wet materials, find the edges of the wet area (it is always bigger than it looks), and mark your reading points so you can read the same spots each visit.\n4. Use the same meter and the same scale every time.\n5. Photograph the meter in view next to the spot you measured.\n6. Record readings in Clean Claims every visit. Also record temperature and humidity.\n7. Compare readings to the drying goal. If they stall, tell your supervisor.\n\n### Common mistakes\n- Switching scales between visits.\n- Reading different spots each day.\n- Not taking a dry standard.\n- Pressing the pins into a wet surface and not wiping them down. Clean the pins between jobs.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What is a dry standard? (Reading of the same material in an unaffected area, with the same meter and scale.)\n2. Why mark reading points? (So we read the same spots every visit.)\n3. Where do readings go? (Clean Claims.)",
+     "images": [
+      {
+       "src": "images/photo-moisture.jpg",
+       "caption": "A handheld moisture meter in use on a wall.",
+       "credit": "Etan J. Tal, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/moisture-map.png",
+       "caption": "A moisture map with reading points.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-use-thermal-camera-to-locate-water-migration",
+     "checklistItemId": "d30-use-thermal-camera-to-locate-water-migration",
+     "title": "Use thermal camera to locate water migration",
+     "summary": "Scan with the thermal camera to follow where water traveled, then confirm every spot with a moisture meter.",
+     "body": "### What it is\nA thermal camera shows temperature differences. Wet areas often look cooler because water is evaporating.\n\n### Why it matters\nIt helps you find hidden water quickly and shows customers and adjusters the pattern of the loss.\n\n### How we do it\n1. Scan walls, ceilings and floors from a few feet back. Look for cool spots, which can mean evaporating moisture.\n2. A thermal camera does not measure moisture. Always confirm a spot with a moisture meter.\n3. Follow the pattern to find where the water traveled.\n4. Save thermal images with matching regular photos in Clean Claims.\n5. Keep the lens clean, and do not drop it. It is in the Moisture Meter Backpack.\n6. Know the false positives: cold pipes, window drafts, ducts, and uninsulated studs can look wet.\n\n### Common mistakes\n- Trusting the picture instead of the meter.\n- Scanning right after a cold air mover blasts the wall.\n- Not saving a matching normal photo.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Does the thermal camera measure moisture? (No. Confirm with a meter.)\n2. What does a cool spot suggest? (Possible evaporating moisture.)\n3. Name a false positive. (Cold pipe, draft, duct, uninsulated stud.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-perform-water-extraction-steam-cleaning-with-too",
+     "checklistItemId": "d30-perform-water-extraction-steam-cleaning-with-too",
+     "title": "Perform water extraction/steam cleaning with tools independently",
+     "summary": "Pick the right extraction tool and pull water out of carpet and hard floors with slow overlapping passes, on your own.",
+     "body": "### What it is\nExtraction removes water using wands and tools that suit each surface.\n\n### Why it matters\nBetter extraction means faster drying and less demolition.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Before any carpet or pad is discarded, get the homeowner's verbal OK and note it in Clean Claims, with photos before removal.\n\n### How we do it\n1. Pick the tool: a wand for carpet, a hard-floor tool for hard surfaces, or a weighted extractor if available.\n2. Make slow, overlapping passes until little water comes up.\n3. Cat 1 carpet may be dried in place. For Cat 2, the pad comes out (see below), and the carpet is cleaned by hot-water extraction with antimicrobial per label. Cat 3 carpet and pad are removed and discarded (after the homeowner's verbal OK).\n4. Check the recovery tank and empty it where allowed.\n5. Clean tools after use and treat equipment after Cat 2 or 3 jobs.\n6. Wear PPE for the category.\n\n### Common mistakes\n- Passing fast and leaving water.\n- Dumping a recovery tank down a storm drain.\n- Using the same wand on a Cat 3 job and then a clean home without decon.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which category of water allows in-place carpet drying? (Cat 1 only.)\n2. What do you do with Cat 2 carpet pad? (Remove and discard, with the homeowner's verbal OK first.)\n3. How do you know you are done extracting? (Little water comes up on slow overlapping passes.)",
+     "images": [
+      {
+       "src": "images/photo-femaremove.jpg",
+       "caption": "Removing damaged wallboard. Extraction and demo go hand in hand.",
+       "credit": "Marvin Nauman, public domain, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+     "checklistItemId": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+     "title": "Mix and apply antimicrobial appropriately / RMR application",
+     "summary": "Read the antimicrobial label, clean first, then apply. After mold is removed, use RMR-86 only to treat remaining stains, following the product directions.",
+     "body": "### What it is\nAntimicrobials are registered chemicals that kill or limit microbes. They support cleaning; they do not replace it. RMR-86 Instant Mold & Mildew Stain Remover (RMR Solutions) is a separate, ready-to-use sodium hypochlorite stain remover. It is used after mold has been physically removed and cleaned, to treat remaining staining. It is not a substitute for HEPA vacuuming, damp wiping, or discarding unsalvageable materials, and the manufacturer does not claim it kills mold.\n\n### Why it matters\nThe label is the law for registered antimicrobials. RMR-86 is a strong bleach-type stain remover, and misuse can damage surfaces, hurt you, or create toxic gas if it is mixed with other chemicals.\n\n### How we do it\n1. Read the product label first. For antimicrobials, the label controls the mix rate, dwell time, surfaces and PPE.\n2. Clean the surface before treating it. Antimicrobial and RMR-86 both come after cleaning, not instead of it.\n3. Our truck carries Decon 30 and Shockwave, with a measuring cup and a pump-up and a cordless sprayer. Mix antimicrobials at the label rate and apply evenly. Do not soak materials.\n4. RMR-86 is different: it is a ready-to-use mold stain remover. Do not dilute it. Use it after the growth has been removed and the surface has been cleaned, only to treat remaining staining. Always pre-test a small hidden area first, and work on a dry surface at about room temperature (the maker says a minimum of about 50 F).\n5. RMR-86 how to apply (paraphrased from the official product page and user instructions): shake the container well. Spray directly from about 6 to 8 inches until the area is thoroughly covered, using wide sweeping motions. A trigger sprayer works for small areas; for larger areas use a plastic or corrosive-rated pump or electric sprayer (avoid sprayers with metal parts, which can corrode). Coverage is roughly 200 to 400 square feet per gallon, depending on how heavily you apply it.\n6. Let it dwell at least 15 seconds (the official how-to). If stain remains after a few moments, a second application may be needed. Once the stain is gone, rinse the surface well. The user instructions say to always rinse when RMR-86 is used by itself.\n7. Do not use RMR-86 on fabrics, carpets, upholstery, metals, ductwork, copper, steel, aluminum, nail plates, mechanicals, or other materials that corrode. It can bleach colored or painted surfaces and can strip some sealants, so pre-test first. If it gets on metal, wash quickly with soap and water. Keep it off plants, or rinse plants right away if overspray hits them.\n8. Ventilate the work area. In confined spaces such as attics and crawlspaces, add fresh air with a fan and layflat. Keep people and pets out until it is safe.\n9. PPE for RMR-86 (from the official instructions and FAQs): a hooded Tyvek or chemical poly-coated suit, a full-face respirator with P100 organic vapor and acid-gas cartridges, gloves, and eye and face protection. Wash face, hands and exposed skin after handling. Do not mix RMR-86 with other chemicals (the SDS warns that contact with acids liberates toxic gas, and it is incompatible with strong acids, bases and oxidizers).\n10. Note what you applied, where and when in Clean Claims, including whether you used an antimicrobial, RMR-86, or both.\n11. Cat 1 antimicrobial: usually not needed. Cat 2 and 3 antimicrobial: needed after cleaning, per the label. The stain remover on the truck is RMR-86 only.\n12. Source for RMR-86 steps: official RMR Solutions product page, User Instructions (revised 1/25/18), FAQs, and SDS (revision dated June 9, 2026) at rmrsolutions.com. Always follow the current label and SDS on the bottle if they differ from this summary.\n\n### Common mistakes\n- Guessing the dilution of an antimicrobial, or diluting ready-to-use RMR-86.\n- Spraying antimicrobial or RMR-86 without cleaning (and, for RMR-86, without removing the growth) first.\n- Mixing RMR-86 or antimicrobials with each other or with other chemicals.\n- Spraying RMR-86 on fabric, metal, ductwork or a colored surface without a pre-test.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What controls antimicrobial dilution and dwell time? (The product label.)\n2. When is RMR-86 used, and does it replace cleaning? (After mold is removed and the surface is cleaned, only to treat remaining stains. It does not replace cleaning or kill mold.)\n3. How far away do you spray RMR-86, and how long do you let it sit before rinsing? (About 6 to 8 inches; at least 15 seconds, then rinse well once the stain is gone.)\n4. What surfaces and mixing rules apply to RMR-86? (No fabrics, metals, ductwork or untested colored/painted surfaces. Do not mix with other chemicals.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-move-and-protect-contents-during-mitigation-furn",
+     "checklistItemId": "d30-move-and-protect-contents-during-mitigation-furn",
+     "title": "Move and protect contents during mitigation / furniture blocks",
+     "summary": "Photograph, move, block up and protect customer belongings. Nothing is discarded without the homeowner's verbal OK.",
+     "body": "### What it is\nMoving contents out of the wet area or lifting furniture on blocks protects both belongings and the floor.\n\n### Why it matters\nCustomers value their things. Missed damage or a lost item becomes a complaint or claim.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Before discarding ANY material, even if it is moldy or swollen, get the homeowner's verbal understanding that it is being thrown away, and note it in Clean Claims.\n\n### How we do it\n1. Photograph contents before you move them.\n2. Move items out of the wet area or lift furniture onto furniture blocks, foam pads or sliders. The truck carries furniture blocks and sliders.\n3. Protect finished surfaces and keep walkways clear.\n4. Do not move customer items unless needed, and report damage right away.\n5. Never throw anything out without the homeowner's verbal OK. Note who agreed and when in Clean Claims, with photos before removal.\n6. Keep a list of discarded items by room. Insurance needs it.\n\n### Common mistakes\n- Stacking wet furniture on dry carpet.\n- Moving a collection without photos.\n- Assuming ruined means disposable.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do before moving contents? (Photograph them.)\n2. What do you need before discarding? (Homeowner's verbal OK noted in Clean Claims.)\n3. What on the truck helps protect furniture? (Blocks, foam pads, sliders.)",
+     "images": [
+      {
+       "src": "images/discard-flow.png",
+       "caption": "The five-step discard rule.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+     "checklistItemId": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+     "title": "Set up air movers, dehumidifiers, and air scrubbers",
+     "summary": "Extract first, then place air movers, dehumidifiers and scrubbers to match the room, class and contamination.",
+     "body": "### What it is\nThe setup is where drying gets won or lost. The goal: move air over wet surfaces and remove the evaporated water from the room.\n\n### Why it matters\nToo little equipment stalls drying; too much costs the customer and carrier money. Sizing and placement follow the class of water and the actual wet area.\n\n### How we do it\n1. Extract first, then set equipment.\n2. Air movers: place close to the wall, angled along it, all pushing the same direction so the air circulates around the room. A common starting point (IICRC-style rule of thumb, your trainer adjusts it): one air mover per wet room, plus about one for every 50 to 70 square feet of wet floor, and about one for each 100 to 150 square feet of wet wall or ceiling above 2 feet. Hydro Heroes rule: also add one air mover for every wall offset or inset of 18 inches or greater, on top of the per-room and square-foot counts.\n3. Dehumidifiers: size to the room volume and class of water; more water means more dehu capacity. Place them where air returns to them, and close the room doors so you dry only the affected space.\n4. Air scrubbers: use where there is demo dust or contamination, with a clean filter.\n5. Plug into GFCI power, keep cords off wet floors, and do not overload a circuit.\n6. Log every piece of equipment in Clean Claims (type, room, date set).\n7. Check the temperature and humidity at the dehu exhaust at each visit.\n\n### Common mistakes\n- Pointing air movers at the middle of the room.\n- Skipping an extra air mover at a wall offset or inset of 18 inches or greater.\n- Closing the room but leaving wet rooms open to a dry house.\n- Too few dehus on a Class 3 or 4 job.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What comes before setting equipment? (Extraction.)\n2. Which way do air movers face? (Along the wall, same direction, in a circle.)\n3. When do you add an extra air mover at a wall offset or inset? (When the offset or inset is 18 inches or greater, in addition to the per-room and square-foot counts.)\n4. What do you log? (Equipment type, room, date set, in Clean Claims.)",
+     "images": [
+      {
+       "src": "images/equipment-placement.png",
+       "caption": "Air mover and dehumidifier layout. Hydro Heroes rule: add one air mover for every wall offset or inset of 18 inches or greater.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/categories-classes.png",
+       "caption": "Class drives how much dehumidification you need.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-perform-dehumidifier-line-setup-and-draining",
+     "checklistItemId": "d30-perform-dehumidifier-line-setup-and-draining",
+     "title": "Perform dehumidifier line setup and draining",
+     "summary": "Run the drain hose downhill to a drain, secure it, and check the pump and hose every visit.",
+     "body": "### What it is\nDehumidifiers pull a lot of water out of the air, and that water has to go somewhere safe.\n\n### Why it matters\nA popped hose or kinked line floods a room we just dried.\n\n### How we do it\n1. Run the drain hose to a sink, tub, floor drain or bucket, downhill with no kinks or sags.\n2. Secure the end so it cannot pop out. Tape, strap or clip it.\n3. Check the pump and drain on every visit. Look for kinks, leaks and clogged pumps.\n4. No drain nearby? Use a bucket and plan to check it more often.\n5. Drain and coil the hose before moving the unit.\n6. Keep the hose out of walkways, or cover it.\n\n### Common mistakes\n- Hose running uphill without a pump.\n- Unsecured hose end.\n- Not draining a unit before carrying it.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which way should the hose slope? (Downhill, no sags.)\n2. What do you do before moving a dehu? (Drain it and coil the hose.)\n3. What do you check every visit? (Pump, drain, hose.)",
+     "images": [
+      {
+       "src": "images/dehu-drain.png",
+       "caption": "Dehumidifier drain line.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-perform-hole-drilling-at-baseboard-height",
+     "checklistItemId": "d30-perform-hole-drilling-at-baseboard-height",
+     "title": "Perform hole drilling at baseboard height",
+     "summary": "Drill small holes behind the baseboard so air can dry the wall cavity, after checking the asbestos survey.",
+     "body": "### What it is\nWhen the wall cavity is wet but the drywall is still good, we drill small holes at the base of the wall to push air in.\n\n### Why it matters\nDone right, this saves the wall. Done wrong, we hit wires, pipes, or asbestos.\n\n### How we do it\n1. Check the asbestos survey and ask Benson first. If suspect materials have not been tested or cleared, do not drill.\n2. Remove or pull back the baseboard first.\n3. Drill small holes in the wall where the baseboard sits so the baseboard will cover them on reinstall.\n4. Space holes the way your trainer shows you (usually one per stud bay, about every 16 inches).\n5. Watch for wires and pipes. Check where outlets and plumbing lines run. Use a stud finder if in doubt.\n6. Aim airflow into the holes to dry the wall cavity.\n7. Photograph before and after in Clean Claims. Wear a mask or respirator while drilling.\n8. Lead-safe practices apply on homes built before 1978.\n\n### Common mistakes\n- Drilling without checking for wires or pipes.\n- Drilling above the baseboard where holes will show.\n- Drilling before asbestos clearance.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Where do the holes go? (In the wall behind the baseboard.)\n2. How many? (Usually one per stud bay.)\n3. What do you check first? (Asbestos survey and wires/pipes.)",
+     "images": [
+      {
+       "src": "images/baseboard-holes.png",
+       "caption": "Holes behind the baseboard.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-baseboard.jpg",
+       "caption": "Baseboard along a wall.",
+       "credit": "Epolk, CC BY-SA 2.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-set-up-containment-and-negative-air-layflat",
+     "checklistItemId": "d30-set-up-containment-and-negative-air-layflat",
+     "title": "Set up containment and negative air layflat",
+     "summary": "Build plastic containment with a zip door, and run an air scrubber with layflat to create negative air.",
+     "body": "### What it is\nContainment is a sealed plastic room around the work area. Negative air means we pull air out of it so dust and contaminants do not leak into the rest of the home.\n\n### Why it matters\nCat 3 water, mold and dusty demolition can spread across a whole house if it is not contained.\n\n### How we do it\n1. Build plastic walls with zip poles and tape to seal the work area from the rest of the house. The truck carries 8 zip poles, 6 zippers, 6 mil plastic, painters plastic, painters tape, vinyl tape and double-sided tape.\n2. Add a zip door for entry.\n3. Set an air scrubber inside the containment. Duct the exhaust out of the containment with layflat to create negative air.\n4. Check that the plastic pulls in slightly. That means negative pressure.\n5. Seal supply and return vents and any openings into the work area.\n6. Check the seals each visit.\n7. At the end, HEPA vacuum the plastic before taking it down.\n\n### Common mistakes\n- Pointing the scrubber exhaust back into the house.\n- Leaving gaps at the ceiling or floor.\n- Forgetting to seal vents.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How do you know negative air is working? (The plastic pulls slightly inward.)\n2. What do you use to carry exhaust out? (Layflat duct.)\n3. What must you do to vents? (Seal them.)",
+     "images": [
+      {
+       "src": "images/containment.png",
+       "caption": "Containment with negative air.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-complete-category-3-cleaning-with-supervision",
+     "checklistItemId": "d30-complete-category-3-cleaning-with-supervision",
+     "title": "Complete Category 3 cleaning (with supervision)",
+     "summary": "Put on full Cat 3 PPE, contain the area, remove affected porous materials, clean and decontaminate, and doff carefully.",
+     "body": "### What it is\nCategory 3 means grossly contaminated water such as sewage or outside flooding. It can carry pathogens and toxic agents.\n\n### Why it matters\nCat 3 can make people very sick. Strict PPE, containment and disposal protect you, your family and the customer.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Cat 3 drywall gets a 2-foot cut MINIMUM, even if it looks fine.\n\n### How we do it\n1. Put on full Cat 3 PPE before you go in: chemical- and puncture-resistant gloves, eye or face protection, a fit-tested respirator, disposable coveralls, and boots or boot covers.\n2. Contain the area and keep the customer, family and pets out.\n3. Remove porous materials that absorbed the water (carpet, pad, insulation, wet drywall, particleboard) and bag them. Get the homeowner's verbal OK first.\n4. Clean, decontaminate and apply antimicrobial to what stays, following the label. Collect the wastewater.\n5. Drywall in Cat 3: 2-foot cut minimum (see the drywall item), higher if the moisture map shows it.\n6. Doff PPE carefully in the right order (gloves, coveralls, eye protection, respirator last), bag it, and wash your hands and face.\n7. Do not eat, drink, smoke or vape until you have washed up.\n8. Always work supervised at this stage.\n\n### Common mistakes\n- Walking from the contaminated area into the clean part of the house in dirty boots.\n- Touching your face with gloves on.\n- Skipping the doffing order.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What does Cat 3 mean? (Grossly contaminated: sewage, outside flooding.)\n2. Which materials come out in Cat 3? (Porous materials that absorbed the water: carpet, pad, insulation, drywall, particleboard.)\n3. What do you take off last? (The respirator, outside the work area.)",
+     "images": [
+      {
+       "src": "images/ppe-order.png",
+       "caption": "Cat 3 PPE: on and off.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-tyvek.jpg",
+       "caption": "Disposable protective coveralls.",
+       "credit": "Jarek Tuszyński, CC BY-SA 3.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-specialty-equipment-operation",
+     "checklistItemId": "d30-specialty-equipment-operation",
+     "title": "Specialty equipment operation",
+     "summary": "Learn each specialty unit we use from your trainer, read the manufacturer's steps, and monitor it every visit.",
+     "body": "### What it is\nSpecialty equipment includes the Drymatic heater, floor-drying mats for hardwood, and wall-cavity drying systems.\n\n### Why it matters\nThese machines can move a lot of heat or air. Improper use can damage materials, trip breakers, or start a fire.\n\n### How we do it\n1. Learn each specialty unit we carry from your trainer. The truck carries a Drymatic heater.\n2. Read the manufacturer's setup and safety steps.\n3. Check the power and circuit load before plugging in.\n4. Set up under supervision. Heat is used with humidity control; too much heat without dehumidification can damage materials or encourage microbial growth.\n5. Monitor it every visit and record it in Clean Claims.\n6. Never leave a heater unattended near anything flammable. Keep the area clear.\n\n### Common mistakes\n- Running a heater on a tripped or shared circuit.\n- Forgetting to add the equipment to Clean Claims.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Why must heat be paired with dehumidification? (Without humidity control, heat can damage materials or encourage microbial growth.)\n2. What do you read before setting up? (The manufacturer's setup and safety steps.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+     "checklistItemId": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+     "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE",
+     "summary": "With the right PPE and containment, remove mold growth with HEPA vacuuming and damp wiping. Stop and call Benson if it is bigger than expected.",
+     "body": "### What it is\nMold cleanup means physically removing mold growth and fixing the moisture source, not spraying it away.\n\n### Why it matters\nMold can affect health and can spread spores through the home if it is disturbed carelessly.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Moldy drywall gets a 2-foot cut MINIMUM. Before it is discarded, get the homeowner's verbal OK and note it in Clean Claims.\n\n### How we do it\n1. Stop and call Benson first if you find visible mold, a strong musty odor, materials that look wet a long time, health concerns, or anyone at higher risk (infants, elderly, immune-compromised).\n2. Wear the right PPE, including a fit-tested respirator and eye protection.\n3. Contain the area and run negative air if your supervisor says to.\n4. HEPA vacuum first. Then damp-wipe and clean. Remove growth; do not just spray it.\n5. Remove materials that cannot be cleaned (for example moldy drywall, with a 2-foot minimum cut) and bag them. Get the homeowner's verbal OK first.\n6. Bag debris before you leave the containment. HEPA vacuum yourself and your tools.\n7. Mold jobs may need an Indoor Environmental Professional, a different scope, and S520 procedures.\n8. Stop and call your supervisor if it is bigger than expected.\n\n### Common mistakes\n- Spraying bleach or antimicrobial on growth and calling it done.\n- Dry-brushing or sweeping, which spreads spores.\n- Skipping containment.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What is the main remedy for mold? (Removing the growth and fixing moisture.)\n2. When do you call Benson? (Visible mold, odor, health concerns, bigger than expected.)\n3. Which tool first? (HEPA vacuum.)",
+     "images": [
+      {
+       "src": "images/photo-mold1.jpg",
+       "caption": "Mold growth on a wall.",
+       "credit": "שי אבידן, CC BY-SA 4.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/photo-hepa.jpg",
+       "caption": "HEPA vacuuming is the first step.",
+       "credit": "Environmental Protection Agency, public domain, via Wikimedia Commons"
+      },
+      {
+       "src": "images/containment.png",
+       "caption": "Containment keeps spores in the work area.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-safely-operate-trucks-reversing-trailers-hitches",
+     "checklistItemId": "d30-safely-operate-trucks-reversing-trailers-hitches",
+     "title": "Safely operate trucks – reversing, trailers & hitches",
+     "summary": "Walk around before you move, use a spotter, check the hitch, and follow every traffic law.",
+     "body": "### What it is\nCompany vehicles represent us on the road. Backing and towing are where most vehicle damage happens.\n\n### Why it matters\nA bumped fence or a trailer off the hitch costs a customer, a day, and potentially a driving privilege.\n\n### How we do it\n1. Walk around the truck before moving it. Check tires, lights, mirrors, and the area behind you.\n2. Use a spotter when backing whenever possible.\n3. Check the hitch, pin, chains and lights before towing.\n4. Seat belts on every driver and passenger whenever the vehicle is moving, no exceptions.\n5. No handheld phone or texting while driving. Phones stay hands-free.\n6. Only authorized employees with a valid driver's license may drive company vehicles.\n7. Obey speed limits, signals and all traffic laws. There is zero tolerance for unsafe or unlawful driving.\n8. No smoking, vaping, alcohol or drugs in a company vehicle.\n9. Report any traffic violation, accident or mechanical issue to your supervisor right away. A citation, accident or reckless-driving report can result in suspended driving privileges or termination.\n\n### Common mistakes\n- Backing without a spotter.\n- Texting at a red light.\n- Skipping the walk-around.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Is a hands-free phone call allowed? (Phones must remain hands-free; handheld use is prohibited.)\n2. What do you check before towing? (Hitch, pin, chains and lights.)\n3. Who can drive company vehicles? (Authorized employees with a valid license.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-operating-extraction-truck-dump-clean-antimicrob",
+     "checklistItemId": "d30-operating-extraction-truck-dump-clean-antimicrob",
+     "title": "Operating extraction truck – dump, clean & antimicrobial",
+     "summary": "Start, run and shut down the truck-mount, and dump only where allowed, then clean and treat the tank and hoses.",
+     "body": "### What it is\nThe extraction truck (truck-mount) is a powerful vacuum and hot-water system mounted in the van.\n\n### Why it matters\nWastewater is regulated. Dumping on the ground or into a storm drain can mean fines and contaminate local streams.\n\n### How we do it\n1. Learn how to start, run and shut down the truck-mount from your trainer, and read the unit's manual.\n2. Check hoses, fittings, fuel or power, water supply and the waste tank level before every use.\n3. Dump the waste tank only where allowed (usually a sanitary sewer drain), never on the ground or into a storm drain. Hydro Heroes default: your supervisor tells you the approved dump sites.\n4. After contaminated jobs, clean and treat the tank and hoses with a label-approved antimicrobial.\n5. Wear PPE for the job category. Wear gloves and eye protection while dumping.\n6. Coil hoses neatly. Do not drag them through wet or dirty areas into clean ones.\n7. Report any leak, pump noise or damage right away.\n\n### Common mistakes\n- Dumping a waste tank in the parking lot.\n- Leaving the tank full overnight.\n- Not cleaning hoses after Cat 3.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Where can you dump the waste tank? (Only where allowed, usually a sanitary sewer drain.)\n2. Where must you never dump? (On the ground or into a storm drain.)\n3. What do you do after a contaminated job? (Clean and treat the tank and hoses.)",
+     "images": []
+    },
+    {
+     "id": "m-d30-disposal-procedures",
+     "checklistItemId": "d30-disposal-procedures",
+     "title": "Disposal procedures",
+     "summary": "Bag and remove debris properly, get the homeowner's OK before discarding anything, and never disturb suspect asbestos materials.",
+     "body": "### What it is\nDisposal is how we remove wet or contaminated materials from a home.\n\n### Why it matters\nProper disposal protects customers, the public and us. The homeowner's OK protects the customer's property rights and us from claims.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Applies to every material in every water category. No exceptions, even for a moldy or swollen vanity or cabinet.\n\n### How we do it\n1. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when), with photos taken before removal.\n2. Bag wet and contaminated debris, and keep Cat 3 debris sealed in heavy bags.\n3. Take debris straight out on a clean path. Do not drag it across clean areas.\n4. Dispose of it where your supervisor tells you.\n5. Do not disturb or toss suspect asbestos materials without the survey and Benson's OK.\n6. Do not put hazardous materials (chemicals, paint, batteries) in debris. Ask your supervisor.\n7. Keep a list of discarded items and quantities in Clean Claims.\n8. LVP flooring is normally discarded in every category, with the homeowner's verbal OK noted in Clean Claims first.\n\n### Common mistakes\n- Throwing out a ruined vanity because \"it is obviously trash.\"\n- Dragging a wet Cat 3 bag through the living room.\n- Tossing suspect vinyl flooring.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What three things must happen before you discard? (Homeowner verbal OK, note who and when in Clean Claims, photos before removal.)\n2. What do you do with suspect asbestos material? (Leave it; get the survey and Benson's OK.)",
+     "images": [
+      {
+       "src": "images/discard-flow.png",
+       "caption": "Before you discard anything.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/asbestos-flow.png",
+       "caption": "Suspect asbestos: stop and ask first.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-clean-claims-final-documentation",
+     "checklistItemId": "d30-clean-claims-final-documentation",
+     "title": "Clean Claims final documentation",
+     "summary": "Finish the Clean Claims file: final photos of every room, final readings that show goals met, equipment removal, and signatures.",
+     "body": "### What it is\nFinal documentation is the closing record of the job.\n\n### Why it matters\nThe carrier will not pay for what is not documented, and customers rely on it too.\n\n### How we do it\n1. In Clean Claims, finish final photos of every room.\n2. Enter final moisture readings that show the drying goals were met.\n3. Record equipment removal.\n4. Get the certificate of completion or other signatures your supervisor asks for.\n5. Confirm the discard notes (who agreed, when) are in place for anything removed.\n6. Check that nothing is missing before you leave the job.\n7. Ask your supervisor to review the file.\n8. Final-photo checklist per room: wide shot from the doorway, each wall, floor, ceiling, and the areas that were cut or cleaned. Also a final photo of each piece of equipment before it comes out.\n9. Final readings must be at or near the dry standard for each material, and the final log shows the drying goal reached.\n10. Mark every removed material in the cut list and check the discard notes are all there.\n\n### Common mistakes\n- Leaving without final readings.\n- Missing room photos.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What final readings do you need? (Readings showing drying goals met.)\n2. What signatures might you need? (Certificate of completion or others your supervisor asks for.)",
+     "images": [
+      {
+       "src": "images/photo-angles.png",
+       "caption": "Photo angles for final shots.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-detach-baseboards-doors-and-hardware",
+     "checklistItemId": "d30-detach-baseboards-doors-and-hardware",
+     "title": "Detach baseboards, doors, and hardware",
+     "summary": "Score, pry gently, number and stack baseboards; bag and label hardware; save kitchen cabinet face plates.",
+     "body": "### What it is\nDetaching baseboards, doors and hardware lets us dry behind and under them and reinstall them afterward.\n\n### Why it matters\nCareful removal means we can put the home back together without replacing trim.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Kitchen cabinets: always save the face plates for the rebuild. Vanities: not usually expected. Before discarding any cabinet or vanity, get the homeowner's verbal OK and note it in Clean Claims.\n\n### How we do it\n1. Score the caulk and paint line with a utility knife.\n2. Pry gently with a flat bar against a putty knife or shim to protect the wall.\n3. Number the back of each piece and stack it safely, in order.\n4. Bag and label door hardware and screws.\n5. Kitchen cabinets: always save the face plates (face frames) so the cabinets can be rebuilt. Remove them carefully, label, photograph and store them.\n6. Vanities: saving the face plates is not usually expected. Case by case.\n7. Before discarding any cabinet or vanity, even moldy or swollen, get the homeowner's verbal OK and note it in Clean Claims.\n8. Check the asbestos survey first if you may disturb paint, mastic or textured finishes. Pre-1978 homes: use lead-safe practices.\n\n### Common mistakes\n- Prying directly on the wall.\n- Mixing up numbered pieces.\n- Throwing away face plates.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Why numbering pieces? (So they go back in the same spot.)\n2. What do you save on kitchen cabinets? (The face plates / face frames.)\n3. Do you always save vanity face plates? (No; case by case.)",
+     "images": [
+      {
+       "src": "images/photo-pry.jpg",
+       "caption": "A flat pry bar.",
+       "credit": "Flanoz, CC0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/cabinet-face-frame.png",
+       "caption": "Kitchen cabinet face frame.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-baseboard.jpg",
+       "caption": "Baseboard before removal.",
+       "credit": "Epolk, CC BY-SA 2.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-detach-and-cut-carpet-and-drywall-correctly",
+     "checklistItemId": "d30-detach-and-cut-carpet-and-drywall-correctly",
+     "title": "Detach and cut carpet and drywall correctly",
+     "summary": "Pull carpet from the tack strip and cut it into carriable rolls, and cut drywall to the Hydro Heroes height after checking the survey.",
+     "body": "### What it is\nDetaching carpet and cutting drywall are the main demolition steps on water jobs.\n\n### Why it matters\nClean cuts speed rebuild and save the customer money. Bad cuts hit wires and pipes or leave wet material behind.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Drywall cut heights: Cat 1 or 2 with FIRM drywall: baseboard-height cut (for a 4 in baseboard, cut at 3 in) and the baseboard goes back on. SOFT drywall: 2 ft cut. Cat 3 or moldy/contaminated drywall: 2 ft MINIMUM. If the moisture map shows water above the cut, go higher.\n\n### How we do it\n1. Check the asbestos survey first. Do not cut or tear out suspect materials until Benson has cleared them.\n2. Carpet: pull it from the tack strip at a corner, cut it into rolls you can carry, and bag pad per the category.\n3. Drywall: choose the cut height using the Hydro Heroes cut rule above and your moisture map. Mark the line, cut shallow, and remove carefully.\n4. Watch for wires and plumbing.\n5. Photograph before, during and after in Clean Claims.\n6. Before anything is discarded, get the homeowner's verbal OK and note it in Clean Claims (who agreed, when), with photos before removal.\n7. Luxury vinyl plank (LVP): it is normally removed and discarded in every water category. Never detach it, dry it and reinstall it, because the locking edges are one-way and will not go back together reliably. If the customer or adjuster wants us to try to save it, say: \"We can attempt to save it, but we don't guarantee it.\" Photograph it and get the homeowner's verbal OK before it is discarded, and note it in Clean Claims.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** LVP is normally removed and discarded in all categories. Never detach, dry and reinstall it. \"We can attempt to save it, but we don't guarantee it.\"\n\n### Common mistakes\n- Cutting deep and hitting a wire.\n- Cutting suspect textured drywall before the survey.\n- Leaving wet insulation behind.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How high do you cut firm Cat 1 drywall? (Baseboard height: cut at 3 in under a 4 in baseboard.)\n2. How high for soft drywall? (2 feet.)\n3. How high for Cat 3 or moldy drywall? (2 feet minimum.)",
+     "images": [
+      {
+       "src": "images/drywall-cut-heights.png",
+       "caption": "Hydro Heroes drywall cut heights.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-femacut.jpg",
+       "caption": "Cutting damaged drywall with a tool.",
+       "credit": "Marvin Nauman, public domain, via Wikimedia Commons"
+      },
+      {
+       "src": "images/lvp.png",
+       "caption": "Why we do not detach and reinstall LVP.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+     "checklistItemId": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+     "title": "Mark and cut drywall at correct height / Chalk line",
+     "summary": "Choose the cut height from the rule and your readings, mark both ends, snap a chalk line, and cut shallow and straight.",
+     "body": "### What it is\nA straight, level cut makes the rebuild quick.\n\n### Why it matters\nA crooked cut means more drywall to patch and a bigger bill.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Cut heights: Cat 1 or 2 firm drywall = baseboard-height cut (4 in baseboard, cut at 3 in). Soft = 2 ft. Cat 3 or moldy = 2 ft minimum. Higher if the moisture map shows it.\n\n### How we do it\n1. Pick the cut height with the rule and your moisture readings.\n2. Mark the height at both ends of the wall, and snap a chalk line between them. The truck carries a chalk line.\n3. Cut along the line with a utility knife or oscillating tool, staying shallow to avoid wires and pipes.\n4. Keep the line straight and level.\n5. Remove the cut section and check the cavity and insulation. Photograph it.\n6. Before discarding, get the homeowner's verbal OK and note it in Clean Claims.\n\n### Common mistakes\n- Eyeballing the line.\n- Cutting deeper than the drywall.\n- Not checking the cavity.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How do you mark the line? (Mark both ends and snap a chalk line.)\n2. Why stay shallow? (To avoid wires and pipes.)",
+     "images": [
+      {
+       "src": "images/drywall-cut-heights.png",
+       "caption": "Cut heights.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-multitool.jpg",
+       "caption": "An oscillating multi-tool, one option for cutting.",
+       "credit": "Timothyrfries, CC BY-SA 3.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-review-cut-materials-checklist-for-job-documenta",
+     "checklistItemId": "d30-review-cut-materials-checklist-for-job-documenta",
+     "title": "Review cut materials checklist for job documentation",
+     "summary": "List every material removed, by room, with measurements and photos.",
+     "body": "### What it is\nThe cut materials checklist is the written record of what we took out.\n\n### Why it matters\nThis list drives what the carrier pays, so be complete.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** No material is discarded without the homeowner's verbal OK noted in Clean Claims.\n\n### How we do it\n1. Go over the cut materials checklist with your trainer.\n2. List each material removed by room, with measurements (for example \"Kitchen, drywall, 2 ft x 14 ft\").\n3. Take matching photos in Clean Claims.\n4. Record who agreed to discard (the homeowner) and when.\n5. Match the list to the scope sheet and moisture map.\n6. Take matching samples for the rebuild from material that is already coming out (or from an unaffected area being discarded): for example a 1 ft by 1 ft piece of carpet with pad if relevant, a flooring piece (LVP, tile or laminate), a 6 in by 6 in piece of drywall with the thickness written on the bag, and trim pieces. Bag, label with address, room and material, photograph with a tape measure, note in Clean Claims, and deliver to the shop. Do not cut suspect material for a matching sample until asbestos is cleared.\n\n### Common mistakes\n- Estimating instead of measuring.\n- Forgetting hidden items like insulation.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you list? (Each material removed, by room, with measurements.)\n2. Why does the list matter? (It drives what the carrier pays.)\n3. What matching samples do you take for the rebuild, and when? (Carpet, flooring, drywall and trim from material already coming out, after asbestos is cleared; bag, label, photo, note in Clean Claims, deliver to the shop.)",
+     "images": [
+      {
+       "src": "images/photo-femaremove.jpg",
+       "caption": "Wallboard being removed. Every piece removed goes on the cut list, by room and size.",
+       "credit": "Marvin Nauman, public domain, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-use-iicrc-guide-ask-a-question",
+     "checklistItemId": "d30-use-iicrc-guide-ask-a-question",
+     "title": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)",
+     "summary": "Use the IICRC Water Damage Guide and its Ask a Question search in the HHR Toolbox to find answers fast.",
+     "body": "### What it is\nThe guide in the app is a simplified field reference based on IICRC S500 principles. It is not the official standard.\n\n### Why it matters\nIt gives you answers in the field without calling someone.\n\n### How we do it\n1. Open the IICRC Water Damage Guide card.\n2. Read the Basics, then the Category 1, 2 and 3 sections.\n3. Open a material card to see if it is restorable, plus cleaning, drying and notes.\n4. Use Ask a question: type a few words, like \"Cat 2 pad.\"\n5. Not finding it? Tap Ask Benson.\n6. Hydro Heroes rules in the guide are labeled; they are our company rules, not IICRC requirements.\n\n### Common mistakes\n- Treating the guide as the official S500.\n- Skipping the guide and guessing.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How do you look up Cat 2 pad? (Type it into Ask a question.)\n2. What do you do if you cannot find an answer? (Tap Ask Benson.)",
+     "images": [
+      {
+       "src": "images/categories-classes.png",
+       "caption": "Categories and classes in the guide.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d30-supervisor-evaluation-readiness-for-60-day-skill",
+     "checklistItemId": "d30-supervisor-evaluation-readiness-for-60-day-skill",
+     "title": "Supervisor evaluation & readiness for 60-Day skill stage",
+     "summary": "Meet your supervisor to review the 30-day list, show your skills, and set your next goals.",
+     "body": "### What it is\nThis is your first formal skills check.\n\n### Why it matters\nIt confirms you are ready for the 60-day stage and sets what you will practice.\n\n### How we do it\n1. Meet with your supervisor to go over the 30-day list.\n2. Show the skills they ask to see.\n3. Agree on what to keep practicing.\n4. Write your next goals in your binder.\n5. Reviews are quarterly or as needed. A Performance Action Plan can be used if improvement is needed.\n6. Performance reviews (Employee Handbook): done by ownership, management or your direct supervisor quarterly or as needed, to discuss goals, performance and advancement. If improvement is needed, management may write a Performance Action Plan with specific expectations. Reviews can influence pay but do not guarantee a raise or bonus.\n\n### Common mistakes\n- Rushing through the checklist without showing skills.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What happens at this meeting? (Review of the 30-day list, show skills, set goals.)",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "d90",
+   "title": "90-Day Checklist – Full Field Readiness & Independence",
+   "items": [
+    {
+     "id": "m-d90-perform-full-crawlspace-entry-inspection-and-cle",
+     "checklistItemId": "d90-perform-full-crawlspace-entry-inspection-and-cle",
+     "title": "Perform full crawlspace entry, inspection, and cleanup safely",
+     "summary": "Check hazards, wear the right PPE, tell someone you are going in, inspect and photograph, then clean and dry.",
+     "body": "### What it is\nCrawlspaces are tight, dirty and often hold water from leaks above. They are a confined space for our purposes.\n\n### Why it matters\nHazards include sewage, live wires, pests, sharp debris, poor air and getting stuck. Nobody should be down there without someone knowing.\n\n### How we do it\n1. Before you go in, check for hazards: standing water, sewage, live wires, pests, sharp debris and poor air. Do not enter if you see sewage or standing water near wiring until power is dealt with.\n2. Tell a coworker or your supervisor you are going in and how long you expect to take. Never enter alone without someone knowing.\n3. Wear the right PPE: coveralls, gloves, eye protection, a fit-tested respirator, knee pads and a head lamp or flashlight. The truck carries a flashlight and body suits.\n4. Inspect the vapor barrier, insulation, framing and plumbing. Take photos in Clean Claims.\n5. Note any suspect asbestos materials (for example vermiculite insulation or pipe wrap). Do not disturb them. Call Benson.\n6. Remove wet or contaminated materials as directed (with the homeowner's verbal OK noted), then clean and set drying equipment.\n7. Bag everything and bring it out on a clean path. Doff PPE outside.\n\n### Common mistakes\n- Going in without telling anyone.\n- Disturbing wrapped pipes.\n- Leaving wet insulation up against framing.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do before going in? (Check hazards, tell someone, put on PPE.)\n2. What should you do if you find vermiculite? (Stop and call Benson.)\n3. What do you take photos of? (Vapor barrier, insulation, framing and plumbing.)",
+     "images": [
+      {
+       "src": "images/photo-crawl.jpg",
+       "caption": "Pooled water on a crawlspace vapor barrier.",
+       "credit": "Environmental Protection Agency, public domain, via Wikimedia Commons"
+      },
+      {
+       "src": "images/photo-vermic.jpg",
+       "caption": "Vermiculite can contain asbestos. Stop and ask Benson.",
+       "credit": "Shannon Heinle, CC0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-execute-carpet-cleaning-and-extraction-wand-and-",
+     "checklistItemId": "d90-execute-carpet-cleaning-and-extraction-wand-and-",
+     "title": "Execute carpet cleaning and extraction (wand and portable)",
+     "summary": "Pre-vacuum, pre-treat, extract with slow overlapping passes, finish with dry passes, and dry the carpet quickly.",
+     "body": "### What it is\nCarpet cleaning and extraction removes dirt and water from carpet that can be saved.\n\n### Why it matters\nA properly cleaned and dried carpet avoids odor and delamination callbacks.\n\n### How we do it\n1. Pre-vacuum the carpet and pre-treat spots and traffic areas.\n2. Extract with slow, overlapping passes, using the wand or portable extractor.\n3. Do not over-wet. Finish with dry (vacuum-only) passes.\n4. Set air movers to dry the carpet.\n5. Put furniture back on pads or blocks.\n6. Only Cat 1 carpet may be dried in place. Cat 2 carpet can often be cleaned with hot-water extraction and antimicrobial per label, then reinstalled over new pad. Cat 3 carpet and pad are removed and discarded.\n7. Before discarding carpet or pad, get the homeowner's verbal OK and note it.\n\n### Common mistakes\n- Over-wetting.\n- Skipping the dry passes.\n- Putting furniture back on wet carpet without pads.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do last? (Dry vacuum-only passes.)\n2. Which category lets you dry carpet in place? (Cat 1.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-operate-and-drive-box-truck-safely-including-par",
+     "checklistItemId": "d90-operate-and-drive-box-truck-safely-including-par",
+     "title": "Operate and drive box truck safely (including parking and fueling)",
+     "summary": "Know your height and width, allow extra distance, take wide turns, use a spotter, and fuel to 3/4 at day end.",
+     "body": "### What it is\nThe box trucks are bigger, heavier and taller than a pickup.\n\n### Why it matters\nLow bridges, tight turns and reversing are where box-truck damage happens.\n\n### How we do it\n1. Know the truck's height and width. Watch for low clearances.\n2. Allow extra stopping distance, and take wide turns.\n3. Park where it is legal and safe. Use a spotter when backing.\n4. Seat belts on every driver and passenger. No handheld phone while driving.\n5. Walk around before moving. Check tires, lights and cargo.\n6. Refuel to at least 3/4 tank at the end of each workday before the truck returns to the shop.\n7. Report any mechanical issue or damage immediately.\n8. Handbook vehicle rules: only authorized employees with a valid license drive company vehicles; business use only; seat belts always; no handheld phone or texting; no smoking, vaping, alcohol or drugs; report any violation, accident or mechanical problem to a supervisor right away.\n\n### Common mistakes\n- Driving under a drive-through canopy.\n- Backing without a spotter.\n- Leaving the truck below 3/4 tank.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What fuel level at the end of the day? (At least 3/4.)\n2. Who watches while backing? (A spotter.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-put-chains-on-truck-tires-correctly-for-winter-c",
+     "checklistItemId": "d90-put-chains-on-truck-tires-correctly-for-winter-c",
+     "title": "Put chains on truck tires correctly for winter conditions",
+     "summary": "Practice in the shop, then chain up safely on a flat spot with hazards on.",
+     "body": "### What it is\nTire chains give the drive tires traction on snow and ice.\n\n### Why it matters\nIn winter we respond to emergencies anyway. Being able to chain up quickly keeps us on the road legally.\n\n### How we do it\n1. Practice in the shop before you need it.\n2. Pull over somewhere safe and flat, set the brake and turn on the hazards.\n3. Drape the chains over the drive tires, fasten the inside and then the outside, and tighten.\n4. Drive a short distance, then re-tighten.\n5. Follow Washington chain requirements and posted speed limits. Hydro Heroes default: obey chain-up signs at passes, and stay under 30 mph with chains on unless the chain manufacturer says otherwise.\n6. Remove the chains when you reach clear pavement. Dry and store them.\n\n### Common mistakes\n- Practicing for the first time on the side of the pass.\n- Not re-tightening.\n- Driving fast with chains.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which tires get the chains? (Drive tires.)\n2. What do you do after driving a short distance? (Re-tighten.)",
+     "images": [
+      {
+       "src": "images/photo-chains.jpg",
+       "caption": "Tire chains on a truck.",
+       "credit": "Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/chains-steps.png",
+       "caption": "Putting on tire chains.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-perform-sketching-of-property-layout",
+     "checklistItemId": "d90-perform-sketching-of-property-layout",
+     "title": "Perform sketching of property layout",
+     "summary": "Measure and sketch each affected room in the order they connect, and mark wet areas and reading points.",
+     "body": "### What it is\nThe sketch is the map of the job. It shows rooms, sizes, wet areas and reading points.\n\n### Why it matters\nEquipment counts, scopes and carrier estimates all start from it.\n\n### How we do it\n1. Measure each affected room: length, width, ceiling height, and doors and openings.\n2. Sketch the rooms in the order they connect, and label them.\n3. Mark the wet areas and the moisture reading points.\n4. Use the tool or app your trainer shows you. The 360 tripod camera in the Moisture Meter Backpack may also capture the layout.\n5. Check the sketch against the room as you leave.\n6. Add the sketch to Clean Claims.\n\n### Common mistakes\n- Sketches that skip closets.\n- Not labeling rooms.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you measure in each room? (Length, width, ceiling height, doors and openings.)\n2. What do you mark on the sketch? (Wet areas and reading points.)",
+     "images": [
+      {
+       "src": "images/moisture-map.png",
+       "caption": "A sketch with reading points.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-upload-proper-photo-documentation-to-clean-claim",
+     "checklistItemId": "d90-upload-proper-photo-documentation-to-clean-claim",
+     "title": "Upload proper photo documentation to Clean Claims",
+     "summary": "Photograph the outside, source of loss, each room before work, damage, readings, demo, equipment and final condition, and upload to the right job and room.",
+     "body": "### What it is\nPhotos are our proof of what was found, what we did and how it ended.\n\n### Why it matters\nThe carrier pays for what is documented. Photos also protect us in disputes.\n\n### How we do it\n1. Before work starts, take photos of the outside of the house with the address, the source of loss, and each room.\n2. Photograph damage, moisture readings (with the meter in view), demo, equipment and final condition.\n3. Upload to the right job and room in Clean Claims.\n4. Check that photos are clear and labeled.\n5. Photograph material before it is removed, for the discard record.\n6. On-site photos and videos are for job documentation only unless the customer approves otherwise.\n\n### Common mistakes\n- Blurry photos.\n- Photos uploaded to the wrong job.\n- Forgetting before-removal photos.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What shots do you take before work starts? (Outside with address, source of loss, each room.)\n2. When must photos be taken of discarded material? (Before removal.)",
+     "images": [
+      {
+       "src": "images/photo-angles.png",
+       "caption": "Three shots per damaged area.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-record-daily-moisture-readings-in-clean-claims",
+     "checklistItemId": "d90-record-daily-moisture-readings-in-clean-claims",
+     "title": "Record daily moisture readings in Clean Claims",
+     "summary": "Read the same marked points with the same meter each visit and record them by room and material, with temperature and humidity.",
+     "body": "### What it is\nDaily readings show whether drying is working.\n\n### Why it matters\nEquipment stays until goals are met, and readings prove it.\n\n### How we do it\n1. Read the same marked points with the same meter each visit.\n2. Record readings in Clean Claims by room and material.\n3. Record temperature and humidity inside, outside and at the dehu exhaust.\n4. Compare to the drying goals.\n5. Tell your supervisor if drying stalls.\n6. Adjust equipment if needed, and log changes.\n7. Bring your phone, the Protimeter with screws, and the thermal camera. Read the dry standard first if you have not.\n8. For each reading, type the number and the material (drywall, hardwood, subfloor) in the correct room. Use the same scale every time.\n9. Photograph the meter next to the spot for at least one point per room each visit.\n10. Look at yesterday's numbers before you leave the room. If a number went up, find out why before you leave.\n11. Update equipment: which units are running, and any moved or removed.\n\n### Common mistakes\n- Skipping a day.\n- Typing numbers in the wrong room.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What three temperature/humidity places? (Inside, outside, dehu exhaust.)\n2. What if drying stalls? (Tell your supervisor.)",
+     "images": [
+      {
+       "src": "images/moisture-map.png",
+       "caption": "A moisture map.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-moisture.jpg",
+       "caption": "Meter in use.",
+       "credit": "Etan J. Tal, CC BY-SA 4.0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-understand-asbestos-testing-before-work",
+     "checklistItemId": "d90-understand-asbestos-testing-before-work",
+     "title": "Understand what needs to be tested for asbestos before work starts",
+     "summary": "Know what needs testing before work starts, never disturb suspect materials until Benson has tested and cleared them, and never take samples yourself.",
+     "body": "### What it is\nMany building materials can contain asbestos. Washington requires a good-faith asbestos survey by an accredited inspector before suspect materials are disturbed, regardless of the age of the building. Benson Morales is our accredited inspector.\n\n### Why it matters\nDisturbing asbestos can put fibers in the air and in people's lungs. It carries legal and health consequences for you, the customer and the company.\n\n> **Hydro Heroes rule (our company rule, not an IICRC requirement):** Benson is the accredited inspector. Techs must understand what needs testing before work starts and must NOT take asbestos samples. A result under 1% never means \"no precautions\"; WA L&I safe-work procedures can still apply.\n\n### How we do it\n1. Before any demo or disturbing materials, check whether a survey is on site. If not, stop and call Benson.\n2. Know the common suspect materials: drywall and joint compound, texture, popcorn ceilings, vinyl flooring and its mastic, insulation like vermiculite, plaster, pipe wrap and duct wrap, and siding or roofing.\n3. Washington treats thermal system insulation, sprayed-on or troweled-on surfacing, and resilient flooring in buildings built in 1980 or earlier as presumed asbestos until shown otherwise.\n4. Never cut, sand, scrape or tear out suspect materials until Benson has tested and cleared them. Techs never take asbestos samples. The inspector does.\n5. A result under 1% does NOT mean no precautions are needed. Washington (L&I) safe-work rules can still apply. Follow Benson's direction.\n6. If you are unsure, stop and call Benson.\n7. The truck Sample Kit and sample bags are for MATCHING samples for reconstruction, not for asbestos. After a material is cleared and is coming out, cut a matching piece from the removed material or from an unaffected area that is being discarded anyway: for example a 1 ft by 1 ft piece of carpet (include the pad if it is relevant), a piece of flooring (an LVP plank, a tile, or a laminate board), a 6 in by 6 in piece of drywall (write the thickness on the bag), and pieces of trim. Bag each sample, label it with the address, room and material, photograph it with a tape measure in the frame, note it in Clean Claims, and deliver it to the shop for the rebuild team so they know what to order.\n8. Do not cut suspect material for a matching sample until Benson has tested and cleared it. Techs never take asbestos samples.\n9. Homes built before 1978 may also contain lead paint. Use lead-safe practices when cutting, sanding or demolishing painted surfaces.\n\n### Common mistakes\n- Tearing out vinyl because \"everyone knows it is fine.\"\n- Assuming a lab result under 1% means safe to proceed.\n- Taking an asbestos sample \"just to help.\"\n- Cutting a matching sample from suspect material before it is cleared.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Who takes asbestos samples? (Benson, the accredited inspector. Techs do not.)\n2. What is the truck Sample Kit for? (Matching samples for reconstruction: carpet, flooring, drywall, trim. Not asbestos.)\n3. A lab shows 0.5%. Can you cut without precautions? (No. Follow Benson's direction; WA rules can still apply.)\n4. Can you cut a matching drywall sample before the survey is clear? (No. Do not cut suspect material for matching samples until asbestos is cleared.)",
+     "images": [
+      {
+       "src": "images/asbestos-flow.png",
+       "caption": "Decision flow: stop and ask before you disturb.",
+       "credit": "Hydro Heroes diagram"
+      },
+      {
+       "src": "images/photo-popcorn.jpg",
+       "caption": "Textured ceilings can contain asbestos.",
+       "credit": "Enoch Leung from Canada, CC BY-SA 2.0, via Wikimedia Commons"
+      },
+      {
+       "src": "images/photo-vermic.jpg",
+       "caption": "Vermiculite insulation.",
+       "credit": "Shannon Heinle, CC0, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-write-thorough-job-notes-for-each-visit",
+     "checklistItemId": "d90-write-thorough-job-notes-for-each-visit",
+     "title": "Write thorough job notes for each visit in Jobber",
+     "summary": "Write a Jobber note for every visit before you leave: who, what, findings, problems, and what the customer asked.",
+     "body": "### What it is\nJob notes are the running story of the job.\n\n### Why it matters\nThe next crew reads your note first. After-hours monitoring visits also require notes.\n\n### How we do it\n1. In Jobber, write a note for every visit before you leave.\n2. Include who was there, what you did, what you found, and any problems.\n3. Note the customer's questions and what you told them.\n4. Write clearly enough that someone else could pick up the job tomorrow.\n5. For after-hours monitoring, document photos, readings and notes.\n6. Keep notes factual and professional. No jokes or complaints.\n7. Use this layout (Hydro Heroes default): Who was on site. What we did. What we found (readings, hidden damage, odor). Problems or surprises. What the customer asked and what we said. What happens next visit and when.\n8. Example: \"Joas and Ted on site 8-11:30. Removed 2 ft of drywall in hall, wet insulation bagged with homeowner OK. Readings down in kitchen, still high at the SW wall (32). Customer asked about insurance; referred to office. Back tomorrow 9 to read and add a dehu.\"\n\n### Common mistakes\n- \"Did usual stuff.\"\n- Writing it tomorrow.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What four things go in a note? (Who, what, findings, problems.)\n2. When do you write it? (Before you leave.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-complete-room-scope-sheets-accurately",
+     "checklistItemId": "d90-complete-room-scope-sheets-accurately",
+     "title": "Complete room scope sheets accurately",
+     "summary": "Go room by room and list affected materials, measurements, and what was removed, cleaned or dried in place.",
+     "body": "### What it is\nThe room scope sheet records the damage and work per room.\n\n### Why it matters\nIt becomes the basis for the estimate and the final report.\n\n### How we do it\n1. Go room by room and list affected materials and measurements.\n2. Note what was removed, cleaned or dried in place.\n3. Match the scope sheet to your photos and readings.\n4. Use the cut heights from the Hydro Heroes drywall rule and record them.\n5. Record the homeowner's OK for each discarded material.\n6. For each room write: room name, size (length x width x ceiling height), category and class, affected materials (flooring, pad, drywall, baseboard, insulation, cabinets, ceiling, contents), and how much of each is affected.\n7. For each affected material choose one: removed, cleaned, or dried in place, and write the reason (for example \"Cat 2 carpet pad, removed\", \"Firm Cat 1 drywall, baseboard-height cut at 3 in\").\n8. For drywall list the cut height and the length of wall cut, using the Hydro Heroes cut rule.\n9. LVP: record that it was removed and discarded (our normal practice) and that the homeowner understood.\n10. Compare the scope sheet with the photos and cut materials list. If they do not match, fix it before you leave.\n\n### Common mistakes\n- Scope not matching photos.\n- Missing rooms.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What does the scope sheet match? (Photos and readings.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-communicate-with-customers-clearly-and-professio",
+     "checklistItemId": "d90-communicate-with-customers-clearly-and-professio",
+     "title": "Communicate with customers clearly and professionally",
+     "summary": "Explain each step before you do it, tell the customer when you will be back, and send insurance questions to the office.",
+     "body": "### What it is\nClear updates calm customers and reduce complaints.\n\n### Why it matters\nCustomers are stressed. We are guests in their home.\n\n### How we do it\n1. Explain each step before you do it, and what happens next.\n2. Tell the customer when you will be back.\n3. Do not talk about insurance coverage. Send those questions to the office.\n4. Be respectful of their home and belongings. Protect floors, furniture and personal belongings.\n5. Customer information (addresses, phones, photos, job details) is confidential. Share it only for legitimate business reasons.\n6. Refer disputes, complaints and pricing discussions to a supervisor.\n7. Never argue or raise your voice. Report any damage right away.\n\n### Common mistakes\n- Promising a coverage outcome.\n- Sharing photos on social media.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you do with coverage questions? (Send to the office.)\n2. Can you post job photos online? (No.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-perform-complete-job-setup-in-jobber",
+     "checklistItemId": "d90-perform-complete-job-setup-in-jobber",
+     "title": "Perform complete job setup in Jobber",
+     "summary": "Confirm the client's name, address and contact info, the job details and visits, and add access and pet notes.",
+     "body": "### What it is\nJob setup in Jobber makes sure the right crew shows up at the right place.\n\n### Why it matters\nMissing access info costs trips.\n\n### How we do it\n1. In Jobber, check the client's name, address and contact info.\n2. Confirm the job details and schedule the visits.\n3. Add notes about access, pets, or anything the crew needs to know.\n4. Add the main water shut-off location when found.\n5. Check the job against Clean Claims so the address matches.\n6. Confirm the job type, the visit schedule and the crew assigned. Make sure the next visit is on the calendar before you leave.\n7. Make sure the customer's phone number works and ask the best way and time to reach them.\n8. Add the line items or job description the office needs (for example \"Water mitigation, kitchen and hall\") and any special instructions: key or lockbox codes, parking, pets, small children, elderly residents.\n9. Do not enter customer payment card details in notes. Customer information is confidential.\n\n### Common mistakes\n- Wrong phone number.\n- No access notes.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What notes should you add? (Access, pets, anything crew needs.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-perform-complete-job-setup-in-clean-claims",
+     "checklistItemId": "d90-perform-complete-job-setup-in-clean-claims",
+     "title": "Perform complete job setup in Clean Claims",
+     "summary": "Create or open the job, add rooms, enter category and class, initial readings and equipment, upload starting photos and get signatures.",
+     "body": "### What it is\nClean Claims job setup begins the documentation record.\n\n### Why it matters\nComplete setup avoids missing data later.\n\n### How we do it\n1. Create or open the job in Clean Claims.\n2. Add the rooms and affected areas.\n3. Enter the category and class, initial readings and equipment.\n4. Upload starting photos and get the needed signatures (Start Work Authorization, Health Questionnaire).\n5. Record the discard notes whenever material is removed.\n6. Make sure the address and name match Jobber.\n7. Match the job address, customer name and claim information to Jobber. If something differs, ask the office before you continue.\n8. Lock in the loss details: date of loss, source, and whether the source is stopped. Record the main water shut-off location.\n9. Create each room with its measurements from your sketch. Include closets, halls and any room the water traveled to.\n10. Enter the category and class and note why you chose them (what you saw, how long, what it touched). Hydro Heroes default: category and class are reviewed again if conditions change.\n11. Add equipment as you place it and your first moisture readings and dry standard.\n12. Take the starting photos, get the Start Work Authorization and Health Questionnaire signed, and confirm both saved to the right job.\n\n### Common mistakes\n- Wrong category.\n- Missing rooms.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you enter at setup? (Rooms, category and class, readings, equipment.)",
+     "images": [
+      {
+       "src": "images/categories-classes.png",
+       "caption": "Categories and classes.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-obtain-and-upload-start-work-authorization",
+     "checklistItemId": "d90-obtain-and-upload-start-work-authorization",
+     "title": "Obtain and upload Start Work Authorization in Clean Claims",
+     "summary": "Explain the authorization in plain words, get it signed in Clean Claims, and confirm it saved to the right job.",
+     "body": "### What it is\nThe Start Work Authorization is the customer's signed OK for us to start.\n\n### Why it matters\nWithout it, we have no signed permission, and the carrier may question payment.\n\n### How we do it\n1. Explain the authorization to the customer in plain words before work starts.\n2. Have the customer sign the start work authorization in Clean Claims.\n3. Check that it saved to the right job.\n4. Do not start work without it unless your supervisor says so.\n5. Emergency step: if the customer is not present, call your supervisor.\n6. Plain-words script (Hydro Heroes default): \"This form gives us permission to start work, and it explains what we are going to do and that insurance payment is between you and your carrier. Please read it, and I can answer questions.\"\n7. Do not explain coverage or promise payment. If the customer asks about insurance, say the office will help them.\n8. If the customer is not the homeowner (a tenant, family member), call your supervisor before starting.\n9. Make sure the signed form shows the right job, address and date.\n\n### Common mistakes\n- Starting before signature.\n- Wrong job.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. When must it be signed? (Before work starts.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-obtain-and-upload-health-questionnaire",
+     "checklistItemId": "d90-obtain-and-upload-health-questionnaire",
+     "title": "Obtain and upload Health Questionnaire in Clean Claims",
+     "summary": "Ask the customer to complete the health questionnaire before work starts and tell your supervisor about concerns.",
+     "body": "### What it is\nThe questionnaire tells us who in the home is at higher risk.\n\n### Why it matters\nIt guides PPE, containment and whether to call Benson.\n\n### How we do it\n1. Ask the customer to fill out the health questionnaire before work starts.\n2. Save it in Clean Claims on the right job.\n3. Tell your supervisor about any health concerns (breathing problems, pregnancy, infants, or someone with a weak immune system).\n4. If mold or Cat 3 is involved, stop and call Benson.\n5. Treat the information as confidential.\n6. Explain it plainly: \"These questions help us protect everyone in the home, especially children, older adults, and anyone with breathing problems.\"\n7. If the customer declines to answer any part, note that and tell your supervisor.\n8. Keep the form in Clean Claims only. Do not text or email a photo of it.\n9. If the answers include a risk (infant, pregnancy, asthma, weak immune system) and the job is Cat 3 or involves mold, stop and call Benson before work begins.\n\n### Common mistakes\n- Skipping it on a \"small job.\"\n- Sharing it.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Which concerns do you pass on? (Breathing, pregnancy, infants, weak immune system.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-safely-back-up-a-trailer-and-connect-disconnect-",
+     "checklistItemId": "d90-safely-back-up-a-trailer-and-connect-disconnect-",
+     "title": "Safely back up a trailer and connect/disconnect hitch",
+     "summary": "Use a spotter, small steering corrections, and connect and disconnect the hitch in order.",
+     "body": "### What it is\nBacking a trailer is steering in reverse. Connecting the hitch correctly keeps the trailer on the road.\n\n### Why it matters\nA trailer coming loose is a serious accident.\n\n### How we do it\n1. Use a spotter.\n2. Move the steering wheel the opposite way you want the trailer to go, with small corrections. A good trick: put your hand at the bottom of the wheel and move it the direction you want the trailer to go.\n3. Connect: lower the coupler onto the ball, latch it, put the pin in, then cross the chains and plug in the lights.\n4. Test the lights.\n5. To disconnect, do the steps in reverse.\n6. If you lose the angle, pull forward and restart. Get out and look when unsure.\n7. Handbook vehicle rules: only authorized employees with a valid license drive company vehicles; business use only; seat belts always; no handheld phone or texting; no smoking, vaping, alcohol or drugs; report any violation, accident or mechanical problem to a supervisor right away.\n\n### Common mistakes\n- Over-steering.\n- Forgetting the pin.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What order to connect? (Lower coupler on ball, latch, pin, cross chains, plug in lights.)",
+     "images": [
+      {
+       "src": "images/trailer-backing.png",
+       "caption": "Backing a trailer.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-maintain-truck-cleanliness-and-organization",
+     "checklistItemId": "d90-maintain-truck-cleanliness-and-organization",
+     "title": "Maintain truck cleanliness and organization",
+     "summary": "Clean out trash at day end, put every tool back, do the weekly vehicle inspection and report problems the same day.",
+     "body": "### What it is\nA clean, organized truck shows professionalism and saves time.\n\n### Why it matters\nThe handbook requires a weekly inspection and cleanliness check, and failure may result in disciplinary action and loss of driving privileges.\n\n### How we do it\n1. Clean out trash and debris at the end of each day.\n2. Put every tool and supply back in its spot.\n3. Weekly inspection: remove trash and debris, keep interiors and cargo areas tidy, secure tools and equipment and report missing or damaged items, note warning lights, unusual noises, tire conditions, fluids and any damage.\n4. Log findings and submit issues to a supervisor the same day. Turn in any business receipts.\n5. Use the Truck Checklist.\n6. Failure to maintain cleanliness or report defects promptly can lead to discipline and loss of driving privileges.\n\n### Common mistakes\n- Postponing the weekly check.\n- Not reporting a small crack in a windshield.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. How often is the vehicle inspection? (Weekly.)\n2. What must you do with findings? (Log and submit to a supervisor the same day.)",
+     "images": [
+      {
+       "src": "images/photo-shopvac.jpg",
+       "caption": "Wet/dry vacs are cleaned and stowed after every job.",
+       "credit": "Nynexman4464, CC BY-SA 2.5, via Wikimedia Commons"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-complete-containment-teardown-and-final-job-clea",
+     "checklistItemId": "d90-complete-containment-teardown-and-final-job-clea",
+     "title": "Complete containment teardown and final job cleanup independently",
+     "summary": "Confirm the work is verified, HEPA the plastic, fold it inward, bag it, and finish with a final clean and photos.",
+     "body": "### What it is\nContainment teardown removes the plastic without spreading what it held.\n\n### Why it matters\nCareless teardown re-contaminates the home.\n\n### How we do it\n1. Confirm with your supervisor that the work is done and verified.\n2. HEPA vacuum and wipe down the plastic before taking it down.\n3. Fold the plastic inward, bag it, and remove the poles and tape.\n4. Do the final cleaning and take photos in Clean Claims.\n5. Shut down and clean the air scrubber last.\n6. Wear PPE for the job category.\n7. Keep the air scrubber running until the plastic is down, so loose dust is pulled out. Wipe horizontal surfaces inside the containment first.\n8. Peel tape slowly to avoid pulling paint off the wall. Remove staples and tape residue.\n9. Bag plastic, tape and used filters as debris. Used HEPA filters from a Cat 3, mold or suspect asbestos job are handled as your supervisor or Benson directs.\n\n### Common mistakes\n- Pulling plastic down before wiping it.\n- Shaking plastic out.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Why fold plastic inward? (To keep dust inside the fold.)\n2. What do you do before taking plastic down? (HEPA vacuum and wipe.)",
+     "images": [
+      {
+       "src": "images/containment.png",
+       "caption": "Containment layout.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-review-moisture-logs-and-verify-data-accuracy",
+     "checklistItemId": "d90-review-moisture-logs-and-verify-data-accuracy",
+     "title": "Review moisture logs in Clean Claims and verify data accuracy",
+     "summary": "Check that every visit has readings for every point, catch typos and missing days, and confirm goals are met before equipment comes out.",
+     "body": "### What it is\nMoisture log review is quality control.\n\n### Why it matters\nBad data causes carrier disputes.\n\n### How we do it\n1. In Clean Claims, check that each visit has readings for every point.\n2. Look for typos, missing days, and readings that do not make sense.\n3. Confirm the final readings meet the drying goals before equipment comes out.\n4. Fix or flag errors with your supervisor.\n5. Compare against the dry standard.\n6. Pull up the job in Clean Claims and open the moisture log for each room. Count the reading points per room and compare them with your sketch and marked points.\n7. Typical problems to catch: a reading typed in the wrong room, a missing day, a dropped decimal, a reading on a different scale, or a number that jumps up for no reason (it may be a different spot or a different meter setting).\n8. Check the dry standard is recorded and each material has a written drying goal near it. \"Dry\" is the dry standard for that material in that house.\n9. Check that temperature and humidity (inside, outside, dehu exhaust) were logged on each visit.\n10. If a reading looks wrong, do not guess or delete it. Go back and re-read the spot if you can, or write a note explaining the correction, and tell your supervisor.\n11. Only when every point meets its goal and the log is clean should you tell your supervisor that equipment can come out.\n\n### Common mistakes\n- Skimming.\n- Approving incomplete logs.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What do you look for? (Typos, missing days, readings that do not make sense.)",
+     "images": []
+    },
+    {
+     "id": "m-d90-demonstrate-proper-photo-angles-labels-and-file-",
+     "checklistItemId": "d90-demonstrate-proper-photo-angles-labels-and-file-",
+     "title": "Demonstrate proper photo angles, labels, and file naming in Clean Claims",
+     "summary": "Take a wide shot from the doorway, close-ups of damage, meter-in-frame shots, and label by room and what they show.",
+     "body": "### What it is\nConsistent photos make a file easy to read.\n\n### Why it matters\nAdjusters read photos first.\n\n### How we do it\n1. Take a wide shot of each room from the doorway, then close-ups of the damage.\n2. Show the meter reading in the photo next to the spot you are reading.\n3. Label photos by room and what they show in Clean Claims.\n4. Hydro Heroes default naming style: Room - view - detail, for example \"Kitchen - SW wall - meter reading\" or \"Hall bath - vanity - before removal\".\n5. Photograph material before removal.\n6. Do not take unrelated photos on the customer's property.\n\n### Common mistakes\n- Photos without a room label.\n- All close-ups, no wide shot.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What three shots per area? (Wide, close-up, meter in frame.)",
+     "images": [
+      {
+       "src": "images/photo-angles.png",
+       "caption": "Photo angles and labels.",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-review-communication-protocols",
+     "checklistItemId": "d90-review-communication-protocols",
+     "title": "Review communication protocols",
+     "summary": "Know who to contact for what, when to call versus text, and what to do in an emergency.",
+     "body": "### What it is\nClear communication means problems are solved fast.\n\n### Why it matters\nThe handbook requires prompt reporting of unsafe conditions, injuries and accidents.\n\n### How we do it\n1. Know who to contact for what: your supervisor (Joas, Ted or Benson), the office, and on-call.\n2. Call for urgent or safety issues. Text for routine updates. Hydro Heroes default: respond to supervisor calls or texts within 15 minutes during work hours.\n3. Emergency: call 911 for fire, injury, violence or other serious emergencies, then notify a supervisor.\n4. Know where exits, extinguishers and first aid kits are. Evacuate if told and go to the meeting point.\n5. Report any injury, near miss, unsafe condition, vehicle accident or security concern right away.\n6. If travel is unsafe due to weather, call your supervisor right away.\n7. Report suspected data breaches or lost devices to management immediately.\n8. Hydro Heroes default order for a job problem: first your direct supervisor on the job, then the next supervisor in this order, Joas Torres, Ted Huestis, Benson Morales.\n9. Anything about asbestos, mold, a possible Cat 3, or a customer health concern goes to Benson right away.\n10. Insurance questions from customers always go to the office.\n\n### Common mistakes\n- Texting about an injury.\n- Waiting to report.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. Emergency: who first? (911, then supervisor.)\n2. Weather unsafe to travel? (Call your supervisor right away.)",
+     "images": [
+      {
+       "src": "images/who-to-call.png",
+       "caption": "Who do I contact?",
+       "credit": "Hydro Heroes diagram"
+      }
+     ]
+    },
+    {
+     "id": "m-d90-supervisor-field-evaluation-for-independent-read",
+     "checklistItemId": "d90-supervisor-field-evaluation-for-independent-read",
+     "title": "Supervisor field evaluation for independent readiness",
+     "summary": "Your supervisor watches you run a job from start to finish, then you review the results together.",
+     "body": "### What it is\nThis is the final practical check at the end of the 90-day period.\n\n### Why it matters\nIt confirms you can work independently.\n\n### How we do it\n1. Your supervisor watches you run a job from start to finish.\n2. Show safe work, correct setup, complete documentation in Clean Claims, and good customer communication.\n3. Go over the results together and agree on next steps.\n4. The 90-day period is an introductory period; employment stays at-will.\n5. Performance reviews (Employee Handbook): done by ownership, management or your direct supervisor quarterly or as needed, to discuss goals, performance and advancement. If improvement is needed, management may write a Performance Action Plan with specific expectations. Reviews can influence pay but do not guarantee a raise or bonus.\n\n### Common mistakes\n- Skipping documentation.\n\n### Check your understanding\n*Trainer: ask these out loud. Expected answers are in parentheses.*\n\n1. What four things are evaluated? (Safe work, setup, documentation, customer communication.)",
+     "images": []
+    }
+   ]
+  }
+ ]
+}

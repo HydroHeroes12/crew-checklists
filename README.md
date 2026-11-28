@@ -18,7 +18,7 @@ Logo + icons: from the Estimator bot template logo (icons/source/estimator-logo-
 
 ## Facets (separate data + separate storage)
 - Truck Checklist: checklists/truck.json (from Truck Checklist Working Draft.xlsx), localStorage hhc:state:truck
-- 30/60/90-Day Checklist: checklists/onboarding.json (from Drive doc "5 Appendix (Forms)", Mitigation Technician Training Checklist), hhc:state:onboarding
+- Training Checklist (was "30/60/90-Day Checklist"; id still onboarding): checklists/onboarding.json (from Drive doc "5 Appendix (Forms)", Mitigation Technician Training Checklist), hhc:state:onboarding@<person> (hhc:people:onboarding lists people; old hhc:state:onboarding is migrated to the first person)
 - Employee Handbook: handbook/handbook.json (from Drive "HHR Employee Handbook 20260820.pdf"), read-only; hhc:handbook:open only remembers which sections are open
 Rebuild: /workspace/crew-checklists-tools/{xlsx_to_json,appendix_to_json,handbook_to_json}.py
 Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
@@ -39,3 +39,16 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - `#/` is the landing page with one big tile per group from `checklists/index.json` → `groups[]` (Field Tools, Training & Resources). Tiles show checklist progress.
 - `#/g/<groupId>` lists that group's sections. Each section's back link returns to its group.
 - To add a section: add an entry `{type, id, file, title, subtitle, icon[, short]}` to a group's `items`. For a placeholder use `{"title":..., "icon":..., "soon": true}`. Section routes, storage keys and deep links are unchanged.
+
+## v16-v17 (Nov 27, 2026)
+- IICRC guide: Hydro Heroes rule: homeowner verbal OK before discarding any material (noted in Clean Claims with photos); cabinet face plate rule (kitchen: save face frames; vanities: case by case).
+- Truck: each item is answered ✓ (have it, minimum met) or ✗ (don't, optional note). Old checked = ✓, old Low/Missing = ✗. Hydro sensor stick removed (`removedIds`).
+- Truck + Training Checklist: info card at the top and Submit at the bottom. Submit posts to a Google Form when `checklists/submit.json` has a `formAction`. If you're offline, it's queued in `hhc:submitQueue` and retried when back online or on next app open. With no formAction, Submit opens the share sheet or copies. "Also text it" always shares. The last 10 submissions are kept in `hhc:history:<id>`.
+- Training Manual tile (`#/manual`) renders `training-manual/manual.json` (sections > items: title, body markdown, images[{src, caption}], checklistItemId). The content is written in /workspace/training-manual; copy it into the app with `python3 /workspace/crew-checklists-tools/sync_manual.py`. Until then, the tile shows "Coming soon".
+
+## v18 (Nov 27, 2026)
+- Training Manual is section-based: `#/manual` (section list + search), `#/manual/<section>` (topic list), `#/manual/<section>/<item>` (one topic: images, collapsible trainer questions, Prev/Next, link to the checklist item). Last-read topic is remembered.
+- Training Checklist how-tos come from `howto-updates-steps.json` (via howto_306090.py / appendix_to_json.py). Item “fuel & maverick rules” is now “Fuel & company credit card rules” (same id).
+- IICRC guide: Hydro Heroes air-mover counts (one per wet room, plus 50–70 sq ft wet floor / 100–150 sq ft wet wall or ceiling above 2 ft, plus one per 18-inch-or-greater wall offset/inset).
+- Truck: chain-of-custody forms item removed (saved state dropped). Hydro sensor stick was already removed in v17.
+- Submit posts to the live Google Forms in `checklists/submit.json`.

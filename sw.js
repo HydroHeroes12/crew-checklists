@@ -1,8 +1,8 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v15-2026-11-27-lvp-rule';
+var VERSION = 'hhc-v18-2026-11-27-manual-nav-air';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
-  'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'handbook/handbook.json', 'water-guide/guide.json',
+  'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json',
   'icons/logo-header.png', 'icons/favicon-64.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', function (e) {
@@ -17,7 +17,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  var isData = /\/(checklists|handbook|water-guide)\/[^/]+\.json$/.test(new URL(req.url).pathname);
+  var isData = /\/(checklists|handbook|water-guide|training-manual)\/[^/]+\.json$/.test(new URL(req.url).pathname);
   if (isData || req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {
       var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); return res;

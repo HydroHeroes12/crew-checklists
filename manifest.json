@@ -1,7 +1,7 @@
 {
   "name": "HHR Toolbox",
   "short_name": "HHR Toolbox",
-  "description": "HHR Toolbox (Hydro Heroes Restoration): truck checklist, IICRC water damage guide, 30/60/90-day training checklist, employee handbook",
+  "description": "HHR Toolbox (Hydro Heroes Restoration): truck checklist, IICRC water damage guide, training checklist, training manual, employee handbook",
   "id": "./",
   "start_url": ".",
   "scope": ".",
