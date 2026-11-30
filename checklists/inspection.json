@@ -1,0 +1,120 @@
+{
+  "id": "inspection",
+  "title": "Inspection Backpack",
+  "subtitle": "Contents of the inspection backpack",
+  "icon": "🎒",
+  "version": "2026-11-30",
+  "readyMessage": "Backpack ready!",
+  "itemFields": [
+    "yesno"
+  ],
+  "removedIds": [],
+  "infoCard": "Check info",
+  "submit": true,
+  "submitLabel": "Submit",
+  "submitWarnUnanswered": true,
+  "submitNewCheck": true,
+  "summaryFields": [
+    {
+      "id": "tech",
+      "label": "Filled out by",
+      "placeholder": "Your name",
+      "required": true,
+      "remember": true
+    },
+    {
+      "id": "truck",
+      "label": "Truck",
+      "type": "select",
+      "choose": "Choose a truck…",
+      "choices": [
+        "Blue Van 1",
+        "Blue Van 2",
+        "GMC Box Truck",
+        "Extraction Truck (Pepe)"
+      ],
+      "required": true,
+      "remember": false
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "date",
+      "default": "today"
+    }
+  ],
+  "categories": [
+    {
+      "id": "inspection-contents",
+      "name": "Inspection Backpack",
+      "items": [
+        {
+          "id": "insp-pronged-moisture-meter-with-screws",
+          "name": "Pronged Moisture Meter with Screws",
+          "qty": "1"
+        },
+        {
+          "id": "insp-thermal-camera",
+          "name": "Thermal Camera",
+          "qty": "1"
+        },
+        {
+          "id": "insp-360-tripod-and-camera",
+          "name": "360 Tripod and Camera",
+          "qty": "1"
+        },
+        {
+          "id": "insp-drill",
+          "name": "Drill",
+          "qty": "1"
+        },
+        {
+          "id": "insp-drill-bits",
+          "name": "Drill Bits",
+          "qty": "1"
+        },
+        {
+          "id": "insp-utility-knife",
+          "name": "Utility Knife",
+          "qty": "1"
+        },
+        {
+          "id": "insp-asbestos-testing-bags",
+          "name": "Asbestos testing bags",
+          "qty": "1"
+        },
+        {
+          "id": "insp-backup-batteries-for-meters",
+          "name": "Backup Batteries for meters",
+          "qty": "1"
+        },
+        {
+          "id": "insp-laser-measuring-tape",
+          "name": "Laser measuring tape",
+          "qty": "1"
+        },
+        {
+          "id": "insp-tape-measure",
+          "name": "Tape measure",
+          "qty": "1"
+        },
+        {
+          "id": "insp-flashlight",
+          "name": "Flashlight",
+          "qty": "1"
+        },
+        {
+          "id": "insp-headlamp",
+          "name": "Headlamp",
+          "qty": "1"
+        },
+        {
+          "id": "insp-knee-pads",
+          "name": "Knee pads",
+          "qty": "1"
+        }
+      ]
+    }
+  ],
+  "idAliases": {}
+}

@@ -27,5 +27,10 @@
       "notes": "entry.670977074",
       "itemStatus": "entry.2077445956"
     }
+  },
+  "inspection": {
+    "_note": "No office Google Form yet. Empty formAction uses the share sheet (or copies the summary). Add a formAction when Benson has a form for backpack checks.",
+    "formAction": "",
+    "fields": {}
   }
 }

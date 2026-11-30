@@ -3,14 +3,40 @@
   "title": "Truck Checklist",
   "subtitle": "Daily truck readiness check",
   "icon": "🚚",
-  "version": "2026-11-27",
+  "version": "2026-11-30",
   "readyMessage": "Truck ready!",
   "itemFields": [
     "yesno"
   ],
   "removedIds": [
     "moisture-met-hydro-sensor-stick",
-    "asbestos-mol-chain-of-custody-forms"
+    "asbestos-mol-chain-of-custody-forms",
+    "drying-equip-air-scrubber-filter-16x16",
+    "moisture-bp-backpack",
+    "moisture-met-protractor-moisture-meter-with-screws",
+    "moisture-met-infrared-camera",
+    "moisture-bp-360-tripod-camera",
+    "moisture-bp-inspection-tool-kit",
+    "power-electr-charged-batteries",
+    "moisture-met-flashlight",
+    "safety-vehic-caution-tape",
+    "antimicrobia-decon-30",
+    "antimicrobia-benefect-wipes",
+    "antimicrobia-kilz-cans",
+    "antimicrobia-cordless-sprayer-red-box",
+    "cleaning-deb-floor-brush",
+    "cleaning-deb-round-brush",
+    "cleaning-deb-swiffer-mops",
+    "cleaning-deb-swiffer-pads",
+    "demo-hand-to-sanding-pads",
+    "asbestos-mol-sample-bags-labels",
+    "demo-hand-to-sander",
+    "demo-hand-to-paint-brushes-roller",
+    "tool-pouch-tool-pouch",
+    "paperwork-ad-job-forms-10-pages-each",
+    "paperwork-ad-commercial-insurance-holders",
+    "paperwork-ad-giveaway-folders-adverts",
+    "paperwork-ad-print-copy-of-employee-handbook-sop"
   ],
   "infoCard": "Check info",
   "submit": true,
@@ -67,18 +93,13 @@
           "qty": "2"
         },
         {
-          "id": "drying-equip-air-scrubber-filter-16x16",
-          "name": "Air Scrubber Filter 16X16",
-          "qty": "1"
-        },
-        {
           "id": "drying-equip-drymatic-heater",
           "name": "Drymatic Heater",
           "qty": "1"
         },
         {
           "id": "extraction-shop-vac",
-          "name": "Shop Vac (Ridgid)",
+          "name": "Shop Vac (RIDGID)",
           "qty": "1"
         },
         {
@@ -88,46 +109,9 @@
         },
         {
           "id": "cleaning-deb-hepa-vac-bags",
-          "name": "Hepa Vac Bags",
+          "name": "HEPA Vacuum Filters",
           "qty": "2"
-        }
-      ]
-    },
-    {
-      "id": "moisture-meter-backpack",
-      "name": "Moisture Meter Backpack",
-      "items": [
-        {
-          "id": "moisture-bp-backpack",
-          "name": "Moisture meter backpack",
-          "qty": "1"
         },
-        {
-          "id": "moisture-met-protractor-moisture-meter-with-screws",
-          "name": "Protimeter moisture meter with screws",
-          "qty": "1"
-        },
-        {
-          "id": "moisture-met-infrared-camera",
-          "name": "Thermal camera",
-          "qty": "1"
-        },
-        {
-          "id": "moisture-bp-360-tripod-camera",
-          "name": "360 tripod camera",
-          "qty": "1"
-        },
-        {
-          "id": "moisture-bp-inspection-tool-kit",
-          "name": "Inspection tool kit",
-          "qty": "1"
-        }
-      ]
-    },
-    {
-      "id": "power-meters",
-      "name": "Power & Meters",
-      "items": [
         {
           "id": "power-electr-power-box",
           "name": "Power Box",
@@ -137,16 +121,6 @@
           "id": "power-electr-extension-cords-50-foot-with-three-plugs",
           "name": "Extension Cords 50 Foot with three plugs",
           "qty": "3"
-        },
-        {
-          "id": "power-electr-charged-batteries",
-          "name": "Charged Batteries",
-          "qty": "3"
-        },
-        {
-          "id": "moisture-met-flashlight",
-          "name": "Flashlight",
-          "qty": "1"
         }
       ]
     },
@@ -167,17 +141,17 @@
         {
           "id": "containment--6-mil-plastic-10x100",
           "name": "6 Mil Plastic 10X100",
-          "qty": "1 Roll"
+          "qty": "2 Rolls"
         },
         {
           "id": "containment--painters-plastic",
           "name": "Painters Plastic",
-          "qty": "1 Roll"
+          "qty": "2 Rolls"
         },
         {
           "id": "containment--lay-flat",
           "name": "Lay Flat",
-          "qty": "1 Roll"
+          "qty": "2 Rolls"
         },
         {
           "id": "containment--painters-tape",
@@ -187,22 +161,17 @@
         {
           "id": "containment--vinyl-tape",
           "name": "Vinyl Tape",
-          "qty": "2 Rolls"
+          "qty": "4 Rolls"
         },
         {
           "id": "containment--double-sided",
           "name": "Double Sided",
-          "qty": "2 Rolls"
+          "qty": "4 Rolls"
         },
         {
           "id": "containment--staples-standard",
           "name": "Staples Standard",
-          "qty": "1 Box"
-        },
-        {
-          "id": "safety-vehic-caution-tape",
-          "name": "Caution Tape",
-          "qty": "1"
+          "qty": "2 Boxes"
         }
       ]
     },
@@ -211,69 +180,34 @@
       "name": "Chemicals & Cleaning",
       "items": [
         {
-          "id": "antimicrobia-decon-30",
-          "name": "Decon 30",
+          "id": "antimicrobia-rmr-stain-remover",
+          "name": "RMR Stain Remover",
           "qty": "2 Gallons"
         },
         {
           "id": "antimicrobia-shockwave-measuring-cup",
-          "name": "Shockwave & Measuring Cup",
-          "qty": "1 Gallon"
-        },
-        {
-          "id": "antimicrobia-benefect-wipes",
-          "name": "Benefect Wipes",
-          "qty": "1 Box"
+          "name": "Antimicrobial & Measuring Cup",
+          "qty": "2 Gallons"
         },
         {
           "id": "antimicrobia-clorox-wipes",
           "name": "Clorox Wipes",
-          "qty": "1"
-        },
-        {
-          "id": "antimicrobia-kilz-cans",
-          "name": "Kilz Cans",
-          "qty": "4"
-        },
-        {
-          "id": "antimicrobia-cordless-sprayer-red-box",
-          "name": "Cordless Sprayer (red box)",
-          "qty": "1"
+          "qty": "2"
         },
         {
           "id": "antimicrobia-pump-up-sprayer",
           "name": "Pump-Up Sprayer",
-          "qty": "1"
+          "qty": "2"
         },
         {
           "id": "cleaning-deb-brooms",
           "name": "Brooms",
-          "qty": "2"
+          "qty": "1"
         },
         {
           "id": "cleaning-deb-dust-pans",
           "name": "Dust Pans",
-          "qty": "2"
-        },
-        {
-          "id": "cleaning-deb-floor-brush",
-          "name": "Floor Brush",
           "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-round-brush",
-          "name": "Round Brush",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-swiffer-mops",
-          "name": "Swiffer Mops",
-          "qty": "1"
-        },
-        {
-          "id": "cleaning-deb-swiffer-pads",
-          "name": "Swiffer Pads",
-          "qty": "2"
         }
       ]
     },
@@ -283,13 +217,13 @@
       "items": [
         {
           "id": "ppe-gloves-large",
-          "name": "Gloves Large",
+          "name": "Gloves XL Blue",
           "qty": "2 Boxes"
         },
         {
           "id": "ppe-n95-masks",
           "name": "N95 Masks",
-          "qty": "1 Box"
+          "qty": "2 Boxes"
         },
         {
           "id": "ppe-respirator-mold-vapor-cartridges",
@@ -299,12 +233,12 @@
         {
           "id": "ppe-body-suits",
           "name": "Body Suits",
-          "qty": "3 XL/3 XXL"
+          "qty": "6 L / 6 XXL"
         },
         {
           "id": "ppe-booties",
           "name": "Booties",
-          "qty": "1 Box"
+          "qty": "2 Boxes"
         },
         {
           "id": "ppe-ear-plugs",
@@ -319,22 +253,12 @@
         {
           "id": "cleaning-deb-trash-bag-boxes",
           "name": "Trash Bag Boxes",
-          "qty": "2 Boxes"
-        },
-        {
-          "id": "demo-hand-to-sanding-pads",
-          "name": "Sanding Pads",
-          "qty": "1 Case"
+          "qty": "2 Boxes / 4 Rolls"
         },
         {
           "id": "asbestos-mol-sample-kit-checklist",
-          "name": "Sample Kit / Checklist",
+          "name": "Reconstruction Sample Bag",
           "qty": "1"
-        },
-        {
-          "id": "asbestos-mol-sample-bags-labels",
-          "name": "Sample Bags & Labels",
-          "qty": "10"
         }
       ]
     },
@@ -342,6 +266,11 @@
       "id": "tools",
       "name": "Tools",
       "items": [
+        {
+          "id": "tools-inspection-backpack",
+          "name": "Inspection Backpack",
+          "qty": "1"
+        },
         {
           "id": "demo-hand-to-a-frame-ladder",
           "name": "A Frame Ladder",
@@ -354,7 +283,7 @@
         },
         {
           "id": "demo-hand-to-gutster-demo-bar",
-          "name": "Gutster Demo Bar",
+          "name": "Heavy Demo Bar",
           "qty": "1"
         },
         {
@@ -374,7 +303,7 @@
         },
         {
           "id": "demo-hand-to-ket-saw",
-          "name": "Ket Saw",
+          "name": "Oscillating Saw",
           "qty": "1"
         },
         {
@@ -388,14 +317,9 @@
           "qty": "1"
         },
         {
-          "id": "demo-hand-to-sander",
-          "name": "Sander",
-          "qty": "2"
-        },
-        {
           "id": "demo-hand-to-stapler",
           "name": "Stapler",
-          "qty": "1"
+          "qty": "2"
         },
         {
           "id": "demo-hand-to-chalk-line",
@@ -405,16 +329,6 @@
         {
           "id": "demo-hand-to-tape-measure",
           "name": "Tape Measure",
-          "qty": "1"
-        },
-        {
-          "id": "demo-hand-to-paint-brushes-roller",
-          "name": "Paint Brushes/roller",
-          "qty": "2"
-        },
-        {
-          "id": "tool-pouch-tool-pouch",
-          "name": "Tool Pouch",
           "qty": "1"
         },
         {
@@ -434,7 +348,7 @@
         },
         {
           "id": "tool-pouch-screw-driver",
-          "name": "Screw Driver",
+          "name": "Screw Driver 9 in 1",
           "qty": "1"
         },
         {
@@ -459,29 +373,9 @@
           "qty": "3"
         },
         {
-          "id": "paperwork-ad-job-forms-10-pages-each",
-          "name": "Job forms (10 pages each)",
-          "qty": "1"
-        },
-        {
-          "id": "paperwork-ad-commercial-insurance-holders",
-          "name": "Commercial Insurance holders",
-          "qty": "1"
-        },
-        {
           "id": "paperwork-ad-business-cards",
           "name": "Business cards",
           "qty": "1 Box"
-        },
-        {
-          "id": "paperwork-ad-giveaway-folders-adverts",
-          "name": "Giveaway folders (adverts)",
-          "qty": "10"
-        },
-        {
-          "id": "paperwork-ad-print-copy-of-employee-handbook-sop",
-          "name": "Print copy of employee handbook + SOP",
-          "qty": "1"
         },
         {
           "id": "safety-vehic-first-aid-kit",
@@ -507,6 +401,7 @@
     }
   ],
   "idAliases": {
-    "paperwork-ad-binder-with-job-forms-10-pages-each": "paperwork-ad-job-forms-10-pages-each"
+    "paperwork-ad-binder-with-job-forms-10-pages-each": "paperwork-ad-job-forms-10-pages-each",
+    "asbestos-mol-sample-bags-labels": "asbestos-mol-sample-kit-checklist"
   }
 }

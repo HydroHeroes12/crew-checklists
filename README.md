@@ -80,3 +80,10 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Guide categories, material cards, and Q&A are numbered (2.1 Basics, 2.2–2.4 categories, 2.5 Q&A). Handbook chapters and sections are 6.x / 6.x.y. Numbers appear on tiles, headers, section headers, item rows, topic pages, search results, and Submit / share summaries (for example “✗ 1.1.8 Hepa Vac Bags”).
 - Numbers are generated at build time into `numbering.json` (number → {area, id, title}) by `python3 /workspace/crew-checklists-tools/make_numbering.py`. A human-readable index is at `/workspace/crew-checklists-tools/numbering_index.md`.
 - Service worker cache `hhc-v21b-2026-11-28-numbering`.
+
+## v22 (Nov 30, 2026)
+- Applied Benson’s HHR Toolbox Review Checklist (Google Sheet). Changes were on the Truck Checklist tab only; the IICRC Guide, Mitigation Training Checklist, Manual, and Handbook tabs had no Action or Notes, so their content is unchanged.
+- Truck list updated: items removed, renamed, or had minimums changed; Power & Meters and Moisture Meter Backpack sections removed; Power Box and extension cords moved under Drying & Extraction Equipment; Inspection Backpack added under Tools as a single line.
+- New **Inspection Backpack** checklist (Field Tools, area 2) with the backpack contents Benson listed. Truck checks still include one “Inspection Backpack” line under Tools. Submit for the backpack uses the share sheet until a Google Form is added.
+- Because a new top-level area was inserted in landing order, numbers after Truck shifted: 2 Inspection Backpack, 3 IICRC Water Damage Guide, 4 Shop Checklist (soon), 5 Mitigation Training Checklist, 6 Mitigation Training Manual, 7 Employee Handbook. Manual **6.x.y** still mirrors checklist **5.x.y**. Truck section numbers also changed (backpack and Power & Meters sections are gone).
+- Service worker cache `hhc-v22-2026-11-30-review`.

@@ -1,8 +1,8 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v21b-2026-11-28-numbering';
+var VERSION = 'hhc-v22-2026-11-30-review';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
-  'checklists/index.json', 'checklists/truck.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json', 'numbering.json',
+  'checklists/index.json', 'checklists/truck.json', 'checklists/inspection.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json', 'numbering.json',
   'icons/logo-header.png', 'icons/favicon-64.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', function (e) {

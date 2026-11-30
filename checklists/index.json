@@ -5,7 +5,7 @@
       "id": "field",
       "title": "Field Tools",
       "icon": "🧰",
-      "subtitle": "Truck checklist & IICRC water damage guide",
+      "subtitle": "Truck checklist, inspection backpack & IICRC water damage guide",
       "items": [
         {
           "type": "checklist",
@@ -15,6 +15,15 @@
           "subtitle": "Daily truck readiness check",
           "icon": "🚚",
           "short": "Truck"
+        },
+        {
+          "type": "checklist",
+          "id": "inspection",
+          "file": "checklists/inspection.json",
+          "title": "Inspection Backpack",
+          "subtitle": "Contents of the inspection backpack",
+          "icon": "🎒",
+          "short": "Inspection"
         },
         {
           "type": "guide",

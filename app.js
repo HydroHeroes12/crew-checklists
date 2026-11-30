@@ -2,6 +2,7 @@
    The hub lists separate facets from checklists/index.json. Each facet has its own data file and
    its own localStorage key, and they never share content:
      Truck Checklist   -> checklists/truck.json       -> hhc:state:truck
+     Inspection Backpack -> checklists/inspection.json -> hhc:state:inspection
      Training Checklist (was 30/60/90) -> checklists/onboarding.json -> hhc:state:onboarding@<person>
      Employee Handbook -> handbook/handbook.json      -> hhc:handbook:open (read-only, UI state only)
      IICRC Water Guide -> water-guide/guide.json      -> hhc:guide:open    (read-only, UI state only) */
@@ -17,16 +18,18 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
   var NUM = { byNum: {}, byId: {}, ready: null };
-  var AREA_TITLE_KEY = { 'Truck Checklist': 'truck', 'IICRC Water Damage Guide': 'guide', 'Shop Checklist': 'shop', 'Mitigation Training Checklist': 'onboarding', 'Mitigation Training Manual': 'manual', 'Employee Handbook': 'handbook' };
+  var AREA_TITLE_KEY = { 'Truck Checklist': 'truck', 'Inspection Backpack': 'inspection', 'IICRC Water Damage Guide': 'guide', 'Shop Checklist': 'shop', 'Mitigation Training Checklist': 'onboarding', 'Mitigation Training Manual': 'manual', 'Employee Handbook': 'handbook' };
   function loadNumbering() {
     if (NUM.ready) return NUM.ready;
     NUM.ready = getJSON('numbering.json').then(function (d) {
       NUM.byNum = d || {};
+      NUM.areaNum = {};
       Object.keys(NUM.byNum).forEach(function (k) {
         var e = NUM.byNum[k]; if (!e || !e.id) return;
         var ak = AREA_TITLE_KEY[e.area]; if (ak) NUM.byId[ak + '::' + e.id] = k;
+        if (ak && k.indexOf('.') < 0) NUM.areaNum[ak] = k;
       });
-    }).catch(function () { NUM.byNum = {}; });
+    }).catch(function () { NUM.byNum = {}; NUM.areaNum = {}; });
     return NUM.ready;
   }
   function numOf(area, id) { return (NUM.byId && NUM.byId[area + '::' + id]) || ''; }
@@ -34,8 +37,9 @@
   function numText(area, id) { var n = numOf(area, id); return n ? n + ' ' : ''; }
   function peerNum(n) {
     if (!n) return '';
-    if (n.indexOf('4.') === 0) return '5' + n.slice(1);
-    if (n.indexOf('5.') === 0) return '4' + n.slice(1);
+    var onb = NUM.areaNum && NUM.areaNum.onboarding, man = NUM.areaNum && NUM.areaNum.manual;
+    if (onb && (n === onb || n.indexOf(onb + '.') === 0)) return man ? man + n.slice(onb.length) : '';
+    if (man && (n === man || n.indexOf(man + '.') === 0)) return onb ? onb + n.slice(man.length) : '';
     return '';
   }
   function itemLabel(area, id, name) { return numText(area, id) + name; }
@@ -450,8 +454,9 @@
       return n;
     }
     var want = raw.trim();
-    if (NUM.byNum[want] || (want.indexOf('4.') === 0 && NUM.byNum['5' + want.slice(1)])) {
-      var mid = (NUM.byNum[want] && AREA_TITLE_KEY[NUM.byNum[want].area] === 'manual') ? NUM.byNum[want].id : (NUM.byNum['5' + want.slice(1)] || {}).id;
+    var peer = peerNum(want);
+    if (NUM.byNum[want] || (peer && NUM.byNum[peer])) {
+      var mid = (NUM.byNum[want] && AREA_TITLE_KEY[NUM.byNum[want].area] === 'manual') ? NUM.byNum[want].id : ((NUM.byNum[peer] || {}).id);
       var hit = manItems(m).filter(function (x) { return x.id === mid; })[0];
       if (hit) return [{ x: hit, s: 100 }];
     }
