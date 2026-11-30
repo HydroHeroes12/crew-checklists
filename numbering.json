@@ -92,7 +92,7 @@
  "1.2.1": {
   "area": "Truck Checklist",
   "id": "containment--zip-poles",
-  "title": "Zip Poles"
+  "title": "Tension Posts"
  },
  "1.2.2": {
   "area": "Truck Checklist",
@@ -276,45 +276,50 @@
  },
  "1.5.11": {
   "area": "Truck Checklist",
+  "id": "tools-milwaukee-battery-charger",
+  "title": "Milwaukee Battery Charger"
+ },
+ "1.5.12": {
+  "area": "Truck Checklist",
   "id": "demo-hand-to-stapler",
   "title": "Stapler"
  },
- "1.5.12": {
+ "1.5.13": {
   "area": "Truck Checklist",
   "id": "demo-hand-to-chalk-line",
   "title": "Chalk Line"
  },
- "1.5.13": {
+ "1.5.14": {
   "area": "Truck Checklist",
   "id": "demo-hand-to-tape-measure",
   "title": "Tape Measure"
  },
- "1.5.14": {
+ "1.5.15": {
   "area": "Truck Checklist",
   "id": "tool-pouch-hook-knife",
   "title": "Hook Knife"
  },
- "1.5.15": {
+ "1.5.16": {
   "area": "Truck Checklist",
   "id": "tool-pouch-razor-blade",
   "title": "Razor Blade"
  },
- "1.5.16": {
+ "1.5.17": {
   "area": "Truck Checklist",
   "id": "tool-pouch-door-popper",
   "title": "Door Popper"
  },
- "1.5.17": {
+ "1.5.18": {
   "area": "Truck Checklist",
   "id": "tool-pouch-screw-driver",
   "title": "Screw Driver 9 in 1"
  },
- "1.5.18": {
+ "1.5.19": {
   "area": "Truck Checklist",
   "id": "contents-han-furniture-blocks",
   "title": "Furniture Blocks"
  },
- "1.5.19": {
+ "1.5.20": {
   "area": "Truck Checklist",
   "id": "contents-han-sliders",
   "title": "Sliders"
@@ -386,40 +391,45 @@
  },
  "2.1.6": {
   "area": "Inspection Backpack",
+  "id": "insp-milwaukee-batteries-for-drill",
+  "title": "2 Milwaukee Batteries for Drill"
+ },
+ "2.1.7": {
+  "area": "Inspection Backpack",
   "id": "insp-utility-knife",
   "title": "Utility Knife"
  },
- "2.1.7": {
+ "2.1.8": {
   "area": "Inspection Backpack",
   "id": "insp-asbestos-testing-bags",
   "title": "Asbestos testing bags"
  },
- "2.1.8": {
+ "2.1.9": {
   "area": "Inspection Backpack",
   "id": "insp-backup-batteries-for-meters",
   "title": "Backup Batteries for meters"
  },
- "2.1.9": {
+ "2.1.10": {
   "area": "Inspection Backpack",
   "id": "insp-laser-measuring-tape",
   "title": "Laser measuring tape"
  },
- "2.1.10": {
+ "2.1.11": {
   "area": "Inspection Backpack",
   "id": "insp-tape-measure",
   "title": "Tape measure"
  },
- "2.1.11": {
+ "2.1.12": {
   "area": "Inspection Backpack",
   "id": "insp-flashlight",
   "title": "Flashlight"
  },
- "2.1.12": {
+ "2.1.13": {
   "area": "Inspection Backpack",
   "id": "insp-headlamp",
   "title": "Headlamp"
  },
- "2.1.13": {
+ "2.1.14": {
   "area": "Inspection Backpack",
   "id": "insp-knee-pads",
   "title": "Knee pads"

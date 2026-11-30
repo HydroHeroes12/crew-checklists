@@ -130,8 +130,8 @@
       "items": [
         {
           "id": "containment--zip-poles",
-          "name": "Zip Poles",
-          "qty": "8 Poles"
+          "name": "Tension Posts",
+          "qty": "8 Posts"
         },
         {
           "id": "containment--zippers",
@@ -314,6 +314,11 @@
         {
           "id": "demo-hand-to-drill-bits",
           "name": "Drill bits",
+          "qty": "1"
+        },
+        {
+          "id": "tools-milwaukee-battery-charger",
+          "name": "Milwaukee Battery Charger",
           "qty": "1"
         },
         {

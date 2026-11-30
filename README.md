@@ -87,3 +87,10 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - New **Inspection Backpack** checklist (Field Tools, area 2) with the backpack contents Benson listed. Truck checks still include one “Inspection Backpack” line under Tools. Submit for the backpack uses the share sheet until a Google Form is added.
 - Because a new top-level area was inserted in landing order, numbers after Truck shifted: 2 Inspection Backpack, 3 IICRC Water Damage Guide, 4 Shop Checklist (soon), 5 Mitigation Training Checklist, 6 Mitigation Training Manual, 7 Employee Handbook. Manual **6.x.y** still mirrors checklist **5.x.y**. Truck section numbers also changed (backpack and Power & Meters sections are gone).
 - Service worker cache `hhc-v22-2026-11-30-review`.
+
+## v22b (Nov 30, 2026)
+- Inspection Backpack checklist no longer asks which truck. The info card is name (from Profile) and date only — no dropdown.
+- Added **2 Milwaukee Batteries for Drill** (min 2) immediately after Drill / Drill Bits. Truck Checklist is unchanged.
+- Added **Milwaukee Battery Charger** (min 1) to the Truck Checklist Tools section, after Drill bits.
+- Renamed **Zip Poles** to **Tension Posts** (and “zip pole(s)” to “tension post(s)”) in the truck list, training how-to, and Training Manual. Guide and handbook had no zip-pole wording. Zippers and zip doors are unchanged.
+- Service worker cache `hhc-v22b-2026-11-30-backpack`.

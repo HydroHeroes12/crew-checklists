@@ -23,20 +23,6 @@
       "remember": true
     },
     {
-      "id": "truck",
-      "label": "Truck",
-      "type": "select",
-      "choose": "Choose a truck…",
-      "choices": [
-        "Blue Van 1",
-        "Blue Van 2",
-        "GMC Box Truck",
-        "Extraction Truck (Pepe)"
-      ],
-      "required": true,
-      "remember": false
-    },
-    {
       "id": "date",
       "label": "Date",
       "type": "date",
@@ -72,6 +58,11 @@
           "id": "insp-drill-bits",
           "name": "Drill Bits",
           "qty": "1"
+        },
+        {
+          "id": "insp-milwaukee-batteries-for-drill",
+          "name": "2 Milwaukee Batteries for Drill",
+          "qty": "2"
         },
         {
           "id": "insp-utility-knife",
