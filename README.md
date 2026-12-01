@@ -102,3 +102,8 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Merged items keep the surviving id; absorbed ids are in `idAliases` (saved checks/sign-offs carry over). Removed items are in `removedIds`. Manual merged topics: `manual.json` `idAliases`, used by `manReads` and `manFind` so old links and read marks still work.
 - Proposal PDF and build scripts: /workspace/crew-checklists-review/ (spec.py, build.py, make_numbering_proposed.py, numbering_index.md).
 - Numbering regenerated (numbering.json, /workspace/crew-checklists-tools/numbering_index.md); verify.py updated for the 56-item topic layout.
+
+## v24 (Dec 1, 2026)
+- Truck Checklist: new **Floor Protection** section (1.3) after Containment: 1.3.1 Sticky plastic (carpet protection film), carpet only (min 1 Roll); 1.3.2 Canvas floor runners, 4 ft x 15 ft (min 4). Later truck sections shift: Chemicals & Cleaning 1.4, PPE & Consumables 1.5, Tools 1.6, Paperwork & Safety 1.7. Truck total 59 → 61.
+- Training checklist 5.5.1 / manual 6.5.1 truck walk-through now lists Floor Protection (manual step also updated to the current sections and Inspection Backpack); 5.10.1 / 6.10.1 adds the floor-protection line (sticky plastic on carpet only, canvas runners on walkways).
+- Service worker cache `hhc-v24-2026-12-01-floorprotect`.

@@ -3,7 +3,7 @@
   "title": "Truck Checklist",
   "subtitle": "Daily truck readiness check",
   "icon": "🚚",
-  "version": "2026-11-30",
+  "version": "2026-12-01",
   "readyMessage": "Truck ready!",
   "itemFields": [
     "yesno"
@@ -172,6 +172,22 @@
           "id": "containment--staples-standard",
           "name": "Staples Standard",
           "qty": "2 Boxes"
+        }
+      ]
+    },
+    {
+      "id": "floor-protection",
+      "name": "Floor Protection",
+      "items": [
+        {
+          "id": "floor-prot-sticky-plastic-carpet",
+          "name": "Sticky plastic (carpet protection film), carpet only",
+          "qty": "1 Roll"
+        },
+        {
+          "id": "floor-prot-canvas-runners-4x15",
+          "name": "Canvas floor runners, 4 ft x 15 ft",
+          "qty": "4"
         }
       ]
     },
