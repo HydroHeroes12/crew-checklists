@@ -1,5 +1,5 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v22b-2026-11-30-backpack';
+var VERSION = 'hhc-v23-2026-12-01-training-reorg';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/inspection.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json', 'numbering.json',

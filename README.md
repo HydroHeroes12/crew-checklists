@@ -94,3 +94,11 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Added **Milwaukee Battery Charger** (min 1) to the Truck Checklist Tools section, after Drill bits.
 - Renamed **Zip Poles** to **Tension Posts** (and “zip pole(s)” to “tension post(s)”) in the truck list, training how-to, and Training Manual. Guide and handbook had no zip-pole wording. Zippers and zip doors are unchanged.
 - Service worker cache `hhc-v22b-2026-11-30-backpack`.
+
+## v23 (Dec 1, 2026)
+- Approved by Benson Dec 1 ("put it live"). Service worker cache `hhc-v23-2026-12-01-training-reorg`.
+- Mitigation Training Checklist and Manual reorganized by topic (13 sections, 68 → 56 items) from Benson's review-sheet notes plus his request to merge duplicates and keep related topics together (all Clean Claims documentation in one section).
+- Each item carries `phase` ("First 7 days" / "By 30 days" / "By 90 days"), shown as a tag under the item name (app.js label line).
+- Merged items keep the surviving id; absorbed ids are in `idAliases` (saved checks/sign-offs carry over). Removed items are in `removedIds`. Manual merged topics: `manual.json` `idAliases`, used by `manReads` and `manFind` so old links and read marks still work.
+- Proposal PDF and build scripts: /workspace/crew-checklists-review/ (spec.py, build.py, make_numbering_proposed.py, numbering_index.md).
+- Numbering regenerated (numbering.json, /workspace/crew-checklists-tools/numbering_index.md); verify.py updated for the 56-item topic layout.

@@ -1246,13 +1246,13 @@
  },
  "5.1": {
   "area": "Mitigation Training Checklist",
-  "id": "d7",
-  "title": "First 7 Days – Orientation & Core Basics"
+  "id": "orient",
+  "title": "Orientation, Policies & Payroll (ADP)"
  },
  "6.1": {
   "area": "Mitigation Training Manual",
-  "id": "d7",
-  "title": "First 7 Days – Orientation & Core Basics"
+  "id": "orient",
+  "title": "Orientation, Policies & Payroll (ADP)"
  },
  "5.1.1": {
   "area": "Mitigation Training Checklist",
@@ -1266,690 +1266,670 @@
  },
  "5.1.2": {
   "area": "Mitigation Training Checklist",
-  "id": "d7-set-up-adp-jobber-clean-claims-logins",
-  "title": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures"
- },
- "6.1.2": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-set-up-adp-jobber-clean-claims-logins",
-  "title": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures"
- },
- "5.1.3": {
-  "area": "Mitigation Training Checklist",
   "id": "d7-demonstrate-adp-app",
   "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
  },
- "6.1.3": {
+ "6.1.2": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-demonstrate-adp-app",
   "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
  },
- "5.1.4": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
-  "title": "Review on-call rotation and daily check-in process"
- },
- "6.1.4": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-review-on-call-rotation-and-daily-check-in-proce",
-  "title": "Review on-call rotation and daily check-in process"
- },
- "5.1.5": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
-  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
- },
- "6.1.5": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-safety-overview-ppe-respirator-warehouse-layout-",
-  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
- },
- "5.1.6": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-dress-code-standards",
-  "title": "Dress code standards"
- },
- "6.1.6": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-dress-code-standards",
-  "title": "Dress code standards"
- },
- "5.1.7": {
+ "5.1.3": {
   "area": "Mitigation Training Checklist",
   "id": "d7-on-time-daily",
   "title": "On time daily"
  },
- "6.1.7": {
+ "6.1.3": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-on-time-daily",
   "title": "On time daily"
  },
- "5.1.8": {
+ "5.1.4": {
   "area": "Mitigation Training Checklist",
-  "id": "d7-review-truck-setup-organization-and-trash-dispos",
-  "title": "Review truck setup, organization, and trash disposal procedures"
+  "id": "d7-dress-code-standards",
+  "title": "Dress code standards"
  },
- "6.1.8": {
+ "6.1.4": {
   "area": "Mitigation Training Manual",
-  "id": "m-d7-review-truck-setup-organization-and-trash-dispos",
-  "title": "Review truck setup, organization, and trash disposal procedures"
+  "id": "m-d7-dress-code-standards",
+  "title": "Dress code standards"
  },
- "5.1.9": {
+ "5.2": {
   "area": "Mitigation Training Checklist",
-  "id": "d7-operational-company-apps",
-  "title": "Operational Company Apps – ADP, Jobber and Clean Claims"
+  "id": "apps",
+  "title": "Company Apps & HHR Toolbox"
  },
- "6.1.9": {
+ "6.2": {
   "area": "Mitigation Training Manual",
-  "id": "m-d7-operational-company-apps",
-  "title": "Operational Company Apps – ADP, Jobber and Clean Claims"
+  "id": "apps",
+  "title": "Company Apps & HHR Toolbox"
  },
- "5.1.10": {
+ "5.2.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-set-up-adp-jobber-clean-claims-logins",
+  "title": "Set up and use the company apps: ADP, Jobber and Clean Claims"
+ },
+ "6.2.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-set-up-adp-jobber-clean-claims-logins",
+  "title": "Set up and use the company apps: ADP, Jobber and Clean Claims"
+ },
+ "5.2.2": {
   "area": "Mitigation Training Checklist",
   "id": "d7-install-crew-hub-app",
-  "title": "Install the HHR Toolbox app on your phone (Add to Home Screen)"
+  "title": "Install the HHR Toolbox app and use it as your training record"
  },
- "6.1.10": {
+ "6.2.2": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-install-crew-hub-app",
-  "title": "Install the HHR Toolbox app on your phone (Add to Home Screen)"
+  "title": "Install the HHR Toolbox app and use it as your training record"
  },
- "5.1.11": {
+ "5.2.3": {
   "area": "Mitigation Training Checklist",
   "id": "d7-find-policies-employee-handbook",
   "title": "Find company policies in the Employee Handbook (HHR Toolbox app)"
  },
- "6.1.11": {
+ "6.2.3": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-find-policies-employee-handbook",
   "title": "Find company policies in the Employee Handbook (HHR Toolbox app)"
  },
- "5.1.12": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
-  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
- },
- "6.1.12": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-identify-basic-equipment-dehumidifier-air-mover-",
-  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
- },
- "5.1.13": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-observe-equipment-decontamination-and-cleaning",
-  "title": "Observe equipment decontamination and cleaning"
- },
- "6.1.13": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-observe-equipment-decontamination-and-cleaning",
-  "title": "Observe equipment decontamination and cleaning"
- },
- "5.1.14": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-learn-basic-communication-soft-skills",
-  "title": "Learn basic communication & soft skills"
- },
- "6.1.14": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-learn-basic-communication-soft-skills",
-  "title": "Learn basic communication & soft skills"
- },
- "5.1.15": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-maintain-personal-tools",
-  "title": "Maintain personal tools"
- },
- "6.1.15": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-maintain-personal-tools",
-  "title": "Maintain personal tools"
- },
- "5.1.16": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-accurately-read-tape-measure",
-  "title": "Accurately read tape measure"
- },
- "6.1.16": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-accurately-read-tape-measure",
-  "title": "Accurately read tape measure"
- },
- "5.1.17": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-hhr-toolbox-is-your-training-record",
-  "title": "HHR Toolbox is your training record"
- },
- "6.1.17": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-hhr-toolbox-is-your-training-record",
-  "title": "HHR Toolbox is your training record"
- },
- "5.1.18": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-learn-water-extraction-and-apply-antimicrobial-s",
-  "title": "Learn water extraction and apply antimicrobial (supervised)"
- },
- "6.1.18": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-learn-water-extraction-and-apply-antimicrobial-s",
-  "title": "Learn water extraction and apply antimicrobial (supervised)"
- },
- "5.1.19": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-main-water-shut-off",
-  "title": "MAIN WATER SHUT OFF"
- },
- "6.1.19": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-main-water-shut-off",
-  "title": "MAIN WATER SHUT OFF"
- },
- "5.1.20": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-observe-content-manipulation-and-daily-cleanup-r",
-  "title": "Observe content manipulation and daily cleanup routines"
- },
- "6.1.20": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-observe-content-manipulation-and-daily-cleanup-r",
-  "title": "Observe content manipulation and daily cleanup routines"
- },
- "5.1.21": {
-  "area": "Mitigation Training Checklist",
-  "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
-  "title": "Supervisor review and goal setting for 30-Day plan"
- },
- "6.1.21": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d7-supervisor-review-and-goal-setting-for-30-day-pl",
-  "title": "Supervisor review and goal setting for 30-Day plan"
- },
- "5.2": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30",
-  "title": "30-Day Checklist – Field Skills & Equipment Use"
- },
- "6.2": {
-  "area": "Mitigation Training Manual",
-  "id": "d30",
-  "title": "30-Day Checklist – Field Skills & Equipment Use"
- },
- "5.2.1": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
-  "title": "Perform full truck setup and daily restock – Fuel & company credit card rules"
- },
- "6.2.1": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-full-truck-setup-and-daily-restock-fuel-",
-  "title": "Perform full truck setup and daily restock – Fuel & company credit card rules"
- },
- "5.2.2": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-complete-truck-checklist-crew-hub",
-  "title": "Complete the Truck Checklist in the HHR Toolbox app"
- },
- "6.2.2": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-complete-truck-checklist-crew-hub",
-  "title": "Complete the Truck Checklist in the HHR Toolbox app"
- },
- "5.2.3": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-final-job-cleaning-post-mitigation",
-  "title": "Perform final job cleaning (post-mitigation)"
- },
- "6.2.3": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-final-job-cleaning-post-mitigation",
-  "title": "Perform final job cleaning (post-mitigation)"
- },
  "5.2.4": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
-  "title": "Use moisture meter to capture readings & monitoring"
- },
- "6.2.4": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-use-moisture-meter-to-capture-readings-monitorin",
-  "title": "Use moisture meter to capture readings & monitoring"
- },
- "5.2.5": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-use-thermal-camera-to-locate-water-migration",
-  "title": "Use thermal camera to locate water migration"
- },
- "6.2.5": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-use-thermal-camera-to-locate-water-migration",
-  "title": "Use thermal camera to locate water migration"
- },
- "5.2.6": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-water-extraction-steam-cleaning-with-too",
-  "title": "Perform water extraction/steam cleaning with tools independently"
- },
- "6.2.6": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-water-extraction-steam-cleaning-with-too",
-  "title": "Perform water extraction/steam cleaning with tools independently"
- },
- "5.2.7": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
-  "title": "Mix and apply antimicrobial appropriately / RMR application"
- },
- "6.2.7": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
-  "title": "Mix and apply antimicrobial appropriately / RMR application"
- },
- "5.2.8": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-move-and-protect-contents-during-mitigation-furn",
-  "title": "Move and protect contents during mitigation / furniture blocks"
- },
- "6.2.8": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-move-and-protect-contents-during-mitigation-furn",
-  "title": "Move and protect contents during mitigation / furniture blocks"
- },
- "5.2.9": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
-  "title": "Set up air movers, dehumidifiers, and air scrubbers"
- },
- "6.2.9": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
-  "title": "Set up air movers, dehumidifiers, and air scrubbers"
- },
- "5.2.10": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-dehumidifier-line-setup-and-draining",
-  "title": "Perform dehumidifier line setup and draining"
- },
- "6.2.10": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-dehumidifier-line-setup-and-draining",
-  "title": "Perform dehumidifier line setup and draining"
- },
- "5.2.11": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-hole-drilling-at-baseboard-height",
-  "title": "Perform hole drilling at baseboard height"
- },
- "6.2.11": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-hole-drilling-at-baseboard-height",
-  "title": "Perform hole drilling at baseboard height"
- },
- "5.2.12": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-set-up-containment-and-negative-air-layflat",
-  "title": "Set up containment and negative air layflat"
- },
- "6.2.12": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-set-up-containment-and-negative-air-layflat",
-  "title": "Set up containment and negative air layflat"
- },
- "5.2.13": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-complete-category-3-cleaning-with-supervision",
-  "title": "Complete Category 3 cleaning (with supervision)"
- },
- "6.2.13": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-complete-category-3-cleaning-with-supervision",
-  "title": "Complete Category 3 cleaning (with supervision)"
- },
- "5.2.14": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-specialty-equipment-operation",
-  "title": "Specialty equipment operation"
- },
- "6.2.14": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-specialty-equipment-operation",
-  "title": "Specialty equipment operation"
- },
- "5.2.15": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
-  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
- },
- "6.2.15": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
-  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
- },
- "5.2.16": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
-  "title": "Safely operate trucks – reversing, trailers & hitches"
- },
- "6.2.16": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-safely-operate-trucks-reversing-trailers-hitches",
-  "title": "Safely operate trucks – reversing, trailers & hitches"
- },
- "5.2.17": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
-  "title": "Operating extraction truck – dump, clean & antimicrobial"
- },
- "6.2.17": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-operating-extraction-truck-dump-clean-antimicrob",
-  "title": "Operating extraction truck – dump, clean & antimicrobial"
- },
- "5.2.18": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-disposal-procedures",
-  "title": "Disposal procedures"
- },
- "6.2.18": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-disposal-procedures",
-  "title": "Disposal procedures"
- },
- "5.2.19": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-clean-claims-final-documentation",
-  "title": "Clean Claims final documentation"
- },
- "6.2.19": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-clean-claims-final-documentation",
-  "title": "Clean Claims final documentation"
- },
- "5.2.20": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-detach-baseboards-doors-and-hardware",
-  "title": "Detach baseboards, doors, and hardware"
- },
- "6.2.20": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-detach-baseboards-doors-and-hardware",
-  "title": "Detach baseboards, doors, and hardware"
- },
- "5.2.21": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
-  "title": "Detach and cut carpet and drywall correctly"
- },
- "6.2.21": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-detach-and-cut-carpet-and-drywall-correctly",
-  "title": "Detach and cut carpet and drywall correctly"
- },
- "5.2.22": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
-  "title": "Mark and cut drywall at correct height / Chalk line"
- },
- "6.2.22": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
-  "title": "Mark and cut drywall at correct height / Chalk line"
- },
- "5.2.23": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-review-cut-materials-checklist-for-job-documenta",
-  "title": "Review cut materials checklist for job documentation"
- },
- "6.2.23": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-review-cut-materials-checklist-for-job-documenta",
-  "title": "Review cut materials checklist for job documentation"
- },
- "5.2.24": {
   "area": "Mitigation Training Checklist",
   "id": "d30-use-iicrc-guide-ask-a-question",
   "title": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)"
  },
- "6.2.24": {
+ "6.2.4": {
   "area": "Mitigation Training Manual",
   "id": "m-d30-use-iicrc-guide-ask-a-question",
   "title": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)"
  },
- "5.2.25": {
-  "area": "Mitigation Training Checklist",
-  "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
-  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
- },
- "6.2.25": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d30-supervisor-evaluation-readiness-for-60-day-skill",
-  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
- },
  "5.3": {
   "area": "Mitigation Training Checklist",
-  "id": "d90",
-  "title": "90-Day Checklist – Full Field Readiness & Independence"
+  "id": "comm",
+  "title": "Communication & Check-ins"
  },
  "6.3": {
   "area": "Mitigation Training Manual",
-  "id": "d90",
-  "title": "90-Day Checklist – Full Field Readiness & Independence"
+  "id": "comm",
+  "title": "Communication & Check-ins"
  },
  "5.3.1": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
-  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
+  "id": "d7-learn-basic-communication-soft-skills",
+  "title": "Communicate with customers clearly and professionally"
  },
  "6.3.1": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-perform-full-crawlspace-entry-inspection-and-cle",
-  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
+  "id": "m-d7-learn-basic-communication-soft-skills",
+  "title": "Communicate with customers clearly and professionally"
  },
  "5.3.2": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-execute-carpet-cleaning-and-extraction-wand-and-",
-  "title": "Execute carpet cleaning and extraction (wand and portable)"
+  "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
+  "title": "On-call rotation, daily check-in, and who to call"
  },
  "6.3.2": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-execute-carpet-cleaning-and-extraction-wand-and-",
-  "title": "Execute carpet cleaning and extraction (wand and portable)"
+  "id": "m-d7-review-on-call-rotation-and-daily-check-in-proce",
+  "title": "On-call rotation, daily check-in, and who to call"
  },
- "5.3.3": {
+ "5.4": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-operate-and-drive-box-truck-safely-including-par",
-  "title": "Operate and drive box truck safely (including parking and fueling)"
+  "id": "safety",
+  "title": "Safety, PPE & Hazards"
  },
- "6.3.3": {
+ "6.4": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-operate-and-drive-box-truck-safely-including-par",
-  "title": "Operate and drive box truck safely (including parking and fueling)"
+  "id": "safety",
+  "title": "Safety, PPE & Hazards"
  },
- "5.3.4": {
+ "5.4.1": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-put-chains-on-truck-tires-correctly-for-winter-c",
-  "title": "Put chains on truck tires correctly for winter conditions"
+  "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
+  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
  },
- "6.3.4": {
+ "6.4.1": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-put-chains-on-truck-tires-correctly-for-winter-c",
-  "title": "Put chains on truck tires correctly for winter conditions"
+  "id": "m-d7-safety-overview-ppe-respirator-warehouse-layout-",
+  "title": "Safety Overview: PPE, respirator, warehouse layout & organization"
  },
- "5.3.5": {
-  "area": "Mitigation Training Checklist",
-  "id": "d90-perform-sketching-of-property-layout",
-  "title": "Perform sketching of property layout"
- },
- "6.3.5": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d90-perform-sketching-of-property-layout",
-  "title": "Perform sketching of property layout"
- },
- "5.3.6": {
-  "area": "Mitigation Training Checklist",
-  "id": "d90-upload-proper-photo-documentation-to-clean-claim",
-  "title": "Upload proper photo documentation to Clean Claims"
- },
- "6.3.6": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d90-upload-proper-photo-documentation-to-clean-claim",
-  "title": "Upload proper photo documentation to Clean Claims"
- },
- "5.3.7": {
-  "area": "Mitigation Training Checklist",
-  "id": "d90-record-daily-moisture-readings-in-clean-claims",
-  "title": "Record daily moisture readings in Clean Claims"
- },
- "6.3.7": {
-  "area": "Mitigation Training Manual",
-  "id": "m-d90-record-daily-moisture-readings-in-clean-claims",
-  "title": "Record daily moisture readings in Clean Claims"
- },
- "5.3.8": {
+ "5.4.2": {
   "area": "Mitigation Training Checklist",
   "id": "d90-understand-asbestos-testing-before-work",
   "title": "Understand what needs to be tested for asbestos before work starts"
  },
- "6.3.8": {
+ "6.4.2": {
   "area": "Mitigation Training Manual",
   "id": "m-d90-understand-asbestos-testing-before-work",
   "title": "Understand what needs to be tested for asbestos before work starts"
  },
- "5.3.9": {
+ "5.4.3": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-write-thorough-job-notes-for-each-visit",
-  "title": "Write thorough job notes for each visit in Jobber"
+  "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
+  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
  },
- "6.3.9": {
+ "6.4.3": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-write-thorough-job-notes-for-each-visit",
-  "title": "Write thorough job notes for each visit in Jobber"
+  "id": "m-d90-perform-full-crawlspace-entry-inspection-and-cle",
+  "title": "Perform full crawlspace entry, inspection, and cleanup safely"
  },
- "5.3.10": {
+ "5.5": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-complete-room-scope-sheets-accurately",
-  "title": "Complete room scope sheets accurately"
+  "id": "truck",
+  "title": "Truck, Vehicles & Fuel"
  },
- "6.3.10": {
+ "6.5": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-complete-room-scope-sheets-accurately",
-  "title": "Complete room scope sheets accurately"
+  "id": "truck",
+  "title": "Truck, Vehicles & Fuel"
  },
- "5.3.11": {
+ "5.5.1": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-communicate-with-customers-clearly-and-professio",
-  "title": "Communicate with customers clearly and professionally"
+  "id": "d7-review-truck-setup-organization-and-trash-dispos",
+  "title": "Truck setup, organization, cleanliness and trash disposal"
  },
- "6.3.11": {
+ "6.5.1": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-communicate-with-customers-clearly-and-professio",
-  "title": "Communicate with customers clearly and professionally"
+  "id": "m-d7-review-truck-setup-organization-and-trash-dispos",
+  "title": "Truck setup, organization, cleanliness and trash disposal"
  },
- "5.3.12": {
+ "5.5.2": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-perform-complete-job-setup-in-jobber",
-  "title": "Perform complete job setup in Jobber"
+  "id": "d30-complete-truck-checklist-crew-hub",
+  "title": "Complete the Truck Checklist in the HHR Toolbox app and restock daily"
  },
- "6.3.12": {
+ "6.5.2": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-perform-complete-job-setup-in-jobber",
-  "title": "Perform complete job setup in Jobber"
+  "id": "m-d30-complete-truck-checklist-crew-hub",
+  "title": "Complete the Truck Checklist in the HHR Toolbox app and restock daily"
  },
- "5.3.13": {
+ "5.5.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
+  "title": "Fuel and company credit card rules"
+ },
+ "6.5.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-full-truck-setup-and-daily-restock-fuel-",
+  "title": "Fuel and company credit card rules"
+ },
+ "5.5.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
+  "title": "Safely operate trucks and trailers: walk-around, backing, hitching"
+ },
+ "6.5.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-safely-operate-trucks-reversing-trailers-hitches",
+  "title": "Safely operate trucks and trailers: walk-around, backing, hitching"
+ },
+ "5.5.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d90-operate-and-drive-box-truck-safely-including-par",
+  "title": "Operate and drive box truck safely (including parking and fueling)"
+ },
+ "6.5.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d90-operate-and-drive-box-truck-safely-including-par",
+  "title": "Operate and drive box truck safely (including parking and fueling)"
+ },
+ "5.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "tools",
+  "title": "Tools & Measuring"
+ },
+ "6.6": {
+  "area": "Mitigation Training Manual",
+  "id": "tools",
+  "title": "Tools & Measuring"
+ },
+ "5.6.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-maintain-personal-tools",
+  "title": "Maintain personal tools"
+ },
+ "6.6.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-maintain-personal-tools",
+  "title": "Maintain personal tools"
+ },
+ "5.6.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-accurately-read-tape-measure",
+  "title": "Accurately read tape measure"
+ },
+ "6.6.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-accurately-read-tape-measure",
+  "title": "Accurately read tape measure"
+ },
+ "5.7": {
+  "area": "Mitigation Training Checklist",
+  "id": "equip",
+  "title": "Drying Equipment & Power"
+ },
+ "6.7": {
+  "area": "Mitigation Training Manual",
+  "id": "equip",
+  "title": "Drying Equipment & Power"
+ },
+ "5.7.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
+  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
+ },
+ "6.7.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-identify-basic-equipment-dehumidifier-air-mover-",
+  "title": "Identify basic equipment: dehumidifier, air mover/scrubber"
+ },
+ "5.7.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-observe-equipment-decontamination-and-cleaning",
+  "title": "Observe equipment decontamination and cleaning"
+ },
+ "6.7.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-observe-equipment-decontamination-and-cleaning",
+  "title": "Observe equipment decontamination and cleaning"
+ },
+ "5.7.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+  "title": "Set up air movers, dehumidifiers, and air scrubbers"
+ },
+ "6.7.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+  "title": "Set up air movers, dehumidifiers, and air scrubbers"
+ },
+ "5.7.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-manage-power-amps-circuits-breakers-gfci",
+  "title": "Manage power on the job: equipment amps, balancing circuits, breaker panel and GFCI"
+ },
+ "6.7.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-manage-power-amps-circuits-breakers-gfci",
+  "title": "Manage power on the job: equipment amps, balancing circuits, breaker panel and GFCI"
+ },
+ "5.7.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-dehumidifier-line-setup-and-draining",
+  "title": "Perform dehumidifier line setup and draining"
+ },
+ "6.7.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-dehumidifier-line-setup-and-draining",
+  "title": "Perform dehumidifier line setup and draining"
+ },
+ "5.7.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-specialty-equipment-operation",
+  "title": "Set up and run floor drying mats"
+ },
+ "6.7.6": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-specialty-equipment-operation",
+  "title": "Set up and run floor drying mats"
+ },
+ "5.7.7": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-drymatic-heater-and-heat-mats",
+  "title": "Set up and run the Drymatic heater and heat mats"
+ },
+ "6.7.7": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-drymatic-heater-and-heat-mats",
+  "title": "Set up and run the Drymatic heater and heat mats"
+ },
+ "5.8": {
+  "area": "Mitigation Training Checklist",
+  "id": "extract",
+  "title": "Water Shut-off, Extraction & Antimicrobial"
+ },
+ "6.8": {
+  "area": "Mitigation Training Manual",
+  "id": "extract",
+  "title": "Water Shut-off, Extraction & Antimicrobial"
+ },
+ "5.8.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-main-water-shut-off",
+  "title": "MAIN WATER SHUT OFF"
+ },
+ "6.8.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-main-water-shut-off",
+  "title": "MAIN WATER SHUT OFF"
+ },
+ "5.8.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-water-extraction-steam-cleaning-with-too",
+  "title": "Perform water extraction: turn on the extractor, hook up the hoses, and use the tools"
+ },
+ "6.8.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-water-extraction-steam-cleaning-with-too",
+  "title": "Perform water extraction: turn on the extractor, hook up the hoses, and use the tools"
+ },
+ "5.8.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
+  "title": "Operating extraction truck – dump, clean & antimicrobial"
+ },
+ "6.8.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-operating-extraction-truck-dump-clean-antimicrob",
+  "title": "Operating extraction truck – dump, clean & antimicrobial"
+ },
+ "5.8.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+  "title": "Mix and apply antimicrobial appropriately / RMR application"
+ },
+ "6.8.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+  "title": "Mix and apply antimicrobial appropriately / RMR application"
+ },
+ "5.9": {
+  "area": "Mitigation Training Checklist",
+  "id": "moist",
+  "title": "Moisture Readings & Drying"
+ },
+ "6.9": {
+  "area": "Mitigation Training Manual",
+  "id": "moist",
+  "title": "Moisture Readings & Drying"
+ },
+ "5.9.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
+  "title": "Use moisture meter to capture readings & monitoring"
+ },
+ "6.9.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-use-moisture-meter-to-capture-readings-monitorin",
+  "title": "Use moisture meter to capture readings & monitoring"
+ },
+ "5.9.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-use-thermal-camera-to-locate-water-migration",
+  "title": "Use thermal camera to locate water migration"
+ },
+ "6.9.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-use-thermal-camera-to-locate-water-migration",
+  "title": "Use thermal camera to locate water migration"
+ },
+ "5.9.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-hole-drilling-at-baseboard-height",
+  "title": "Perform hole drilling at baseboard height"
+ },
+ "6.9.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-hole-drilling-at-baseboard-height",
+  "title": "Perform hole drilling at baseboard height"
+ },
+ "5.10": {
+  "area": "Mitigation Training Checklist",
+  "id": "demo",
+  "title": "Contents, Demo & Disposal"
+ },
+ "6.10": {
+  "area": "Mitigation Training Manual",
+  "id": "demo",
+  "title": "Contents, Demo & Disposal"
+ },
+ "5.10.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-move-and-protect-contents-during-mitigation-furn",
+  "title": "Move and protect contents, and leave the site clean each day"
+ },
+ "6.10.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-move-and-protect-contents-during-mitigation-furn",
+  "title": "Move and protect contents, and leave the site clean each day"
+ },
+ "5.10.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-detach-baseboards-doors-and-hardware",
+  "title": "Detach baseboards, doors, and hardware"
+ },
+ "6.10.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-detach-baseboards-doors-and-hardware",
+  "title": "Detach baseboards, doors, and hardware"
+ },
+ "5.10.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
+  "title": "Remove carpet, pad and LVP flooring"
+ },
+ "6.10.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-detach-and-cut-carpet-and-drywall-correctly",
+  "title": "Remove carpet, pad and LVP flooring"
+ },
+ "5.10.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+  "title": "Mark and cut drywall at the correct height (chalk line)"
+ },
+ "6.10.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+  "title": "Mark and cut drywall at the correct height (chalk line)"
+ },
+ "5.10.5": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-take-matching-samples-for-rebuild",
+  "title": "Take matching samples for the rebuild (Sample Kit)"
+ },
+ "6.10.5": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-take-matching-samples-for-rebuild",
+  "title": "Take matching samples for the rebuild (Sample Kit)"
+ },
+ "5.10.6": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-disposal-procedures",
+  "title": "Disposal procedures"
+ },
+ "6.10.6": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-disposal-procedures",
+  "title": "Disposal procedures"
+ },
+ "5.11": {
+  "area": "Mitigation Training Checklist",
+  "id": "contain",
+  "title": "Containment, Category 3 & Mold"
+ },
+ "6.11": {
+  "area": "Mitigation Training Manual",
+  "id": "contain",
+  "title": "Containment, Category 3 & Mold"
+ },
+ "5.11.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-set-up-containment-and-negative-air-layflat",
+  "title": "Set up containment and negative air layflat"
+ },
+ "6.11.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-set-up-containment-and-negative-air-layflat",
+  "title": "Set up containment and negative air layflat"
+ },
+ "5.11.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-complete-category-3-cleaning-with-supervision",
+  "title": "Complete Category 3 cleaning (with supervision)"
+ },
+ "6.11.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-complete-category-3-cleaning-with-supervision",
+  "title": "Complete Category 3 cleaning (with supervision)"
+ },
+ "5.11.3": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
+ },
+ "6.11.3": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
+  "title": "Perform basic mold cleanup using HEPA vacuum / proper PPE"
+ },
+ "5.11.4": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-perform-final-job-cleaning-post-mitigation",
+  "title": "Containment teardown and final job cleaning"
+ },
+ "6.11.4": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-perform-final-job-cleaning-post-mitigation",
+  "title": "Containment teardown and final job cleaning"
+ },
+ "5.12": {
+  "area": "Mitigation Training Checklist",
+  "id": "cc",
+  "title": "Clean Claims Documentation"
+ },
+ "6.12": {
+  "area": "Mitigation Training Manual",
+  "id": "cc",
+  "title": "Clean Claims Documentation"
+ },
+ "5.12.1": {
   "area": "Mitigation Training Checklist",
   "id": "d90-perform-complete-job-setup-in-clean-claims",
   "title": "Perform complete job setup in Clean Claims"
  },
- "6.3.13": {
+ "6.12.1": {
   "area": "Mitigation Training Manual",
   "id": "m-d90-perform-complete-job-setup-in-clean-claims",
   "title": "Perform complete job setup in Clean Claims"
  },
- "5.3.14": {
+ "5.12.2": {
   "area": "Mitigation Training Checklist",
   "id": "d90-obtain-and-upload-start-work-authorization",
   "title": "Obtain and upload Start Work Authorization in Clean Claims"
  },
- "6.3.14": {
+ "6.12.2": {
   "area": "Mitigation Training Manual",
   "id": "m-d90-obtain-and-upload-start-work-authorization",
   "title": "Obtain and upload Start Work Authorization in Clean Claims"
  },
- "5.3.15": {
+ "5.12.3": {
   "area": "Mitigation Training Checklist",
   "id": "d90-obtain-and-upload-health-questionnaire",
   "title": "Obtain and upload Health Questionnaire in Clean Claims"
  },
- "6.3.15": {
+ "6.12.3": {
   "area": "Mitigation Training Manual",
   "id": "m-d90-obtain-and-upload-health-questionnaire",
   "title": "Obtain and upload Health Questionnaire in Clean Claims"
  },
- "5.3.16": {
+ "5.12.4": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-safely-back-up-a-trailer-and-connect-disconnect-",
-  "title": "Safely back up a trailer and connect/disconnect hitch"
+  "id": "d90-perform-sketching-of-property-layout",
+  "title": "Sketch the property layout in Clean Claims"
  },
- "6.3.16": {
+ "6.12.4": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-safely-back-up-a-trailer-and-connect-disconnect-",
-  "title": "Safely back up a trailer and connect/disconnect hitch"
+  "id": "m-d90-perform-sketching-of-property-layout",
+  "title": "Sketch the property layout in Clean Claims"
  },
- "5.3.17": {
+ "5.12.5": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-maintain-truck-cleanliness-and-organization",
-  "title": "Maintain truck cleanliness and organization"
+  "id": "d90-upload-proper-photo-documentation-to-clean-claim",
+  "title": "Take and upload photo documentation to Clean Claims (angles and labels)"
  },
- "6.3.17": {
+ "6.12.5": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-maintain-truck-cleanliness-and-organization",
-  "title": "Maintain truck cleanliness and organization"
+  "id": "m-d90-upload-proper-photo-documentation-to-clean-claim",
+  "title": "Take and upload photo documentation to Clean Claims (angles and labels)"
  },
- "5.3.18": {
+ "5.12.6": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-complete-containment-teardown-and-final-job-clea",
-  "title": "Complete containment teardown and final job cleanup independently"
+  "id": "d90-record-daily-moisture-readings-in-clean-claims",
+  "title": "Record and check daily moisture readings in Clean Claims"
  },
- "6.3.18": {
+ "6.12.6": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-complete-containment-teardown-and-final-job-clea",
-  "title": "Complete containment teardown and final job cleanup independently"
+  "id": "m-d90-record-daily-moisture-readings-in-clean-claims",
+  "title": "Record and check daily moisture readings in Clean Claims"
  },
- "5.3.19": {
+ "5.12.7": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-review-moisture-logs-and-verify-data-accuracy",
-  "title": "Review moisture logs in Clean Claims and verify data accuracy"
+  "id": "d90-complete-room-scope-sheets-accurately",
+  "title": "Complete the room scope in Clean Claims (Scope section)"
  },
- "6.3.19": {
+ "6.12.7": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-review-moisture-logs-and-verify-data-accuracy",
-  "title": "Review moisture logs in Clean Claims and verify data accuracy"
+  "id": "m-d90-complete-room-scope-sheets-accurately",
+  "title": "Complete the room scope in Clean Claims (Scope section)"
  },
- "5.3.20": {
+ "5.12.8": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-demonstrate-proper-photo-angles-labels-and-file-",
-  "title": "Demonstrate proper photo angles, labels, and file naming in Clean Claims"
+  "id": "d90-write-thorough-job-notes-for-each-visit",
+  "title": "Write daily project notes in Clean Claims"
  },
- "6.3.20": {
+ "6.12.8": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-demonstrate-proper-photo-angles-labels-and-file-",
-  "title": "Demonstrate proper photo angles, labels, and file naming in Clean Claims"
+  "id": "m-d90-write-thorough-job-notes-for-each-visit",
+  "title": "Write daily project notes in Clean Claims"
  },
- "5.3.21": {
+ "5.12.9": {
   "area": "Mitigation Training Checklist",
-  "id": "d90-review-communication-protocols",
-  "title": "Review communication protocols"
+  "id": "d30-clean-claims-final-documentation",
+  "title": "Clean Claims final documentation"
  },
- "6.3.21": {
+ "6.12.9": {
   "area": "Mitigation Training Manual",
-  "id": "m-d90-review-communication-protocols",
-  "title": "Review communication protocols"
+  "id": "m-d30-clean-claims-final-documentation",
+  "title": "Clean Claims final documentation"
  },
- "5.3.22": {
+ "5.13": {
+  "area": "Mitigation Training Checklist",
+  "id": "reviews",
+  "title": "Supervisor Reviews"
+ },
+ "6.13": {
+  "area": "Mitigation Training Manual",
+  "id": "reviews",
+  "title": "Supervisor Reviews"
+ },
+ "5.13.1": {
+  "area": "Mitigation Training Checklist",
+  "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
+  "title": "Supervisor review and goal setting for 30-Day plan"
+ },
+ "6.13.1": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-supervisor-review-and-goal-setting-for-30-day-pl",
+  "title": "Supervisor review and goal setting for 30-Day plan"
+ },
+ "5.13.2": {
+  "area": "Mitigation Training Checklist",
+  "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
+  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
+ },
+ "6.13.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d30-supervisor-evaluation-readiness-for-60-day-skill",
+  "title": "Supervisor evaluation & readiness for 60-Day skill stage"
+ },
+ "5.13.3": {
   "area": "Mitigation Training Checklist",
   "id": "d90-supervisor-field-evaluation-for-independent-read",
   "title": "Supervisor field evaluation for independent readiness"
  },
- "6.3.22": {
+ "6.13.3": {
   "area": "Mitigation Training Manual",
   "id": "m-d90-supervisor-field-evaluation-for-independent-read",
   "title": "Supervisor field evaluation for independent readiness"

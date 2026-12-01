@@ -4,7 +4,7 @@
   "manualLinks": true,
   "subtitle": "Mitigation Technician Training Checklist",
   "icon": "🎓",
-  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app)",
+  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app) · Reorganized by topic Dec 1, 2026 (proposal)",
   "readyMessage": "Training complete!",
   "itemFields": [
     "date",
@@ -70,22 +70,34 @@
   ],
   "idAliases": {
     "d7-set-up-housecall-pro-logins-and-complete-hcp-clo": "d7-set-up-adp-jobber-clean-claims-logins",
-    "d7-operational-company-apps-matterport-clean-claims": "d7-operational-company-apps",
+    "d7-operational-company-apps-matterport-clean-claims": "d7-set-up-adp-jobber-clean-claims-logins",
     "d30-hydro-matterport-final-documentation": "d30-clean-claims-final-documentation",
     "d90-record-daily-moisture-readings-in-hydro": "d90-record-daily-moisture-readings-in-clean-claims",
     "d90-collect-and-submit-hydro-samples-correctly": "d90-understand-asbestos-testing-before-work",
-    "d90-perform-complete-job-setup-in-hcp": "d90-perform-complete-job-setup-in-jobber",
     "d90-collect-and-submit-asbestos-samples-correctly": "d90-understand-asbestos-testing-before-work",
-    "d7-your-binder-your-responsibility": "d7-hhr-toolbox-is-your-training-record"
+    "d7-your-binder-your-responsibility": "d7-install-crew-hub-app",
+    "d7-operational-company-apps": "d7-set-up-adp-jobber-clean-claims-logins",
+    "d7-hhr-toolbox-is-your-training-record": "d7-install-crew-hub-app",
+    "d90-communicate-with-customers-clearly-and-professio": "d7-learn-basic-communication-soft-skills",
+    "d90-review-communication-protocols": "d7-review-on-call-rotation-and-daily-check-in-proce",
+    "d90-maintain-truck-cleanliness-and-organization": "d7-review-truck-setup-organization-and-trash-dispos",
+    "d90-safely-back-up-a-trailer-and-connect-disconnect-": "d30-safely-operate-trucks-reversing-trailers-hitches",
+    "d7-learn-water-extraction-and-apply-antimicrobial-s": "d30-perform-water-extraction-steam-cleaning-with-too",
+    "d7-observe-content-manipulation-and-daily-cleanup-r": "d30-move-and-protect-contents-during-mitigation-furn",
+    "d90-complete-containment-teardown-and-final-job-clea": "d30-perform-final-job-cleaning-post-mitigation",
+    "d90-demonstrate-proper-photo-angles-labels-and-file-": "d90-upload-proper-photo-documentation-to-clean-claim",
+    "d90-review-moisture-logs-and-verify-data-accuracy": "d90-record-daily-moisture-readings-in-clean-claims",
+    "d30-review-cut-materials-checklist-for-job-documenta": "d90-complete-room-scope-sheets-accurately"
   },
   "categories": [
     {
-      "id": "d7",
-      "name": "First 7 Days – Orientation & Core Basics",
+      "id": "orient",
+      "name": "Orientation, Policies & Payroll (ADP)",
       "items": [
         {
           "id": "d7-complete-new-hire-paperwork-orientation",
           "name": "Complete new hire paperwork & orientation",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
               "Have photo ID, SS card or work documents, and bank info ready, and watch your email for the ADP onboarding invite (ask Benson if you have not received it).",
@@ -97,7 +109,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-complete-new-hire-paperwork-orientation"
+                "href": "#/manual/orient/m-d7-complete-new-hire-paperwork-orientation"
               },
               {
                 "label": "Required Employment Documentation",
@@ -111,34 +123,13 @@
           }
         },
         {
-          "id": "d7-set-up-adp-jobber-clean-claims-logins",
-          "name": "Set up ADP, Jobber and Clean Claims logins and complete ADP clock-in/clock-out procedures",
-          "howto": {
-            "steps": [
-              "ADP = time clock. Jobber = schedule, job details, notes. Clean Claims = job documentation.",
-              "Install all three on your phone. Turn on notifications.",
-              "Practice an ADP clock-in and clock-out with your trainer.",
-              "Never share a password or log in as someone else. Management must be able to access company-business logins.",
-              "Falsifying time is grounds for termination."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-set-up-adp-jobber-clean-claims-logins"
-              },
-              {
-                "label": "Recording Time",
-                "href": "#/handbook/s-recording-time"
-              }
-            ]
-          }
-        },
-        {
           "id": "d7-demonstrate-adp-app",
           "name": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
-              "Clock in at shift start, out at shift end. Never work off the clock or for someone else.",
+              "Practice an ADP clock-in and clock-out with your trainer.",
+              "Clock in at shift start, out at shift end. Never work off the clock or for someone else. Falsifying time is grounds for termination.",
               "Over 5 hours = 30-minute unpaid meal period, starting between hour 2 and hour 5. If you cannot leave the site, it is paid.",
               "Paid rest break: 10 minutes per 4 hours, in a company vehicle or breakroom.",
               "Overtime = 1.5x over 40 hours a week. Get approval when you can.",
@@ -147,7 +138,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-demonstrate-adp-app"
+                "href": "#/manual/orient/m-d7-demonstrate-adp-app"
               },
               {
                 "label": "Recording Time",
@@ -165,87 +156,9 @@
           }
         },
         {
-          "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
-          "name": "Review on-call rotation and daily check-in process",
-          "howto": {
-            "steps": [
-              "On-call rotation: one week at a time, including weekends and holidays. It is mandatory.",
-              "Response goal: typically within 60 minutes of the customer's call.",
-              "Phone charged, on and loud. Stay close enough to respond.",
-              "Document every monitoring visit in Jobber: photos, moisture readings, notes.",
-              "Emergency response after 6 p.m. earns the on-call bonus and overtime if over 40 hours.",
-              "Check in with your supervisor every day. Cannot reach them? Call the next one: Joas, Ted, then Benson."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-review-on-call-rotation-and-daily-check-in-proce"
-              },
-              {
-                "label": "Monitoring jobs after hours",
-                "href": "#/handbook/h-monitoring-jobs-outside-normal-business-hours"
-              },
-              {
-                "label": "Reporting & notification",
-                "href": "#/handbook/h-reporting-and-notification-requirements"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
-          "name": "Safety Overview: PPE, respirator, warehouse layout & organization",
-          "howto": {
-            "steps": [
-              "Find PPE in the shop and truck: gloves, glasses, N95, cartridges, suits, booties.",
-              "Get fit-tested. Seal-check your respirator every time you put it on.",
-              "Know where the first aid kit, extinguisher, exits and meeting point are.",
-              "Report every injury, near miss or unsafe condition to your supervisor, even minor.",
-              "Never remove or bypass guards or safety devices. Report damaged gear and take it out of service.",
-              "Emergency: 911 first, then your supervisor."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-safety-overview-ppe-respirator-warehouse-layout-"
-              },
-              {
-                "label": "Safety & Accident Reporting",
-                "href": "#/handbook/s-safety-and-accident-reporting"
-              },
-              {
-                "label": "IICRC guide: PPE & safety",
-                "href": "#/guide/b-ppe"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-dress-code-standards",
-          "name": "Dress code standards",
-          "howto": {
-            "steps": [
-              "Company apparel when required: clean, no stains or tears.",
-              "Sturdy closed-toe work boots. Boot covers on customers' floors.",
-              "Wear required PPE.",
-              "Nothing offensive, unsafe or unprofessional while representing the company.",
-              "Keep up your hygiene."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-dress-code-standards"
-              },
-              {
-                "label": "Appearance & professionalism",
-                "href": "#/handbook/h-appearance-and-professionalism"
-              }
-            ]
-          }
-        },
-        {
           "id": "d7-on-time-daily",
           "name": "On time daily",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
               "Be ready to work at your start time.",
@@ -258,7 +171,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-on-time-daily"
+                "href": "#/manual/orient/m-d7-on-time-daily"
               },
               {
                 "label": "Attendance & Punctuality",
@@ -272,64 +185,76 @@
           }
         },
         {
-          "id": "d7-review-truck-setup-organization-and-trash-dispos",
-          "name": "Review truck setup, organization, and trash disposal procedures",
+          "id": "d7-dress-code-standards",
+          "name": "Dress code standards",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
-              "Walk the truck by section: Drying, Moisture Backpack, Power, Containment, Chemicals, PPE, Tools, Paperwork and Safety.",
-              "Backpack: Protimeter, thermal camera, 360 tripod camera, inspection kit.",
-              "Vacs: Ridgid shop vac, green HEPA vac.",
-              "Same spot every time. Trash bagged, out of the cab.",
-              "Use the Truck Checklist daily. Fuel at 3/4 tank or more.",
-              "Company vehicles: company business only."
+              "Company apparel when required: clean, no stains or tears.",
+              "Sturdy closed-toe work boots. Boot covers on customers' floors.",
+              "Wear required PPE.",
+              "Nothing offensive, unsafe or unprofessional while representing the company.",
+              "Keep up your hygiene."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-review-truck-setup-organization-and-trash-dispos"
+                "href": "#/manual/orient/m-d7-dress-code-standards"
               },
               {
-                "label": "Truck Checklist",
-                "href": "#/c/truck"
-              },
-              {
-                "label": "Vehicle inspections & cleanliness",
-                "href": "#/handbook/h-company-vehicle-inspections-and-cleanliness-weekly"
+                "label": "Appearance & professionalism",
+                "href": "#/handbook/h-appearance-and-professionalism"
               }
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "name": "Company Apps & HHR Toolbox",
+      "items": [
         {
-          "id": "d7-operational-company-apps",
-          "name": "Operational Company Apps – ADP, Jobber and Clean Claims",
+          "id": "d7-set-up-adp-jobber-clean-claims-logins",
+          "name": "Set up and use the company apps: ADP, Jobber and Clean Claims",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
-              "ADP = time. Jobber = schedule, client, notes. Clean Claims = rooms, readings, equipment, photos, signatures.",
-              "Open a job in Jobber, then find it in Clean Claims. Match address and client.",
-              "HHR Toolbox = checklists, handbook, guide."
+              "ADP = time clock and pay. Jobber = schedule, visits, client and access info. Clean Claims = job documentation: rooms, sketch, readings, equipment, photos, room scope, daily project notes and signatures.",
+              "Install all three on your phone, log in, and turn on notifications.",
+              "Open a job in Jobber, then find the same job in Clean Claims. Match address and client.",
+              "Never share a password or log in as someone else. Management must be able to access company-business logins.",
+              "HHR Toolbox = checklists, handbook and guide. It does not replace the three apps."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-operational-company-apps"
+                "href": "#/manual/apps/m-d7-set-up-adp-jobber-clean-claims-logins"
+              },
+              {
+                "label": "Recording Time",
+                "href": "#/handbook/s-recording-time"
               }
             ]
           }
         },
         {
           "id": "d7-install-crew-hub-app",
-          "name": "Install the HHR Toolbox app on your phone (Add to Home Screen)",
+          "name": "Install the HHR Toolbox app and use it as your training record",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
               "Open the link in Safari (iPhone) or Chrome (Android).",
               "iPhone: Share > Add to Home Screen. Android: menu > Install app / Add to Home screen.",
-              "Open it once with signal so it works offline.",
-              "Show your trainer the icon."
+              "Open it once with signal so it works offline. Show your trainer the icon.",
+              "The Mitigation Training Checklist and Manual in HHR Toolbox are your training record.",
+              "Ask your trainer to sign off finished items.",
+              "Write goals and questions in the Submit progress notes, and tap Submit progress after each training session."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-install-crew-hub-app"
+                "href": "#/manual/apps/m-d7-install-crew-hub-app"
               },
               {
                 "label": "HHR Toolbox home",
@@ -341,6 +266,7 @@
         {
           "id": "d7-find-policies-employee-handbook",
           "name": "Find company policies in the Employee Handbook (HHR Toolbox app)",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
               "Open the Employee Handbook card.",
@@ -351,7 +277,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-find-policies-employee-handbook"
+                "href": "#/manual/apps/m-d7-find-policies-employee-handbook"
               },
               {
                 "label": "Employee Handbook",
@@ -365,221 +291,28 @@
           }
         },
         {
-          "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
-          "name": "Identify basic equipment: dehumidifier, air mover/scrubber",
+          "id": "d30-use-iicrc-guide-ask-a-question",
+          "name": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
-              "Air mover = pushes air over wet surfaces.",
-              "Dehumidifier = removes water from the air.",
-              "Air scrubber = HEPA-filters air; creates negative air with layflat.",
-              "Drymatic heater = adds heat when your trainer approves.",
-              "GFCI power, cords off wet floors."
+              "Open the IICRC guide in the app.",
+              "Read Basics and Cat 1, 2, 3.",
+              "Open a material card.",
+              "Use Ask a question; tap Ask Benson if not found."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-identify-basic-equipment-dehumidifier-air-mover-"
+                "href": "#/manual/apps/m-d30-use-iicrc-guide-ask-a-question"
               },
               {
-                "label": "IICRC guide: drying basics",
-                "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-observe-equipment-decontamination-and-cleaning",
-          "name": "Observe equipment decontamination and cleaning",
-          "howto": {
-            "steps": [
-              "Wipe down and clean after every job; fuller decon after Cat 2 or 3.",
-              "Follow the product label (Decon 30, Shockwave, Benefect).",
-              "Check and replace filters and HEPA bags.",
-              "Clean gear on the truck. Dirty gear out of service."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-observe-equipment-decontamination-and-cleaning"
+                "label": "IICRC Water Damage Guide",
+                "href": "#/guide"
               },
               {
-                "label": "IICRC guide: categories of water",
-                "href": "#/guide/b-categories"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-learn-basic-communication-soft-skills",
-          "name": "Learn basic communication & soft skills",
-          "howto": {
-            "steps": [
-              "Greet and identify yourself and the company.",
-              "Listen first. Plain words, no jargon.",
-              "Update the customer on timeline and changes.",
-              "Never argue or raise your voice.",
-              "Do not discuss coverage or pricing. Refer to a supervisor.",
-              "Do not know? Say you will find out and follow up.",
-              "Customer info and job photos are confidential. No photos on-site except for job documentation unless the customer approves."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-learn-basic-communication-soft-skills"
-              },
-              {
-                "label": "Customer interaction & communication",
-                "href": "#/handbook/h-customer-interaction-and-communication"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-maintain-personal-tools",
-          "name": "Maintain personal tools",
-          "howto": {
-            "steps": [
-              "Clean, dry tools in your bag.",
-              "Replace dull blades and worn tools.",
-              "Label your own tools.",
-              "Company tools: back in their spot, company use only, report broken ones now.",
-              "No personal locks on company property."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-maintain-personal-tools"
-              },
-              {
-                "label": "Tools & equipment care",
-                "href": "#/handbook/s-company-property-tools-and-equipment-care"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-accurately-read-tape-measure",
-          "name": "Accurately read tape measure",
-          "howto": {
-            "steps": [
-              "Marks: 1/2, 1/4, 1/8, 1/16. Longer line = bigger fraction.",
-              "Hook the tab on an edge or push it on a surface.",
-              "Say it out loud: feet, inches and fraction.",
-              "Order: length, width, height. Record right away."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-accurately-read-tape-measure"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-hhr-toolbox-is-your-training-record",
-          "name": "HHR Toolbox is your training record",
-          "howto": {
-            "steps": [
-              "Use the Mitigation Training Checklist and Manual in HHR Toolbox as your training record.",
-              "Ask your trainer to sign off finished items.",
-              "Write goals and questions in the Submit progress notes.",
-              "Tap Submit progress after each training session."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-hhr-toolbox-is-your-training-record"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-learn-water-extraction-and-apply-antimicrobial-s",
-          "name": "Learn water extraction and apply antimicrobial (supervised)",
-          "howto": {
-            "steps": [
-              "PPE on. Check power before wading into water.",
-              "Extract first, slow overlapping passes.",
-              "Antimicrobial only when told, follow the label.",
-              "Supervised only at this stage."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-learn-water-extraction-and-apply-antimicrobial-s"
-              },
-              {
-                "label": "IICRC guide: drying basics",
-                "href": "#/guide/b-drying"
-              },
-              {
-                "label": "IICRC guide: categories",
-                "href": "#/guide/b-categories"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-main-water-shut-off",
-          "name": "MAIN WATER SHUT OFF",
-          "howto": {
-            "steps": [
-              "Find the main on every job: crawlspace, garage, basement, near the water heater, or the street meter box.",
-              "Ball valve = quarter turn across the pipe. Gate valve = clockwise.",
-              "Open a faucet to confirm water has stopped.",
-              "Tell the customer. Note the location in Jobber and Clean Claims.",
-              "Stuck valve? Do not force it. Call your supervisor."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-main-water-shut-off"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-observe-content-manipulation-and-daily-cleanup-r",
-          "name": "Observe content manipulation and daily cleanup routines",
-          "howto": {
-            "steps": [
-              "Photograph contents before moving.",
-              "Move or block up items. Use care. Report damage immediately.",
-              "Nothing is thrown out without the homeowner's verbal OK noted in Clean Claims.",
-              "End of day: cords tidy, walkways clear, trash out, equipment checked, site secured.",
-              "Hydro Heroes rule: Before discarding ANY material or content, even something obviously ruined, get the homeowner's verbal understanding that it will be thrown away. Note who agreed and when in Clean Claims, with photos taken before removal."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-observe-content-manipulation-and-daily-cleanup-r"
-              },
-              {
-                "label": "IICRC guide: contents (Cat 1)",
-                "href": "#/guide/cat1-contents"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
-          "name": "Supervisor review and goal setting for 30-Day plan",
-          "howto": {
-            "steps": [
-              "Meet your supervisor at the end of week one.",
-              "Review the checklist together.",
-              "Set goals for the 30-day list and write them in the Submit progress notes.",
-              "Reviews continue quarterly or as needed.",
-              "Reviews continue quarterly or as needed. If improvement is needed, management may write a Performance Action Plan."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d7/m-d7-supervisor-review-and-goal-setting-for-30-day-pl"
-              },
-              {
-                "label": "Performance Reviews",
-                "href": "#/handbook/s-performance-reviews"
+                "label": "Ask a question",
+                "href": "#/guide/ask"
               }
             ]
           }
@@ -587,24 +320,236 @@
       ]
     },
     {
-      "id": "d30",
-      "name": "30-Day Checklist – Field Skills & Equipment Use",
+      "id": "comm",
+      "name": "Communication & Check-ins",
       "items": [
         {
-          "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
-          "name": "Perform full truck setup and daily restock – Fuel & company credit card rules",
+          "id": "d7-learn-basic-communication-soft-skills",
+          "name": "Communicate with customers clearly and professionally",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
-              "Run the Truck Checklist daily. Restock before you leave.",
-              "Refuel to at least 3/4 tank at the end of the day, before returning to the shop.",
-              "Not authorized for a company credit card and under 3/4? Tell a supervisor right away.",
-              "Company credit card (authorized employees only): use it for fuel and job materials, never personal purchases; keep receipts; report a lost card now.",
-              "Seat belts, no handheld phone, no smoking/vaping/alcohol/drugs in company vehicles."
+              "Greet and identify yourself and the company.",
+              "Listen first. Plain words, no jargon.",
+              "Explain each step before you do it, and what happens next.",
+              "Tell the customer when you will be back, and update them on timeline and changes.",
+              "Never argue or raise your voice.",
+              "Do not discuss coverage or pricing. Send insurance questions to the office or your supervisor.",
+              "Do not know? Say you will find out and follow up.",
+              "Respect the home. Customer info and job photos are confidential. No photos on-site except for job documentation unless the customer approves."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-full-truck-setup-and-daily-restock-fuel-"
+                "href": "#/manual/comm/m-d7-learn-basic-communication-soft-skills"
+              },
+              {
+                "label": "Customer interaction & communication",
+                "href": "#/handbook/h-customer-interaction-and-communication"
+              },
+              {
+                "label": "Privacy & property respect",
+                "href": "#/handbook/h-privacy-and-property-respect"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d7-review-on-call-rotation-and-daily-check-in-proce",
+          "name": "On-call rotation, daily check-in, and who to call",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "On-call rotation: one week at a time, including weekends and holidays. It is mandatory.",
+              "Response goal: typically within 60 minutes of the customer's call.",
+              "Phone charged, on and loud. Stay close enough to respond.",
+              "Document every monitoring visit in Clean Claims: photos, moisture readings, and a note in the project area.",
+              "Emergency response after 6 p.m. earns the on-call bonus and overtime if over 40 hours.",
+              "Check in with your supervisor every day. Cannot reach them? Call the next one: Joas, Ted, then Benson.",
+              "Know who to call for what. Call for urgent, text for routine.",
+              "911 first for serious emergencies, then your supervisor. Report injuries and near misses right away."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/comm/m-d7-review-on-call-rotation-and-daily-check-in-proce"
+              },
+              {
+                "label": "Monitoring jobs after hours",
+                "href": "#/handbook/h-monitoring-jobs-outside-normal-business-hours"
+              },
+              {
+                "label": "Reporting & notification",
+                "href": "#/handbook/h-reporting-and-notification-requirements"
+              },
+              {
+                "label": "Emergency procedures",
+                "href": "#/handbook/h-emergency-procedures"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Safety, PPE & Hazards",
+      "items": [
+        {
+          "id": "d7-safety-overview-ppe-respirator-warehouse-layout-",
+          "name": "Safety Overview: PPE, respirator, warehouse layout & organization",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Find PPE in the shop and truck: gloves, glasses, N95, cartridges, suits, booties.",
+              "Get fit-tested. Seal-check your respirator every time you put it on.",
+              "Know where the first aid kit, extinguisher, exits and meeting point are.",
+              "Report every injury, near miss or unsafe condition to your supervisor, even minor.",
+              "Never remove or bypass guards or safety devices. Report damaged gear and take it out of service.",
+              "Emergency: 911 first, then your supervisor."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/safety/m-d7-safety-overview-ppe-respirator-warehouse-layout-"
+              },
+              {
+                "label": "Safety & Accident Reporting",
+                "href": "#/handbook/s-safety-and-accident-reporting"
+              },
+              {
+                "label": "IICRC guide: PPE & safety",
+                "href": "#/guide/b-ppe"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d90-understand-asbestos-testing-before-work",
+          "name": "Understand what needs to be tested for asbestos before work starts",
+          "phase": "By 90 days",
+          "howto": {
+            "steps": [
+              "Check for a survey before any demo.",
+              "Know the suspect materials.",
+              "Do not disturb until Benson has tested and cleared them.",
+              "Techs never take asbestos samples. Benson does.",
+              "The Sample Kit on the truck is for rebuild matching samples, not asbestos. Never cut a matching sample from suspect material until asbestos is cleared.",
+              "Hydro Heroes rule: Benson is the accredited inspector. Techs must understand what needs testing before work starts and must NOT take asbestos samples. A result under 1% never means \"no precautions\"; WA L&I safe-work procedures can still apply."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/safety/m-d90-understand-asbestos-testing-before-work"
+              },
+              {
+                "label": "IICRC guide: asbestos & lead",
+                "href": "#/guide/b-asbestos"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
+          "name": "Perform full crawlspace entry, inspection, and cleanup safely",
+          "phase": "By 90 days",
+          "howto": {
+            "steps": [
+              "Check hazards: water, sewage, wires, pests, debris, air.",
+              "Tell someone you are going in.",
+              "Full PPE.",
+              "Inspect and photograph vapor barrier, insulation, framing, plumbing.",
+              "Do not disturb suspect asbestos. Call Benson."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/safety/m-d90-perform-full-crawlspace-entry-inspection-and-cle"
+              },
+              {
+                "label": "IICRC guide: PPE & safety",
+                "href": "#/guide/b-ppe"
+              },
+              {
+                "label": "IICRC guide: insulation (Cat 3)",
+                "href": "#/guide/cat3-insulation"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "name": "Truck, Vehicles & Fuel",
+      "items": [
+        {
+          "id": "d7-review-truck-setup-organization-and-trash-dispos",
+          "name": "Truck setup, organization, cleanliness and trash disposal",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Walk the truck by section with your trainer: Drying & Extraction Equipment, Containment, Chemicals & Cleaning, PPE & Consumables, Tools, Paperwork & Safety.",
+              "Inspection Backpack: moisture meter, thermal camera, 360 tripod camera and the rest of the kit. It has its own checklist in HHR Toolbox.",
+              "Vacs: Ridgid shop vac, green HEPA vac.",
+              "Same spot every time. Daily: trash bagged and out of the cab, tools back.",
+              "Weekly inspection: tidy, secure tools, lights, noises, tires, fluids, damage. Report findings the same day.",
+              "Company vehicles: company business only."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/truck/m-d7-review-truck-setup-organization-and-trash-dispos"
+              },
+              {
+                "label": "Truck Checklist",
+                "href": "#/c/truck"
+              },
+              {
+                "label": "Vehicle inspections & cleanliness",
+                "href": "#/handbook/h-company-vehicle-inspections-and-cleanliness-weekly"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-complete-truck-checklist-crew-hub",
+          "name": "Complete the Truck Checklist in the HHR Toolbox app and restock daily",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Run the Truck Checklist every day before you leave. Check each item: green check or red X.",
+              "For every red X, add a note saying why: what is wrong or missing, and how many you need.",
+              "Enter your name, the truck, and the date.",
+              "Tap Submit.",
+              "Restock before you leave, or tell your supervisor what you could not restock."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/truck/m-d30-complete-truck-checklist-crew-hub"
+              },
+              {
+                "label": "Truck Checklist",
+                "href": "#/c/truck"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-perform-full-truck-setup-and-daily-restock-fuel-",
+          "name": "Fuel and company credit card rules",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Refuel to at least 3/4 tank at the end of the day, before returning to the shop.",
+              "Not authorized for a company credit card and under 3/4? Tell a supervisor right away.",
+              "Company credit card (authorized employees only): fuel and job materials only, never personal purchases; keep receipts; report a lost card now."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/truck/m-d30-perform-full-truck-setup-and-daily-restock-fuel-"
               },
               {
                 "label": "Truck Checklist",
@@ -618,43 +563,124 @@
           }
         },
         {
-          "id": "d30-complete-truck-checklist-crew-hub",
-          "name": "Complete the Truck Checklist in the HHR Toolbox app",
+          "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
+          "name": "Safely operate trucks and trailers: walk-around, backing, hitching",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
-              "Open Truck Checklist. Check each item: green check or red X.",
-              "Red X opens a note: say what is wrong and how many you need.",
-              "Enter your name, the truck, and the date.",
-              "Tap Submit.",
-              "Restock or tell your supervisor."
+              "Walk around the truck before you move.",
+              "Use a spotter for backing. With a trailer, make small steering corrections, hand at the bottom of the wheel.",
+              "Connect a trailer in order: coupler, latch, pin, chains, lights. Test the lights. Disconnect in reverse.",
+              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs.",
+              "Report any violation, accident or mechanical issue right away."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-complete-truck-checklist-crew-hub"
+                "href": "#/manual/truck/m-d30-safely-operate-trucks-reversing-trailers-hitches"
               },
               {
-                "label": "Truck Checklist",
-                "href": "#/c/truck"
+                "label": "Vehicles",
+                "href": "#/handbook/s-vehicles"
               }
             ]
           }
         },
         {
-          "id": "d30-perform-final-job-cleaning-post-mitigation",
-          "name": "Perform final job cleaning (post-mitigation)",
+          "id": "d90-operate-and-drive-box-truck-safely-including-par",
+          "name": "Operate and drive box truck safely (including parking and fueling)",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Equipment out only after drying goals are met and documented.",
-              "Remove debris, tape, plastic, floor protection.",
-              "HEPA vacuum and wipe down.",
-              "Final photos in Clean Claims. Get signatures if asked.",
-              "Customer walk-through if your supervisor asks."
+              "Know height and width.",
+              "Extra stopping distance. Wide turns.",
+              "Spotter when backing.",
+              "Refuel to 3/4 at end of day.",
+              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs, report any accident or problem right away."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-final-job-cleaning-post-mitigation"
+                "href": "#/manual/truck/m-d90-operate-and-drive-box-truck-safely-including-par"
+              },
+              {
+                "label": "Vehicles",
+                "href": "#/handbook/s-vehicles"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools & Measuring",
+      "items": [
+        {
+          "id": "d7-maintain-personal-tools",
+          "name": "Maintain personal tools",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Clean, dry tools in your bag.",
+              "Replace dull blades and worn tools.",
+              "Label your own tools.",
+              "Company tools: back in their spot, company use only, report broken ones now.",
+              "No personal locks on company property."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/tools/m-d7-maintain-personal-tools"
+              },
+              {
+                "label": "Tools & equipment care",
+                "href": "#/handbook/s-company-property-tools-and-equipment-care"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d7-accurately-read-tape-measure",
+          "name": "Accurately read tape measure",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Marks: 1/2, 1/4, 1/8, 1/16. Longer line = bigger fraction.",
+              "Hook the tab on an edge or push it on a surface.",
+              "Say it out loud: feet, inches and fraction.",
+              "Order: length, width, height. Record right away."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/tools/m-d7-accurately-read-tape-measure"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "equip",
+      "name": "Drying Equipment & Power",
+      "items": [
+        {
+          "id": "d7-identify-basic-equipment-dehumidifier-air-mover-",
+          "name": "Identify basic equipment: dehumidifier, air mover/scrubber",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Air mover = pushes air over wet surfaces.",
+              "Dehumidifier = removes water from the air.",
+              "Air scrubber = HEPA-filters air; creates negative air with layflat.",
+              "Drymatic heater = adds heat when your trainer approves.",
+              "GFCI power, cords off wet floors."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d7-identify-basic-equipment-dehumidifier-air-mover-"
               },
               {
                 "label": "IICRC guide: drying basics",
@@ -664,20 +690,291 @@
           }
         },
         {
-          "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
-          "name": "Use moisture meter to capture readings & monitoring",
+          "id": "d7-observe-equipment-decontamination-and-cleaning",
+          "name": "Observe equipment decontamination and cleaning",
+          "phase": "First 7 days",
           "howto": {
             "steps": [
+              "Wipe down and clean after every job.",
+              "Follow the product label (Decon 30, Shockwave, Benefect).",
+              "Check and replace filters and HEPA bags.",
+              "Clean gear on the truck. Dirty gear out of service."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d7-observe-equipment-decontamination-and-cleaning"
+              },
+              {
+                "label": "IICRC guide: categories of water",
+                "href": "#/guide/b-categories"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
+          "name": "Set up air movers, dehumidifiers, and air scrubbers",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Extract first.",
+              "Air movers near walls, angled along them, same direction.",
+              "Hydro Heroes rule: add one air mover for every wall offset or inset of 18 inches or greater, in addition to the per-room and square-foot counts.",
+              "Dehus sized to class and room, doors closed.",
+              "Scrubbers for dust and contamination.",
+              "Before you plug in, add up the amps and spread the load across circuits (next item).",
+              "GFCI, cords off wet floors. Log equipment in Clean Claims."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber"
+              },
+              {
+                "label": "IICRC guide: classes",
+                "href": "#/guide/b-classes"
+              },
+              {
+                "label": "IICRC guide: drying basics",
+                "href": "#/guide/b-drying"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-manage-power-amps-circuits-breakers-gfci",
+          "name": "Manage power on the job: equipment amps, balancing circuits, breaker panel and GFCI",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Know how many amps each machine draws. It is on the unit label: air movers, dehumidifiers, air scrubbers, heaters, extractors.",
+              "A household circuit is usually 15 or 20 amps. Keep the running load under about 80%: 12 amps on a 15 A circuit, 16 amps on a 20 A circuit.",
+              "Balance the load across different circuits, not just different outlets. Outlets in the same room are often on one circuit.",
+              "Find the breaker panel on every job (garage, basement, utility room, hallway or outside) and match outlets to breakers.",
+              "Breaker tripped: unplug some equipment, push the breaker fully OFF then ON, and move load to another circuit.",
+              "GFCI tripped: find the GFCI outlet (bathroom, kitchen, garage, exterior, or upstream of the dead outlet), fix the cause (wet cord or connection), then press RESET. Keeps tripping? Stop and call your supervisor.",
+              "Use the Power Box and heavy-duty extension cords as your trainer shows you. Never open the panel cover or work inside the panel."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d30-manage-power-amps-circuits-breakers-gfci"
+              },
+              {
+                "label": "IICRC guide: drying basics",
+                "href": "#/guide/b-drying"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-perform-dehumidifier-line-setup-and-draining",
+          "name": "Perform dehumidifier line setup and draining",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Hose downhill to a drain. No kinks.",
+              "Secure the end.",
+              "Check pump and drain every visit.",
+              "Drain and coil before moving."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d30-perform-dehumidifier-line-setup-and-draining"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-specialty-equipment-operation",
+          "name": "Set up and run floor drying mats",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Floor drying mats dry hardwood and other floors in place. Learn our mat system from your trainer and read the manufacturer's steps.",
+              "Take readings and photos before you lay the mats.",
+              "Lay the mats over the wet area, seal the edges tight to the floor, and connect the hoses to the unit.",
+              "Check circuit load before you plug in.",
+              "Run with dehumidification in the room. Check seals, readings and the unit every visit.",
+              "Log the mats and the unit as equipment in Clean Claims."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d30-specialty-equipment-operation"
+              },
+              {
+                "label": "IICRC guide: Class 4",
+                "href": "#/guide/b-classes"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-drymatic-heater-and-heat-mats",
+          "name": "Set up and run the Drymatic heater and heat mats",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Use heat only when your trainer or Benson approves it for the job.",
+              "Read the manufacturer's setup and safety steps before every setup.",
+              "Check power and circuit load first. Heaters draw a lot of amps.",
+              "Pair heat with dehumidification. Heat without humidity control can damage materials or encourage microbial growth.",
+              "Lay out the heat mats as your trainer shows you. Keep hoses and cords out of walkways and anything flammable away from the heater.",
+              "Never leave the heater unattended near flammables. Check temperature and readings every visit.",
+              "Log the heater and mats as equipment in Clean Claims."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/equip/m-d30-drymatic-heater-and-heat-mats"
+              },
+              {
+                "label": "IICRC guide: Class 4",
+                "href": "#/guide/b-classes"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "name": "Water Shut-off, Extraction & Antimicrobial",
+      "items": [
+        {
+          "id": "d7-main-water-shut-off",
+          "name": "MAIN WATER SHUT OFF",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Find the main on every job: crawlspace, garage, basement, near the water heater, or the street meter box.",
+              "Ball valve = quarter turn across the pipe. Gate valve = clockwise.",
+              "Open a faucet to confirm water has stopped.",
+              "Tell the customer. Note the location in the Clean Claims project notes.",
+              "Stuck valve? Do not force it. Call your supervisor."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/extract/m-d7-main-water-shut-off"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-perform-water-extraction-steam-cleaning-with-too",
+          "name": "Perform water extraction: turn on the extractor, hook up the hoses, and use the tools",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "PPE on. Check power before wading into water.",
+              "Turn on the extraction machine (portable unit or truck-mount) the way your trainer shows you, and shut it down the same way.",
+              "Hook up the hoses: vacuum hose from the machine to the wand or tool, and the solution hose if used. Check the connections and that the recovery tank is empty.",
+              "Pick the right tool for the surface (carpet wand, hard-floor tool, stair/upholstery tool) and work slow, overlapping passes.",
+              "Cat 1 carpet can dry in place. Cat 2 pad comes out. Cat 3 carpet and pad are removed and discarded, after the homeowner's verbal OK noted in Clean Claims with photos before removal.",
+              "Empty tanks where allowed. Clean the tools and hoses.",
+              "Supervised until your trainer signs you off."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/extract/m-d30-perform-water-extraction-steam-cleaning-with-too"
+              },
+              {
+                "label": "IICRC guide: Cat 1 carpet",
+                "href": "#/guide/cat1-carpet"
+              },
+              {
+                "label": "IICRC guide: Cat 2 carpet",
+                "href": "#/guide/cat2-carpet"
+              },
+              {
+                "label": "IICRC guide: drying basics",
+                "href": "#/guide/b-drying"
+              },
+              {
+                "label": "IICRC guide: categories",
+                "href": "#/guide/b-categories"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
+          "name": "Operating extraction truck – dump, clean & antimicrobial",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Check hoses, fuel/power, water and tank level first.",
+              "Dump only at approved sanitary sewer sites.",
+              "Never on the ground or in a storm drain.",
+              "Clean and treat tank and hoses after contaminated jobs.",
+              "Report leaks or damage."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/extract/m-d30-operating-extraction-truck-dump-clean-antimicrob"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
+          "name": "Mix and apply antimicrobial appropriately / RMR application",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Read the label first. It is the rule. Apply antimicrobial only when your trainer or the job plan says to.",
+              "Clean first, then treat. Mix antimicrobials at the label rate and apply evenly.",
+              "RMR-86 is a ready-to-use mold stain remover used AFTER mold is removed and cleaned, only to treat remaining stains. Do not dilute it. It does not kill mold.",
+              "Shake well. Spray from 6-8 inches until thoroughly covered. Dwell at least 15 seconds. Reapply if stain remains. Rinse well.",
+              "Do not use on fabrics, carpets, metals, ductwork, mechanicals, or untested colored/painted surfaces. Pre-test first.",
+              "Ventilate. In confined spaces add a fan and layflat. PPE: hooded chemical suit, full-face respirator with P100 organic vapor/acid-gas cartridges, gloves, eye and face protection.",
+              "Do not mix with other chemicals (contact with acids can release toxic gas). Log what, where and when in Clean Claims."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/extract/m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap"
+              },
+              {
+                "label": "IICRC guide: Category 2",
+                "href": "#/guide/cat2"
+              },
+              {
+                "label": "IICRC guide: PPE",
+                "href": "#/guide/b-ppe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "moist",
+      "name": "Moisture Readings & Drying",
+      "items": [
+        {
+          "id": "d30-use-moisture-meter-to-capture-readings-monitorin",
+          "name": "Use moisture meter to capture readings & monitoring",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Know invasive vs non-invasive readings. Invasive (pin or pronged meter, screws) goes into the material and gives a number at that depth. Non-invasive (pinless) reads through the surface with no holes and is for scanning to find the edges of the wet area.",
               "Dry standard first, same material, unaffected area.",
               "Mark reading points. Read the same spots each visit.",
-              "Same meter and scale every time.",
+              "Same meter, mode and scale every time.",
               "Photograph the meter next to the spot.",
               "Log in Clean Claims. Compare to the goal."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-use-moisture-meter-to-capture-readings-monitorin"
+                "href": "#/manual/moist/m-d30-use-moisture-meter-to-capture-readings-monitorin"
               },
               {
                 "label": "IICRC guide: drying basics",
@@ -693,6 +990,7 @@
         {
           "id": "d30-use-thermal-camera-to-locate-water-migration",
           "name": "Use thermal camera to locate water migration",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
               "Scan from a few feet back for cool spots.",
@@ -703,136 +1001,11 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-use-thermal-camera-to-locate-water-migration"
+                "href": "#/manual/moist/m-d30-use-thermal-camera-to-locate-water-migration"
               },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-perform-water-extraction-steam-cleaning-with-too",
-          "name": "Perform water extraction/steam cleaning with tools independently",
-          "howto": {
-            "steps": [
-              "Right tool for the surface.",
-              "Slow, overlapping passes.",
-              "Cat 1 carpet can dry in place. Cat 2 pad comes out. Cat 3 carpet and pad are removed and discarded (after the homeowner's verbal OK).",
-              "Empty tanks where allowed. Clean tools.",
-              "Hydro Heroes rule: Before any carpet or pad is discarded, get the homeowner's verbal OK and note it in Clean Claims, with photos before removal."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-water-extraction-steam-cleaning-with-too"
-              },
-              {
-                "label": "IICRC guide: Cat 1 carpet",
-                "href": "#/guide/cat1-carpet"
-              },
-              {
-                "label": "IICRC guide: Cat 2 carpet",
-                "href": "#/guide/cat2-carpet"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-mix-and-apply-antimicrobial-appropriately-rmr-ap",
-          "name": "Mix and apply antimicrobial appropriately / RMR application",
-          "howto": {
-            "steps": [
-              "Read the label first. It is the rule.",
-              "Clean first, then treat. Mix antimicrobials at the label rate and apply evenly.",
-              "RMR-86 is a ready-to-use mold stain remover used AFTER mold is removed and cleaned, only to treat remaining stains. Do not dilute it. It does not kill mold.",
-              "Shake well. Spray from 6-8 inches until thoroughly covered. Dwell at least 15 seconds. Reapply if stain remains. Rinse well.",
-              "Do not use on fabrics, carpets, metals, ductwork, mechanicals, or untested colored/painted surfaces. Pre-test first.",
-              "Ventilate. In confined spaces add a fan and layflat. PPE: hooded chemical suit, full-face respirator with P100 organic vapor/acid-gas cartridges, gloves, eye and face protection.",
-              "Do not mix with other chemicals (contact with acids can release toxic gas). Log what, where and when in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-mix-and-apply-antimicrobial-appropriately-rmr-ap"
-              },
-              {
-                "label": "IICRC guide: Category 2",
-                "href": "#/guide/cat2"
-              },
-              {
-                "label": "IICRC guide: PPE",
-                "href": "#/guide/b-ppe"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-move-and-protect-contents-during-mitigation-furn",
-          "name": "Move and protect contents during mitigation / furniture blocks",
-          "howto": {
-            "steps": [
-              "Photograph first.",
-              "Move out of the wet area or lift on blocks, pads, sliders.",
-              "Protect finishes. Keep walkways clear.",
-              "No discard without verbal OK noted in Clean Claims, photos before removal.",
-              "Hydro Heroes rule: Before discarding ANY material, even if it is moldy or swollen, get the homeowner's verbal understanding that it is being thrown away, and note it in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-move-and-protect-contents-during-mitigation-furn"
-              },
-              {
-                "label": "IICRC guide: contents",
-                "href": "#/guide/cat1-contents"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-set-up-air-movers-dehumidifiers-and-air-scrubber",
-          "name": "Set up air movers, dehumidifiers, and air scrubbers",
-          "howto": {
-            "steps": [
-              "Extract first.",
-              "Air movers near walls, angled along them, same direction.",
-              "Hydro Heroes rule: add one air mover for every wall offset or inset of 18 inches or greater, in addition to the per-room and square-foot counts.",
-              "Dehus sized to class and room, doors closed.",
-              "Scrubbers for dust and contamination.",
-              "GFCI, cords off wet floors. Log equipment in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-set-up-air-movers-dehumidifiers-and-air-scrubber"
-              },
-              {
-                "label": "IICRC guide: classes",
-                "href": "#/guide/b-classes"
-              },
-              {
-                "label": "IICRC guide: drying basics",
-                "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-perform-dehumidifier-line-setup-and-draining",
-          "name": "Perform dehumidifier line setup and draining",
-          "howto": {
-            "steps": [
-              "Hose downhill to a drain. No kinks.",
-              "Secure the end.",
-              "Check pump and drain every visit.",
-              "Drain and coil before moving."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-dehumidifier-line-setup-and-draining"
               }
             ]
           }
@@ -840,6 +1013,7 @@
         {
           "id": "d30-perform-hole-drilling-at-baseboard-height",
           "name": "Perform hole drilling at baseboard height",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
               "Check the asbestos survey first.",
@@ -851,7 +1025,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-hole-drilling-at-baseboard-height"
+                "href": "#/manual/moist/m-d30-perform-hole-drilling-at-baseboard-height"
               },
               {
                 "label": "IICRC guide: Cat 1 drywall",
@@ -863,10 +1037,179 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "name": "Contents, Demo & Disposal",
+      "items": [
+        {
+          "id": "d30-move-and-protect-contents-during-mitigation-furn",
+          "name": "Move and protect contents, and leave the site clean each day",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Photograph contents before moving.",
+              "Move out of the wet area or lift on blocks, pads, sliders. Use care; report damage immediately.",
+              "Protect finishes. Keep walkways clear.",
+              "Hydro Heroes rule: Before discarding ANY material or content, even something obviously ruined, moldy or swollen, get the homeowner's verbal understanding that it will be thrown away. Note who agreed and when in Clean Claims, with photos taken before removal.",
+              "End of day: cords tidy, walkways clear, trash out, equipment checked, site secured."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-move-and-protect-contents-during-mitigation-furn"
+              },
+              {
+                "label": "IICRC guide: contents",
+                "href": "#/guide/cat1-contents"
+              }
+            ]
+          }
         },
+        {
+          "id": "d30-detach-baseboards-doors-and-hardware",
+          "name": "Detach baseboards, doors, and hardware",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Score the caulk and paint line.",
+              "Pry gently with a putty knife against the wall.",
+              "Number the back of each piece.",
+              "Bag and label hardware.",
+              "Hydro Heroes rule: Kitchen cabinets: always save the face plates for the rebuild. Vanities: not usually expected. Before discarding any cabinet or vanity, get the homeowner's verbal OK and note it in Clean Claims."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-detach-baseboards-doors-and-hardware"
+              },
+              {
+                "label": "IICRC guide: baseboards",
+                "href": "#/guide/cat1-baseboard"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
+          "name": "Remove carpet, pad and LVP flooring",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Check the asbestos survey first.",
+              "Carpet: pull from the tack strip and cut into carriable rolls. Pad: Cat 2 and Cat 3 pad comes out.",
+              "Hydro Heroes rule: LVP is normally removed and discarded in every category. Never detach, dry and reinstall it (one-way locking edges). \"We can attempt to save it, but we don't guarantee it.\"",
+              "Photograph, and get the homeowner's verbal OK noted in Clean Claims before discarding.",
+              "Drywall cuts and cut heights are the next item."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-detach-and-cut-carpet-and-drywall-correctly"
+              },
+              {
+                "label": "IICRC guide: drywall cut rule",
+                "href": "#/guide/cat2-drywall"
+              },
+              {
+                "label": "IICRC guide: Cat 2 carpet pad",
+                "href": "#/guide/cat2-pad"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
+          "name": "Mark and cut drywall at the correct height (chalk line)",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Check the asbestos survey first.",
+              "Hydro Heroes cut heights: Cat 1 or 2 with FIRM drywall = baseboard-height cut. Measure the baseboard and cut at least 1/2 in below its height (4 in baseboard, cut at 3 1/2 in). The baseboard goes back on.",
+              "SOFT drywall (Cat 1 or 2): cut at 24 1/2 in.",
+              "Cat 3 or moldy/contaminated drywall: 24 1/2 in MINIMUM (a 2-foot cut), even if it looks fine.",
+              "Moisture map shows water above the cut? Go higher. A 4 ft cut is at 48 1/2 in so the drywaller can hang the next sheet.",
+              "Mark both ends on the center of a stud (ceiling cuts end halfway on a joist) and snap the chalk line.",
+              "Cut shallow and straight along the line. Watch for wires and plumbing. HEPA vac at the blade; containment and plastic first where you can.",
+              "Check the cavity and take photos. Get the homeowner's verbal OK before discarding."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin"
+              },
+              {
+                "label": "IICRC guide: drywall cut rule",
+                "href": "#/guide/cat1-drywall"
+              },
+              {
+                "label": "IICRC guide: Ask a question",
+                "href": "#/guide/ask"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-take-matching-samples-for-rebuild",
+          "name": "Take matching samples for the rebuild (Sample Kit)",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "The Sample Kit / Reconstruction Sample Bag on the truck is for MATCHING samples for the rebuild, not asbestos samples.",
+              "Only after the material is cleared for asbestos and is coming out.",
+              "Cut 1 ft x 1 ft carpet (with pad if relevant), a flooring piece, 6 in x 6 in drywall (note the thickness), and a piece of trim.",
+              "Bag and label with address, room and material. Photograph it with a tape measure.",
+              "Note it in Clean Claims and deliver it to the shop / rebuild team."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-take-matching-samples-for-rebuild"
+              },
+              {
+                "label": "IICRC guide: asbestos & lead",
+                "href": "#/guide/b-asbestos"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-disposal-procedures",
+          "name": "Disposal procedures",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Verbal OK first; note in Clean Claims; photos before removal. This applies to every material in every water category, no exceptions, even a moldy or swollen vanity or cabinet.",
+              "Bag wet and contaminated debris; Cat 3 sealed.",
+              "Straight out on a clean path.",
+              "Dispose where your supervisor says.",
+              "Suspect asbestos: stop, survey and Benson's OK.",
+              "LVP flooring is normally discarded in every category, with the homeowner's OK noted first."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/demo/m-d30-disposal-procedures"
+              },
+              {
+                "label": "IICRC guide: asbestos & lead",
+                "href": "#/guide/b-asbestos"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contain",
+      "name": "Containment, Category 3 & Mold",
+      "items": [
         {
           "id": "d30-set-up-containment-and-negative-air-layflat",
           "name": "Set up containment and negative air layflat",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
               "Tension posts, plastic, tape to seal the work area.",
@@ -878,7 +1221,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-set-up-containment-and-negative-air-layflat"
+                "href": "#/manual/contain/m-d30-set-up-containment-and-negative-air-layflat"
               },
               {
                 "label": "IICRC guide: Cat 3",
@@ -894,6 +1237,7 @@
         {
           "id": "d30-complete-category-3-cleaning-with-supervision",
           "name": "Complete Category 3 cleaning (with supervision)",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
               "Full Cat 3 PPE: gloves, eye protection, respirator, coveralls, boots.",
@@ -906,7 +1250,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-complete-category-3-cleaning-with-supervision"
+                "href": "#/manual/contain/m-d30-complete-category-3-cleaning-with-supervision"
               },
               {
                 "label": "IICRC guide: Category 3",
@@ -920,44 +1264,22 @@
           }
         },
         {
-          "id": "d30-specialty-equipment-operation",
-          "name": "Specialty equipment operation",
-          "howto": {
-            "steps": [
-              "Learn each unit from your trainer.",
-              "Read manufacturer's steps.",
-              "Check circuit load.",
-              "Set up supervised. Monitor every visit.",
-              "Log it in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-specialty-equipment-operation"
-              },
-              {
-                "label": "IICRC guide: Class 4",
-                "href": "#/guide/b-classes"
-              }
-            ]
-          }
-        },
-        {
           "id": "d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro",
           "name": "Perform basic mold cleanup using HEPA vacuum / proper PPE",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
               "Call Benson for visible mold, strong odor, health concerns, bigger scope.",
               "PPE with fit-tested respirator.",
               "Contain; negative air if directed.",
               "HEPA vacuum, damp wipe, remove growth.",
-              "Bag before leaving. Drywall: 2 ft minimum.",
+              "Bag before leaving.",
               "Hydro Heroes rule: Moldy drywall gets a 2-foot cut MINIMUM. Before it is discarded, get the homeowner's verbal OK and note it in Clean Claims."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro"
+                "href": "#/manual/contain/m-d30-perform-basic-mold-cleanup-using-hepa-vacuum-pro"
               },
               {
                 "label": "IICRC guide: mold (S520)",
@@ -967,243 +1289,31 @@
           }
         },
         {
-          "id": "d30-safely-operate-trucks-reversing-trailers-hitches",
-          "name": "Safely operate trucks – reversing, trailers & hitches",
+          "id": "d30-perform-final-job-cleaning-post-mitigation",
+          "name": "Containment teardown and final job cleaning",
+          "phase": "By 30 days",
           "howto": {
             "steps": [
-              "Walk around the truck first.",
-              "Spotter for backing.",
-              "Check hitch, pin, chains, lights before towing.",
-              "Seat belts always. No handheld phone.",
-              "Report any violation, accident or mechanical issue right away."
+              "Equipment out only after drying goals are met and documented, and your supervisor OKs it.",
+              "HEPA vacuum and wipe the plastic, fold it inward, and bag it.",
+              "Remove debris, tape and floor protection.",
+              "HEPA vacuum and wipe down.",
+              "Final photos in Clean Claims. Get signatures if asked.",
+              "Customer walk-through if your supervisor asks.",
+              "Supervised at 30 days; on your own by 90 days."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-safely-operate-trucks-reversing-trailers-hitches"
-              },
-              {
-                "label": "Vehicles",
-                "href": "#/handbook/s-vehicles"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-operating-extraction-truck-dump-clean-antimicrob",
-          "name": "Operating extraction truck – dump, clean & antimicrobial",
-          "howto": {
-            "steps": [
-              "Check hoses, fuel/power, water and tank level first.",
-              "Dump only at approved sanitary sewer sites.",
-              "Never on the ground or in a storm drain.",
-              "Clean and treat tank and hoses after contaminated jobs.",
-              "Report leaks or damage."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-operating-extraction-truck-dump-clean-antimicrob"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-disposal-procedures",
-          "name": "Disposal procedures",
-          "howto": {
-            "steps": [
-              "Verbal OK first; note in Clean Claims; photos before removal.",
-              "Bag wet and contaminated debris; Cat 3 sealed.",
-              "Straight out on a clean path.",
-              "Dispose where your supervisor says.",
-              "Suspect asbestos: stop, survey and Benson's OK.",
-              "LVP flooring is normally discarded in every category, with the homeowner's OK noted first.",
-              "Hydro Heroes rule: Applies to every material in every water category. No exceptions, even for a moldy or swollen vanity or cabinet."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-disposal-procedures"
-              },
-              {
-                "label": "IICRC guide: asbestos & lead",
-                "href": "#/guide/b-asbestos"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-clean-claims-final-documentation",
-          "name": "Clean Claims final documentation",
-          "howto": {
-            "steps": [
-              "Final photos of every room.",
-              "Final readings meet goals.",
-              "Record equipment removal.",
-              "Get signatures.",
-              "Check nothing is missing."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-clean-claims-final-documentation"
+                "href": "#/manual/contain/m-d30-perform-final-job-cleaning-post-mitigation"
               },
               {
                 "label": "IICRC guide: drying basics",
                 "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-detach-baseboards-doors-and-hardware",
-          "name": "Detach baseboards, doors, and hardware",
-          "howto": {
-            "steps": [
-              "Score the caulk and paint line.",
-              "Pry gently with a putty knife against the wall.",
-              "Number the back of each piece.",
-              "Bag and label hardware.",
-              "Save kitchen cabinet face plates.",
-              "Hydro Heroes rule: Kitchen cabinets: always save the face plates for the rebuild. Vanities: not usually expected. Before discarding any cabinet or vanity, get the homeowner's verbal OK and note it in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-detach-baseboards-doors-and-hardware"
               },
               {
-                "label": "IICRC guide: baseboards",
-                "href": "#/guide/cat1-baseboard"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-detach-and-cut-carpet-and-drywall-correctly",
-          "name": "Detach and cut carpet and drywall correctly",
-          "howto": {
-            "steps": [
-              "Survey first.",
-              "Carpet: pull from tack strip, cut into rolls.",
-              "Drywall: pick the height by rule and moisture map.",
-              "Cut shallow. Watch for wires and plumbing.",
-              "Photograph; get the verbal OK before discarding.",
-              "LVP flooring: normally removed and discarded in every category. Never detach, dry and reinstall it (one-way locking edges). \"We can attempt to save it, but we don't guarantee it.\"",
-              "Hydro Heroes rule: Drywall cut heights: Cat 1 or 2 with FIRM drywall: baseboard-height cut — measure the baseboard and cut at least 1/2 in below its height (4 in baseboard, cut at 3 1/2 in) and the baseboard goes back on. SOFT drywall: cut at 24 1/2 in. Cat 3 or moldy/contaminated drywall: 24 1/2 in MINIMUM. If the moisture map shows water above the cut, go higher (a 4 ft cut is at 48 1/2 in so the drywaller can hang the next sheet). Wall cuts end left and right on the center of a stud; ceiling cuts end halfway on a joist, clean and straight. Vacuum dust while cutting (HEPA vac at the blade); set up containment and lay down plastic first where you can.",
-              "Hydro Heroes rule: LVP is normally removed and discarded in all categories. Never detach, dry and reinstall it. \"We can attempt to save it, but we don't guarantee it.\""
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-detach-and-cut-carpet-and-drywall-correctly"
-              },
-              {
-                "label": "IICRC guide: drywall cut rule",
-                "href": "#/guide/cat2-drywall"
-              },
-              {
-                "label": "IICRC guide: Cat 2 carpet pad",
-                "href": "#/guide/cat2-pad"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-mark-and-cut-drywall-at-correct-height-chalk-lin",
-          "name": "Mark and cut drywall at correct height / Chalk line",
-          "howto": {
-            "steps": [
-              "Pick the height from the rule and readings.",
-              "Mark both ends on the center of a stud (or a joist on a ceiling). Snap the chalk line.",
-              "Cut shallow along the line. HEPA vac at the blade; containment and plastic first where you can.",
-              "Check the cavity. Photos.",
-              "Verbal OK before discarding.",
-              "End cuts on the center of a stud or joist. Keep them clean and straight.",
-              "Hydro Heroes rule: Cut heights: Cat 1 or 2 firm drywall = baseboard-height cut (4 in baseboard, cut at 3 1/2 in). Soft = 24 1/2 in. Cat 3 or moldy = 24 1/2 in minimum. A 4 ft cut is 48 1/2 in if the map is higher. End wall cuts on the center of a stud; ceiling cuts halfway on a joist. HEPA vac at the blade; containment and plastic first where you can."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-mark-and-cut-drywall-at-correct-height-chalk-lin"
-              },
-              {
-                "label": "IICRC guide: drywall cut rule",
-                "href": "#/guide/cat1-drywall"
-              },
-              {
-                "label": "IICRC guide: Ask a question",
-                "href": "#/guide/ask"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-review-cut-materials-checklist-for-job-documenta",
-          "name": "Review cut materials checklist for job documentation",
-          "howto": {
-            "steps": [
-              "List each material removed, by room, with measurements.",
-              "Take matching photos.",
-              "Record the homeowner's OK and date.",
-              "Match scope and map.",
-              "Take matching samples for rebuild from removed or discarded material: 1 ft x 1 ft carpet (with pad if relevant), a flooring piece, 6 in x 6 in drywall (note thickness), and trim. Bag, label address/room/material, photo with tape measure, note in Clean Claims, deliver to the shop. Do not cut suspect material until asbestos is cleared.",
-              "Hydro Heroes rule: No material is discarded without the homeowner's verbal OK noted in Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-review-cut-materials-checklist-for-job-documenta"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-use-iicrc-guide-ask-a-question",
-          "name": "Use the IICRC Water Damage Guide and its Ask a Question search (HHR Toolbox app)",
-          "howto": {
-            "steps": [
-              "Open the IICRC guide in the app.",
-              "Read Basics and Cat 1, 2, 3.",
-              "Open a material card.",
-              "Use Ask a question; tap Ask Benson if not found."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-use-iicrc-guide-ask-a-question"
-              },
-              {
-                "label": "IICRC Water Damage Guide",
-                "href": "#/guide"
-              },
-              {
-                "label": "Ask a question",
-                "href": "#/guide/ask"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
-          "name": "Supervisor evaluation & readiness for 60-Day skill stage",
-          "howto": {
-            "steps": [
-              "Review the 30-day list together.",
-              "Show the skills they ask for.",
-              "Agree on what to practice.",
-              "Write goals in the Submit progress notes.",
-              "Reviews are quarterly or as needed. If improvement is needed, management may write a Performance Action Plan. Reviews do not guarantee a raise or bonus."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d30/m-d30-supervisor-evaluation-readiness-for-60-day-skill"
-              },
-              {
-                "label": "Performance Reviews",
-                "href": "#/handbook/s-performance-reviews"
+                "label": "IICRC guide: mold (S520)",
+                "href": "#/guide/b-s520"
               }
             ]
           }
@@ -1211,281 +1321,24 @@
       ]
     },
     {
-      "id": "d90",
-      "name": "90-Day Checklist – Full Field Readiness & Independence",
+      "id": "cc",
+      "name": "Clean Claims Documentation",
       "items": [
-        {
-          "id": "d90-perform-full-crawlspace-entry-inspection-and-cle",
-          "name": "Perform full crawlspace entry, inspection, and cleanup safely",
-          "howto": {
-            "steps": [
-              "Check hazards: water, sewage, wires, pests, debris, air.",
-              "Tell someone you are going in.",
-              "Full PPE.",
-              "Inspect and photograph vapor barrier, insulation, framing, plumbing.",
-              "Do not disturb suspect asbestos. Call Benson."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-perform-full-crawlspace-entry-inspection-and-cle"
-              },
-              {
-                "label": "IICRC guide: PPE & safety",
-                "href": "#/guide/b-ppe"
-              },
-              {
-                "label": "IICRC guide: insulation (Cat 3)",
-                "href": "#/guide/cat3-insulation"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-execute-carpet-cleaning-and-extraction-wand-and-",
-          "name": "Execute carpet cleaning and extraction (wand and portable)",
-          "howto": {
-            "steps": [
-              "Pre-vacuum, pre-treat.",
-              "Slow overlapping passes.",
-              "Do not over-wet; finish with dry passes.",
-              "Air movers on. Furniture on pads."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-execute-carpet-cleaning-and-extraction-wand-and-"
-              },
-              {
-                "label": "IICRC guide: Cat 2 carpet",
-                "href": "#/guide/cat2-carpet"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-operate-and-drive-box-truck-safely-including-par",
-          "name": "Operate and drive box truck safely (including parking and fueling)",
-          "howto": {
-            "steps": [
-              "Know height and width.",
-              "Extra stopping distance. Wide turns.",
-              "Spotter when backing.",
-              "Refuel to 3/4 at end of day.",
-              "Seat belt, no handheld phone.",
-              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs, report any accident or problem right away."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-operate-and-drive-box-truck-safely-including-par"
-              },
-              {
-                "label": "Vehicles",
-                "href": "#/handbook/s-vehicles"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-put-chains-on-truck-tires-correctly-for-winter-c",
-          "name": "Put chains on truck tires correctly for winter conditions",
-          "howto": {
-            "steps": [
-              "Practice in the shop.",
-              "Safe flat spot, brake on, hazards on.",
-              "Drape, fasten inside then outside, tighten.",
-              "Drive a bit, re-tighten.",
-              "Follow chain laws and speed limits."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-put-chains-on-truck-tires-correctly-for-winter-c"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-perform-sketching-of-property-layout",
-          "name": "Perform sketching of property layout",
-          "howto": {
-            "steps": [
-              "Measure every affected room.",
-              "Sketch in order, and label.",
-              "Mark wet areas and reading points.",
-              "Add to Clean Claims."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-perform-sketching-of-property-layout"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-upload-proper-photo-documentation-to-clean-claim",
-          "name": "Upload proper photo documentation to Clean Claims",
-          "howto": {
-            "steps": [
-              "Exterior with address, source, each room.",
-              "Damage, readings, demo, equipment, final.",
-              "Upload to the right job and room.",
-              "Check clear and labeled."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-upload-proper-photo-documentation-to-clean-claim"
-              },
-              {
-                "label": "IICRC guide: drying basics",
-                "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-record-daily-moisture-readings-in-clean-claims",
-          "name": "Record daily moisture readings in Clean Claims",
-          "howto": {
-            "steps": [
-              "Same points, same meter.",
-              "Record by room and material.",
-              "Temp and humidity: inside, outside, dehu exhaust.",
-              "Compare to goals. Tell your supervisor if it stalls."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-record-daily-moisture-readings-in-clean-claims"
-              },
-              {
-                "label": "IICRC guide: drying basics",
-                "href": "#/guide/b-drying"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-understand-asbestos-testing-before-work",
-          "name": "Understand what needs to be tested for asbestos before work starts",
-          "howto": {
-            "steps": [
-              "Check for a survey before any demo.",
-              "Know the suspect materials.",
-              "Do not disturb until Benson has tested and cleared them.",
-              "Techs never take asbestos samples. Benson does.",
-              "Result under 1% is not \"no precautions.\" Follow Benson.",
-              "Sample Kit on the truck is for MATCHING samples for reconstruction, not asbestos. After the material is cleared and coming out: cut (for example) 1 ft x 1 ft carpet with pad if relevant, a flooring piece, 6 in x 6 in drywall with thickness noted, and trim. Bag, label with address/room/material, photo with a tape measure, note in Clean Claims, deliver to the shop/rebuild team.",
-              "Do not cut suspect material for a matching sample until asbestos is cleared.",
-              "Hydro Heroes rule: Benson is the accredited inspector. Techs must understand what needs testing before work starts and must NOT take asbestos samples. A result under 1% never means \"no precautions\"; WA L&I safe-work procedures can still apply."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-understand-asbestos-testing-before-work"
-              },
-              {
-                "label": "IICRC guide: asbestos & lead",
-                "href": "#/guide/b-asbestos"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-write-thorough-job-notes-for-each-visit",
-          "name": "Write thorough job notes for each visit in Jobber",
-          "howto": {
-            "steps": [
-              "Write a Jobber note every visit, before you leave.",
-              "Who, what, findings, problems.",
-              "Customer questions and your answers.",
-              "Clear enough for someone else to pick up."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-write-thorough-job-notes-for-each-visit"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-complete-room-scope-sheets-accurately",
-          "name": "Complete room scope sheets accurately",
-          "howto": {
-            "steps": [
-              "Room by room list: materials and measurements.",
-              "Removed, cleaned or dried in place.",
-              "Match photos and readings."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-complete-room-scope-sheets-accurately"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-communicate-with-customers-clearly-and-professio",
-          "name": "Communicate with customers clearly and professionally",
-          "howto": {
-            "steps": [
-              "Explain steps and next steps.",
-              "Say when you will be back.",
-              "No coverage talk. Send to the office.",
-              "Respect the home. Keep info confidential."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-communicate-with-customers-clearly-and-professio"
-              },
-              {
-                "label": "Customer interaction & communication",
-                "href": "#/handbook/h-customer-interaction-and-communication"
-              },
-              {
-                "label": "Privacy & property respect",
-                "href": "#/handbook/h-privacy-and-property-respect"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-perform-complete-job-setup-in-jobber",
-          "name": "Perform complete job setup in Jobber",
-          "howto": {
-            "steps": [
-              "Check name, address, contact.",
-              "Confirm details, schedule visits.",
-              "Add access and pet notes."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-perform-complete-job-setup-in-jobber"
-              }
-            ]
-          }
-        },
         {
           "id": "d90-perform-complete-job-setup-in-clean-claims",
           "name": "Perform complete job setup in Clean Claims",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Create or open the job.",
+              "Create or open the job. Match the address, customer name and claim info to Jobber.",
               "Add rooms.",
-              "Enter category, class, readings, equipment.",
-              "Upload photos. Get signatures."
+              "Enter category, class, initial readings and equipment.",
+              "Upload starting photos. Get signatures (next two items)."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-perform-complete-job-setup-in-clean-claims"
+                "href": "#/manual/cc/m-d90-perform-complete-job-setup-in-clean-claims"
               },
               {
                 "label": "IICRC guide: categories",
@@ -1501,6 +1354,7 @@
         {
           "id": "d90-obtain-and-upload-start-work-authorization",
           "name": "Obtain and upload Start Work Authorization in Clean Claims",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
               "Explain in plain words.",
@@ -1511,7 +1365,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-obtain-and-upload-start-work-authorization"
+                "href": "#/manual/cc/m-d90-obtain-and-upload-start-work-authorization"
               }
             ]
           }
@@ -1519,6 +1373,7 @@
         {
           "id": "d90-obtain-and-upload-health-questionnaire",
           "name": "Obtain and upload Health Questionnaire in Clean Claims",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
               "Ask before work starts.",
@@ -1528,7 +1383,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-obtain-and-upload-health-questionnaire"
+                "href": "#/manual/cc/m-d90-obtain-and-upload-health-questionnaire"
               },
               {
                 "label": "IICRC guide: when to escalate",
@@ -1538,90 +1393,39 @@
           }
         },
         {
-          "id": "d90-safely-back-up-a-trailer-and-connect-disconnect-",
-          "name": "Safely back up a trailer and connect/disconnect hitch",
+          "id": "d90-perform-sketching-of-property-layout",
+          "name": "Sketch the property layout in Clean Claims",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Spotter.",
-              "Small steering corrections; hand at the bottom of the wheel.",
-              "Connect: coupler, latch, pin, chains, lights.",
-              "Test lights. Disconnect in reverse.",
-              "Company vehicle rules: authorized drivers only, seat belts always, no handheld phone, no smoking/vaping/alcohol/drugs, report any accident or problem right away."
+              "Measure every affected room.",
+              "Sketch it in Clean Claims room by room, in the order they connect, and label each room.",
+              "Mark wet areas and moisture points on the sketch."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-safely-back-up-a-trailer-and-connect-disconnect-"
-              },
-              {
-                "label": "Vehicles",
-                "href": "#/handbook/s-vehicles"
+                "href": "#/manual/cc/m-d90-perform-sketching-of-property-layout"
               }
             ]
           }
         },
         {
-          "id": "d90-maintain-truck-cleanliness-and-organization",
-          "name": "Maintain truck cleanliness and organization",
+          "id": "d90-upload-proper-photo-documentation-to-clean-claim",
+          "name": "Take and upload photo documentation to Clean Claims (angles and labels)",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Daily: trash out, tools back.",
-              "Weekly inspection: tidy, secure tools, lights, noises, tires, fluids, damage.",
-              "Report findings the same day.",
-              "Use the Truck Checklist."
+              "Exterior with the address, source of loss, each room before work.",
+              "Damage, readings, demo, equipment, final.",
+              "Three shots per damaged area: wide shot from the doorway, close-ups of damage, meter in frame.",
+              "Label: room - view - detail.",
+              "Upload to the right job and room. Check every photo is clear and labeled."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-maintain-truck-cleanliness-and-organization"
-              },
-              {
-                "label": "Vehicle inspections & cleanliness",
-                "href": "#/handbook/h-company-vehicle-inspections-and-cleanliness-weekly"
-              },
-              {
-                "label": "Truck Checklist",
-                "href": "#/c/truck"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-complete-containment-teardown-and-final-job-clea",
-          "name": "Complete containment teardown and final job cleanup independently",
-          "howto": {
-            "steps": [
-              "Supervisor OK first.",
-              "HEPA vacuum and wipe the plastic.",
-              "Fold inward, bag.",
-              "Final clean and photos."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-complete-containment-teardown-and-final-job-clea"
-              },
-              {
-                "label": "IICRC guide: mold (S520)",
-                "href": "#/guide/b-s520"
-              }
-            ]
-          }
-        },
-        {
-          "id": "d90-review-moisture-logs-and-verify-data-accuracy",
-          "name": "Review moisture logs in Clean Claims and verify data accuracy",
-          "howto": {
-            "steps": [
-              "Check all points each visit.",
-              "Look for typos and gaps.",
-              "Confirm goals met before pulling equipment.",
-              "Flag errors."
-            ],
-            "links": [
-              {
-                "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-review-moisture-logs-and-verify-data-accuracy"
+                "href": "#/manual/cc/m-d90-upload-proper-photo-documentation-to-clean-claim"
               },
               {
                 "label": "IICRC guide: drying basics",
@@ -1631,45 +1435,146 @@
           }
         },
         {
-          "id": "d90-demonstrate-proper-photo-angles-labels-and-file-",
-          "name": "Demonstrate proper photo angles, labels, and file naming in Clean Claims",
+          "id": "d90-record-daily-moisture-readings-in-clean-claims",
+          "name": "Record and check daily moisture readings in Clean Claims",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Wide shot from the doorway.",
-              "Close-ups of damage.",
-              "Meter in frame.",
-              "Label: room - view - detail."
+              "Same points, same meter, every visit.",
+              "Record by room and material.",
+              "Found a new wet area? Create it as a new moisture point in Clean Claims and read it every visit from then on.",
+              "Temp and humidity: inside, outside, dehu exhaust.",
+              "Check every point has a reading for every visit. Look for typos and missing days; flag errors.",
+              "Compare to goals. Tell your supervisor if drying stalls. Confirm goals are met before equipment comes out."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-demonstrate-proper-photo-angles-labels-and-file-"
+                "href": "#/manual/cc/m-d90-record-daily-moisture-readings-in-clean-claims"
+              },
+              {
+                "label": "IICRC guide: drying basics",
+                "href": "#/guide/b-drying"
               }
             ]
           }
         },
         {
-          "id": "d90-review-communication-protocols",
-          "name": "Review communication protocols",
+          "id": "d90-complete-room-scope-sheets-accurately",
+          "name": "Complete the room scope in Clean Claims (Scope section)",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
-              "Know who to call for what.",
-              "Call for urgent, text for routine.",
-              "911 first for serious emergencies, then your supervisor.",
-              "Report injuries and near misses right away."
+              "In Clean Claims, open each room's Scope section and write the scope notes there.",
+              "Room by room: affected materials and measurements.",
+              "For each material: removed, cleaned or dried in place, and why. Drywall: cut height and length of wall cut.",
+              "List each material removed, by room, with measurements and matching photos.",
+              "Record the homeowner's OK and date for anything discarded.",
+              "Match the scope to photos, readings and the moisture map. Fix gaps before you leave."
             ],
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-review-communication-protocols"
+                "href": "#/manual/cc/m-d90-complete-room-scope-sheets-accurately"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d90-write-thorough-job-notes-for-each-visit",
+          "name": "Write daily project notes in Clean Claims",
+          "phase": "By 90 days",
+          "howto": {
+            "steps": [
+              "Every visit, before you leave, write a note in the Clean Claims project area saying what we did that day.",
+              "Who was on site, what you did, what you found, problems.",
+              "Customer questions and what you told them.",
+              "What happens next visit and when.",
+              "Clear enough for someone else to pick up the job.",
+              "Room-specific scope details go in that room's Scope section (previous item)."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/cc/m-d90-write-thorough-job-notes-for-each-visit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-clean-claims-final-documentation",
+          "name": "Clean Claims final documentation",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Final photos of every room.",
+              "Final readings meet goals.",
+              "Record equipment removal.",
+              "Get signatures.",
+              "Check nothing is missing."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/cc/m-d30-clean-claims-final-documentation"
               },
               {
-                "label": "Reporting & notification",
-                "href": "#/handbook/h-reporting-and-notification-requirements"
+                "label": "IICRC guide: drying basics",
+                "href": "#/guide/b-drying"
+              }
+            ]
+          }
+        }
+      ],
+      "note": "In job order: setup, signatures, sketch, photos, daily readings, room scope, daily notes, final."
+    },
+    {
+      "id": "reviews",
+      "name": "Supervisor Reviews",
+      "items": [
+        {
+          "id": "d7-supervisor-review-and-goal-setting-for-30-day-pl",
+          "name": "Supervisor review and goal setting for 30-Day plan",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Meet your supervisor at the end of week one.",
+              "Review the checklist together.",
+              "Set goals for the 30-day list and write them in the Submit progress notes.",
+              "Reviews continue quarterly or as needed. If improvement is needed, management may write a Performance Action Plan."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/reviews/m-d7-supervisor-review-and-goal-setting-for-30-day-pl"
               },
               {
-                "label": "Emergency procedures",
-                "href": "#/handbook/h-emergency-procedures"
+                "label": "Performance Reviews",
+                "href": "#/handbook/s-performance-reviews"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d30-supervisor-evaluation-readiness-for-60-day-skill",
+          "name": "Supervisor evaluation & readiness for 60-Day skill stage",
+          "phase": "By 30 days",
+          "howto": {
+            "steps": [
+              "Review the 30-day list together.",
+              "Show the skills they ask for.",
+              "Agree on what to practice.",
+              "Write goals in the Submit progress notes.",
+              "Reviews are quarterly or as needed. If improvement is needed, management may write a Performance Action Plan. Reviews do not guarantee a raise or bonus."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/reviews/m-d30-supervisor-evaluation-readiness-for-60-day-skill"
+              },
+              {
+                "label": "Performance Reviews",
+                "href": "#/handbook/s-performance-reviews"
               }
             ]
           }
@@ -1677,6 +1582,7 @@
         {
           "id": "d90-supervisor-field-evaluation-for-independent-read",
           "name": "Supervisor field evaluation for independent readiness",
+          "phase": "By 90 days",
           "howto": {
             "steps": [
               "Run a job start to finish.",
@@ -1687,7 +1593,7 @@
             "links": [
               {
                 "label": "Read in the Mitigation Training Manual",
-                "href": "#/manual/d90/m-d90-supervisor-field-evaluation-for-independent-read"
+                "href": "#/manual/reviews/m-d90-supervisor-field-evaluation-for-independent-read"
               },
               {
                 "label": "Performance Reviews",
@@ -1697,7 +1603,13 @@
           }
         }
       ],
-      "note": "Focus: advanced documentation, customer service, job setup, and field logistics"
+      "note": "One review at the end of each phase."
     }
+  ],
+  "removedIds": [
+    "d90-execute-carpet-cleaning-and-extraction-wand-and-",
+    "d90-put-chains-on-truck-tires-correctly-for-winter-c",
+    "d90-perform-complete-job-setup-in-jobber",
+    "d90-perform-complete-job-setup-in-hcp"
   ]
 }

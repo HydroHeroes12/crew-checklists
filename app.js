@@ -156,7 +156,7 @@
     };
   }
   function manReads() {
-    var r = load('manualRead:' + personKey(), {}), moved = false, al = { 'm-d7-your-binder-your-responsibility': 'm-d7-hhr-toolbox-is-your-training-record' };
+    var r = load('manualRead:' + personKey(), {}), moved = false, al = Object.assign({ 'm-d7-your-binder-your-responsibility': 'm-d7-hhr-toolbox-is-your-training-record' }, (cache.manual && cache.manual.idAliases) || {});
     Object.keys(al).forEach(function (o) { if (r[o]) { if (r[al[o]] === undefined) r[al[o]] = r[o]; delete r[o]; moved = true; } });
     if (moved) save('manualRead:' + personKey(), r);
     return r;
@@ -165,7 +165,7 @@
   function manReadSummary(m) {
     m = m || cache.manual;
     var r = manReads(), all = m ? manItems(m) : [];
-    var total = all.length || 68, done = all.length ? all.filter(function (x) { return r[x.id]; }).length : Object.keys(r).length;
+    var total = all.length || 56, done = all.length ? all.filter(function (x) { return r[x.id]; }).length : Object.keys(r).length;
     var ids = all.length ? all.filter(function (x) { return r[x.id]; }).map(function (x) { return x.id; }) : Object.keys(r).sort();
     var pct = total ? Math.round(done * 100 / total) : 0, bySec = {};
     if (m) m.sections.forEach(function (sec) { var n = (sec.items || []).length, d = (sec.items || []).filter(function (it) { return r[it.id]; }).length; bySec[sec.id] = { done: d, total: n, pct: n ? Math.round(d * 100 / n) : 0 }; });
@@ -420,6 +420,7 @@
   function cliIds(it) { return [].concat(it.checklistItemId || []).filter(Boolean); }
   function manSec(m, id) { return ((m && m.sections) || []).filter(function (s) { return s.id === id; })[0]; }
   function manFind(m, sid, iid) { // resolve a section + item, including leftover #/manual/<itemId> links
+    if (m && m.idAliases && m.idAliases[iid]) iid = m.idAliases[iid]; // merged topics (Dec 2026 reorganization)
     var all = manItems(m), hit = all.filter(function (x) { return x.id === iid || cliIds(x.item).indexOf(iid) >= 0; })[0];
     if (hit) return hit;
     var sec = manSec(m, sid); if (!sec) return null;
@@ -844,7 +845,7 @@
         if (has(cl, 'initials')) extra += '<label class="qty">Sup initials <input data-f="initials" class="ini" maxlength="4" autocapitalize="characters" aria-label="Supervisor initials for ' + esc(it.name) + '"></label>';
         var xref = '';
         if (cl.id === 'onboarding') { var pn = peerNum(numOf('onboarding', it.id)); if (pn) xref = '<div class="xref">Manual ' + esc(pn) + '</div>'; }
-        var lab = '<div class="label">' + numSpan(cl.id, it.id) + '<div class="name">' + esc(it.name) + '</div>' + xref + (it.qty ? '<div class="req">Min: <b>' + esc(it.qty) + '</b></div>' : '') + '</div>';
+        var lab = '<div class="label">' + numSpan(cl.id, it.id) + '<div class="name">' + esc(it.name) + '</div>' + xref + (it.qty ? '<div class="req">Min: <b>' + esc(it.qty) + '</b></div>' : '') + (it.phase ? '<div class="req phase">⏱ ' + esc(it.phase) + '</div>' : '') + '</div>';
         if (has(cl, 'yesno')) {
           h += '<li class="item yn-item" data-id="' + esc(it.id) + '"><div class="row">' + lab + '<div class="yn" role="group" aria-label="Do we have ' + esc(it.name) + '?">' +
             '<button class="yn-yes" aria-pressed="false" aria-label="Yes, we have ' + esc(it.name) + ' (minimum met)">✓</button>' +
