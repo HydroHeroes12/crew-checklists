@@ -1281,30 +1281,40 @@
  },
  "5.1.2": {
   "area": "Mitigation Training Checklist",
+  "id": "d7-read-and-sign-employee-handbook",
+  "title": "Read and signed the Employee Handbook"
+ },
+ "6.1.2": {
+  "area": "Mitigation Training Manual",
+  "id": "m-d7-read-and-sign-employee-handbook",
+  "title": "Read and signed the Employee Handbook"
+ },
+ "5.1.3": {
+  "area": "Mitigation Training Checklist",
   "id": "d7-demonstrate-adp-app",
   "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
  },
- "6.1.2": {
+ "6.1.3": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-demonstrate-adp-app",
   "title": "Demonstrate understanding of the ADP app: clocking in/out, breaks/lunch, viewing timecard and pay stubs"
  },
- "5.1.3": {
+ "5.1.4": {
   "area": "Mitigation Training Checklist",
   "id": "d7-on-time-daily",
   "title": "On time daily"
  },
- "6.1.3": {
+ "6.1.4": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-on-time-daily",
   "title": "On time daily"
  },
- "5.1.4": {
+ "5.1.5": {
   "area": "Mitigation Training Checklist",
   "id": "d7-dress-code-standards",
   "title": "Dress code standards"
  },
- "6.1.4": {
+ "6.1.5": {
   "area": "Mitigation Training Manual",
   "id": "m-d7-dress-code-standards",
   "title": "Dress code standards"

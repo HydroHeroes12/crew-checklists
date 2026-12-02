@@ -378,3 +378,19 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .profile-needed .btn{margin-top:6px}
 .sw-banner{position:sticky;bottom:0;z-index:30;width:100%;border:0;background:var(--royal);color:#fff;font-weight:800;padding:14px 16px;min-height:48px;box-shadow:0 -2px 8px rgba(7,15,28,.25)}
 @media (max-width:400px){.brand-text{display:none}}
+/* v25 handbook acknowledgement */
+.ack-card{display:grid;gap:6px;margin:12px 0 0;padding:12px;border-radius:12px;border:1.5px solid var(--warn);background:#fff6ea;text-align:left}
+.ack-card .s{font-size:14px;color:var(--muted)}
+.ack-card.ack-ok{border-color:var(--ok);background:#eef8f2}
+.ack-badge{font-weight:700;color:var(--ok);font-size:17px}
+.ack-text{font-size:16px;line-height:1.5;background:#f4f7fb;border-left:4px solid var(--brand,#0b3d91);padding:10px 12px;border-radius:8px;margin:0 0 12px}
+.ack-agree{display:flex;gap:10px;align-items:flex-start;font-size:16px;font-weight:600;margin:12px 0}
+.ack-agree input{width:24px;height:24px;flex:none}
+.ack-pad{display:block;width:100%;height:auto;aspect-ratio:700/240;background:#fff;border:2px dashed #9fb1c9;border-radius:10px;touch-action:none;margin:6px 0}
+.ack-sig-img{display:block;max-width:100%;background:#fff;border:1px solid #d6dee9;border-radius:8px;margin:10px 0}
+.fld-msg{color:#b42318;font-weight:600}
+.hb-ack{padding-bottom:8px}
+#sigIn{width:100%;font:13px ui-monospace,monospace}
+.ack-ro{display:grid;gap:2px;font-size:13px;font-weight:700;color:var(--muted)}
+.ack-ro b{font-size:16px;font-weight:600;color:var(--ink)}
+.ack-form .form{display:grid;gap:12px}

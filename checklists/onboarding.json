@@ -4,7 +4,7 @@
   "manualLinks": true,
   "subtitle": "Mitigation Technician Training Checklist",
   "icon": "🎓",
-  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app) · Reorganized by topic Dec 1, 2026 (proposal)",
+  "version": "5 Appendix (Forms), Drive, last edited Dec 18, 2025 · Hydro Heroes edits Nov 27, 2026 (Jobber, Clean Claims, HHR Toolbox app) · Reorganized by topic Dec 1, 2026",
   "readyMessage": "Training complete!",
   "itemFields": [
     "date",
@@ -102,7 +102,7 @@
             "steps": [
               "Have photo ID, SS card or work documents, and bank info ready, and watch your email for the ADP onboarding invite (ask Benson if you have not received it).",
               "Complete W-4, I-9, state forms, and direct deposit in ADP's online onboarding portal.",
-              "Read the Employee Handbook and sign the acknowledgment.",
+              "Read the Employee Handbook, then sign the acknowledgement in the app (next item).",
               "Know: your first 90 days are an introductory period (at-will employment).",
               "Walk the shop and trucks with your trainer. Ask questions."
             ],
@@ -118,6 +118,34 @@
               {
                 "label": "About This Handbook",
                 "href": "#/handbook/s-about-this-handbook"
+              }
+            ]
+          }
+        },
+        {
+          "id": "d7-read-and-sign-employee-handbook",
+          "name": "Read and signed the Employee Handbook",
+          "phase": "First 7 days",
+          "howto": {
+            "steps": [
+              "Read the Employee Handbook in the HHR Toolbox app. Ask your supervisor about anything you do not understand.",
+              "Open Employee Handbook > Read & sign the acknowledgement.",
+              "Check your name, check \"I agree\", and sign with your finger (or type your full name).",
+              "Tap Sign and send. This item checks itself with the date you signed.",
+              "If the handbook is updated, the app asks you to sign the new version."
+            ],
+            "links": [
+              {
+                "label": "Read in the Mitigation Training Manual",
+                "href": "#/manual/orient/m-d7-read-and-sign-employee-handbook"
+              },
+              {
+                "label": "Sign the handbook acknowledgement",
+                "href": "#/handbook/sign"
+              },
+              {
+                "label": "Employee Handbook",
+                "href": "#/handbook"
               }
             ]
           }

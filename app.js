@@ -165,7 +165,7 @@
   function manReadSummary(m) {
     m = m || cache.manual;
     var r = manReads(), all = m ? manItems(m) : [];
-    var total = all.length || 56, done = all.length ? all.filter(function (x) { return r[x.id]; }).length : Object.keys(r).length;
+    var total = all.length || 57, done = all.length ? all.filter(function (x) { return r[x.id]; }).length : Object.keys(r).length;
     var ids = all.length ? all.filter(function (x) { return r[x.id]; }).map(function (x) { return x.id; }) : Object.keys(r).sort();
     var pct = total ? Math.round(done * 100 / total) : 0, bySec = {};
     if (m) m.sections.forEach(function (sec) { var n = (sec.items || []).length, d = (sec.items || []).filter(function (it) { return r[it.id]; }).length; bySec[sec.id] = { done: d, total: n, pct: n ? Math.round(d * 100 / n) : 0 }; });
@@ -662,6 +662,105 @@
       }).catch(function () {});
     });
   }
+  // ---------- v25: Employee Handbook acknowledgement (sign in the app) ----------
+  var ACK_ITEM = 'd7-read-and-sign-employee-handbook';
+  var ACK_TEXT = 'I have received and read the Hydro Heroes Employee Handbook, understand it, and agree to follow its policies. I understand policies may change and that it is my responsibility to ask questions.';
+  var ACK_MAX_SIG = 40000; // keep the signature data URL well under a Google Sheets cell (50,000 characters)
+  function ackKey() { return 'handbookAck:' + personKey(); }
+  function ackRec() { return load(ackKey(), null); }
+  function ackSigned(hb) { var r = ackRec(); return !!(r && hb && r.version === hb.version); }
+  function ackStatusHtml(hb, where) {
+    var r = ackRec();
+    if (ackSigned(hb)) return '<div class="ack-card ack-ok" data-ack="' + where + '"><span class="ack-badge">✅ Signed on ' + esc(fmtDay(r.date)) + '</span><span class="s">' + esc(r.name) + ' · ' + esc(hb.version) + (r.how === 'queued' ? ' · will send when back online' : '') + '</span><a class="sum-link" href="#/handbook/sign">View acknowledgement ›</a></div>';
+    var again = r && r.version !== hb.version;
+    return '<div class="ack-card ack-need" data-ack="' + where + '"><b>' + (again ? '✍️ The handbook was updated. Please sign the new version.' : '✍️ Handbook acknowledgement not signed yet') + '</b>' +
+      (again ? '<span class="s">You signed ' + esc(r.version) + ' on ' + esc(fmtDay(r.date)) + '.</span>' : '') +
+      '<a class="btn bolt wide" href="#/handbook/sign">Read &amp; sign the acknowledgement ›</a></div>';
+  }
+  function checkAckItem(rec) { // the training checklist item is checked (with the signing date) when the employee signs
+    var s = getState('onboarding');
+    if (!s.checked[ACK_ITEM]) { s.checked[ACK_ITEM] = true; s.date[ACK_ITEM] = rec.date; putState('onboarding', s); return true; }
+    return false;
+  }
+  function sigDataUrl(cv) { // downscale onto white so the PNG stays small; fall back to JPEG if needed
+    var w = 360, h = Math.round(w * cv.height / cv.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(cv, 0, 0, w, h);
+    var u = c.toDataURL('image/png'); if (u.length > ACK_MAX_SIG) u = c.toDataURL('image/jpeg', 0.6);
+    return u.length > ACK_MAX_SIG ? '' : u;
+  }
+  function postAck(rec) {
+    return getSubmitCfg().then(function (cfg) {
+      var c = (cfg || {}).handbookAck || (cfg || {}).onboarding || {};
+      var pr = getProfile() || {};
+      var data = { employee: rec.name, startDate: pr.startDate || '', phase: 'Handbook acknowledgement', submittedAt: fmtDate(rec.at), signedOffBy: '',
+        completed: 'HANDBOOK ACK', completedItems: rec.text, openItems: '',
+        notes: 'HANDBOOK ACK version=' + rec.version + ' (' + rec.hbDate + ') agreed=yes signedDate=' + rec.date + ' signature=' + (rec.sig ? 'drawn' : 'typed') + ' typedName=' + (rec.typed || '') + (rec.sigNote ? ' note=' + rec.sigNote : ''),
+        itemStatus: JSON.stringify({ type: 'handbookAck', version: rec.version, handbookDate: rec.hbDate, agreed: true, name: rec.name, date: rec.date, typedName: rec.typed || '', signature: rec.sig || '', note: rec.sigNote || '' }) };
+      if (!c.formAction) return 'none';
+      var body = new URLSearchParams(); Object.keys(c.fields || {}).forEach(function (k) { if (c.fields[k] && data[k] !== undefined) body.append(c.fields[k], data[k]); });
+      var q = { id: 'q' + Date.now(), skey: 'handbook', cl: 'handbook', action: c.formAction, body: body.toString(), at: Date.now() };
+      rec.qid = q.id;
+      if (navigator.onLine === false) { enqueue(q); return 'queued'; }
+      return postForm(q.action, q.body).then(function () { return 'sent'; }, function () { enqueue(q); return 'queued'; });
+    });
+  }
+  function renderAck(hb) {
+    clearHandlers(); view = 'handbook:sign'; document.title = 'Handbook acknowledgement · HHR Toolbox'; window.scrollTo(0, 0);
+    var r = ackRec(), signed = ackSigned(hb), pr = guessedReg();
+    var h = '<a class="back" href="#/handbook">‹ Employee Handbook</a><section class="hero"><h1>✍️ Handbook acknowledgement</h1><p class="sub">' + esc(hb.docTitle) + '</p><p class="hb-ver">Version: <b>' + esc(hb.version) + '</b> · ' + esc(hb.date) + '</p></section>';
+    h += '<section class="sum-block ack-form" id="ackForm"><p class="ack-text">' + esc(ACK_TEXT) + '</p>';
+    if (signed) {
+      h += '<div class="ack-card ack-ok"><span class="ack-badge">✅ Signed on ' + esc(fmtDay(r.date)) + '</span><span class="s">' + esc(r.name) + ' · ' + esc(r.version) + ' · ' + esc(r.how === 'sent' ? 'sent to the office' : r.how === 'queued' ? 'will send when back online' : 'saved on this phone') + '</span></div>' +
+        (r.sig ? '<img class="ack-sig-img" alt="Your signature" src="' + esc(r.sig) + '">' : '<p class="ack-typed">Signed (typed): <b>' + esc(r.typed) + '</b></p>') + '</section>';
+      APP.innerHTML = h; return;
+    }
+    h += '<div class="form"><label class="fld"><span>Your name</span><input id="ackName" type="text" autocomplete="name" value="' + esc(pr.name || '') + '" placeholder="Full name"></label>' +
+      '<div class="ack-ro"><span>Date</span><b id="ackDate">' + esc(fmtDay(todayISO())) + '</b></div>' +
+      '<div class="ack-ro"><span>Handbook version</span><b>' + esc(hb.version) + ' (' + esc(hb.date) + ')</b></div></div>' +
+      '<label class="ack-agree"><input type="checkbox" id="ackAgree"> <span>I agree to the statement above.</span></label>' +
+      '<div class="form"><div class="ack-ro"><span>Sign with your finger</span></div><canvas id="ackPad" class="ack-pad" width="700" height="240" aria-label="Signature pad"></canvas><button type="button" class="btn" id="ackClear">Clear signature</button>' +
+      '<label class="fld"><span>Can\'t draw? Type your full name as your signature</span><input id="ackTyped" type="text" placeholder="Typed signature"></label></div>' +
+      '<p class="fld-msg" id="ackMsg" hidden></p><button class="btn bolt wide big-submit" id="ackSubmit">Sign and send</button>' +
+      '<p class="fld-hint">This sends your name, today\'s date, the handbook version, your agreement and your signature to the office.</p></section>';
+    APP.innerHTML = h;
+    var cv = $('#ackPad'), ctx = cv.getContext('2d'), drawing = false, inked = false, last = null;
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0b1f3a';
+    function pt(e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; }
+    cv.addEventListener('pointerdown', function (e) { e.preventDefault(); drawing = true; last = pt(e); try { cv.setPointerCapture(e.pointerId); } catch (x) {} ctx.beginPath(); ctx.arc(last.x, last.y, 1.5, 0, 7); ctx.fill(); inked = true; });
+    cv.addEventListener('pointermove', function (e) { if (!drawing) return; e.preventDefault(); var p = pt(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; inked = true; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { cv.addEventListener(ev, function () { drawing = false; }); });
+    APP.oninput = APP.onchange = function () { var m = $('#ackMsg'); if (m) m.hidden = true; };
+    $('#ackClear').onclick = function () { ctx.clearRect(0, 0, cv.width, cv.height); inked = false; };
+    $('#ackSubmit').onclick = function () {
+      var name = $('#ackName').value.trim(), typed = $('#ackTyped').value.trim(), msg = $('#ackMsg'), miss = [];
+      if (!name) miss.push('your name'); if (!$('#ackAgree').checked) miss.push('check “I agree”'); if (!inked && !typed) miss.push('a signature (draw it, or type your name)');
+      if (miss.length) { msg.textContent = 'Please add: ' + miss.join(', ') + '.'; msg.hidden = false; return; }
+      var sig = inked ? sigDataUrl(cv) : '';
+      var rec = { version: hb.version, hbDate: hb.date, name: name, date: todayISO(), at: Date.now(), text: ACK_TEXT, agreed: true, typed: typed || (sig ? '' : name), sig: sig,
+        sigNote: inked && !sig ? 'drawn signature too large to send; typed name used' : '' };
+      if (inked && !sig && !typed) rec.typed = name;
+      $('#ackSubmit').disabled = true;
+      postAck(rec).then(function (how) {
+        rec.how = how; save(ackKey(), rec);
+        var hist = load('handbookAckHistory:' + personKey(), []); hist.unshift({ version: rec.version, date: rec.date, how: how }); save('handbookAckHistory:' + personKey(), hist.slice(0, 10));
+        checkAckItem(rec);
+        toast(how === 'sent' ? '✅ Signed — sent to the office' : how === 'queued' ? '✅ Signed — will send when back online' : '✅ Signed — saved on this phone');
+        renderAck(hb);
+      });
+    };
+  }
+  function renderSigViewer() { // for the office: paste the "Item status (JSON)" cell (or a data URL) to see the signature
+    clearHandlers(); view = 'handbook:signature'; document.title = 'Signature viewer · HHR Toolbox'; window.scrollTo(0, 0);
+    APP.innerHTML = '<a class="back" href="#/handbook">‹ Employee Handbook</a><section class="hero"><h1>Signature viewer</h1><p class="sub">For the office. Paste the “Item status (JSON)” cell from a HANDBOOK ACK row of the Training Checklist responses sheet.</p></section>' +
+      '<section class="sum-block"><textarea id="sigIn" rows="6" placeholder="Paste here"></textarea><div id="sigOut"></div></section>';
+    APP.oninput = function (e) {
+      if (e.target.id !== 'sigIn') return; var v = e.target.value.trim(), o = $('#sigOut'), j = null;
+      try { j = JSON.parse(v); } catch (x) { j = { signature: v }; }
+      var src = (j && j.signature) || '';
+      o.innerHTML = (j && j.name ? '<p><b>' + esc(j.name) + '</b> · ' + esc(fmtDay(j.date || '')) + ' · ' + esc(j.version || '') + (j.agreed ? ' · agreed' : '') + '</p>' : '') +
+        (/^data:image\/(png|jpeg);base64,/.test(src) ? '<img class="ack-sig-img" alt="Signature" src="' + esc(src) + '">' : (j && j.typedName ? '<p>Typed signature: <b>' + esc(j.typedName) + '</b></p>' : '<p class="fld-hint">No signature image found.</p>'));
+    };
+  }
   function postRegistration(pr) { postProfileToTraining(pr, 'REGISTRATION'); }
   function postProfileUpdate(pr) { postProfileToTraining(pr, 'PROFILE UPDATE'); }
   function renderProfile() {
@@ -670,6 +769,7 @@
     APP.innerHTML = '<a class="back" href="#/">‹ HHR Toolbox</a>' +
       profileFormHtml(pr, 'Profile', 'This is saved on this phone — there is no password. It fills in the Truck Checklist and the ' + TRAINING_NAME + '. This is not official paperwork. Complete W-4, I-9, state forms, and direct deposit in ADP\'s online onboarding portal (ADP emails you an invite). Ask Benson if you have not received it. All fields are required. We never ask for your Social Security number, home address, or banking information.', true) +
       '<div class="actions"><button class="btn bolt wide big-submit" id="regSave">Save profile</button></div>' +
+      '<p class="fld-hint ack-prof" style="margin:12px 14px">📘 Employee Handbook: ' + (ackRec() ? '✅ signed ' + esc(ackRec().version) + ' on ' + esc(fmtDay(ackRec().date)) + ' · <a href="#/handbook/sign">View</a>' : '✍️ not signed yet · <a href="#/handbook/sign">Read &amp; sign</a>') + '</p>' +
       '<p class="fld-hint" style="margin:12px 14px">Training more than one person on this phone? Open the ' + TRAINING_NAME + ' — the switcher is tucked under Trainee info.</p>';
     bindBirthdayDays();
     refreshProfileBtn();
@@ -733,6 +833,8 @@
     if (parts[0] === 'register' || parts[0] === 'about' || parts[0] === 'me' || parts[0] === 'profile') { renderProfile(); return; }
     if (parts[0] === 'howto') { renderTour(); return; }
     if (parts[0] === 'handbook') {
+      if (parts[1] === 'sign') { getData('handbook').then(renderAck).catch(showError); return; }
+      if (parts[1] === 'signature') { renderSigViewer(); return; }
       if (view === 'handbook' && parts[1]) { jumpTo(parts[1]); return; }
       window.scrollTo(0, 0);
       getData('handbook').then(function (hb) { renderHandbook(hb); if (parts[1]) jumpTo(parts[1]); }).catch(showError);
@@ -791,7 +893,7 @@
           if (c.soon) { var sid = c.id || 'shop'; html += '<div class="cl-card soon"><span class="ico" aria-hidden="true">' + esc(c.icon || '🕒') + '</span><div><div class="t">' + numSpan(sid, sid) + esc(c.title) + '</div><div class="s">Coming soon</div></div></div>'; return; }
           var d = datas[i], meta = '', bar = '';
           if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); meta = st.done + ' / ' + st.total + ' done'; bar = '<div class="mini"><i style="width:' + st.pct + '%"></i></div>'; }
-          if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date); }
+          if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date) + ' · ' + (ackSigned(d) ? '✅ Signed ' + esc(fmtDay(ackRec().date)) : '✍️ Not signed yet'); }
           if (c.type === 'manual') { meta = d && d.sections && d.sections.length ? d.sections.length + ' sections' : 'Coming soon'; }
           if (c.type === 'guide' && d) { meta = d.categories.length + ' categories · ' + d.qa.length + ' Q&amp;A'; }
           html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + cardHref(c) + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + numSpan(c.id, c.id) + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
@@ -820,6 +922,7 @@
   function renderChecklist(cl) {
     clearHandlers(); view = 'checklist:' + cl.id;
     var s = getState(cl.id); prefill(cl, s); if (cl.submit) getSubmitCfg();
+    if (cl.id === 'onboarding' && ackRec() && !s.checked[ACK_ITEM]) { checkAckItem(ackRec()); s = getState(cl.id); }
     document.title = cl.title + ' · HHR Toolbox';
     var h = backToGroup(cl.id);
     h += '<section class="hero"><h1>' + numSpan(cl.id, cl.id) + esc(cl.title) + '</h1><p class="sub">' + esc(cl.subtitle || '') + '</p>' +
@@ -1127,7 +1230,7 @@
     var ids = {}; hb.chapters.forEach(function (ch) { ch.sections.forEach(function (s) { ids[s.id] = s; s.blocks.forEach(function (b) { if (b.type === 'h') ids[b.id] = s; }); }); });
     var open = hbOpen();
     var h = backToGroup('handbook');
-    h += '<section class="hero"><h1>' + numSpan('handbook', 'handbook') + esc(hb.title) + '</h1><p class="sub">' + esc(hb.docTitle) + '</p><p class="hb-ver">Version: <b>' + esc(hb.version) + '</b> · ' + esc(hb.date) + '</p></section>';
+    h += '<section class="hero"><h1>' + numSpan('handbook', 'handbook') + esc(hb.title) + '</h1><p class="sub">' + esc(hb.docTitle) + '</p><p class="hb-ver">Version: <b>' + esc(hb.version) + '</b> · ' + esc(hb.date) + '</p>' + ackStatusHtml(hb, 'top') + '</section>';
     h += '<div class="tools"><div class="search"><input id="hq" type="search" placeholder="Search the handbook…" autocomplete="off" aria-label="Search the handbook"><button id="hqx" aria-label="Clear search" hidden>×</button></div></div><p class="hb-count" id="hcount" hidden></p>';
     var q = QUICK.filter(function (x) { return ids[x.id]; });
     h += '<div id="hbTop"><h2>Most-asked topics</h2><div class="quick">' + q.map(function (x) { return '<a class="qcard" href="#/handbook/' + esc(x.id) + '"><span aria-hidden="true">' + x.icon + '</span>' + numSpan('handbook', x.id) + esc(x.label) + '</a>'; }).join('') + '</div>';
@@ -1142,7 +1245,8 @@
       });
       h += '</section>';
     });
-    h += '<p class="foot">' + esc(hb.source) + '<br>Questions about a policy? Ask your supervisor.</p>';
+    h += '<section class="hb-ch hb-ack" id="acknowledgement"><h2 class="ch-title">Acknowledgement</h2><p class="ack-text">' + esc(ACK_TEXT) + '</p>' + ackStatusHtml(hb, 'end') + '</section>';
+    h += '<p class="foot">' + esc(hb.source) + '<br>Questions about a policy? Ask your supervisor.<br><a href="#/handbook/signature">Office: signature viewer</a></p>';
     APP.innerHTML = h;
     APP.onclick = function (e) {
       var t = e.target.closest('.sec-head'); if (!t) return;

@@ -32,5 +32,21 @@
     "_note": "No office Google Form yet. Empty formAction uses the share sheet (or copies the summary). Add a formAction when Benson has a form for backpack checks.",
     "formAction": "",
     "fields": {}
+  },
+  "handbookAck": {
+    "_note": "Employee Handbook acknowledgement (v25). Uses the Training Checklist Google Form (same responses Sheet) so no new form is needed; rows are marked Phase = \"Handbook acknowledgement\", Completed = \"HANDBOOK ACK\", Notes start with \"HANDBOOK ACK\". Item status (JSON) holds {type:handbookAck, version, handbookDate, agreed, name, date, typedName, signature (PNG/JPEG data URL), note}. To move to a dedicated form later, replace formAction and fields here.",
+    "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSfbf7uW-ZN4F--YCQnV7jYgsSOFJHnIRO4Dax7bGJz8cm7ZgQ/formResponse",
+    "fields": {
+      "employee": "entry.861964168",
+      "startDate": "entry.1680595505",
+      "phase": "entry.1949462514",
+      "submittedAt": "entry.595211807",
+      "signedOffBy": "entry.1862430225",
+      "completed": "entry.1270883333",
+      "completedItems": "entry.932078292",
+      "openItems": "entry.1389193398",
+      "notes": "entry.670977074",
+      "itemStatus": "entry.2077445956"
+    }
   }
 }
