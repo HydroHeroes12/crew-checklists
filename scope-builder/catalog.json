@@ -1,5 +1,5 @@
 {
- "version": "v27e",
+ "version": "v27f",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -1094,6 +1094,58 @@
      "unit": "SF",
      "line": "Apply anti-microbial agent to floor",
      "follow": true
+    }
+   ]
+  },
+  {
+   "id": "contents",
+   "title": "Contents",
+   "icon": "📦",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "c-room",
+     "group": "Content manipulation",
+     "title": "Content manipulation charge, per room",
+     "unit": "EA",
+     "q0": "1",
+     "prompt": "Room size?",
+     "variants": [
+      {
+       "k": "small",
+       "l": "Small",
+       "line": "Content manipulation charge, per room, small"
+      },
+      {
+       "k": "avg",
+       "l": "Average",
+       "line": "Content manipulation charge, per room, average"
+      },
+      {
+       "k": "large",
+       "l": "Large",
+       "line": "Content manipulation charge, per room, large"
+      },
+      {
+       "k": "xl",
+       "l": "Extra large",
+       "line": "Content manipulation charge, per room, extra large"
+      }
+     ]
+    },
+    {
+     "id": "c-lab",
+     "title": "Content manipulation hours",
+     "unit": "HR",
+     "line": "Content manipulation, labor",
+     "group": "Content manipulation"
+    },
+    {
+     "id": "c-box",
+     "group": "Boxes",
+     "title": "Provide box and tape, medium size",
+     "unit": "EA",
+     "line": "Provide box and tape, medium size"
     }
    ]
   }

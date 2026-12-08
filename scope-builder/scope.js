@@ -1,10 +1,10 @@
-/* HHR Toolbox > Scope Builder (v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
   'use strict';
   var KEY = 'hhc:scope:v5', BAK = 'hhc:scope:backup';
-  var NAMES = ['Kitchen', 'Bathroom', 'Bedroom', 'Living Room', 'Hallway', 'Laundry', 'Basement', 'Garage'];
+  var NAMES = ['Kitchen', 'Bathroom', 'Bedroom', 'Living Room', 'Hallway', 'Laundry', 'Basement', 'Garage', 'Office'];
   var APP, CAT, S, CTX, TYPES = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -52,6 +52,7 @@
   function addonOff(e, a) { if (e.off[a.k] != null) return !!e.off[a.k]; return !!(a.offFor && e.v && a.offFor.indexOf(e.v) >= 0); }
   function addonQty(e, a) { return has(e.addq[a.k]) ? num(e.addq[a.k]) : (a.q != null ? a.q : followBase(e)); }
   function addonUnit(a) { return a.unit || 'SF'; }
+  function unitLabel(u) { return { LF: 'Linear feet', SF: 'Square feet', HR: 'Hours', MO: 'Months' }[u] || 'How many'; }
   function askQty(e, a) { var st = e.ask[a.k] || {}; if (has(st.q)) return num(st.q); return a.def === 'sf' ? entrySF(e) : 0; }
   // Some toggles and auto lines only apply to one material (e.g. the lath line only on plaster).
   function askShown(e, a) { return !a.onlyMat || e.mat === a.onlyMat; }
@@ -130,7 +131,7 @@
     if (t.variants) h += '<div class="sb-ask' + (e.v ? '' : ' need') + '"><div class="sb-pq">' + esc(t.prompt) + '</div>' + chips('variant', e.id, '', t.variants, e.v) + '</div>';
     if (t.measures && !cutsOf(e).length) return h + '</div>';
     if (!t.measures) {
-      var u = unitOf(e), lab = u === 'LF' ? 'Linear feet' : u === 'SF' ? 'Square feet' : 'How many';
+      var u = unitOf(e), lab = unitLabel(u);
       var uc = t.units ? chips('unit', e.id, '', t.units.map(function (x) { return { k: x, l: x }; }), u, 'sb-units') : '';
       h += '<div class="sb-fl"><span class="sb-fn">' + lab + '</span>' + uc + stepper('q', e.id, mainQty(e), u, t.title + ' ' + lab, '') + '</div>';
     }
@@ -200,7 +201,7 @@
         var t = TYPES[e.t]; if (t.sec !== sec.id) return;
         var b = '';
         if (t.measures) cutsOf(e).forEach(function (m) { b += qBox('data-mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, m.h ? m.l + ' cut' : 'By SF'); });
-        else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitOf(e) === 'EA' ? 'How many' : unitOf(e) === 'LF' ? 'Linear feet' : 'Square feet');
+        else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitLabel(unitOf(e)));
         if (t.area) b += qBox('data-ar', e.id, areaQty(e), 'SF', t.area.label.replace(/ \(SF\)$/, ''));
         (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
         e.layers.forEach(function (_, i) { b += qBox('data-lq', e.id + '|' + i, layerQty(e, i), 'SF', (t.layers.label || 'Layer') + ' ' + (i + 2)); });
