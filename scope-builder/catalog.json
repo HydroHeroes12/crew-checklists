@@ -1,5 +1,5 @@
 {
- "version": "proto-6",
+ "version": "v27b",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -77,6 +77,12 @@
      ],
      "addons": [
       {
+       "k": "lath",
+       "line": "Tear out lath, bag for disposal",
+       "onlyMat": "plaster",
+       "main": true
+      },
+      {
        "k": "hepa",
        "line": "HEPA vacuum stud wall"
       },
@@ -141,6 +147,12 @@
       }
      ],
      "addons": [
+      {
+       "k": "lath",
+       "line": "Tear out lath, bag for disposal",
+       "onlyMat": "plaster",
+       "main": true
+      },
       {
        "k": "hepa",
        "line": "HEPA vacuum floor or roof joist system, detailed"

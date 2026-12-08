@@ -124,3 +124,9 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Service worker cache `hhc-v27-2026-12-07-scope-builder`. Preview rebuilt by `make_scope_preview.py`.
 
 - Approved by Benson Dec 7, 10:36 PM ("get this live and put on the toolbox"). Built on live v25; the unpublished v26 DryMAX guide is NOT included. Next room, same items button; canvas runners counted (4 ft x 15 ft = 60 SF each). Section order: Wall/Ceiling, Floor, Trim/Doors, Bathroom, Crawlspace, Kitchen, Containment, PPE, Extra Cleaning.
+
+## v27b (proposal, Dec 7, 2026): Scope Builder quick entry + lath
+- After **Next room, same items**, a compact **Quick entry** panel opens at the top: room name, then every kept item's number boxes in section order (LF per cut, SF / LF / EA, wall-area / subfloor SF, toggled insulation / tack strip, extra vinyl layers, canvas runner count if used in the last room). The first number box is focused with the number keypad; Enter / Next jumps to the next box. Auto lines recompute live (Benson, Dec 7 10:47 PM).
+- **Done** (or **+ Add more items**) closes it into the normal collapsed section list to add or remove items for that room.
+- **Plaster** (wall or ceiling, any cut) auto-adds "Tear out lath, bag for disposal" at the plaster SF, printed right under the plaster line; editable and uncheckable (Benson, Dec 7 10:49 PM). Layered ceilings = a drywall ceiling entry + a plaster ceiling entry in the same room.
+- Service worker cache `hhc-v27b-2026-12-07-scope-quick-entry`.

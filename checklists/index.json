@@ -8,6 +8,14 @@
       "subtitle": "Truck checklist, inspection backpack, IICRC water damage guide & scope builder",
       "items": [
         {
+          "type": "scope",
+          "id": "scope",
+          "file": "scope-builder/catalog.json",
+          "title": "Scope Builder",
+          "subtitle": "Pick the room, tap the work, copy the scope",
+          "icon": "📐"
+        },
+        {
           "type": "checklist",
           "id": "truck",
           "file": "checklists/truck.json",
@@ -32,14 +40,6 @@
           "title": "IICRC Water Damage Guide",
           "subtitle": "Cat 1-3 materials & field Q&A",
           "icon": "💧"
-        },
-        {
-          "type": "scope",
-          "id": "scope",
-          "file": "scope-builder/catalog.json",
-          "title": "Scope Builder",
-          "subtitle": "Pick the room, tap the work, copy the scope",
-          "icon": "📐"
         },
         {
           "title": "Shop Checklist",

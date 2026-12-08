@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (prototype 6: Next room same items; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
@@ -46,11 +46,14 @@
       return { id: e.id, t: e.t, ms: ms, mat: e.mat, v: e.v, u: e.u, q: t.q0 || '', ask: ask, layers: (e.layers || []).map(function () { return ''; }), off: JSON.parse(JSON.stringify(e.off || {})), addq: {}, area: '', behind: '' };
     });
     n.custom = (st.custom || []).map(function (c) { return { d: c.d, q: '', u: c.u }; });
+    n.quick = true; n.keptRows = Object.keys(st.rows || {}).filter(function (r) { return num(st.rows[r]) > 0; });
     return n;
   }
   function addonOff(e, a) { if (e.off[a.k] != null) return !!e.off[a.k]; return !!(a.offFor && e.v && a.offFor.indexOf(e.v) >= 0); }
   function addonQty(e, a) { return has(e.addq[a.k]) ? num(e.addq[a.k]) : followBase(e); }
   function askQty(e, a) { var st = e.ask[a.k] || {}; if (has(st.q)) return num(st.q); return a.def === 'sf' ? entrySF(e) : 0; }
+  // Some toggles and auto lines only apply to one material (e.g. the lath line only on plaster).
+  function askShown(e, a) { return !a.onlyMat || e.mat === a.onlyMat; }
   function askOpt(e, a) { var st = e.ask[a.k] || {}; return a.opts ? (a.opts.filter(function (o) { return o.k === st.o; })[0] || null) : null; }
   function layerQty(e, i) { if (has(e.layers[i])) return num(e.layers[i]); return i === 0 ? entrySF(e) : layerQty(e, i - 1); }
 
@@ -69,8 +72,9 @@
     } else L.push(ln(withBeh(tpl(e, t.line)), q, u));
     if (!q) return L;
     if (t.layers) e.layers.forEach(function (x, i) { L.push(ln(t.layers.line, layerQty(e, i), 'SF')); });
-    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (st && st.on) { var op = askOpt(e, a); L.push(ln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit)); } });
-    (t.addons || []).forEach(function (a) { if (addonOff(e, a)) return; if (a.main) L.push(ln(a.line, addonQty(e, a), 'SF')); else follow(a.line, addonQty(e, a)); });
+    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(ln(a.line, addonQty(e, a), 'SF')); });
+    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(ln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit)); } });
+    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a)); });
     return L;
   }
   // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
@@ -134,6 +138,7 @@
       h += '<button type="button" class="sb-addlayer" data-act="addlayer" data-e="' + e.id + '">' + esc(t.layers.add) + '</button>';
     }
     (t.asks || []).forEach(function (a) {
+      if (!askShown(e, a)) return;
       var st = e.ask[a.k], on = st && st.on === true;
       h += '<div class="sb-ask sb-togw' + (on ? ' on' : '') + '"><button type="button" class="sb-tog' + (on ? ' on' : '') + '" data-act="asktog" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(a.label) + '</span><span class="sb-tag' + (on ? ' ed' : '') + '">' + (on ? 'ON' : 'OFF') + '</span></button>';
       if (on && a.opts) h += '<div class="sb-ask' + (st.o ? '' : ' need') + '"><div class="sb-pq">' + esc(a.oprompt) + '</div>' + chips('askopt', e.id, a.k, a.opts, st.o) + '</div>';
@@ -144,6 +149,7 @@
     if (t.addons && t.addons.length) {
       h += '<div class="sb-auto"><div class="sb-autoh">Added automatically. Change the SF if you did more, or uncheck it if it did not happen.</div>';
       t.addons.forEach(function (a) {
+        if (!askShown(e, a)) return;
         var on = !addonOff(e, a), edited = has(e.addq[a.k]);
         h += '<div class="sb-addw' + (on ? ' on' : '') + '"><button type="button" class="sb-add' + (on ? ' on' : '') + '" data-act="addon" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-box">' + (on ? '✓' : '') + '</span><span class="sb-lab">' + esc(a.line) + '</span><span class="sb-tag' + (edited ? ' ed' : '') + '">' + (edited ? 'edited' : 'auto') + '</span></button>';
         if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), 'SF', a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">↺ match tear-out</button>' : '');
@@ -182,12 +188,42 @@
   function customHtml() {
     return S.custom.map(function (c, i) { return '<div class="sb-cust"><input type="text" data-cf="d" data-i="' + i + '" value="' + esc(c.d) + '" placeholder="What was done" aria-label="Description"><input type="text" inputmode="decimal" data-cf="q" data-i="' + i + '" value="' + esc(c.q) + '" placeholder="qty" aria-label="Quantity"><select data-cf="u" data-i="' + i + '" aria-label="Unit">' + ['EA', 'SF', 'LF', 'HR'].map(function (u) { return '<option' + (c.u === u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select><button type="button" class="sb-del" data-act="delcustom" data-i="' + i + '" aria-label="Remove">×</button></div>'; }).join('');
   }
+  // Quick entry (v27b): right after "Next room, same items", one compact list of every kept item's number boxes.
+  function qBox(attr, key, val, unit, label) { return '<label class="sb-qb"><span>' + esc(label) + '</span><input type="text" inputmode="decimal" enterkeyhint="next" class="sb-qk" ' + attr + '="' + key + '" value="' + (val ? fmt(val) : '') + '" placeholder="0"><em>' + esc(unit) + '</em></label>'; }
+  function entrySummary(e) { var t = TYPES[e.t], bits = [], m = matOf(e), v = t.variants ? t.variants.filter(function (x) { return x.k === e.v; })[0] : null; if (m) bits.push(m.l); if (v) bits.push(v.l); return bits.join(' · '); }
+  function quickHtml() {
+    var h = '<section class="sb-card sb-quick"><h3 class="sb-h">⚡ Quick entry: same items, new numbers</h3><label for="sb-name">Room name</label><input id="sb-name" type="text" data-f="name" value="' + esc(S.name) + '" placeholder="e.g. Bedroom 2" autocomplete="off" enterkeyhint="next" class="sb-qk"><div class="sb-names">' + NAMES.map(function (n) { return '<button type="button" class="sb-nm" data-act="name" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
+    CAT.sections.forEach(function (sec) {
+      var rows = [];
+      if (sec.kind === 'entries') S.entries.forEach(function (e) {
+        var t = TYPES[e.t]; if (t.sec !== sec.id) return;
+        var b = '';
+        if (t.measures) cutsOf(e).forEach(function (m) { b += qBox('data-mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, m.h ? m.l + ' cut' : 'By SF'); });
+        else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitOf(e) === 'EA' ? 'How many' : unitOf(e) === 'LF' ? 'Linear feet' : 'Square feet');
+        if (t.area) b += qBox('data-ar', e.id, areaQty(e), 'SF', t.area.label.replace(/ \(SF\)$/, ''));
+        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
+        e.layers.forEach(function (_, i) { b += qBox('data-lq', e.id + '|' + i, layerQty(e, i), 'SF', (t.layers.label || 'Layer') + ' ' + (i + 2)); });
+        var sm = entrySummary(e);
+        rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(t.title) + (sm ? ' <span>' + esc(sm) + '</span>' : '') + '</div>' + b + '</div>');
+      });
+      else sec.rows.forEach(function (row) {
+        if ((S.keptRows || []).indexOf(row.id) < 0) return;
+        rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.per ? 'Canvas runners (4 ft x 15 ft)' : row.label) + '</div>' + qBox('data-row', row.id, num(S.rows[row.id]), row.per ? row.per_unit : row.unit, row.per ? 'How many' : (row.unit === 'EA' ? 'How many' : 'Square feet')) + '</div>');
+      });
+      if (rows.length) h += '<div class="sb-qsec">' + esc(sec.title) + '</div>' + rows.join('');
+    });
+    h += '<p class="sb-hint">Auto lines (HEPA, clean, anti-microbial) update from these numbers. Tap Done to check them or to add or remove items.</p>';
+    h += '<div class="sb-qact"><button type="button" class="btn primary wide" data-act="qdone">✓ Done</button><button type="button" class="btn wide" data-act="qmore">+ Add more items</button></div></section>';
+    return h;
+  }
   function render() {
     var h = CTX.back + '<section class="hero"><h1>📐 Scope Builder</h1><p class="sub">One room at a time. Enter only what you took out; the follow-on work fills in. Copy it into the room\'s Clean Claims notes, then tap Next room.</p></section>';
+    if (S.quick) h += quickHtml(); else {
     h += '<section class="sb-card"><label for="sb-name">Room name</label><input id="sb-name" type="text" data-f="name" value="' + esc(S.name) + '" placeholder="e.g. Bathroom" autocomplete="off"><div class="sb-names">' + NAMES.map(function (n) { return '<button type="button" class="sb-nm" data-act="name" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div></section>';
     h += '<div class="sb-tools"><button type="button" class="btn" data-act="expandall">Expand all</button><button type="button" class="btn" data-act="collapseall">Collapse all</button></div>';
     CAT.sections.forEach(function (s) { h += sectionHtml(s); });
     h += '<section class="sb-card"><h3 class="sb-h">Anything else</h3><div id="sb-custom">' + customHtml() + '</div><button type="button" class="btn wide" data-act="addcustom">+ Add a line</button><label class="sb-nl" for="sb-notes">Room notes</label><textarea id="sb-notes" data-f="notes" rows="3" placeholder="Source of loss, homeowner OK to discard, etc.">' + esc(S.notes) + '</textarea></section>';
+    }
     h += '<section class="sb-card sb-out"><h3 class="sb-h">Scope for this room</h3><div class="sb-warn" id="sb-warn" hidden></div><pre id="sb-pre" class="sb-pre"></pre><div class="sb-actions"><button type="button" class="btn primary wide sb-copybig" data-act="copy">📋 Copy scope for Clean Claims</button><button type="button" class="btn bolt wide sb-samebig" data-act="same">🔁 Next room, same items</button><button type="button" class="btn wide sb-nextbig" data-act="clear">➡️ Clear / Next room (blank)</button><p class="sb-hint">Same items copies this room\'s scope, then keeps everything you picked (materials, cuts, toggles, tear out / detach) and clears the numbers. Blank starts over with nothing picked.</p></div></section>';
     h += '<div class="sb-bar"><button type="button" class="btn primary sb-barbtn" data-act="copy">📋 Copy</button><button type="button" class="btn bolt sb-barbtn" data-act="same">🔁 Same items</button><button type="button" class="btn sb-barbtn" data-act="clear">Blank ➡️</button></div>';
     APP.innerHTML = h; refreshLive(); document.title = 'Scope Builder · HHR Toolbox';
@@ -243,13 +279,18 @@
     if (act === 'name') { S.name = b.getAttribute('data-n'); persist(); var ni = document.getElementById('sb-name'); if (ni) ni.value = S.name; refreshLive(); return; }
     if (act === 'copy') { copyText(roomText()).then(function () { CTX.toast('Copied. Paste it into this room\'s Clean Claims notes.'); }, function () { CTX.toast('Could not copy. Press and hold the scope text to copy it.'); }); return; }
     if (act === 'resetrsf') { delete S.rsf[b.getAttribute('data-r')]; persist(); keep(); return; }
+    if (act === 'qdone' || act === 'qmore') {
+      S.quick = false; S.open = {}; persistNow(); render();
+      if (act === 'qmore') { var fs = APP.querySelector('.sb-tools'); if (fs) fs.scrollIntoView({ block: 'start' }); } else window.scrollTo(0, 0);
+      return;
+    }
     if (act === 'same') {
       if (!S.entries.length) { CTX.toast('Nothing picked yet. Add items first.'); return; }
       try { localStorage.setItem(BAK, JSON.stringify(S)); } catch (er) {}
       var was = (S.name || '').trim() || 'this room', prevS = S, txt0 = roomText(); S = sameItems(prevS); persistNow(); render(); window.scrollTo(0, 0);
       var undoSame = function () { S = prevS; persistNow(); render(); };
       copyText(txt0).then(function () { CTX.toast('Copied ' + was + '. Same items kept; name the room and enter new numbers.', undoSame); }, function () { CTX.toast('Same items kept from ' + was + ' (copy did not work; tap Undo to go back and copy).', undoSame); });
-      var ni2 = document.getElementById('sb-name'); if (ni2) ni2.focus();
+      focusQuick(1);
       return;
     }
     if (act === 'clear') {
@@ -294,6 +335,14 @@
   }
   function rsfReset(key) { var i = APP.querySelector('[data-rsf="' + key + '"]'), q = i && i.closest('.sb-qty'); if (!q) return; var r = q.querySelector('[data-act="resetrsf"]'); if (has(S.rsf[key]) && !r) q.insertAdjacentHTML('beforeend', '<button type="button" class="linkish sb-reset" data-act="resetrsf" data-r="' + key + '">↺ match runners</button>'); if (!has(S.rsf[key]) && r) r.remove(); }
   function keepTag(e, k) { var tag = APP.querySelector('[data-act="addon"][data-e="' + e.id + '"][data-k="' + k + '"] .sb-tag'); if (tag && has(e.addq[k])) { tag.textContent = 'edited'; tag.classList.add('ed'); } }
+  function focusQuick(i) { var b = APP.querySelectorAll('.sb-quick .sb-qk'); var el = b[i] || b[0]; if (el) { el.focus(); if (el.select) el.select(); } }
+  // Enter / Next on the phone keypad moves to the next quick-entry box; the last one closes the keyboard.
+  function onKey(ev) {
+    if (ev.key !== 'Enter' || !ev.target.classList || !ev.target.classList.contains('sb-qk')) return;
+    ev.preventDefault();
+    var b = Array.prototype.slice.call(APP.querySelectorAll('.sb-quick .sb-qk')), i = b.indexOf(ev.target);
+    if (i >= 0 && i < b.length - 1) { b[i + 1].focus(); if (b[i + 1].select) b[i + 1].select(); } else ev.target.blur();
+  }
   function onInput(ev) {
     var t = ev.target, f = t.getAttribute('data-f');
     if (f) { S[f] = t.value; persist(); refreshLive(); return; }
@@ -319,7 +368,7 @@
       S.rsf = S.rsf || {};
       S.entries = (S.entries || []).filter(function (e) { return TYPES[e.t]; });
       S.entries.forEach(function (e) { if (!e.ms) { e.ms = {}; if (e.m) { e.ms[e.m] = e.q || ''; e.q = ''; } } });
-      APP.onclick = onClick; APP.oninput = onInput; APP.onchange = onInput;
+      APP.onclick = onClick; APP.oninput = onInput; APP.onchange = onInput; APP.onkeydown = onKey;
       render();
     },
     _text: function () { return roomText(); }, _state: function () { return S; }

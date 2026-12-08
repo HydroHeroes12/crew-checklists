@@ -496,3 +496,17 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .sb-perrow{flex-wrap:wrap}
 .sb-persf{flex-basis:100%;margin-top:6px}
 .sb-persf .sb-fn{font-size:13px}
+/* Scope Builder v27b: quick entry after "Next room, same items" */
+.sb-quick{border:2px solid var(--royal)}
+.sb-quick .sb-h{margin-top:0}
+.sb-quick #sb-name{margin-bottom:6px}
+.sb-qsec{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);margin:14px 0 4px}
+.sb-qrow{border-top:1px solid var(--line);padding:8px 0}
+.sb-qn{font-weight:800;color:var(--navy);margin-bottom:4px;font-size:15px}
+.sb-qn span{font-weight:600;color:var(--steel);font-size:13px}
+.sb-card label.sb-qb{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px;font-weight:600}
+.sb-qb span{flex:1;font-size:14px;color:var(--muted)}
+.sb-card .sb-qb input[type=text]{width:96px;flex:0 0 96px;text-align:center;padding:10px;border:1px solid var(--silver);border-radius:12px;font-size:18px;font-weight:700;min-height:46px;background:#fff}
+.sb-card .sb-qb input[type=text]:focus{outline:3px solid var(--skyb);border-color:var(--royal)}
+.sb-qb em{font-style:normal;width:52px;font-size:13px;color:var(--steel);font-weight:700}
+.sb-qact{display:grid;gap:8px;margin-top:10px}
