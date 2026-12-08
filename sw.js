@@ -1,5 +1,6 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v27j-2026-12-08-layers';
+var VERSION = 'hhc-v27k-2026-12-08-profile-keep';
+var KEEP_CACHE = 'hhc-keep'; /* profile backup written by app.js: never delete it */
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/inspection.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json', 'numbering.json', 'scope-builder/scope.js', 'scope-builder/catalog.json',
@@ -10,13 +11,14 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== KEEP_CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }).then(function () {
     return self.clients.matchAll({ type: 'window' }).then(function (clients) {
       clients.forEach(function (c) { c.postMessage({ type: 'SW_UPDATED', version: VERSION }); });
     });
   }));
 });
+/* Only old app-file caches are deleted above. localStorage, IndexedDB and cookies are never touched by updates. */
 /* Network-first for checklist data (so list edits show up), cache-first for everything else. */
 self.addEventListener('fetch', function (e) {
   var req = e.request;

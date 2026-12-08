@@ -44,7 +44,98 @@
   }
   function itemLabel(area, id, name) { return numText(area, id) + name; }
   function load(key, dflt) { try { var v = localStorage.getItem(PREFIX + key); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
-  function save(key, val) { try { localStorage.setItem(PREFIX + key, JSON.stringify(val)); } catch (e) {} }
+  function save(key, val) { try { localStorage.setItem(PREFIX + key, JSON.stringify(val)); } catch (e) {} if (KEEP.is(key)) KEEP.put(key, val); }
+  // ---------- v27j: keep the profile safe across reloads, app updates and storage resets ----------
+  // localStorage alone can be dropped by the phone (iOS home-screen apps, "best-effort" storage eviction, low space).
+  // Profile-type keys are mirrored to IndexedDB, a Cache Storage entry the service worker never deletes ('hhc-keep'),
+  // and (profile only) a long-lived cookie. On boot, anything missing from localStorage is put back from a mirror.
+  // Keys never include the app version, so a version bump can never orphan them.
+  var KEEP = (function () {
+    var DB = 'hhc-keep', STORE = 'kv', CACHE = 'hhc-keep', COOKIE = 'hhc_profile';
+    var EXACT = ['profile', 'profilePosted', 'tourSeen', 'people:onboarding'];
+    function is(k) { return EXACT.indexOf(k) >= 0 || /^handbookAck(History)?:/.test(k); }
+    var dbp = null;
+    function db() {
+      if (dbp) return dbp;
+      dbp = new Promise(function (res, rej) {
+        try { var r = indexedDB.open(DB, 1); r.onupgradeneeded = function () { r.result.createObjectStore(STORE); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; } catch (e) { rej(e); }
+      });
+      dbp.catch(function () { dbp = null; });
+      return dbp;
+    }
+    function cookiePath() { return location.pathname.replace(/[^/]*$/, '') || '/'; }
+    function setCookie(val) {
+      try { var v = encodeURIComponent(JSON.stringify(val)); if (v.length > 3800) return;
+        document.cookie = COOKIE + '=' + v + '; Max-Age=34560000; Path=' + cookiePath() + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+    }
+    function getCookie() {
+      try { var m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE + '=([^;]*)')); return m ? JSON.parse(decodeURIComponent(m[1])) : null; } catch (e) { return null; }
+    }
+    function cacheReq(k) { return new Request(cookiePath() + '__hhc_keep__/' + encodeURIComponent(k)); }
+    function put(k, val) {
+      if (k === 'profile' && val) setCookie(val);
+      db().then(function (d) { try { d.transaction(STORE, 'readwrite').objectStore(STORE).put(JSON.stringify(val), k); } catch (e) {} }, function () {});
+      try { if (window.caches) caches.open(CACHE).then(function (c) { return c.put(cacheReq(k), new Response(JSON.stringify(val), { headers: { 'Content-Type': 'application/json' } })); }).catch(function () {}); } catch (e) {}
+    }
+    function idbAll() {
+      return db().then(function (d) { return new Promise(function (res) {
+        var out = {};
+        try { var st = d.transaction(STORE, 'readonly').objectStore(STORE), cur = st.openCursor();
+          cur.onsuccess = function () { var c = cur.result; if (!c) return res(out); out[c.key] = c.value; c.continue(); };
+          cur.onerror = function () { res(out); }; } catch (e) { res(out); }
+      }); }, function () { return {}; });
+    }
+    function cacheAll() {
+      if (!window.caches) return Promise.resolve({});
+      return caches.open(CACHE).then(function (c) { return c.keys().then(function (reqs) {
+        return Promise.all(reqs.map(function (r) { return c.match(r).then(function (x) { return x ? x.text() : null; }).then(function (t) {
+          var k = decodeURIComponent(r.url.split('/__hhc_keep__/')[1] || ''); return [k, t]; }); }));
+      }); }).then(function (pairs) { var out = {}; pairs.forEach(function (p) { if (p[0] && p[1] != null) out[p[0]] = p[1]; }); return out; }).catch(function () { return {}; });
+    }
+    function has(k) { try { return localStorage.getItem(PREFIX + k) != null; } catch (e) { return false; } }
+    function setLS(k, raw) { try { localStorage.setItem(PREFIX + k, raw); return true; } catch (e) { return false; } }
+    function profileScore(o) { if (!o || typeof o !== 'object' || !o.name) return -1; return Object.keys(o).filter(function (k) { return o[k]; }).length; }
+    // older/other keys a profile could have been saved under (versioned keys, other prefixes). Kept, never deleted.
+    function migrateLegacy() {
+      if (has('profile')) return false;
+      var best = null, bestScore = -1;
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i); if (k === PREFIX + 'profile') continue;
+          if (!/^(hhc|hhr|crew)[-_:.]?/i.test(k) || !/profile$|registration$|:me$|:reg$/i.test(k)) continue;
+          var o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+          var sc = profileScore(o); if (sc > bestScore) { best = o; bestScore = sc; }
+        }
+      } catch (e) {}
+      if (best) { setLS('profile', JSON.stringify(best)); return true; }
+      return false;
+    }
+    // synchronous part of boot: legacy keys, then the cookie copy
+    function restoreSync() {
+      var did = migrateLegacy();
+      if (!has('profile')) { var c = getCookie(); if (profileScore(c) >= 0) { setLS('profile', JSON.stringify(c)); did = true; } }
+      return did;
+    }
+    // async part: IndexedDB, then the kept cache. Calls done(true) if anything came back. Then mirrors what is in localStorage now.
+    function restoreAsync(done) {
+      Promise.all([idbAll(), cacheAll()]).then(function (r) {
+        var did = false;
+        [r[0], r[1]].forEach(function (src) { Object.keys(src).forEach(function (k) {
+          if (!is(k) || has(k)) return; var raw = src[k]; if (raw == null || raw === 'null') return;
+          if (k === 'profile') { var o = null; try { o = JSON.parse(raw); } catch (e) {} if (profileScore(o) < 0) return; }
+          if (setLS(k, raw)) did = true;
+        }); });
+        backfill();
+        if (done) done(did);
+      }, function () { if (done) done(false); });
+    }
+    function backfill() { // first run of this version on a phone that already has a profile: copy it into the mirrors
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(PREFIX) !== 0) continue; var kk = k.slice(PREFIX.length);
+        if (is(kk)) { var v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (v != null) put(kk, v); } } } catch (e) {}
+    }
+    function persist() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {}); } catch (e) {} }
+    return { is: is, put: put, restoreSync: restoreSync, restoreAsync: restoreAsync, persist: persist };
+  })();
   function toast(msg, undo) {
     var t = $('#toast'); t.innerHTML = ''; t.appendChild(document.createTextNode(msg));
     if (undo) { var b = document.createElement('button'); b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Undo'; b.addEventListener('click', function () { t.classList.remove('show'); t.innerHTML = ''; undo(); }); t.appendChild(b); }
@@ -1471,8 +1562,12 @@
   // ---------- boot ----------
   window.addEventListener('hashchange', route);
   window.addEventListener('online', flushQueue);
+  KEEP.restoreSync(); // put a lost profile back before the first screen draws
   if (profileComplete(getProfile())) save('profilePosted', true);
   route();
+  refreshProfileBtn();
+  KEEP.restoreAsync(function (did) { if (did) { if (profileComplete(getProfile())) save('profilePosted', true); refreshProfileBtn(); if (view !== 'profile') route(); } });
+  KEEP.persist(); // ask the phone not to clear this app's storage when space is low
   setTimeout(flushQueue, 1500); // retry anything saved while offline
   if ('serviceWorker' in navigator) window.addEventListener('load', function () {
     var hadController = !!navigator.serviceWorker.controller, reloading = false;
