@@ -1,5 +1,5 @@
 {
- "version": "v27i",
+ "version": "v27j",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -12,6 +12,11 @@
     {
      "id": "wall-cov",
      "title": "Wall covering tear out",
+     "single": true,
+     "mlayers": {
+      "add": "+ Additional layer (e.g. plaster behind the drywall)",
+      "label": "Additional layer"
+     },
      "unit": "SF",
      "mprompt": "What material?",
      "materials": [
@@ -111,6 +116,11 @@
     {
      "id": "ceil-cov",
      "title": "Ceiling covering tear out",
+     "single": true,
+     "mlayers": {
+      "add": "+ Additional layer (e.g. plaster above the drywall)",
+      "label": "Additional layer"
+     },
      "unit": "SF",
      "mprompt": "What material?",
      "materials": [

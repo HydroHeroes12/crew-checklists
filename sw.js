@@ -1,5 +1,5 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v27i-2026-12-07-insulation-pct';
+var VERSION = 'hhc-v27j-2026-12-08-layers';
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
   'checklists/index.json', 'checklists/truck.json', 'checklists/inspection.json', 'checklists/onboarding.json', 'checklists/submit.json', 'handbook/handbook.json', 'water-guide/guide.json', 'training-manual/manual.json', 'numbering.json', 'scope-builder/scope.js', 'scope-builder/catalog.json',
