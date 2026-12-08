@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
@@ -368,6 +368,8 @@
       CAT.sections.forEach(function (s) { if (s.types) s.types.forEach(function (t) { t.sec = s.id; TYPES[t.id] = t; }); });
       S.rsf = S.rsf || {};
       S.entries = (S.entries || []).filter(function (e) { return TYPES[e.t]; });
+      // v27e: countertops and backsplash are SF only. A saved LF/EA number is cleared (not relabeled) so it asks for SF again.
+      S.entries.forEach(function (e) { var t = TYPES[e.t]; if (t.fromU && !t.units && (e.u || t.fromU) !== t.unit) { e.q = ''; e.u = t.unit; } });
       S.entries.forEach(function (e) { if (!e.ms) { e.ms = {}; if (e.m) { e.ms[e.m] = e.q || ''; e.q = ''; } } });
       APP.onclick = onClick; APP.oninput = onInput; APP.onchange = onInput; APP.onkeydown = onKey;
       render();
