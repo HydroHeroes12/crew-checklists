@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
@@ -38,7 +38,11 @@
   // Room-coverage lines drop the trailing ', bag for disposal' and add the % phrase (Benson's wording).
   function covName(name, sc) { return name.replace(/,\s*(cut and )?bag for disposal$/, '') + ', ' + sc; }
   function wholeDef(e) { var t = TYPES[e.t]; if (t.measures) { var m = t.measures.filter(function (x) { return x.whole && e.ms && e.ms[x.k] != null; })[0]; return m ? m.whole : null; } return t.whole && e.whole ? t.whole : null; }
-  function scopeOf(e) { var w = wholeDef(e); return w ? fracPhrase(e.fr, w.of) : null; }
+  function scopeOf(e, own) { var w = wholeDef(e); return w ? fracPhrase(has(own) ? own : e.fr, w.of) : null; }
+  // v27i: insulation and the coverage-based auto lines can have their own % (default = the covering's %). Benson: whole room of drywall, one insulated wall.
+  var OPENP = {};  // auto-line % pickers the tech opened with "edit" (not saved)
+  function askPct(e, a) { var st = e.ask[a.k] || {}; return st.pct; }
+  function adPct(e, a) { return (e.addp || {})[a.k]; }
   // A line whose amount is (part of) the room: '- line, 1/2 of room - SF from Clean Claims room measurements', or measured SF + the room part.
   function wln(name, q, unit, sc) { if (!sc) return ln(name, q, unit); return q ? '- ' + name + ': ' + fmt(q) + ' ' + unit + ' + ' + sc + ' - ' + CC : '- ' + covName(name, sc) + ' - ' + CC; }
   function areaQty(e) { var t = TYPES[e.t]; if (has(e.area)) return num(e.area); return mainQty(e) * ((t.area.est || {})[unitOf(e)] || 0); }
@@ -88,9 +92,9 @@
     var sc = scopeOf(e);
     if (!q && !sc) return L;
     if (t.layers) e.layers.forEach(function (x, i) { L.push(wln(t.layers.line, layerQty(e, i), 'SF', sc)); });
-    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), sc)); });
-    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' ? sc : null)); } });
-    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a), sc); });
+    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), sc && a.q == null ? scopeOf(e, adPct(e, a)) : null)); });
+    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' && sc ? scopeOf(e, askPct(e, a)) : null)); } });
+    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a), sc ? scopeOf(e, adPct(e, a)) : null); });
     return L;
   }
   // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
@@ -123,7 +127,7 @@
   function missingCount(txt) { return (txt.match(/qty \?|measure \?|\[choose one\]|\[enter %\]/g) || []).length; }
 
   // ---------- rendering ----------
-  var ATTR = { pct: 'data-pct', rpct: 'data-rpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row' };
+  var ATTR = { pct: 'data-pct', rpct: 'data-rpct', apct: 'data-apct', adpct: 'data-adpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row' };
   function stepper(kind, key, val, unit, label, extra) {
     return '<div class="sb-qty"><button type="button" class="sb-step" data-act="step" data-k="' + kind + '" data-key="' + key + '" data-d="-1" aria-label="Less">−</button>' +
       '<input type="text" inputmode="decimal" class="sb-qin" ' + ATTR[kind] + '="' + key + '" value="' + (val ? fmt(val) : '') + '" placeholder="' + (kind === 'row' ? '0' : 'qty') + '" aria-label="' + esc(label) + '">' +
@@ -133,6 +137,10 @@
   function chips(act, eid, k, opts, sel, cls) {
     return '<div class="sb-opts' + (cls ? ' ' + cls : '') + '">' + opts.map(function (o) { return '<button type="button" class="sb-opt' + (sel === o.k ? ' sel' : '') + '" data-act="' + act + '" data-e="' + eid + '" data-k="' + (k || '') + '" data-v="' + esc(o.k) + '">' + esc(o.l) + '</button>'; }).join('') + '</div>';
   }
+  // Own-% picker for an insulation toggle or auto line: chips show the % in use; 'match' returns it to the covering's %.
+  function ownPctHtml(e, a, act, attr, own, label) { var w = wholeDef(e), eff = has(own) ? own : e.fr, key = e.id + '|' + a.k;
+    return '<div class="sb-ask sb-frac sb-ownp' + (pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(label) + ': % of ' + esc(w.of) + (has(own) ? ' <button type="button" class="linkish sb-reset" data-act="' + act + 'r" data-e="' + e.id + '" data-k="' + a.k + '">↺ match ' + esc(fracPhrase(e.fr, w.of).replace(/ of .*/, '')) + '</button>' : ' <span class="sb-pqs">(same as the tear-out unless you change it)</span>') + '</div>' +
+      pctChips(act, e.id, a.k, eff) + pctBox(attr, key, own, label + ' %') + '</div>'; }
   function onlyRoom(e) { return !!scopeOf(e) && !entrySF(e) && !(TYPES[e.t].measures && cutsOf(e).some(function (m) { return !m.whole; })); }
   function pctChips(act, eid, k, val) { return '<div class="sb-opts sb-pcts">' + PCT.map(function (p) { var on = pctOk(val) === num(p); return '<button type="button" class="sb-opt' + (on ? ' sel' : '') + '" data-act="' + act + '" data-e="' + eid + '" data-k="' + (k || '') + '" data-v="' + p + '">' + p + '%</button>'; }).join('') + '</div>'; }
   function pctBox(attr, key, val, label) { return '<label class="sb-pctbox"><span>Other %</span><input type="text" inputmode="numeric" enterkeyhint="next" class="sb-qk sb-pin" ' + attr + '="' + key + '" value="' + esc(val && PCT.indexOf(String(val)) < 0 ? val : '') + '" placeholder="1-100" aria-label="' + esc(label) + '"><em>%</em></label>'; }
@@ -165,7 +173,8 @@
       var st = e.ask[a.k], on = st && st.on === true;
       h += '<div class="sb-ask sb-togw' + (on ? ' on' : '') + '"><button type="button" class="sb-tog' + (on ? ' on' : '') + '" data-act="asktog" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(a.label) + '</span><span class="sb-tag' + (on ? ' ed' : '') + '">' + (on ? 'ON' : 'OFF') + '</span></button>';
       if (on && a.opts) h += '<div class="sb-ask' + (st.o ? '' : ' need') + '"><div class="sb-pq">' + esc(a.oprompt) + '</div>' + chips('askopt', e.id, a.k, a.opts, st.o) + '</div>';
-      if (on && a.def === 'sf' && onlyRoom(e)) h += '<div class="sb-hint">' + esc(scopeOf(e)) + ' - ' + CC + '</div>';
+      if (on && a.def === 'sf' && scopeOf(e)) h += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label);
+      if (on && a.def === 'sf' && onlyRoom(e)) h += '';
       else if (on) h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' ' + (a.unit === 'LF' ? 'linear feet' : 'square feet') + '</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
       h += '</div>';
     });
@@ -176,7 +185,8 @@
         if (!askShown(e, a)) return;
         var on = !addonOff(e, a), edited = has(e.addq[a.k]);
         h += '<div class="sb-addw' + (on ? ' on' : '') + '"><button type="button" class="sb-add' + (on ? ' on' : '') + '" data-act="addon" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-box">' + (on ? '✓' : '') + '</span><span class="sb-lab">' + esc(a.line) + '</span><span class="sb-tag' + (edited ? ' ed' : '') + '">' + (edited ? 'edited' : 'auto') + '</span></button>';
-        if (on && a.q == null && onlyRoom(e)) h += '<div class="sb-hint sb-roomh">' + esc(scopeOf(e)) + ' - ' + CC + '</div>';
+        if (on && a.q == null && scopeOf(e)) { var pk = e.id + '|' + a.k, effp = has(adPct(e, a)) ? adPct(e, a) : e.fr; h += '<button type="button" class="linkish sb-pedit" data-act="adpctopen" data-e="' + e.id + '" data-k="' + a.k + '" aria-expanded="' + !!OPENP[pk] + '">' + (pctOk(effp) ? fmt(pctOk(effp)) + '%' : '[enter %]') + (has(adPct(e, a)) ? ' (changed)' : '') + ' · edit</button>'; if (OPENP[pk]) h += ownPctHtml(e, a, 'adpct', 'data-adpct', adPct(e, a), a.line.replace(/,.*$/, '')); }
+        if (on && a.q == null && onlyRoom(e)) h += '';
         else if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), addonUnit(a), a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">' + (a.q != null ? '↺ back to ' + a.q : '↺ match tear-out') + '</button>' : '');
         h += '</div>';
       });
@@ -228,7 +238,7 @@
         else if (t.whole && e.whole) b += fracHtml(e, t.whole.l, t.whole);
         else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitLabel(unitOf(e)));
         if (t.area) b += qBox('data-ar', e.id, areaQty(e), 'SF', t.area.label.replace(/ \(SF\)$/, ''));
-        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on && !(a.def === 'sf' && onlyRoom(e))) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
+        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on && a.def === 'sf' && scopeOf(e)) b += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label); if (askShown(e, a) && st && st.on && !(a.def === 'sf' && onlyRoom(e))) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
         e.layers.forEach(function (_, i) { b += qBox('data-lq', e.id + '|' + i, layerQty(e, i), 'SF', (t.layers.label || 'Layer') + ' ' + (i + 2)); });
         var sm = entrySummary(e);
         rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(t.title) + (sm ? ' <span>' + esc(sm) + '</span>' : '') + '</div>' + b + '</div>');
@@ -283,6 +293,8 @@
     if (kind === 'row') { S.rows[key] = val; return; }
     if (kind === 'pct') { var pe = ent(key); if (pe) pe.fr = val; return; }
     if (kind === 'rpct') { S.rfr = S.rfr || {}; S.rfr[key] = val; return; }
+    if (kind === 'apct') { var ap = split(key); if (ap.e) { var as = ap.e.ask[ap.k] || (ap.e.ask[ap.k] = { on: true, q: '' }); if (has(val)) as.pct = val; else delete as.pct; } return; }
+    if (kind === 'adpct') { var dp = split(key); if (dp.e) { dp.e.addp = dp.e.addp || {}; if (has(val)) dp.e.addp[dp.k] = val; else delete dp.e.addp[dp.k]; } return; }
     if (kind === 'rsf') { S.rsf[key] = val; return; }
     var p = split(key), e = p.e; if (!e) return;
     if (kind === 'q') e.q = val;
@@ -358,6 +370,11 @@
     if (act === 'measure') { en.ms = en.ms || {}; if (en.ms[v] != null) { delete en.ms[v]; if (!wholeDef(en)) en.fr = null; } else en.ms[v] = ''; persist(); keep(); return; }
     if (act === 'wholetog') { en.whole = !en.whole; if (!en.whole) en.fr = null; persist(); keep(); return; }
     if (act === 'frac') { en.fr = v; persist(); keep(); return; }
+    if (act === 'askpct') { var ak = en.ask[k] || (en.ask[k] = { on: true, q: '' }); ak.pct = v; persist(); keep(); return; }
+    if (act === 'askpctr') { if (en.ask[k]) delete en.ask[k].pct; persist(); keep(); return; }
+    if (act === 'adpct') { en.addp = en.addp || {}; en.addp[k] = v; persist(); keep(); return; }
+    if (act === 'adpctopen') { var opk = en.id + '|' + k; OPENP[opk] = !OPENP[opk]; keep(); return; }
+    if (act === 'adpctr') { if (en.addp) delete en.addp[k]; persist(); keep(); return; }
     if (act === 'variant') { en.v = v; persist(); keep(); return; }
     if (act === 'unit') { en.u = v; persist(); keep(); return; }
     if (act === 'asktog') { var st = en.ask[k] || { q: '' }; st.on = !st.on; en.ask[k] = st; persist(); keep(); return; }
@@ -387,7 +404,8 @@
         if (kind === 'row') { var rw = t.closest('.sb-row'); if (rw) rw.classList.toggle('on', num(t.value) > 0); }
         if (kind === 'ad') { var p = split(key); keepTag(p.e, p.k); }
         if (kind === 'rsf') rsfReset(key);
-        if (kind === 'pct' || kind === 'rpct') { var box = t.closest('.sb-frac'); if (box) { box.classList.toggle('need', !pctOk(t.value)); box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', pctOk(t.value) === num(o.getAttribute('data-v'))); }); } }
+        if (kind === 'adpct') { var lp = split(key), lk = lp.e && APP.querySelector('[data-act="adpctopen"][data-e="' + lp.e.id + '"][data-k="' + lp.k + '"]'); if (lk) { var ev2 = has(adPct(lp.e, { k: lp.k })) ? adPct(lp.e, { k: lp.k }) : lp.e.fr; lk.textContent = (pctOk(ev2) ? fmt(pctOk(ev2)) + '%' : '[enter %]') + (has(adPct(lp.e, { k: lp.k })) ? ' (changed)' : '') + ' · edit'; } }
+        if (kind === 'pct' || kind === 'rpct' || kind === 'apct' || kind === 'adpct') { var box = t.closest('.sb-frac'); if (box) { box.classList.toggle('need', !pctOk(t.value)); box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', pctOk(t.value) === num(o.getAttribute('data-v'))); }); } }
         persist(); refreshLive(); return;
       }
     }
