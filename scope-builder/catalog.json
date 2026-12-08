@@ -1,5 +1,5 @@
 {
- "version": "v27b",
+ "version": "v27d",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -434,12 +434,7 @@
      "id": "b-vanity",
      "group": "Vanity",
      "title": "Vanity",
-     "unit": "EA",
-     "units": [
-      "EA",
-      "LF"
-     ],
-     "q0": "1",
+     "unit": "LF",
      "prompt": "Detach or tear out?",
      "variants": [
       {
@@ -452,23 +447,24 @@
        "l": "Tear out",
        "line": "Tear out cabinetry, vanity, bag for disposal"
       }
-     ]
-    },
-    {
-     "id": "b-sink",
-     "title": "Detach sink",
-     "unit": "EA",
-     "q0": "1",
-     "line": "Vanity sink, detach",
-     "group": "Vanity"
-    },
-    {
-     "id": "b-ptrap",
-     "title": "Detach P-trap / supply lines",
-     "unit": "EA",
-     "q0": "1",
-     "line": "P-trap and supply lines, detach",
-     "group": "Vanity"
+     ],
+     "addons": [
+      {
+       "k": "sink",
+       "line": "Vanity sink, detach",
+       "main": true,
+       "q": 1,
+       "unit": "EA"
+      },
+      {
+       "k": "ptrap",
+       "line": "P-trap and supply lines, detach",
+       "main": true,
+       "q": 1,
+       "unit": "EA"
+      }
+     ],
+     "hint": "Vanities are always by the linear foot. The sink and P-trap / supply lines are added automatically."
     },
     {
      "id": "b-top",
@@ -840,7 +836,8 @@
        "l": "Tear out",
        "line": "Tear out cabinetry, {M} units, bag for disposal"
       }
-     ]
+     ],
+     "hint": "Cabinets are always by the linear foot."
     },
     {
      "id": "k-toe",

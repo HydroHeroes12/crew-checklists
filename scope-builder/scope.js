@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
@@ -50,7 +50,8 @@
     return n;
   }
   function addonOff(e, a) { if (e.off[a.k] != null) return !!e.off[a.k]; return !!(a.offFor && e.v && a.offFor.indexOf(e.v) >= 0); }
-  function addonQty(e, a) { return has(e.addq[a.k]) ? num(e.addq[a.k]) : followBase(e); }
+  function addonQty(e, a) { return has(e.addq[a.k]) ? num(e.addq[a.k]) : (a.q != null ? a.q : followBase(e)); }
+  function addonUnit(a) { return a.unit || 'SF'; }
   function askQty(e, a) { var st = e.ask[a.k] || {}; if (has(st.q)) return num(st.q); return a.def === 'sf' ? entrySF(e) : 0; }
   // Some toggles and auto lines only apply to one material (e.g. the lath line only on plaster).
   function askShown(e, a) { return !a.onlyMat || e.mat === a.onlyMat; }
@@ -72,7 +73,7 @@
     } else L.push(ln(withBeh(tpl(e, t.line)), q, u));
     if (!q) return L;
     if (t.layers) e.layers.forEach(function (x, i) { L.push(ln(t.layers.line, layerQty(e, i), 'SF')); });
-    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(ln(a.line, addonQty(e, a), 'SF')); });
+    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(ln(a.line, addonQty(e, a), addonUnit(a))); });
     (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(ln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit)); } });
     (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a)); });
     return L;
@@ -147,12 +148,12 @@
     });
     if (t.area) h += '<div class="sb-fl"><span class="sb-fn">' + esc(t.area.label) + '</span>' + stepper('ar', e.id, areaQty(e), 'SF', t.area.label, '') + '<div class="sb-hint">' + esc(t.area.note) + '</div></div>';
     if (t.addons && t.addons.length) {
-      h += '<div class="sb-auto"><div class="sb-autoh">Added automatically. Change the SF if you did more, or uncheck it if it did not happen.</div>';
+      h += '<div class="sb-auto"><div class="sb-autoh">Added automatically. Change the number if you did more, or uncheck it if it did not happen.</div>';
       t.addons.forEach(function (a) {
         if (!askShown(e, a)) return;
         var on = !addonOff(e, a), edited = has(e.addq[a.k]);
         h += '<div class="sb-addw' + (on ? ' on' : '') + '"><button type="button" class="sb-add' + (on ? ' on' : '') + '" data-act="addon" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-box">' + (on ? '✓' : '') + '</span><span class="sb-lab">' + esc(a.line) + '</span><span class="sb-tag' + (edited ? ' ed' : '') + '">' + (edited ? 'edited' : 'auto') + '</span></button>';
-        if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), 'SF', a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">↺ match tear-out</button>' : '');
+        if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), addonUnit(a), a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">' + (a.q != null ? '↺ back to ' + a.q : '↺ match tear-out') + '</button>' : '');
         h += '</div>';
       });
       h += '</div>';
