@@ -283,7 +283,7 @@
       else sec.rows.forEach(function (row) {
         if ((S.keptRows || []).indexOf(row.id) < 0) return;
         if (row.tog) { rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.label) + '</div>' + rowFracHtml(row) + '</div>'); return; }
-        rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.per ? 'Canvas runners (4 ft x 15 ft)' : row.label) + '</div>' + qBox('data-row', row.id, num(S.rows[row.id]), row.per ? row.per_unit : row.unit, row.per ? 'How many' : (row.unit === 'EA' ? 'How many' : 'Square feet')) + '</div>');
+        rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.per ? 'Canvas runners (4 ft x 15 ft)' : row.label) + '</div>' + qBox('data-row', row.id, num(S.rows[row.id]), row.per ? row.per_unit : row.unit, row.per ? 'How many' : (row.unit === 'SF' ? 'Square feet' : 'How many')) + '</div>');
       });
       if (rows.length) h += '<div class="sb-qsec">' + esc(sec.title) + '</div>' + rows.join('');
     });

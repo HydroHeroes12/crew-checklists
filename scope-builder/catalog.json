@@ -1,5 +1,5 @@
 {
- "version": "v27l",
+ "version": "v27m",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -1239,13 +1239,31 @@
    "title": "PPE",
    "icon": "🦺",
    "kind": "rows",
-   "note": "How many PPE setups (billed as heavy duty PPE).",
+   "note": "How many of each (PPE setups are billed as heavy duty PPE).",
    "rows": [
     {
      "id": "ppe-hd",
      "label": "Heavy duty PPE setups",
      "unit": "EA",
      "line": "Heavy duty PPE"
+    },
+    {
+     "id": "ppe-gloves",
+     "label": "Gloves (pairs)",
+     "unit": "PR",
+     "line": "Gloves"
+    },
+    {
+     "id": "ppe-resp",
+     "label": "Respirators",
+     "unit": "EA",
+     "line": "Respirator"
+    },
+    {
+     "id": "ppe-n95",
+     "label": "N95 masks",
+     "unit": "EA",
+     "line": "N95 mask"
     }
    ]
   },
