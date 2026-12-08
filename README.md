@@ -115,3 +115,12 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Responses Sheet tab "Handbook Acknowledgements" lists those rows. To see a drawn signature, paste the JSON cell into `#/handbook/signature` (link at the bottom of the handbook).
 - Training item 5.1.2 "Read and signed the Employee Handbook" (`d7-read-and-sign-employee-handbook`, First 7 days) is checked automatically with the signing date. Checking it by hand also works. Manual topic 6.1.2 mirrors it. ADP / On time / Dress code moved to 5.1.3-5.1.5 (6.1.3-6.1.5). The training checklist now has 57 items.
 - `verify.py` takes `APPDIR=crew-checklists-proposed` (and `SHOTS=`) to test a working copy. It runs the acknowledgement tests when `submit.json` has `handbookAck`.
+
+## v27 (live, Dec 7, 2026): Scope Builder (Field Tools)
+- Tile **Scope Builder** (`#/scope`) under Field Tools. Not in `numbering.json` yet. Details, sample outputs and the full item list: `SCOPE_BUILDER_NOTES.md` (working copy on the box).
+- One room at a time, no dimensions. Sections: Wall / Ceiling Coverings, Floor Coverings, Trim / Doors, Bathroom, Crawlspace, Kitchen, Containment, PPE, Extra Cleaning (Benson, Dec 7, 10:38 PM). Wording is "Detach" only. Wall cuts are multi-select (e.g. 2 ft and 4 ft in one room).
+- Tear-outs add editable, uncheckable follow-on lines (HEPA, clean, anti-microbial); all are merged by line text into one "Cleaning / Anti-microbial" block at the end.
+- Files: `scope-builder/scope.js`, `scope-builder/catalog.json` (built by `/workspace/crew-checklists-tools/make_scope_catalog.py`), `.sb-*` styles at the end of styles.css, small hooks in app.js and checklists/index.json (`type: "scope"`). Storage `hhc:scope:v5` (same-items keeps choices, clears numbers), canvas runner SF overrides in `rsf`, backup `hhc:scope:backup`.
+- Service worker cache `hhc-v27-2026-12-07-scope-builder`. Preview rebuilt by `make_scope_preview.py`.
+
+- Approved by Benson Dec 7, 10:36 PM ("get this live and put on the toolbox"). Built on live v25; the unpublished v26 DryMAX guide is NOT included. Next room, same items button; canvas runners counted (4 ft x 15 ft = 60 SF each). Section order: Wall/Ceiling, Floor, Trim/Doors, Bathroom, Crawlspace, Kitchen, Containment, PPE, Extra Cleaning.

@@ -1,0 +1,1099 @@
+{
+ "version": "proto-6",
+ "built": "2026-12-07",
+ "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
+ "sections": [
+  {
+   "id": "wall",
+   "title": "Wall / Ceiling Coverings",
+   "icon": "🧱",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "wall-cov",
+     "title": "Wall covering tear out",
+     "unit": "SF",
+     "mprompt": "What material?",
+     "materials": [
+      {
+       "k": "drywall",
+       "l": "Drywall",
+       "word": "drywall",
+       "Word": "Drywall"
+      },
+      {
+       "k": "plaster",
+       "l": "Plaster",
+       "word": "plaster",
+       "Word": "Plaster"
+      },
+      {
+       "k": "paneling",
+       "l": "Paneling",
+       "word": "paneling",
+       "Word": "Paneling"
+      }
+     ],
+     "defm": "drywall",
+     "prompt": "How was it cut?",
+     "measures": [
+      {
+       "k": "sf",
+       "l": "By SF",
+       "unit": "SF",
+       "h": 0,
+       "line": "Tear out wet {M}, bag for disposal"
+      },
+      {
+       "k": "4in",
+       "l": "4\" high",
+       "unit": "LF",
+       "h": 0.33,
+       "line": "{MW} flood cut, 4 in high, bag for disposal"
+      },
+      {
+       "k": "2ft",
+       "l": "2 ft high",
+       "unit": "LF",
+       "h": 2,
+       "line": "{MW} flood cut, 2 ft high, bag for disposal"
+      },
+      {
+       "k": "4ft",
+       "l": "4 ft high",
+       "unit": "LF",
+       "h": 4,
+       "line": "{MW} flood cut, 4 ft high, bag for disposal"
+      }
+     ],
+     "asks": [
+      {
+       "k": "ins",
+       "label": "Insulation",
+       "line": "Tear out and bag wet insulation",
+       "unit": "SF",
+       "def": "sf"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum stud wall"
+      },
+      {
+       "k": "stud",
+       "line": "Clean stud wall"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to stud wall"
+      }
+     ],
+     "hint": "Flood-cut SF = height x LF. 4 in = 0.33 ft."
+    },
+    {
+     "id": "ceil-cov",
+     "title": "Ceiling covering tear out",
+     "unit": "SF",
+     "mprompt": "What material?",
+     "materials": [
+      {
+       "k": "drywall",
+       "l": "Drywall",
+       "word": "drywall",
+       "Word": "Drywall"
+      },
+      {
+       "k": "plaster",
+       "l": "Plaster",
+       "word": "plaster",
+       "Word": "Plaster"
+      },
+      {
+       "k": "paneling",
+       "l": "Paneling",
+       "word": "paneling",
+       "Word": "Paneling"
+      }
+     ],
+     "defm": "drywall",
+     "line": "Tear out wet ceiling {M}, bag for disposal",
+     "asks": [
+      {
+       "k": "ins",
+       "label": "Insulation",
+       "line": null,
+       "unit": "SF",
+       "def": "sf",
+       "opts": [
+        {
+         "k": "blown",
+         "l": "Blown-in",
+         "line": "Tear out and bag wet ceiling insulation, blown-in"
+        },
+        {
+         "k": "batt",
+         "l": "Batt",
+         "line": "Tear out and bag wet ceiling insulation, batt"
+        }
+       ],
+       "oprompt": "Blown-in or batt?"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor or roof joist system, detailed"
+      },
+      {
+       "k": "joist",
+       "line": "Clean floor or roof joist system"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor or roof joist system"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "title": "Floor Coverings",
+   "icon": "🪵",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "floor-float",
+     "title": "Floating floor tear out",
+     "unit": "SF",
+     "line": "Tear out floating floor, bag for disposal",
+     "asks": [
+      {
+       "k": "glue",
+       "label": "Glued down",
+       "line": "Glued down",
+       "unit": "SF",
+       "def": "sf"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ]
+    },
+    {
+     "id": "floor-wood",
+     "title": "Hardwood floor tear out",
+     "unit": "SF",
+     "line": "Tear out solid / engineered wood flooring, bag for disposal",
+     "asks": [
+      {
+       "k": "glue",
+       "label": "Glued down",
+       "line": "Glued down",
+       "unit": "SF",
+       "def": "sf"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ]
+    },
+    {
+     "id": "floor-vinyl",
+     "title": "Sheet vinyl",
+     "unit": "SF",
+     "line": "Tear out vinyl, cut and bag for disposal",
+     "layers": {
+      "add": "+ Add another vinyl layer underneath",
+      "label": "Vinyl layer",
+      "line": "Tear out vinyl, additional layer, bag for disposal"
+     },
+     "asks": [
+      {
+       "k": "under",
+       "label": "Underlayment",
+       "line": "Tear out underlayment, bag for disposal",
+       "unit": "SF",
+       "def": "sf"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ]
+    },
+    {
+     "id": "floor-carpet",
+     "title": "Carpet",
+     "unit": "SF",
+     "prompt": "Tear out or detach?",
+     "variants": [
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out wet carpet, bag for disposal"
+      },
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Carpet, detach"
+      }
+     ],
+     "asks": [
+      {
+       "k": "tack",
+       "label": "Tack strip",
+       "line": "Tear out tack strip, bag for disposal",
+       "unit": "LF"
+      }
+     ],
+     "addons": [
+      {
+       "k": "pad",
+       "line": "Tear out carpet pad, bag for disposal",
+       "offFor": [
+        "dr"
+       ],
+       "main": true
+      },
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ]
+    },
+    {
+     "id": "floor-tile",
+     "title": "Tile",
+     "unit": "SF",
+     "prompt": "Tile + what?",
+     "variants": [
+      {
+       "k": "mortar",
+       "l": "Tile + mortar bed",
+       "line": "Tear out floor tile and mortar bed, bag for disposal"
+      },
+      {
+       "k": "cement",
+       "l": "Tile + cement board",
+       "line": "Tear out floor tile and cement board, bag for disposal"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ],
+     "hint": "Tile is always billed with the mortar bed or cement board. Never underlayment."
+    },
+    {
+     "id": "floor-subfloor",
+     "title": "Subfloor removal",
+     "unit": "SF",
+     "line": "Tear out subfloor, bag for disposal",
+     "addons": [
+      {
+       "k": "joist",
+       "line": "Clean floor joist system"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor joist system"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "title": "Trim / Doors",
+   "icon": "🚪",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "tr-base",
+     "title": "Baseboard",
+     "unit": "LF",
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Baseboard, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out baseboard, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "tr-trim",
+     "title": "Trim",
+     "unit": "LF",
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Trim, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out trim, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "tr-slab",
+     "title": "Door slab, detach",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Interior door slab only, detach"
+    },
+    {
+     "id": "tr-door",
+     "title": "Interior door, tear out",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out interior door, bag for disposal"
+    }
+   ]
+  },
+  {
+   "id": "bath",
+   "title": "Bathroom",
+   "icon": "🛁",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "b-vanity",
+     "group": "Vanity",
+     "title": "Vanity",
+     "unit": "EA",
+     "units": [
+      "EA",
+      "LF"
+     ],
+     "q0": "1",
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Cabinet, vanity unit, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out cabinetry, vanity, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "b-sink",
+     "title": "Detach sink",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Vanity sink, detach",
+     "group": "Vanity"
+    },
+    {
+     "id": "b-ptrap",
+     "title": "Detach P-trap / supply lines",
+     "unit": "EA",
+     "q0": "1",
+     "line": "P-trap and supply lines, detach",
+     "group": "Vanity"
+    },
+    {
+     "id": "b-top",
+     "group": "Vanity",
+     "title": "Vanity top",
+     "unit": "EA",
+     "units": [
+      "EA",
+      "LF"
+     ],
+     "q0": "1",
+     "mprompt": "What kind of top?",
+     "materials": [
+      {
+       "k": "hard",
+       "l": "Hard surface",
+       "word": "hard surface (granite / quartz / cultured marble)"
+      },
+      {
+       "k": "lam",
+       "l": "Flat-laid laminate",
+       "word": "flat-laid plastic laminate"
+      }
+     ],
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Vanity top, {M}, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out vanity top, {M}, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "b-toilet",
+     "title": "Detach toilet",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Toilet, detach",
+     "group": "Toilet"
+    },
+    {
+     "id": "b-fgtub",
+     "title": "Tear out fiberglass tub",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out fiberglass tub, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Wall area behind (SF)",
+      "est": {
+       "EA": 40
+      },
+      "note": "Starts at 40 SF each. Change it to the actual wall area. The stud wall lines below use it."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum stud wall"
+      },
+      {
+       "k": "stud",
+       "line": "Clean stud wall"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to stud wall"
+      }
+     ]
+    },
+    {
+     "id": "b-fgsur",
+     "title": "Tear out fiberglass tub / shower surround",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out fiberglass tub / shower surround, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Wall area behind (SF)",
+      "est": {
+       "EA": 80
+      },
+      "note": "Starts at 80 SF each. Change it to the actual wall area. The stud wall lines below use it."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum stud wall"
+      },
+      {
+       "k": "stud",
+       "line": "Clean stud wall"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to stud wall"
+      }
+     ]
+    },
+    {
+     "id": "b-fgshw",
+     "title": "Tear out one-piece fiberglass shower",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out fiberglass shower, one-piece, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Wall area behind (SF)",
+      "est": {
+       "EA": 100
+      },
+      "note": "Starts at 100 SF each. Change it to the actual wall area. The stud wall lines below use it."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum stud wall"
+      },
+      {
+       "k": "stud",
+       "line": "Clean stud wall"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to stud wall"
+      }
+     ]
+    },
+    {
+     "id": "b-tilewalls",
+     "group": "Shower / Tub",
+     "title": "Tear out tile shower walls",
+     "unit": "SF",
+     "prompt": "Tile + what?",
+     "variants": [
+      {
+       "k": "cement",
+       "l": "Tile + cement board",
+       "line": "Tear out tile shower walls and cement board, bag for disposal"
+      },
+      {
+       "k": "mortar",
+       "l": "Tile + mortar",
+       "line": "Tear out tile shower walls and mortar bed, bag for disposal"
+      }
+     ],
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum stud wall"
+      },
+      {
+       "k": "stud",
+       "line": "Clean stud wall"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to stud wall"
+      }
+     ]
+    },
+    {
+     "id": "b-tilepan",
+     "title": "Tear out tile shower pan",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out tile shower pan, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Subfloor area (SF)",
+      "est": {
+       "EA": 15
+      },
+      "note": "Starts at 15 SF per pan. Change it if different. The subfloor lines below use it."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum subfloor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean subfloor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to subfloor"
+      }
+     ]
+    },
+    {
+     "id": "b-tilecurb",
+     "title": "Tear out tile curb",
+     "unit": "LF",
+     "line": "Tear out tile shower curb, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Subfloor area (SF)",
+      "est": {
+       "LF": 1
+      },
+      "note": "Curb LF x 1 ft. Change it if different."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum subfloor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean subfloor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to subfloor"
+      }
+     ]
+    },
+    {
+     "id": "b-fgpan",
+     "title": "Tear out fiberglass shower pan",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Tear out fiberglass shower pan, bag for disposal",
+     "group": "Shower / Tub",
+     "area": {
+      "label": "Subfloor area (SF)",
+      "est": {
+       "EA": 15
+      },
+      "note": "Starts at 15 SF per pan. Change it if different. The subfloor lines below use it."
+     },
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum subfloor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean subfloor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to subfloor"
+      }
+     ]
+    },
+    {
+     "id": "b-door",
+     "title": "Detach shower door",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Shower door, detach",
+     "group": "Shower / Tub"
+    },
+    {
+     "id": "b-curtain",
+     "title": "Detach shower curtain / rod",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Shower curtain and rod, detach",
+     "group": "Shower / Tub"
+    },
+    {
+     "id": "b-trim",
+     "title": "Detach shower trim (valve trim / head)",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Shower valve trim and head, detach",
+     "group": "Shower / Tub"
+    },
+    {
+     "id": "b-tubdet",
+     "title": "Detach tub",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Bathtub, detach",
+     "group": "Shower / Tub"
+    }
+   ]
+  },
+  {
+   "id": "crawl",
+   "title": "Crawlspace",
+   "icon": "🕳️",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "crawl-insul",
+     "title": "Remove insulation",
+     "unit": "SF",
+     "line": "Tear out insulation in confined space (crawlspace)",
+     "addons": [
+      {
+       "k": "joist",
+       "line": "Clean floor or roof joist system, confined space (crawlspace)"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor joist system (crawlspace)"
+      }
+     ]
+    },
+    {
+     "id": "crawl-belly",
+     "title": "Underbelly removal",
+     "unit": "SF",
+     "line": "Remove underbelly material (crawlspace)"
+    },
+    {
+     "id": "crawl-vapor",
+     "title": "Vapor barrier removal",
+     "unit": "SF",
+     "line": "Remove polyethylene vapor barrier (crawlspace)"
+    },
+    {
+     "id": "crawl-muck",
+     "title": "Muck out",
+     "unit": "SF",
+     "line": "Muck out"
+    },
+    {
+     "id": "crawl-lime",
+     "title": "Hydrated lime application",
+     "unit": "SF",
+     "line": "Hydrated lime"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "title": "Kitchen",
+   "icon": "🍳",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "k-cab",
+     "group": "Cabinets",
+     "title": "Cabinets",
+     "unit": "LF",
+     "mprompt": "Lowers or uppers?",
+     "materials": [
+      {
+       "k": "lower",
+       "l": "Lowers",
+       "word": "lower (base)"
+      },
+      {
+       "k": "upper",
+       "l": "Uppers",
+       "word": "upper"
+      }
+     ],
+     "defm": "lower",
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Cabinet, {M} unit, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out cabinetry, {M} units, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "k-toe",
+     "title": "Toe kick tear out",
+     "unit": "LF",
+     "line": "Tear out toe kick, bag for disposal",
+     "group": "Cabinets"
+    },
+    {
+     "id": "k-ctop",
+     "group": "Countertop / Backsplash",
+     "title": "Countertop",
+     "unit": "LF",
+     "units": [
+      "LF",
+      "SF"
+     ],
+     "mprompt": "What material?",
+     "materials": [
+      {
+       "k": "hard",
+       "l": "Hard surface",
+       "word": "hard surface (granite / quartz / cultured marble)"
+      },
+      {
+       "k": "tile",
+       "l": "Tile",
+       "word": "tile"
+      },
+      {
+       "k": "lam",
+       "l": "Laminate",
+       "word": "flat-laid plastic laminate"
+      }
+     ],
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Countertop, {M}, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out countertop, {M}, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "k-bksp",
+     "group": "Countertop / Backsplash",
+     "title": "Backsplash",
+     "unit": "SF",
+     "units": [
+      "SF",
+      "LF"
+     ],
+     "mprompt": "What material?",
+     "materials": [
+      {
+       "k": "hard",
+       "l": "Hard surface",
+       "word": "hard surface (granite / quartz / cultured marble)"
+      },
+      {
+       "k": "tile",
+       "l": "Tile",
+       "word": "tile"
+      },
+      {
+       "k": "lam",
+       "l": "Laminate",
+       "word": "flat-laid plastic laminate"
+      }
+     ],
+     "prompt": "Detach or tear out?",
+     "variants": [
+      {
+       "k": "dr",
+       "l": "Detach",
+       "line": "Backsplash, {M}, detach"
+      },
+      {
+       "k": "to",
+       "l": "Tear out",
+       "line": "Tear out backsplash, {M}, bag for disposal"
+      }
+     ]
+    },
+    {
+     "id": "k-sink",
+     "group": "Sink",
+     "title": "Detach kitchen sink",
+     "unit": "EA",
+     "q0": "1",
+     "prompt": "Single or double basin?",
+     "variants": [
+      {
+       "k": "single",
+       "l": "Single basin",
+       "line": "Kitchen sink, single basin, detach"
+      },
+      {
+       "k": "double",
+       "l": "Double basin",
+       "line": "Kitchen sink, double basin, detach"
+      }
+     ]
+    },
+    {
+     "id": "k-faucet",
+     "title": "Detach faucet",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Faucet, detach",
+     "group": "Sink"
+    },
+    {
+     "id": "k-disp",
+     "title": "Detach garbage disposal",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Garbage disposal, detach",
+     "group": "Sink"
+    },
+    {
+     "id": "k-dish",
+     "title": "Dishwasher",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Dishwasher, detach",
+     "group": "Appliances (detach)"
+    },
+    {
+     "id": "k-range",
+     "title": "Range / stove",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Range / stove, detach",
+     "group": "Appliances (detach)"
+    },
+    {
+     "id": "k-fridge",
+     "title": "Refrigerator (with water line disconnect)",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Refrigerator, detach, disconnect water line",
+     "group": "Appliances (detach)"
+    },
+    {
+     "id": "k-micro",
+     "title": "Over-range microwave",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Microwave, over-range, detach",
+     "group": "Appliances (detach)"
+    }
+   ]
+  },
+  {
+   "id": "containment",
+   "title": "Containment",
+   "icon": "🚧",
+   "kind": "rows",
+   "rows": [
+    {
+     "id": "ct-canvas",
+     "label": "How many canvas runners? (4 ft x 15 ft)",
+     "unit": "EA",
+     "per": 60,
+     "per_unit": "runners",
+     "line": "Floor protection, canvas floor covering"
+    },
+    {
+     "id": "ct-sticky",
+     "label": "Sticky plastic floor protection",
+     "unit": "SF",
+     "line": "Floor protection, self-adhesive plastic"
+    },
+    {
+     "id": "ct-protect",
+     "label": "Content protection (cover with plastic)",
+     "unit": "SF",
+     "line": "Protect contents, cover with plastic"
+    },
+    {
+     "id": "ct-barrier",
+     "label": "Containment barrier",
+     "unit": "SF",
+     "line": "Containment barrier / airlock / decon chamber"
+    },
+    {
+     "id": "ct-zipper",
+     "label": "Zipper door",
+     "unit": "EA",
+     "line": "Peel and seal zipper door"
+    }
+   ]
+  },
+  {
+   "id": "ppe",
+   "title": "PPE",
+   "icon": "🦺",
+   "kind": "rows",
+   "note": "How many PPE setups (billed as heavy duty PPE).",
+   "rows": [
+    {
+     "id": "ppe-hd",
+     "label": "Heavy duty PPE setups",
+     "unit": "EA",
+     "line": "Heavy duty PPE"
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "title": "Extra Cleaning",
+   "icon": "🧽",
+   "kind": "rows",
+   "note": "Only for areas beyond what the tear-outs already added. Same lines are added together.",
+   "rows": [
+    {
+     "id": "cl-hepa-w",
+     "label": "HEPA vacuum walls",
+     "unit": "SF",
+     "line": "HEPA vacuum walls",
+     "follow": true
+    },
+    {
+     "id": "cl-clean-w",
+     "label": "Clean walls (wipe down)",
+     "unit": "SF",
+     "line": "Clean walls (wipe down)",
+     "follow": true
+    },
+    {
+     "id": "cl-hepa-f",
+     "label": "HEPA vacuum floor (additional area)",
+     "unit": "SF",
+     "line": "HEPA vacuum floor",
+     "follow": true
+    },
+    {
+     "id": "cl-clean-f",
+     "label": "Clean floor (additional area)",
+     "unit": "SF",
+     "line": "Clean floor",
+     "follow": true
+    },
+    {
+     "id": "cl-am-w",
+     "label": "Anti-microbial, walls (additional area)",
+     "unit": "SF",
+     "line": "Apply anti-microbial agent to walls",
+     "follow": true
+    },
+    {
+     "id": "cl-am-f",
+     "label": "Anti-microbial, floor (additional area)",
+     "unit": "SF",
+     "line": "Apply anti-microbial agent to floor",
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

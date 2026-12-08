@@ -377,7 +377,7 @@
   function entry(id) { return getIndex().then(function (idx) { var e = entries(idx).filter(function (c) { return c.id === id; })[0]; if (!e) throw new Error('Not found: ' + id); return e; }); }
   function groupOf(id) { return ((indexData && indexData.groups) || []).filter(function (g) { return g.items.some(function (c) { return c.id === id; }); })[0]; }
   function backToGroup(id) { var g = groupOf(id); return g ? '<a class="back" href="#/g/' + esc(g.id) + '">‹ ' + esc(g.title) + '</a>' : '<a class="back" href="#/">‹ HHR Toolbox</a>'; }
-  function cardHref(c) { return c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : c.type === 'manual' ? '#/manual' : '#/c/' + esc(c.id); }
+  function cardHref(c) { return c.type === 'handbook' ? '#/handbook' : c.type === 'guide' ? '#/guide' : c.type === 'manual' ? '#/manual' : c.type === 'scope' ? '#/scope' : '#/c/' + esc(c.id); }
   function getData(id) { if (cache[id]) return Promise.resolve(cache[id]); return entry(id).then(function (e) { return getJSON(e.file).then(function (d) { cache[id] = d; return d; }); }); }
   function clearHandlers() { APP.onclick = null; APP.oninput = null; APP.onchange = null; }
 
@@ -845,6 +845,15 @@
       getManual().then(function (m) { renderManual(m, parts[1], parts[2]); }).catch(showError);
       return;
     }
+    if (parts[0] === 'scope') {
+      window.scrollTo(0, 0);
+      getData('scope').then(function (cat) {
+        clearHandlers(); view = 'scope';
+        if (!window.HHRScope) throw new Error('Scope Builder is still loading. Try again.');
+        window.HHRScope.render(APP, cat, { back: backToGroup('scope'), toast: toast });
+      }).catch(showError);
+      return;
+    }
     if (parts[0] === 'guide') {
       if (view === 'guide' && parts[1]) { gJump(parts[1]); return; }
       window.scrollTo(0, 0);
@@ -895,6 +904,7 @@
           if (c.type === 'checklist' && d) { var st = stats(d, getState(c.id)); meta = st.done + ' / ' + st.total + ' done'; bar = '<div class="mini"><i style="width:' + st.pct + '%"></i></div>'; }
           if (c.type === 'handbook' && d) { meta = 'Version ' + esc(d.date) + ' · ' + (ackSigned(d) ? '✅ Signed ' + esc(fmtDay(ackRec().date)) : '✍️ Not signed yet'); }
           if (c.type === 'manual') { meta = d && d.sections && d.sections.length ? d.sections.length + ' sections' : 'Coming soon'; }
+          if (c.type === 'scope' && d) { meta = d.sections.length + ' sections'; }
           if (c.type === 'guide' && d) { meta = d.categories.length + ' categories · ' + d.qa.length + ' Q&amp;A'; }
           html += '<a class="cl-card" data-card="' + esc(c.id) + '" href="' + cardHref(c) + '"><span class="ico" aria-hidden="true">' + esc(c.icon) + '</span><div><div class="t">' + numSpan(c.id, c.id) + esc(c.title) + '</div><div class="s">' + esc(c.subtitle) + (meta ? ' · ' + meta : '') + '</div>' + bar + '</div><span class="go" aria-hidden="true">›</span></a>';
         });
