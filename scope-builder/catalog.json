@@ -1,5 +1,5 @@
 {
- "version": "v27f",
+ "version": "v27g",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -64,6 +64,17 @@
        "unit": "LF",
        "h": 4,
        "line": "{MW} flood cut, 4 ft high, bag for disposal"
+      },
+      {
+       "k": "cov",
+       "l": "Room coverage",
+       "unit": "",
+       "h": 0,
+       "whole": {
+        "of": "room walls",
+        "prompt": "What % of the room walls were removed?"
+       },
+       "line": "Tear out wet {M}, bag for disposal"
       }
      ],
      "asks": [
@@ -95,7 +106,7 @@
        "line": "Apply anti-microbial agent to stud wall"
       }
      ],
-     "hint": "Flood-cut SF = height x LF. 4 in = 0.33 ft."
+     "hint": "Flood-cut SF = height x LF. 4 in = 0.33 ft. Room coverage: pick the % of the room walls; the SF comes from the Clean Claims room measurements."
     },
     {
      "id": "ceil-cov",
@@ -116,14 +127,20 @@
        "Word": "Plaster"
       },
       {
-       "k": "paneling",
-       "l": "Paneling",
-       "word": "paneling",
-       "Word": "Paneling"
+       "k": "tile",
+       "l": "Ceiling tiles",
+       "word": "suspended ceiling tile",
+       "Word": "Suspended ceiling tile",
+       "line": "Remove wet suspended ceiling tile"
       }
      ],
      "defm": "drywall",
      "line": "Tear out wet ceiling {M}, bag for disposal",
+     "whole": {
+      "l": "Room coverage",
+      "of": "ceiling",
+      "prompt": "What % of the ceiling was removed?"
+     },
      "asks": [
       {
        "k": "ins",
@@ -177,6 +194,11 @@
    "types": [
     {
      "id": "floor-float",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
      "title": "Floating floor tear out",
      "unit": "SF",
      "line": "Tear out floating floor, bag for disposal",
@@ -206,6 +228,11 @@
     },
     {
      "id": "floor-wood",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
      "title": "Hardwood floor tear out",
      "unit": "SF",
      "line": "Tear out solid / engineered wood flooring, bag for disposal",
@@ -235,6 +262,11 @@
     },
     {
      "id": "floor-vinyl",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
      "title": "Sheet vinyl",
      "unit": "SF",
      "line": "Tear out vinyl, cut and bag for disposal",
@@ -269,6 +301,11 @@
     },
     {
      "id": "floor-carpet",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
      "title": "Carpet",
      "unit": "SF",
      "prompt": "Tear out or detach?",
@@ -317,6 +354,11 @@
     },
     {
      "id": "floor-tile",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
      "title": "Tile",
      "unit": "SF",
      "prompt": "Tile + what?",
@@ -992,6 +1034,119 @@
    ]
   },
   {
+   "id": "fixtures",
+   "title": "Fixtures & Appliances",
+   "icon": "💡",
+   "kind": "entries",
+   "types": [
+    {
+     "id": "f-light",
+     "group": "Lighting",
+     "title": "Light fixture",
+     "unit": "EA",
+     "q0": "1",
+     "prompt": "What kind?",
+     "variants": [
+      {
+       "k": "std",
+       "l": "Standard",
+       "line": "Light fixture, detach"
+      },
+      {
+       "k": "fluor",
+       "l": "Fluorescent",
+       "line": "Fluorescent light fixture, detach"
+      },
+      {
+       "k": "hang",
+       "l": "Hanging",
+       "line": "Hanging light fixture, detach"
+      },
+      {
+       "k": "bar",
+       "l": "Light bar (4 lights)",
+       "line": "Light bar, 4 lights, detach"
+      }
+     ],
+     "defv": "std"
+    },
+    {
+     "id": "f-can",
+     "group": "Lighting",
+     "title": "Can lights (recessed)",
+     "unit": "EA",
+     "line": "Recessed light fixture, trim only, detach"
+    },
+    {
+     "id": "f-fan",
+     "title": "Ceiling fan",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Ceiling fan and light, detach",
+     "group": "Lighting"
+    },
+    {
+     "id": "f-cover",
+     "group": "Electrical / HVAC",
+     "title": "Outlet / switch covers",
+     "unit": "EA",
+     "line": "Outlet or switch cover, detach"
+    },
+    {
+     "id": "f-tstat",
+     "title": "Thermostat",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Thermostat, detach",
+     "group": "Electrical / HVAC"
+    },
+    {
+     "id": "f-bbh",
+     "title": "Baseboard heater",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Baseboard heater, detach",
+     "group": "Electrical / HVAC"
+    },
+    {
+     "id": "f-wh",
+     "title": "Water heater",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Water heater, detach",
+     "group": "Appliances"
+    },
+    {
+     "id": "f-washer",
+     "title": "Washing machine",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Washing machine, detach",
+     "group": "Appliances"
+    },
+    {
+     "id": "f-dryer",
+     "group": "Appliances",
+     "title": "Dryer",
+     "unit": "EA",
+     "q0": "1",
+     "prompt": "Electric or gas?",
+     "variants": [
+      {
+       "k": "elec",
+       "l": "Electric",
+       "line": "Dryer, electric, detach"
+      },
+      {
+       "k": "gas",
+       "l": "Gas",
+       "line": "Dryer, gas, detach"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "containment",
    "title": "Containment",
    "icon": "🚧",
@@ -1051,8 +1206,32 @@
    "title": "Extra Cleaning",
    "icon": "🧽",
    "kind": "rows",
-   "note": "Only for areas beyond what the tear-outs already added. Same lines are added together.",
+   "note": "Only for areas beyond what the tear-outs already added. Same lines are added together. The Clean walls / ceilings / floors toggles (room coverage: % of the room) take the SF from the Clean Claims room measurements (mold / smoke cleaning).",
    "rows": [
+    {
+     "id": "cl-all-w",
+     "label": "Clean walls",
+     "tog": true,
+     "of": "room walls",
+     "prompt": "What % of the room walls were cleaned?",
+     "line": "Clean walls (wipe down)"
+    },
+    {
+     "id": "cl-all-c",
+     "label": "Clean ceilings",
+     "tog": true,
+     "of": "ceiling",
+     "prompt": "What % of the ceiling was cleaned?",
+     "line": "Clean ceiling"
+    },
+    {
+     "id": "cl-all-f",
+     "label": "Clean floors",
+     "tog": true,
+     "of": "room floor",
+     "prompt": "What % of the floor was cleaned?",
+     "line": "Clean floor"
+    },
     {
      "id": "cl-hepa-w",
      "label": "HEPA vacuum walls",

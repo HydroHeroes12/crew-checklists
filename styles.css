@@ -510,3 +510,10 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .sb-card .sb-qb input[type=text]:focus{outline:3px solid var(--skyb);border-color:var(--royal)}
 .sb-qb em{font-style:normal;width:52px;font-size:13px;color:var(--steel);font-weight:700}
 .sb-qact{display:grid;gap:8px;margin-top:10px}
+/* v27g room coverage % */
+.sb-pcts .sb-opt{min-width:64px}
+.sb-card label.sb-pctbox,.sb-frac label.sb-pctbox{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:14px;font-weight:600}
+.sb-pctbox input[type=text]{width:84px;flex:0 0 84px;text-align:center;font-size:18px;padding:8px;border:1px solid #cbd5e1;border-radius:10px}
+.sb-pctbox em{font-style:normal;color:#64748b;font-weight:700}
+.sb-togrow{display:block}
+.sb-togrow .sb-frac{margin-top:8px}

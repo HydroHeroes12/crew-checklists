@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
@@ -12,7 +12,7 @@
   function has(v) { return v !== '' && v != null; }
   function fmt(n) { return String(Math.round(n * 100) / 100); }
   function uid() { S.seq = (S.seq || 0) + 1; return 'x' + Date.now().toString(36) + S.seq; }
-  function emptyState() { return { v: 5, name: '', entries: [], rows: {}, rsf: {}, custom: [], notes: '', open: {}, seq: 0 }; }
+  function emptyState() { return { v: 5, name: '', entries: [], rows: {}, rsf: {}, rfr: {}, custom: [], notes: '', open: {}, seq: 0 }; }
   function loadState() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 5) return s; } catch (e) {} return emptyState(); }
   var saveT = null;
   function persist() { clearTimeout(saveT); saveT = setTimeout(persistNow, 120); }
@@ -27,9 +27,20 @@
   function unitOf(e) { var t = TYPES[e.t]; return t.measures ? 'SF' : (t.units ? (e.u || t.units[0]) : t.unit); }
   function matOf(e) { var t = TYPES[e.t]; return t.materials ? (t.materials.filter(function (x) { return x.k === e.mat; })[0] || null) : null; }
   // Line templates: {M} = material word, {MW} = capitalized material word.
+  function mline(e) { var m = matOf(e); return (m && m.line) || TYPES[e.t].line; }
   function tpl(e, line) { if (!TYPES[e.t].materials) return line; var m = matOf(e); return line.replace('{MW}', m ? m.Word : '[choose one]').replace('{M}', m ? m.word : '[choose one]'); }
   function mainQty(e) { return TYPES[e.t].measures ? entrySF(e) : num(e.q); }
-  function entrySF(e) { var t = TYPES[e.t]; if (t.measures) return cutsOf(e).reduce(function (a, m) { return a + cutSF(e, m); }, 0); return num(e.q); }
+  function entrySF(e) { var t = TYPES[e.t]; if (t.measures) return cutsOf(e).reduce(function (a, m) { return a + cutSF(e, m); }, 0); if (t.whole && e.whole) return 0; return num(e.q); }
+  // v27g: Room coverage (walls, ceiling, floor coverings, Clean walls / ceilings / floors): % of the room (chips 25/50/75/100 or typed 1-100). No SF here: the bot takes it from the Clean Claims room measurements.
+  var CC = 'SF from Clean Claims room measurements', PCT = ['25', '50', '75', '100'];
+  function pctOk(v) { var n = num(v); return n > 0 && n <= 100 ? n : 0; }
+  function fracPhrase(v, of) { var n = pctOk(v); return (n ? fmt(n) + '%' : '[enter %]') + ' of ' + of; }
+  // Room-coverage lines drop the trailing ', bag for disposal' and add the % phrase (Benson's wording).
+  function covName(name, sc) { return name.replace(/,\s*(cut and )?bag for disposal$/, '') + ', ' + sc; }
+  function wholeDef(e) { var t = TYPES[e.t]; if (t.measures) { var m = t.measures.filter(function (x) { return x.whole && e.ms && e.ms[x.k] != null; })[0]; return m ? m.whole : null; } return t.whole && e.whole ? t.whole : null; }
+  function scopeOf(e) { var w = wholeDef(e); return w ? fracPhrase(e.fr, w.of) : null; }
+  // A line whose amount is (part of) the room: '- line, 1/2 of room - SF from Clean Claims room measurements', or measured SF + the room part.
+  function wln(name, q, unit, sc) { if (!sc) return ln(name, q, unit); return q ? '- ' + name + ': ' + fmt(q) + ' ' + unit + ' + ' + sc + ' - ' + CC : '- ' + covName(name, sc) + ' - ' + CC; }
   function areaQty(e) { var t = TYPES[e.t]; if (has(e.area)) return num(e.area); return mainQty(e) * ((t.area.est || {})[unitOf(e)] || 0); }
   function followBase(e) { return TYPES[e.t].area ? areaQty(e) : entrySF(e); }
   // Auto line on/off: the tech's own choice wins; otherwise lines with offFor start OFF for those variants (e.g. carpet pad when carpet is detached).
@@ -43,9 +54,11 @@
       var t = TYPES[e.t], ms = {}, ask = {};
       Object.keys(e.ms || {}).forEach(function (k) { ms[k] = ''; });
       Object.keys(e.ask || {}).forEach(function (k) { var a = e.ask[k]; ask[k] = { on: a.on, o: a.o, q: '' }; });
-      return { id: e.id, t: e.t, ms: ms, mat: e.mat, v: e.v, u: e.u, q: t.q0 || '', ask: ask, layers: (e.layers || []).map(function () { return ''; }), off: JSON.parse(JSON.stringify(e.off || {})), addq: {}, area: '', behind: '' };
+      return { id: e.id, t: e.t, ms: ms, mat: e.mat, v: e.v, u: e.u, whole: e.whole || false, fr: null, q: t.q0 || '', ask: ask, layers: (e.layers || []).map(function () { return ''; }), off: JSON.parse(JSON.stringify(e.off || {})), addq: {}, area: '', behind: '' };
     });
     n.custom = (st.custom || []).map(function (c) { return { d: c.d, q: '', u: c.u }; });
+    var TOGR = {}; CAT.sections.forEach(function (s) { (s.rows || []).forEach(function (r) { if (r.tog) TOGR[r.id] = 1; }); });
+    n.rfr = {}; Object.keys(st.rows || {}).forEach(function (r) { if (TOGR[r] && num(st.rows[r]) > 0) n.rows[r] = '1'; });
     n.quick = true; n.keptRows = Object.keys(st.rows || {}).filter(function (r) { return num(st.rows[r]) > 0; });
     return n;
   }
@@ -67,31 +80,32 @@
     if (t.measures) {
       var cs = cutsOf(e);
       if (!cs.length) { L.push('- ' + withBeh(t.title) + ': measure ?'); return L; }
-      cs.forEach(function (m) { var mq = num(e.ms[m.k]); nm = withBeh(tpl(e, m.line)); L.push(m.h ? (mq ? '- ' + nm + ': ' + fmt(mq) + ' LF x ' + fmt(m.h) + ' ft = ' + fmt(cutSF(e, m)) + ' SF' : '- ' + nm + ': qty ?') : ln(nm, mq, 'SF')); });
+      cs.forEach(function (m) { var mq = num(e.ms[m.k]); nm = withBeh(tpl(e, m.line)); if (m.whole) { L.push('- ' + covName(nm, scopeOf(e)) + ' - ' + CC); return; } L.push(m.h ? (mq ? '- ' + nm + ': ' + fmt(mq) + ' LF x ' + fmt(m.h) + ' ft = ' + fmt(cutSF(e, m)) + ' SF' : '- ' + nm + ': qty ?') : ln(nm, mq, 'SF')); });
     } else if (t.variants) {
       var v = t.variants.filter(function (x) { return x.k === e.v; })[0];
-      L.push(ln(v ? tpl(e, v.line) : t.title + ' [choose one]', q, u));
-    } else L.push(ln(withBeh(tpl(e, t.line)), q, u));
-    if (!q) return L;
-    if (t.layers) e.layers.forEach(function (x, i) { L.push(ln(t.layers.line, layerQty(e, i), 'SF')); });
-    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(ln(a.line, addonQty(e, a), addonUnit(a))); });
-    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(ln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit)); } });
-    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a)); });
+      L.push(wln(v ? tpl(e, v.line) : t.title + ' [choose one]', q, u, t.whole && e.whole ? scopeOf(e) : null));
+    } else L.push(wln(withBeh(tpl(e, mline(e))), q, u, t.whole && e.whole ? scopeOf(e) : null));
+    var sc = scopeOf(e);
+    if (!q && !sc) return L;
+    if (t.layers) e.layers.forEach(function (x, i) { L.push(wln(t.layers.line, layerQty(e, i), 'SF', sc)); });
+    (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), sc)); });
+    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' ? sc : null)); } });
+    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a), sc); });
     return L;
   }
   // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
   // so the same surface never gets two lines.
   function roomText() {
     var L = [(S.name || '').trim() ? S.name.trim().toUpperCase() : 'ROOM'], fol = [], idx = {};
-    function follow(line, q) { if (!q) return; if (idx[line] == null) { idx[line] = fol.length; fol.push({ line: line, q: 0 }); } fol[idx[line]].q += q; }
+    function follow(line, q, sc) { if (!q && !sc) return; if (idx[line] == null) { idx[line] = fol.length; fol.push({ line: line, q: 0, sc: [] }); } var f = fol[idx[line]]; f.q += q || 0; if (sc && f.sc.indexOf(sc) < 0) f.sc.push(sc); }
     var any = false;
     CAT.sections.forEach(function (s) {
       var lines = [];
       if (s.kind === 'entries') S.entries.forEach(function (e) { if (TYPES[e.t].sec === s.id) entryLines(e, follow).forEach(function (x) { lines.push(x); }); });
-      else s.rows.forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push('- ' + row.line + ': ' + fmt(q) + ' ' + row.unit); });
+      else s.rows.forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.tog) { follow(row.line, 0, fracPhrase((S.rfr || {})[row.id], row.of)); return; } if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push('- ' + row.line + ': ' + fmt(q) + ' ' + row.unit); });
       if (lines.length) { any = true; L.push(''); L.push(s.title + ':'); lines.forEach(function (x) { L.push(x); }); }
     });
-    if (fol.length) { any = true; L.push(''); L.push('Cleaning / Anti-microbial:'); fol.forEach(function (f) { L.push('- ' + f.line + ': ' + fmt(f.q) + ' SF'); }); }
+    if (fol.length) { any = true; L.push(''); L.push('Cleaning / Anti-microbial:'); fol.forEach(function (f) { L.push(wln(f.line, f.q, 'SF', f.sc.join(' + ') || null)); }); }
     var cl = S.custom.filter(function (c) { return (c.d || '').trim(); });
     if (cl.length) { any = true; L.push(''); L.push('Other:'); cl.forEach(function (c) { var q = num(c.q); L.push('- ' + c.d.trim() + ': ' + (q ? fmt(q) + ' ' + (c.u || 'EA') : 'qty ?')); }); }
     if (!any) { L.push(''); L.push('(nothing added yet)'); }
@@ -106,10 +120,10 @@
       var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); ok ? res() : rej(new Error('copy failed'));
     });
   }
-  function missingCount(txt) { return (txt.match(/qty \?|measure \?|\[choose one\]/g) || []).length; }
+  function missingCount(txt) { return (txt.match(/qty \?|measure \?|\[choose one\]|\[enter %\]/g) || []).length; }
 
   // ---------- rendering ----------
-  var ATTR = { rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row' };
+  var ATTR = { pct: 'data-pct', rpct: 'data-rpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row' };
   function stepper(kind, key, val, unit, label, extra) {
     return '<div class="sb-qty"><button type="button" class="sb-step" data-act="step" data-k="' + kind + '" data-key="' + key + '" data-d="-1" aria-label="Less">−</button>' +
       '<input type="text" inputmode="decimal" class="sb-qin" ' + ATTR[kind] + '="' + key + '" value="' + (val ? fmt(val) : '') + '" placeholder="' + (kind === 'row' ? '0' : 'qty') + '" aria-label="' + esc(label) + '">' +
@@ -119,18 +133,25 @@
   function chips(act, eid, k, opts, sel, cls) {
     return '<div class="sb-opts' + (cls ? ' ' + cls : '') + '">' + opts.map(function (o) { return '<button type="button" class="sb-opt' + (sel === o.k ? ' sel' : '') + '" data-act="' + act + '" data-e="' + eid + '" data-k="' + (k || '') + '" data-v="' + esc(o.k) + '">' + esc(o.l) + '</button>'; }).join('') + '</div>';
   }
+  function onlyRoom(e) { return !!scopeOf(e) && !entrySF(e) && !(TYPES[e.t].measures && cutsOf(e).some(function (m) { return !m.whole; })); }
+  function pctChips(act, eid, k, val) { return '<div class="sb-opts sb-pcts">' + PCT.map(function (p) { var on = pctOk(val) === num(p); return '<button type="button" class="sb-opt' + (on ? ' sel' : '') + '" data-act="' + act + '" data-e="' + eid + '" data-k="' + (k || '') + '" data-v="' + p + '">' + p + '%</button>'; }).join('') + '</div>'; }
+  function pctBox(attr, key, val, label) { return '<label class="sb-pctbox"><span>Other %</span><input type="text" inputmode="numeric" enterkeyhint="next" class="sb-qk sb-pin" ' + attr + '="' + key + '" value="' + esc(val && PCT.indexOf(String(val)) < 0 ? val : '') + '" placeholder="1-100" aria-label="' + esc(label) + '"><em>%</em></label>'; }
+  function fracHtml(e, label, w) { return '<div class="sb-ask sb-frac' + (pctOk(e.fr) ? '' : ' need') + '" data-fr="' + e.id + '"><div class="sb-pq">' + esc(label) + ': ' + esc(w.prompt) + '</div>' + pctChips('frac', e.id, '', e.fr) + pctBox('data-pct', e.id, e.fr, w.prompt) + '<div class="sb-hint">No SF needed. It comes from the Clean Claims room measurements.</div></div>'; }
+  function rowFracHtml(row) { var fr = (S.rfr || {})[row.id]; return '<div class="sb-ask sb-frac' + (pctOk(fr) ? '' : ' need') + '" data-rfr="' + row.id + '"><div class="sb-pq">Room coverage: ' + esc(row.prompt) + '</div>' + pctChips('rfrac', '', row.id, fr) + pctBox('data-rpct', row.id, fr, row.prompt) + '</div>'; }
+  function rowTogHtml(row) { var on = num(S.rows[row.id]) > 0; return '<div class="sb-row sb-togrow' + (on ? ' on' : '') + '"><button type="button" class="sb-tog' + (on ? ' on' : '') + '" data-act="rowtog" data-k="' + row.id + '" aria-pressed="' + on + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(row.label) + '</span><span class="sb-tag' + (on ? ' ed' : '') + '">' + (on ? 'ON' : 'OFF') + '</span></button>' + (on ? rowFracHtml(row) : '') + '</div>'; }
   function entryHtml(e) {
     var t = TYPES[e.t], h = '<div class="sb-ent" data-ent="' + e.id + '" id="ent-' + e.id + '"><div class="sb-eh"><b>' + esc(t.title) + (e.behind ? ' <span class="sb-beh">behind ' + esc(e.behind) + '</span>' : '') + '</b><button type="button" class="sb-del" data-act="delent" data-e="' + e.id + '" aria-label="Remove">×</button></div>';
     if (t.materials) h += '<div class="sb-ask' + (e.mat ? '' : ' need') + '"><div class="sb-pq">' + esc(t.mprompt) + '</div>' + chips('mat', e.id, '', t.materials, e.mat) + '</div>';
     if (t.measures) {
       var cs = cutsOf(e);
       h += '<div class="sb-ask' + (cs.length ? '' : ' need') + '"><div class="sb-pq">' + esc(t.prompt) + ' <span class="sb-pqs">(pick all that apply)</span></div><div class="sb-opts">' + t.measures.map(function (o) { var on = e.ms[o.k] != null; return '<button type="button" class="sb-opt' + (on ? ' sel' : '') + '" data-act="measure" data-e="' + e.id + '" data-v="' + esc(o.k) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(o.l) + '</button>'; }).join('') + '</div></div>';
-      cs.forEach(function (m) { var lab2 = m.h ? m.l + ' cut, linear feet' : 'By SF, square feet'; h += '<div class="sb-fl sb-cut"><span class="sb-fn">' + esc(lab2) + '</span>' + stepper('mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, t.title + ' ' + lab2, xText(e, m)) + '</div>'; });
+      cs.forEach(function (m) { if (m.whole) { h += fracHtml(e, m.l, m.whole); return; } var lab2 = m.h ? m.l + ' cut, linear feet' : 'By SF, square feet'; h += '<div class="sb-fl sb-cut"><span class="sb-fn">' + esc(lab2) + '</span>' + stepper('mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, t.title + ' ' + lab2, xText(e, m)) + '</div>'; });
       if (cs.length > 1) h += '<div class="sb-hint sb-tot" data-tot="' + e.id + '">Total wall: <b>' + fmt(entrySF(e)) + ' SF</b></div>';
     }
     if (t.variants) h += '<div class="sb-ask' + (e.v ? '' : ' need') + '"><div class="sb-pq">' + esc(t.prompt) + '</div>' + chips('variant', e.id, '', t.variants, e.v) + '</div>';
     if (t.measures && !cutsOf(e).length) return h + '</div>';
-    if (!t.measures) {
+    if (t.whole) { var wo = !!e.whole; h += '<div class="sb-ask sb-togw' + (wo ? ' on' : '') + '"><button type="button" class="sb-tog' + (wo ? ' on' : '') + '" data-act="wholetog" data-e="' + e.id + '" aria-pressed="' + wo + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(t.whole.l) + '</span><span class="sb-tag' + (wo ? ' ed' : '') + '">' + (wo ? 'ON' : 'OFF') + '</span></button></div>'; if (wo) h += fracHtml(e, t.whole.l, t.whole); }
+    if (!t.measures && !(t.whole && e.whole)) {
       var u = unitOf(e), lab = unitLabel(u);
       var uc = t.units ? chips('unit', e.id, '', t.units.map(function (x) { return { k: x, l: x }; }), u, 'sb-units') : '';
       h += '<div class="sb-fl"><span class="sb-fn">' + lab + '</span>' + uc + stepper('q', e.id, mainQty(e), u, t.title + ' ' + lab, '') + '</div>';
@@ -144,7 +165,8 @@
       var st = e.ask[a.k], on = st && st.on === true;
       h += '<div class="sb-ask sb-togw' + (on ? ' on' : '') + '"><button type="button" class="sb-tog' + (on ? ' on' : '') + '" data-act="asktog" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(a.label) + '</span><span class="sb-tag' + (on ? ' ed' : '') + '">' + (on ? 'ON' : 'OFF') + '</span></button>';
       if (on && a.opts) h += '<div class="sb-ask' + (st.o ? '' : ' need') + '"><div class="sb-pq">' + esc(a.oprompt) + '</div>' + chips('askopt', e.id, a.k, a.opts, st.o) + '</div>';
-      if (on) h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' ' + (a.unit === 'LF' ? 'linear feet' : 'square feet') + '</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
+      if (on && a.def === 'sf' && onlyRoom(e)) h += '<div class="sb-hint">' + esc(scopeOf(e)) + ' - ' + CC + '</div>';
+      else if (on) h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' ' + (a.unit === 'LF' ? 'linear feet' : 'square feet') + '</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
       h += '</div>';
     });
     if (t.area) h += '<div class="sb-fl"><span class="sb-fn">' + esc(t.area.label) + '</span>' + stepper('ar', e.id, areaQty(e), 'SF', t.area.label, '') + '<div class="sb-hint">' + esc(t.area.note) + '</div></div>';
@@ -154,7 +176,8 @@
         if (!askShown(e, a)) return;
         var on = !addonOff(e, a), edited = has(e.addq[a.k]);
         h += '<div class="sb-addw' + (on ? ' on' : '') + '"><button type="button" class="sb-add' + (on ? ' on' : '') + '" data-act="addon" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-box">' + (on ? '✓' : '') + '</span><span class="sb-lab">' + esc(a.line) + '</span><span class="sb-tag' + (edited ? ' ed' : '') + '">' + (edited ? 'edited' : 'auto') + '</span></button>';
-        if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), addonUnit(a), a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">' + (a.q != null ? '↺ back to ' + a.q : '↺ match tear-out') + '</button>' : '');
+        if (on && a.q == null && onlyRoom(e)) h += '<div class="sb-hint sb-roomh">' + esc(scopeOf(e)) + ' - ' + CC + '</div>';
+        else if (on) h += stepper('ad', e.id + '|' + a.k, addonQty(e, a), addonUnit(a), a.line, edited ? '<button type="button" class="linkish sb-reset" data-act="resetad" data-e="' + e.id + '" data-k="' + a.k + '">' + (a.q != null ? '↺ back to ' + a.q : '↺ match tear-out') + '</button>' : '');
         h += '</div>';
       });
       h += '</div>';
@@ -177,6 +200,7 @@
       var gp = null; h += '<div class="sb-addrow">' + s.types.map(function (t) { var g = ''; if (t.group && t.group !== gp) { gp = t.group; g = '<div class="sb-grp">' + esc(gp) + '</div>'; } return g + '<button type="button" class="sb-addbtn" data-act="addent" data-t="' + t.id + '">+ ' + esc(t.title) + '</button>'; }).join('') + '</div>';
     } else s.rows.forEach(function (row) {
       var q = num(S.rows[row.id]);
+      if (row.tog) { h += rowTogHtml(row); return; }
       if (row.per) {
         var ed = has(S.rsf[row.id]);
         h += '<div class="sb-row sb-perrow' + (q ? ' on' : '') + '"><span class="sb-lab">' + esc(row.label) + '</span>' + stepper('row', row.id, q, row.per_unit, row.label, '') +
@@ -200,16 +224,18 @@
       if (sec.kind === 'entries') S.entries.forEach(function (e) {
         var t = TYPES[e.t]; if (t.sec !== sec.id) return;
         var b = '';
-        if (t.measures) cutsOf(e).forEach(function (m) { b += qBox('data-mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, m.h ? m.l + ' cut' : 'By SF'); });
+        if (t.measures) cutsOf(e).forEach(function (m) { if (m.whole) { b += fracHtml(e, m.l, m.whole); return; } b += qBox('data-mq', e.id + '|' + m.k, num(e.ms[m.k]), m.unit, m.h ? m.l + ' cut' : 'By SF'); });
+        else if (t.whole && e.whole) b += fracHtml(e, t.whole.l, t.whole);
         else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitLabel(unitOf(e)));
         if (t.area) b += qBox('data-ar', e.id, areaQty(e), 'SF', t.area.label.replace(/ \(SF\)$/, ''));
-        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
+        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on && !(a.def === 'sf' && onlyRoom(e))) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
         e.layers.forEach(function (_, i) { b += qBox('data-lq', e.id + '|' + i, layerQty(e, i), 'SF', (t.layers.label || 'Layer') + ' ' + (i + 2)); });
         var sm = entrySummary(e);
         rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(t.title) + (sm ? ' <span>' + esc(sm) + '</span>' : '') + '</div>' + b + '</div>');
       });
       else sec.rows.forEach(function (row) {
         if ((S.keptRows || []).indexOf(row.id) < 0) return;
+        if (row.tog) { rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.label) + '</div>' + rowFracHtml(row) + '</div>'); return; }
         rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.per ? 'Canvas runners (4 ft x 15 ft)' : row.label) + '</div>' + qBox('data-row', row.id, num(S.rows[row.id]), row.per ? row.per_unit : row.unit, row.per ? 'How many' : (row.unit === 'EA' ? 'How many' : 'Square feet')) + '</div>');
       });
       if (rows.length) h += '<div class="sb-qsec">' + esc(sec.title) + '</div>' + rows.join('');
@@ -255,6 +281,8 @@
   function split(key) { var p = key.split('|'); return { e: ent(p[0]), k: p[1] }; }
   function setByKind(kind, key, val) {
     if (kind === 'row') { S.rows[key] = val; return; }
+    if (kind === 'pct') { var pe = ent(key); if (pe) pe.fr = val; return; }
+    if (kind === 'rpct') { S.rfr = S.rfr || {}; S.rfr[key] = val; return; }
     if (kind === 'rsf') { S.rsf[key] = val; return; }
     var p = split(key), e = p.e; if (!e) return;
     if (kind === 'q') e.q = val;
@@ -306,6 +334,8 @@
     if (act === 'sec') { var sid = b.getAttribute('data-s'), sec = b.closest('.section'), op = !sec.classList.contains('open'); S.open = S.open || {}; S.open[sid] = op; sec.classList.toggle('open', op); b.setAttribute('aria-expanded', op ? 'true' : 'false'); persist(); return; }
     if (act === 'expandall' || act === 'collapseall') { S.open = {}; CAT.sections.forEach(function (x) { S.open[x.id] = act === 'expandall'; }); persist(); keep(); return; }
     if (!en) {
+      if (act === 'rowtog') { S.rows[k] = num(S.rows[k]) > 0 ? '' : '1'; if (!S.rows[k] && S.rfr) delete S.rfr[k]; persist(); keep(); return; }
+      if (act === 'rfrac') { S.rfr = S.rfr || {}; S.rfr[k] = v; persist(); keep(); return; }
       if (act === 'step') {
         var kind = b.getAttribute('data-k'), key = b.getAttribute('data-key'), d = parseInt(b.getAttribute('data-d'), 10), unit = (b.parentNode.querySelector('.sb-u') || {}).textContent;
         var n = Math.max(0, Math.round((curByKind(kind, key) + d * (unit === 'SF' ? 5 : 1)) * 100) / 100);
@@ -325,7 +355,9 @@
       persist(); keep(); CTX.toast('Removed.', function () { S.entries.splice(idx, 0, gone); persistNow(); render(); }); return;
     }
     if (act === 'mat') { en.mat = v; persist(); keep(); return; }
-    if (act === 'measure') { en.ms = en.ms || {}; if (en.ms[v] != null) delete en.ms[v]; else en.ms[v] = ''; persist(); keep(); return; }
+    if (act === 'measure') { en.ms = en.ms || {}; if (en.ms[v] != null) { delete en.ms[v]; if (!wholeDef(en)) en.fr = null; } else en.ms[v] = ''; persist(); keep(); return; }
+    if (act === 'wholetog') { en.whole = !en.whole; if (!en.whole) en.fr = null; persist(); keep(); return; }
+    if (act === 'frac') { en.fr = v; persist(); keep(); return; }
     if (act === 'variant') { en.v = v; persist(); keep(); return; }
     if (act === 'unit') { en.u = v; persist(); keep(); return; }
     if (act === 'asktog') { var st = en.ask[k] || { q: '' }; st.on = !st.on; en.ask[k] = st; persist(); keep(); return; }
@@ -355,6 +387,7 @@
         if (kind === 'row') { var rw = t.closest('.sb-row'); if (rw) rw.classList.toggle('on', num(t.value) > 0); }
         if (kind === 'ad') { var p = split(key); keepTag(p.e, p.k); }
         if (kind === 'rsf') rsfReset(key);
+        if (kind === 'pct' || kind === 'rpct') { var box = t.closest('.sb-frac'); if (box) { box.classList.toggle('need', !pctOk(t.value)); box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', pctOk(t.value) === num(o.getAttribute('data-v'))); }); } }
         persist(); refreshLive(); return;
       }
     }
