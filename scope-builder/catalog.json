@@ -1,5 +1,5 @@
 {
- "version": "v27g",
+ "version": "v27h",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -1109,6 +1109,22 @@
      "group": "Electrical / HVAC"
     },
     {
+     "id": "f-smoke",
+     "title": "Smoke detector",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Smoke detector, detach",
+     "group": "Electrical / HVAC"
+    },
+    {
+     "id": "f-wallht",
+     "title": "Wall heater",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Wall heater, detach",
+     "group": "Electrical / HVAC"
+    },
+    {
      "id": "f-wh",
      "title": "Water heater",
      "unit": "EA",
@@ -1143,6 +1159,28 @@
        "line": "Dryer, gas, detach"
       }
      ]
+    },
+    {
+     "id": "f-mirror",
+     "title": "Bathroom mirror",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Bathroom mirror, detach",
+     "group": "Bath / Windows"
+    },
+    {
+     "id": "f-towel",
+     "group": "Bath / Windows",
+     "title": "Towel bar / bath accessories",
+     "unit": "EA",
+     "line": "Towel bar / bath accessory, detach"
+    },
+    {
+     "id": "f-blind",
+     "group": "Bath / Windows",
+     "title": "Window blinds",
+     "unit": "EA",
+     "line": "Window blind, detach"
     }
    ]
   },
