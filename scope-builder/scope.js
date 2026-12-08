@@ -3,7 +3,33 @@
    State: localStorage "hhc:scope:v5" (the room in progress), "hhc:scope:backup" (last room cleared). */
 (function () {
   'use strict';
-  var KEY = 'hhc:scope:v5', BAK = 'hhc:scope:backup';
+  var KEY = 'hhc:scope:v5', BAK = 'hhc:scope:backup', INITS = 'hhc:scope:initials';
+  // v27n: scope type (Benson, Dec 8 11:16 AM). Initial inspection rooms are saved on this phone so the final can start from them.
+  var STYPES = [{ k: 'initial', l: 'Initial inspection' }, { k: 'final', l: 'Final scope (work completed)' }];
+  function stypeOf(st) { return (st || S).stype === 'final' ? 'final' : 'initial'; }
+  function stypeLabel(st) { return stypeOf(st) === 'final' ? STYPES[1].l : STYPES[0].l; }
+  function loadInits() { try { var a = JSON.parse(localStorage.getItem(INITS)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function hasContent(st) { return !!(st && (st.entries.length || (st.custom || []).length || Object.keys(st.rows || {}).some(function (r) { return num(st.rows[r]); }))); }
+  function saveInit(st) {
+    if (stypeOf(st) !== 'initial' || !hasContent(st)) return false;
+    var a = loadInits(), nm = (st.name || '').trim(), now = Date.now(), snap = JSON.parse(JSON.stringify(st)); delete snap.quick;
+    a = a.filter(function (x) { return !(nm && (x.name || '').trim().toLowerCase() === nm.toLowerCase() && now - x.at < 12 * 3600 * 1000); });
+    a.unshift({ id: 'i' + now, name: nm, at: now, state: snap }); a = a.slice(0, 30);
+    try { localStorage.setItem(INITS, JSON.stringify(a)); } catch (e) { return false; }
+    return true;
+  }
+  function whenText(ms) { var d = new Date(ms); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  function stypeHtml() {
+    var fin = stypeOf() === 'final', h = '<section class="sb-card sb-stype"><label>Scope type</label>' + chips('stype', '', '', STYPES, stypeOf(), 'sb-stypes');
+    if (!fin) return h + '<p class="sb-hint">Each room you copy or move past is saved on this phone as its initial inspection. At the end of the job, switch to Final scope and start each room from its inspection.</p></section>';
+    var a = loadInits();
+    h += '<p class="sb-hint">Final scope keeps every room and line; change only what is different. Saved initial inspections stay as they were.</p>';
+    if (a.length) {
+      h += '<div class="sb-grp">Saved initial inspections (this phone)</div>';
+      a.slice(0, 12).forEach(function (x) { h += '<div class="sb-init"><div class="sb-fn"><b>' + esc(x.name || 'Room (no name)') + '</b> · ' + esc(whenText(x.at)) + '</div><div class="sb-tools"><button type="button" class="btn" data-act="initstart" data-v="' + esc(x.id) + '">Start final from this inspection</button><button type="button" class="btn" data-act="initcopy" data-v="' + esc(x.id) + '">📋 Copy initial</button></div></div>'; });
+    }
+    return h + '</section>';
+  }
   var NAMES = ['Kitchen', 'Bathroom', 'Bedroom', 'Living Room', 'Hallway', 'Laundry', 'Basement', 'Garage', 'Office'];
   var APP, CAT, S, CTX, TYPES = {};
 
@@ -12,7 +38,7 @@
   function has(v) { return v !== '' && v != null; }
   function fmt(n) { return String(Math.round(n * 100) / 100); }
   function uid() { S.seq = (S.seq || 0) + 1; return 'x' + Date.now().toString(36) + S.seq; }
-  function emptyState() { return { v: 5, name: '', entries: [], rows: {}, rsf: {}, rfr: {}, custom: [], notes: '', open: {}, seq: 0 }; }
+  function emptyState() { return { v: 5, stype: 'initial', name: '', entries: [], rows: {}, rsf: {}, rfr: {}, custom: [], notes: '', open: {}, seq: 0 }; }
   function loadState() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 5) return s; } catch (e) {} return emptyState(); }
   var saveT = null;
   function persist() { clearTimeout(saveT); saveT = setTimeout(persistNow, 120); }
@@ -87,7 +113,7 @@
   function rowLine(row) { var q = num(S.rows[row.id]), sf = rowSF(row), u = row.per_unit || 'EA'; return has(S.rsf[row.id]) ? '- ' + row.line + ': ' + fmt(sf) + ' SF (' + fmt(q) + ' ' + u + ')' : '- ' + row.line + ': ' + fmt(q) + ' ' + u + ' x ' + fmt(row.per) + ' SF = ' + fmt(sf) + ' SF'; }
   // "Next room, same items": keep every item and its choices, clear the numbers the tech typed (counts that start at 1 go back to 1).
   function sameItems(st) {
-    var n = emptyState(); n.open = st.open || {}; n.seq = st.seq || 0;
+    var n = emptyState(); n.open = st.open || {}; n.seq = st.seq || 0; n.stype = stypeOf(st);
     n.entries = st.entries.map(function (e) {
       var t = TYPES[e.t], ms = {}, ask = {};
       Object.keys(e.ms || {}).forEach(function (k) { ms[k] = k === 'sf' ? SF0 : ''; });
@@ -135,7 +161,7 @@
   // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
   // so the same surface never gets two lines.
   function roomText() {
-    var L = [(S.name || '').trim() ? S.name.trim().toUpperCase() : 'ROOM'], fol = [], idx = {};
+    var L = ['Scope type: ' + stypeLabel(), (S.name || '').trim() ? S.name.trim().toUpperCase() : 'ROOM'], fol = [], idx = {};
     function follow(line, q, sc) { if (!q && !sc) return; if (idx[line] == null) { idx[line] = fol.length; fol.push({ line: line, q: 0, sc: [] }); } var f = fol[idx[line]]; f.q += q || 0; if (sc && f.sc.indexOf(sc) < 0) f.sc.push(sc); }
     var any = false;
     CAT.sections.forEach(function (s) {
@@ -293,15 +319,16 @@
   }
   function render() {
     var h = CTX.back + '<section class="hero"><h1>📐 Scope Builder</h1><p class="sub">One room at a time. Enter only what you took out; the follow-on work fills in. Copy it into the room\'s Clean Claims notes, then tap Next room.</p></section>';
+    h += stypeHtml();
     if (S.quick) h += quickHtml(); else {
     h += '<section class="sb-card"><label for="sb-name">Room name</label><input id="sb-name" type="text" data-f="name" value="' + esc(S.name) + '" placeholder="e.g. Bathroom" autocomplete="off"><div class="sb-names">' + NAMES.map(function (n) { return '<button type="button" class="sb-nm" data-act="name" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div></section>';
     h += '<div class="sb-tools"><button type="button" class="btn" data-act="expandall">Expand all</button><button type="button" class="btn" data-act="collapseall">Collapse all</button></div>';
     CAT.sections.forEach(function (s) { h += sectionHtml(s); });
     h += '<section class="sb-card"><h3 class="sb-h">Anything else</h3><div id="sb-custom">' + customHtml() + '</div><button type="button" class="btn wide" data-act="addcustom">+ Add a line</button><label class="sb-nl" for="sb-notes">Room notes</label><textarea id="sb-notes" data-f="notes" rows="3" placeholder="Source of loss, homeowner OK to discard, etc.">' + esc(S.notes) + '</textarea></section>';
     }
-    h += '<section class="sb-card sb-out"><h3 class="sb-h">Scope for this room</h3><div class="sb-warn" id="sb-warn" hidden></div><pre id="sb-pre" class="sb-pre"></pre><div class="sb-actions"><button type="button" class="btn primary wide sb-copybig" data-act="copy">📋 Copy scope for Clean Claims</button><button type="button" class="btn bolt wide sb-samebig" data-act="same">🔁 Next room, same items</button><button type="button" class="btn wide sb-nextbig" data-act="clear">➡️ Clear / Next room (blank)</button><p class="sb-hint">Same items copies this room\'s scope, then keeps everything you picked (materials, cuts, toggles, tear out / detach) and clears the numbers. Blank starts over with nothing picked.</p></div></section>';
+    h += '<section class="sb-card sb-out"><h3 class="sb-h">Scope for this room · ' + esc(stypeLabel()) + '</h3><div class="sb-warn" id="sb-warn" hidden></div><pre id="sb-pre" class="sb-pre"></pre><div class="sb-actions"><button type="button" class="btn primary wide sb-copybig" data-act="copy">📋 Copy scope for Clean Claims</button><button type="button" class="btn bolt wide sb-samebig" data-act="same">🔁 Next room, same items</button><button type="button" class="btn wide sb-nextbig" data-act="clear">➡️ Clear / Next room (blank)</button><p class="sb-hint">Same items copies this room\'s scope, then keeps everything you picked (materials, cuts, toggles, tear out / detach) and clears the numbers. Blank starts over with nothing picked.</p></div></section>';
     h += '<div class="sb-bar"><button type="button" class="btn primary sb-barbtn" data-act="copy">📋 Copy</button><button type="button" class="btn bolt sb-barbtn" data-act="same">🔁 Same items</button><button type="button" class="btn sb-barbtn" data-act="clear">Blank ➡️</button></div>';
-    APP.innerHTML = h; refreshLive(); document.title = 'Scope Builder · HHR Toolbox';
+    APP.innerHTML = h; refreshLive(); document.title = 'Scope Builder · ' + stypeLabel() + ' · HHR Toolbox';
   }
   function setVal(sel, v, act) { var i = APP.querySelector(sel); if (i && i !== act) i.value = v ? fmt(v) : ''; }
   // Update only live numbers so the keyboard stays open while typing.
@@ -358,7 +385,21 @@
     var b = ev.target.closest('[data-act]'); if (!b) return;
     var act = b.getAttribute('data-act'), eid = b.getAttribute('data-e'), en = eid ? ent(eid) : null, k = b.getAttribute('data-k'), v = b.getAttribute('data-v');
     if (act === 'name') { S.name = b.getAttribute('data-n'); persist(); var ni = document.getElementById('sb-name'); if (ni) ni.value = S.name; refreshLive(); return; }
-    if (act === 'copy') { copyText(roomText()).then(function () { CTX.toast('Copied. Paste it into this room\'s Clean Claims notes.'); }, function () { CTX.toast('Could not copy. Press and hold the scope text to copy it.'); }); return; }
+    if (act === 'stype') {
+      if (v === stypeOf()) return;
+      var saved = v === 'final' ? saveInit(S) : false; S.stype = v === 'final' ? 'final' : 'initial'; persistNow(); keep();
+      CTX.toast(v === 'final' ? (saved ? 'Final scope. Initial inspection of ' + ((S.name || '').trim() || 'this room') + ' saved; everything kept, change only what is different.' : 'Final scope. Change only what is different.') : 'Initial inspection.');
+      return;
+    }
+    if (act === 'initstart' || act === 'initcopy') {
+      var it = loadInits().filter(function (x) { return x.id === v; })[0]; if (!it) { CTX.toast('That saved inspection is gone.'); return; }
+      if (act === 'initcopy') { var hold = S; S = JSON.parse(JSON.stringify(it.state)); S.stype = 'initial'; var itxt = roomText(); S = hold; copyText(itxt).then(function () { CTX.toast('Copied the initial inspection of ' + (it.name || 'that room') + '.'); }, function () { CTX.toast('Could not copy.'); }); return; }
+      try { localStorage.setItem(BAK, JSON.stringify(S)); } catch (er) {}
+      var prevF = S; S = JSON.parse(JSON.stringify(it.state)); S.stype = 'final'; S.quick = false; persistNow(); render(); window.scrollTo(0, 0);
+      CTX.toast('Final scope started from the ' + (it.name || 'room') + ' inspection. Change only what is different.', function () { S = prevF; persistNow(); render(); });
+      return;
+    }
+    if (act === 'copy') { saveInit(S); copyText(roomText()).then(function () { CTX.toast('Copied. Paste it into this room\'s Clean Claims notes.'); }, function () { CTX.toast('Could not copy. Press and hold the scope text to copy it.'); }); return; }
     if (act === 'resetrsf') { delete S.rsf[b.getAttribute('data-r')]; persist(); keep(); return; }
     if (act === 'qdone' || act === 'qmore') {
       S.quick = false; S.open = {}; persistNow(); render();
@@ -368,7 +409,7 @@
     if (act === 'same') {
       if (!S.entries.length) { CTX.toast('Nothing picked yet. Add items first.'); return; }
       try { localStorage.setItem(BAK, JSON.stringify(S)); } catch (er) {}
-      var was = (S.name || '').trim() || 'this room', prevS = S, txt0 = roomText(); S = sameItems(prevS); persistNow(); render(); window.scrollTo(0, 0);
+      var was = (S.name || '').trim() || 'this room', prevS = S, txt0 = roomText(); saveInit(prevS); S = sameItems(prevS); persistNow(); render(); window.scrollTo(0, 0);
       var undoSame = function () { S = prevS; persistNow(); render(); };
       copyText(txt0).then(function () { CTX.toast('Copied ' + was + '. Same items kept; name the room and enter new numbers.', undoSame); }, function () { CTX.toast('Same items kept from ' + was + ' (copy did not work; tap Undo to go back and copy).', undoSame); });
       focusQuick(1);
@@ -377,7 +418,7 @@
     if (act === 'clear') {
       if (!S.entries.length && !S.name && !S.notes && !S.custom.length && !Object.keys(S.rows).some(function (r) { return num(S.rows[r]); })) { CTX.toast('Already clear.'); return; }
       try { localStorage.setItem(BAK, JSON.stringify(S)); } catch (er) {}
-      var prev = S; S = emptyState(); persistNow(); render(); window.scrollTo(0, 0);
+      saveInit(S); var prev = S; S = emptyState(); S.stype = stypeOf(prev); persistNow(); render(); window.scrollTo(0, 0);
       CTX.toast('Cleared for the next room.', function () { S = prev; persistNow(); render(); });
       return;
     }
