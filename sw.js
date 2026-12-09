@@ -1,5 +1,5 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v27n-2026-12-08-scope-type';
+var VERSION = 'hhc-v27o-2026-12-09-underlayment';
 var KEEP_CACHE = 'hhc-keep'; /* profile backup written by app.js: never delete it */
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',
