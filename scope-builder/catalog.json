@@ -1,5 +1,5 @@
 {
- "version": "v27n",
+ "version": "v27o",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -291,7 +291,9 @@
        "label": "Underlayment",
        "line": "Tear out underlayment, bag for disposal",
        "unit": "SF",
-       "def": "sf"
+       "def": "sf",
+       "on0": true,
+       "note": "On by default: sheet vinyl always has underlayment. Turn it off only if there was none."
       }
      ],
      "addons": [
@@ -399,6 +401,33 @@
       }
      ],
      "hint": "Tile is always billed with the mortar bed or cement board. Never underlayment."
+    },
+    {
+     "id": "floor-under",
+     "whole": {
+      "l": "Room coverage",
+      "of": "room floor",
+      "prompt": "What % of the floor was removed?"
+     },
+     "title": "Remove underlayment",
+     "unit": "SF",
+     "line": "Tear out underlayment, bag for disposal",
+     "addons": [
+      {
+       "k": "hepa",
+       "line": "HEPA vacuum floor"
+      },
+      {
+       "k": "clean",
+       "line": "Clean floor"
+      },
+      {
+       "k": "am",
+       "line": "Apply anti-microbial agent to floor"
+      }
+     ],
+     "under": true,
+     "hint": "For underlayment on its own (under carpet, wood, etc.). Sheet vinyl already turns on its own underlayment. If this room has another floor tear-out, its HEPA / clean / anti-microbial lines cover the floor once and these are not added again."
     },
     {
      "id": "floor-subfloor",

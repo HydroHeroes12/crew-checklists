@@ -46,7 +46,11 @@
   // v27j (Benson Dec 8): SF items start at 32 SF; +/- steps 8 SF.
   var SF0 = '32', SFSTEP = 8;
   function defQ(t) { return t.q0 || (t.unit === 'SF' && !t.measures && !t.units ? SF0 : ''); }
-  function newEntry(t) { return { id: uid(), t: t.id, ms: {}, ml: [], mat: t.defm || null, v: t.defv || null, u: null, q: defQ(t), ask: {}, layers: [], off: {}, addq: {}, area: '', dw: null, link: null, behind: '' }; }
+  // v27o: asks with on0 start switched on (sheet vinyl underlayment, Benson Dec 9).
+  function askDefaults(t) { var a = {}; (t.asks || []).forEach(function (x) { if (x.on0) a[x.k] = { on: true }; }); return a; }
+  function newEntry(t) { return { id: uid(), t: t.id, ms: {}, ml: [], mat: t.defm || null, v: t.defv || null, u: null, q: defQ(t), ask: askDefaults(t), layers: [], off: {}, addq: {}, area: '', dw: null, link: null, behind: '' }; }
+  // v27o: Remove underlayment's cleaning lines are covered by another floor tear-out in the room (counted once, like Additional layers).
+  function floorCovered(e) { var t = TYPES[e.t]; return !!t.under && S.entries.some(function (x) { var u = TYPES[x.t]; return x !== e && u && u.sec === 'floor' && !u.under && (u.addons || []).some(function (a) { return a.k === 'hepa'; }); }); }
   function ent(id) { return S.entries.filter(function (e) { return e.id === id; })[0]; }
 
   // ---------- quantities (only what the tech enters; auto lines follow the tear-out until edited) ----------
@@ -155,7 +159,8 @@
     (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), sc && a.q == null ? scopeOf(e, adPct(e, a)) : null)); });
     if (t.mlayers) mlLines(e, L);
     (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' && sc ? scopeOf(e, askPct(e, a)) : null)); } });
-    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a)) return; follow(a.line, addonQty(e, a), sc ? scopeOf(e, adPct(e, a)) : null); });
+    var fcov = floorCovered(e);
+    (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a) || fcov) return; follow(a.line, addonQty(e, a), sc ? scopeOf(e, adPct(e, a)) : null); });
     return L;
   }
   // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
@@ -235,6 +240,7 @@
       if (!askShown(e, a)) return;
       var st = e.ask[a.k], on = st && st.on === true;
       h += '<div class="sb-ask sb-togw' + (on ? ' on' : '') + '"><button type="button" class="sb-tog' + (on ? ' on' : '') + '" data-act="asktog" data-e="' + e.id + '" data-k="' + a.k + '" aria-pressed="' + on + '"><span class="sb-sw"><i></i></span><span class="sb-lab">' + esc(a.label) + '</span><span class="sb-tag' + (on ? ' ed' : '') + '">' + (on ? 'ON' : 'OFF') + '</span></button>';
+      if (a.note) h += '<div class="sb-hint">' + esc(a.note) + '</div>';
       if (on && a.opts) h += '<div class="sb-ask' + (st.o ? '' : ' need') + '"><div class="sb-pq">' + esc(a.oprompt) + '</div>' + chips('askopt', e.id, a.k, a.opts, st.o) + '</div>';
       if (on && a.def === 'sf' && scopeOf(e)) h += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label);
       if (on && a.def === 'sf' && onlyRoom(e)) h += '';
@@ -242,7 +248,8 @@
       h += '</div>';
     });
     if (t.area) h += '<div class="sb-fl"><span class="sb-fn">' + esc(t.area.label) + '</span>' + stepper('ar', e.id, areaQty(e), 'SF', t.area.label, '') + '<div class="sb-hint">' + esc(t.area.note) + '</div></div>';
-    if (t.addons && t.addons.length) {
+    if (t.addons && t.addons.length && floorCovered(e)) h += '<div class="sb-hint sb-under">HEPA / clean / anti-microbial for this floor come from the other floor tear-out in this room (counted once).</div>';
+    else if (t.addons && t.addons.length) {
       h += '<div class="sb-auto"><div class="sb-autoh">Added automatically. Change the number if you did more, or uncheck it if it did not happen.</div>';
       t.addons.forEach(function (a) {
         if (!askShown(e, a)) return;
@@ -510,7 +517,7 @@
       // v27j: one wall / one ceiling entry. A saved second+ entry becomes an Additional layer on the first (its material; its own SF / % only if different).
       var firstOf = {};
       S.entries = S.entries.filter(function (e) {
-        var t = TYPES[e.t]; e.ml = e.ml || []; if (!t.single) return true;
+        var t = TYPES[e.t]; e.ml = e.ml || []; e.ask = e.ask || {}; (t.asks || []).forEach(function (x) { if (x.on0 && !e.ask[x.k]) e.ask[x.k] = { on: true }; }); if (!t.single) return true;
         var f = firstOf[e.t]; if (!f) { firstOf[e.t] = e; return true; }
         var esf = entrySF(e), fsf = entrySF(f), ly = { mat: e.mat === f.mat ? null : e.mat, q: esf && esf !== fsf ? String(esf) : '', pct: wholeDef(e) && e.fr !== f.fr ? (e.fr || '') : '' };
         f.ml.push(ly); Object.keys(e.ask || {}).forEach(function (k) { if (!f.ask[k] && e.ask[k] && e.ask[k].on) f.ask[k] = e.ask[k]; });
