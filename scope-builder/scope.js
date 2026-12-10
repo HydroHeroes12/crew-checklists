@@ -30,7 +30,7 @@
     }
     return h + '</section>';
   }
-  var NAMES = ['Kitchen', 'Bathroom', 'Bedroom', 'Living Room', 'Hallway', 'Laundry', 'Basement', 'Garage', 'Office'];
+  var NAMES = ['Kitchen', 'Bathroom', 'Bedroom', 'Living Room', 'Hallway', 'Laundry', 'Utility Room', 'Basement', 'Crawlspace', 'Garage', 'Office']; // v27p: Utility Room + Crawlspace (Benson, Dec 9 8:20 PM). Room name only; the Crawlspace section is separate.
   var APP, CAT, S, CTX, TYPES = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
