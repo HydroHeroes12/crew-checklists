@@ -1,5 +1,5 @@
 /* Offline cache for HHR Toolbox. Bump VERSION when files change. */
-var VERSION = 'hhc-v27r-2026-12-10-sink-perimeter-appliances';
+var VERSION = 'hhc-v27s-2026-12-10-clean-all';
 var KEEP_CACHE = 'hhc-keep'; /* profile backup written by app.js: never delete it */
 var ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.json',

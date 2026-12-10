@@ -1,5 +1,5 @@
 {
- "version": "v27r",
+ "version": "v27s",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -1364,6 +1364,57 @@
    "title": "Extra Cleaning",
    "icon": "🧽",
    "kind": "rows",
+   "cover": {
+    "label": "Room coverage",
+    "sub": "Cleaned more than the tear-out? Pick the surfaces and the % of the room.",
+    "sprompt": "Which surfaces? (pick all that apply)",
+    "surfaces": [
+     {
+      "k": "w",
+      "l": "Walls",
+      "of": "room walls",
+      "prompt": "What % of the room walls were cleaned?",
+      "lines": [
+       "HEPA vacuum walls",
+       "Clean walls (wipe down)",
+       "Apply anti-microbial agent to walls"
+      ],
+      "replaces": [
+       "HEPA vacuum stud wall",
+       "Clean stud wall",
+       "Apply anti-microbial agent to stud wall"
+      ]
+     },
+     {
+      "k": "c",
+      "l": "Ceiling",
+      "of": "ceiling",
+      "prompt": "What % of the ceiling was cleaned?",
+      "lines": [
+       "HEPA vacuum ceiling",
+       "Clean ceiling",
+       "Apply anti-microbial agent to ceiling"
+      ],
+      "replaces": [
+       "HEPA vacuum floor or roof joist system, detailed",
+       "Clean floor or roof joist system",
+       "Apply anti-microbial agent to floor or roof joist system"
+      ]
+     },
+     {
+      "k": "f",
+      "l": "Floors",
+      "of": "room floor",
+      "prompt": "What % of the floor was cleaned?",
+      "lines": [
+       "HEPA vacuum floor",
+       "Clean floor",
+       "Apply anti-microbial agent to floor"
+      ],
+      "replaces": []
+     }
+    ]
+   },
    "note": "Only for areas beyond what the tear-outs already added. Same lines are added together. The Clean walls / ceilings / floors toggles (room coverage: % of the room) take the SF from the Clean Claims room measurements (mold / smoke cleaning).",
    "rows": [
     {
