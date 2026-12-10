@@ -1,5 +1,5 @@
 {
- "version": "v27p",
+ "version": "v27r",
  "built": "2026-12-07",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -54,21 +54,33 @@
        "l": "4\" high",
        "unit": "LF",
        "h": 0.33,
-       "line": "{MW} flood cut, 4 in high, bag for disposal"
+       "line": "{MW} flood cut, 4 in high, bag for disposal",
+       "perim": {
+        "of": "room perimeter",
+        "prompt": "What % of the room perimeter was cut?"
+       }
       },
       {
        "k": "2ft",
        "l": "2 ft high",
        "unit": "LF",
        "h": 2,
-       "line": "{MW} flood cut, 2 ft high, bag for disposal"
+       "line": "{MW} flood cut, 2 ft high, bag for disposal",
+       "perim": {
+        "of": "room perimeter",
+        "prompt": "What % of the room perimeter was cut?"
+       }
       },
       {
        "k": "4ft",
        "l": "4 ft high",
        "unit": "LF",
        "h": 4,
-       "line": "{MW} flood cut, 4 ft high, bag for disposal"
+       "line": "{MW} flood cut, 4 ft high, bag for disposal",
+       "perim": {
+        "of": "room perimeter",
+        "prompt": "What % of the room perimeter was cut?"
+       }
       },
       {
        "k": "cov",
@@ -469,7 +481,13 @@
        "l": "Tear out",
        "line": "Tear out baseboard, bag for disposal"
       }
-     ]
+     ],
+     "whole": {
+      "l": "Room coverage",
+      "of": "room perimeter",
+      "prompt": "What % of the room perimeter was removed?",
+      "unit": "LF"
+     }
     },
     {
      "id": "tr-trim",
@@ -487,7 +505,13 @@
        "l": "Tear out",
        "line": "Tear out trim, bag for disposal"
       }
-     ]
+     ],
+     "whole": {
+      "l": "Room coverage",
+      "of": "room perimeter",
+      "prompt": "What % of the room perimeter was removed?",
+      "unit": "LF"
+     }
     },
     {
      "id": "tr-slab",
@@ -580,6 +604,23 @@
        "line": "Tear out vanity top, {M}, bag for disposal"
       }
      ]
+    },
+    {
+     "id": "b-ped",
+     "title": "Detach pedestal sink",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Pedestal sink, detach",
+     "group": "Vanity",
+     "addons": [
+      {
+       "k": "ptrap",
+       "line": "P-trap and supply lines, detach",
+       "main": true,
+       "unit": "EA"
+      }
+     ],
+     "hint": "A pedestal sink has no separate top. The P-trap / supply lines are added automatically, one per sink."
     },
     {
      "id": "b-toilet",
@@ -1044,7 +1085,10 @@
      "unit": "EA",
      "q0": "1",
      "line": "Dishwasher, detach",
-     "group": "Appliances (detach)"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     },
     {
      "id": "k-range",
@@ -1052,7 +1096,10 @@
      "unit": "EA",
      "q0": "1",
      "line": "Range / stove, detach",
-     "group": "Appliances (detach)"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     },
     {
      "id": "k-fridge",
@@ -1060,7 +1107,11 @@
      "unit": "EA",
      "q0": "1",
      "line": "Refrigerator, detach, disconnect water line",
-     "group": "Appliances (detach)"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?",
+      "line": "Refrigerator, detach & reset, disconnect and reconnect water line"
+     }
     },
     {
      "id": "k-micro",
@@ -1068,7 +1119,10 @@
      "unit": "EA",
      "q0": "1",
      "line": "Microwave, over-range, detach",
-     "group": "Appliances (detach)"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     }
    ]
   },
@@ -1169,7 +1223,10 @@
      "unit": "EA",
      "q0": "1",
      "line": "Water heater, detach",
-     "group": "Appliances"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     },
     {
      "id": "f-washer",
@@ -1177,7 +1234,10 @@
      "unit": "EA",
      "q0": "1",
      "line": "Washing machine, detach",
-     "group": "Appliances"
+     "group": "Appliances",
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     },
     {
      "id": "f-dryer",
@@ -1197,7 +1257,10 @@
        "l": "Gas",
        "line": "Dryer, gas, detach"
       }
-     ]
+     ],
+     "reset": {
+      "prompt": "Detach or detach & reset?"
+     }
     },
     {
      "id": "f-mirror",
