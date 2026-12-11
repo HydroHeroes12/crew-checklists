@@ -1,6 +1,6 @@
 {
- "version": "v27s",
- "built": "2026-12-07",
+ "version": "v27t",
+ "built": "2026-12-11",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
   {
@@ -1293,6 +1293,21 @@
    "kind": "rows",
    "rows": [
     {
+     "id": "ct-barrier",
+     "label": "Containment barrier",
+     "unit": "SF",
+     "q0": "40",
+     "step": 10,
+     "line": "Containment barrier / airlock / decon chamber"
+    },
+    {
+     "id": "ct-post",
+     "label": "Tension posts",
+     "unit": "DA",
+     "note": "Days the posts stay up.",
+     "line": "Containment barrier - tension post"
+    },
+    {
      "id": "ct-canvas",
      "label": "How many canvas runners? (4 ft x 15 ft)",
      "unit": "EA",
@@ -1311,12 +1326,6 @@
      "label": "Content protection (cover with plastic)",
      "unit": "SF",
      "line": "Protect contents, cover with plastic"
-    },
-    {
-     "id": "ct-barrier",
-     "label": "Containment barrier",
-     "unit": "SF",
-     "line": "Containment barrier / airlock / decon chamber"
     },
     {
      "id": "ct-zipper",
