@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27t: Extra Cleaning is area first — square feet, % of the room, or cleaned the rest of the room minus the affected area — then the cleaning methods; fiberglass tub/surround checks shower trim; ceiling exhaust fan; LF drywall insulation can be less than the whole cut. v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: in memory only (v27q, Benson Dec 10: "clean slate every time"). Nothing is saved on the phone; old hhc:scope:* keys are wiped on load. */
 (function () {
@@ -13,7 +13,7 @@
   var STYPES = [{ k: 'initial', l: 'Initial inspection' }, { k: 'final', l: 'Final scope (work completed)' }];
   function stypeOf(st) { return (st || S).stype === 'final' ? 'final' : 'initial'; }
   function stypeLabel(st) { return stypeOf(st) === 'final' ? STYPES[1].l : STYPES[0].l; }
-  function hasContent(st) { return !!(st && (st.entries.length || (st.custom || []).length || (st.name || '').trim() || (st.notes || '').trim() || Object.keys(st.rows || {}).some(function (r) { return num(st.rows[r]); }))); }
+  function hasContent(st) { return !!(st && (st.entries.length || (st.custom || []).length || (st.name || '').trim() || (st.notes || '').trim() || Object.keys(st.rows || {}).some(function (r) { return num(st.rows[r]); }) || (st.xclean && st.xclean.mode))); }
   function stypeHtml() {
     var fin = stypeOf() === 'final', h = '<section class="sb-card sb-stype"><label>Scope type</label>' + chips('stype', '', '', STYPES, stypeOf(), 'sb-stypes');
     return h + '<p class="sb-hint">' + (fin ? 'Final scope starts blank. Enter the work completed in each room.' : 'Nothing is saved on this phone. Copy each room into Clean Claims before you leave it.') + '</p></section>';
@@ -73,7 +73,22 @@
   function covDef() { var c = CAT.sections.filter(function (x) { return x.cover; })[0]; return c ? c.cover : null; }
   function ccOn(k) { return !!(S.ccov && S.ccov.on && S.ccov.s && S.ccov.s[k] != null); }
   function ccActive() { var d = covDef(); return d ? d.surfaces.filter(function (x) { return ccOn(x.k); }) : []; }
-  function ccRepl() { var r = {}; ccActive().forEach(function (x) { x.lines.concat(x.replaces).forEach(function (l) { r[l] = 1; }); }); return r; }
+  function xcleanDef() { var c = CAT.sections.filter(function (x) { return x.flow; })[0]; return c ? c.flow : null; }
+  function joinWords(a) { if (!a || a.length < 2) return (a && a[0]) || ''; if (a.length === 2) return a[0] + ' and ' + a[1]; return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  // v27t: % of the room replaces tear-out cleaning for the methods the tech picked (counted once). Square feet and "rest of the room" do not — those are extra, and the rest-of-room lines say minus the affected area.
+  function ccRepl() {
+    var d = xcleanDef(), x = S.xclean, r = {};
+    if (!d || !x || x.mode !== 'pct' || !x.s || !x.m) return r;
+    d.surfaces.forEach(function (s) {
+      if (x.s[s.k] == null) return;
+      d.methods.forEach(function (m) {
+        if (!x.m[m.k]) return;
+        if (s.lines && s.lines[m.k]) r[s.lines[m.k]] = 1;
+        if (s.replaces && s.replaces[m.k]) r[s.replaces[m.k]] = 1;
+      });
+    });
+    return r;
+  }
   function scAll(e, own) { var p = [scopeOf(e, own)].concat(perimParts(e)).filter(Boolean); return p.length ? p.join(' + ') : null; }
   // v27i: insulation and the coverage-based auto lines can have their own % (default = the covering's %). Benson: whole room of drywall, one insulated wall.
   var OPENP = {};  // auto-line % pickers the tech opened with "edit" (not saved)
@@ -109,6 +124,15 @@
     return h + '<button type="button" class="sb-addlayer" data-act="mladd" data-e="' + e.id + '">' + esc(t.mlayers.add) + '</button>';
   }
   function askPct(e, a) { var st = e.ask[a.k] || {}; return st.pct; }
+  // v27t: LF drywall. Measured cuts default insulation to 100% of that SF (st.dp). Perimeter-% cuts default to the drywall cut's % (st.mp) and use the same chips as room coverage.
+  function insPerimCuts(e) { var t = TYPES[e.t]; return t.measures ? cutsOf(e).filter(function (m) { return perimOn(e, m); }) : []; }
+  function insMeasCuts(e) { var t = TYPES[e.t]; return t.measures ? cutsOf(e).filter(function (m) { return !m.whole && !perimOn(e, m); }) : []; }
+  function insCutPct(e, a, m) { var mp = (e.ask[a.k] || {}).mp || {}; return mp[m.k] != null ? mp[m.k] : (e.mp || {})[m.k]; }
+  function askScope(e, a) {
+    var per = insPerimCuts(e).map(function (m) { return fracPhrase(insCutPct(e, a, m), m.perim.of) + ' x ' + fmt(m.h) + ' ft high'; });
+    var p = [scopeOf(e, askPct(e, a))].concat(per).filter(Boolean);
+    return p.length ? p.join(' + ') : null;
+  }
   function adPct(e, a) { return (e.addp || {})[a.k]; }
   // A line whose amount is (part of) the room: '- line, 1/2 of room - SF from Clean Claims room measurements', or measured SF + the room part.
   function wln(name, q, unit, sc) { if (!sc) return ln(name, q, unit); return q ? '- ' + name + ': ' + fmt(q) + ' ' + unit + ' + ' + sc + ' - ' + ccFor(unit) : '- ' + covName(name, sc) + ' - ' + ccFor(unit); }
@@ -131,6 +155,7 @@
     var TOGR = {}; CAT.sections.forEach(function (s) { (s.rows || []).forEach(function (r) { if (r.tog) TOGR[r.id] = 1; }); });
     n.rfr = {}; Object.keys(st.rows || {}).forEach(function (r) { if (TOGR[r] && num(st.rows[r]) > 0) n.rows[r] = '1'; });
     if (st.ccov && st.ccov.on) { n.ccov = { on: true, s: {} }; Object.keys(st.ccov.s || {}).forEach(function (k) { n.ccov.s[k] = ''; }); }
+    if (st.xclean && st.xclean.mode) { var xs = {}; Object.keys(st.xclean.s || {}).forEach(function (k) { xs[k] = ''; }); n.xclean = { mode: st.xclean.mode, s: xs, m: JSON.parse(JSON.stringify(st.xclean.m || {})) }; }
     n.quick = true; n.keptRows = Object.keys(st.rows || {}).filter(function (r) { return num(st.rows[r]) > 0; });
     return n;
   }
@@ -138,7 +163,13 @@
   function addonQty(e, a) { return has(e.addq[a.k]) ? num(e.addq[a.k]) : (a.q != null ? a.q : followBase(e)); }
   function addonUnit(a) { return a.unit || 'SF'; }
   function unitLabel(u) { return { LF: 'Linear feet', SF: 'Square feet', HR: 'Hours', MO: 'Months' }[u] || 'How many'; }
-  function askQty(e, a) { var st = e.ask[a.k] || {}; if (has(st.q)) return num(st.q); return a.def === 'sf' ? entrySF(e) : 0; }
+  function askQty(e, a) {
+    var st = e.ask[a.k] || {};
+    if (has(st.q)) return num(st.q);
+    var base = a.def === 'sf' ? entrySF(e) : 0;
+    if (a.def === 'sf' && has(st.dp)) { var p = pctOk(st.dp); if (p) return Math.round(base * p) / 100; }
+    return base;
+  }
   // Some toggles and auto lines only apply to one material (e.g. the lath line only on plaster).
   function askShown(e, a) { return !a.onlyMat || e.mat === a.onlyMat; }
   function askOpt(e, a) { var st = e.ask[a.k] || {}; return a.opts ? (a.opts.filter(function (o) { return o.k === st.o; })[0] || null) : null; }
@@ -162,13 +193,35 @@
     if (t.layers) e.layers.forEach(function (x, i) { L.push(wln(t.layers.line, layerQty(e, i), 'SF', sc)); });
     (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), a.q == null ? scAll(e, adPct(e, a)) : null)); });
     if (t.mlayers) mlLines(e, L);
-    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' ? scAll(e, askPct(e, a)) : null)); } });
+    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' ? askScope(e, a) : null)); } });
     var fcov = floorCovered(e);
     (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a) || fcov) return; follow(a.line, addonQty(e, a), scAll(e, adPct(e, a))); });
     return L;
   }
-  // Follow-on work (HEPA, clean, anti-microbial) from every tear-out and the Extra Cleaning rows is merged by line,
-  // so the same surface never gets two lines.
+  // v27t: Extra Cleaning is one block. Area (SF, % of the room, or the rest of the room) plus every method picked.
+  function xcleanLines() {
+    var d = xcleanDef(), x = S.xclean;
+    if (!d || !x || !x.mode) return [];
+    var surfs = d.surfaces.filter(function (s) { return x.s && x.s[s.k] != null; });
+    var meths = d.methods.filter(function (m) { return x.m && x.m[m.k]; });
+    if (!surfs.length || !meths.length) return ['- Additional cleaning: [choose one]'];
+    var L = [];
+    if (x.mode === 'rest') {
+      L.push('Cleaned the rest of the room - ' + joinWords(surfs.map(function (s) { return s.word; })) + ', minus the affected area already accounted for');
+      surfs.forEach(function (s) { meths.forEach(function (m) { L.push('- ' + s.lines[m.k] + ', rest of the room, minus the affected area already accounted for'); }); });
+      return L;
+    }
+    if (x.mode === 'sf') {
+      L.push('Additional area - ' + joinWords(surfs.map(function (s) { var q = num(x.s[s.k]); return q ? s.word + ' ' + fmt(q) + ' SF' : s.word; })));
+      surfs.forEach(function (s) { var q = num(x.s[s.k]); meths.forEach(function (m) { L.push(ln(s.lines[m.k], q, 'SF') + ' (additional area)'); }); });
+      return L;
+    }
+    L.push('Room coverage - ' + joinWords(surfs.map(function (s) { return s.word; })));
+    surfs.forEach(function (s) { var sc = fracPhrase(x.s[s.k], s.of); meths.forEach(function (m) { L.push(wln(s.lines[m.k], 0, 'SF', sc)); }); });
+    return L;
+  }
+  // Follow-on work (HEPA, clean, anti-microbial) from every tear-out is merged by line,
+  // so the same surface never gets two lines. % of the room replaces those lines (ccRepl).
   function roomText() {
     var L = ['Scope type: ' + stypeLabel(), (S.name || '').trim() ? S.name.trim().toUpperCase() : 'ROOM'], fol = [], idx = {}, REPL = ccRepl();
     function follow(line, q, sc, force) { if (!force && REPL[line]) return; if (!q && !sc) return; if (idx[line] == null) { idx[line] = fol.length; fol.push({ line: line, q: 0, sc: [] }); } var f = fol[idx[line]]; f.q += q || 0; if (sc && f.sc.indexOf(sc) < 0) f.sc.push(sc); }
@@ -176,7 +229,8 @@
     CAT.sections.forEach(function (s) {
       var lines = [];
       if (s.kind === 'entries') S.entries.forEach(function (e) { if (TYPES[e.t].sec === s.id) entryLines(e, follow).forEach(function (x) { lines.push(x); }); });
-      else s.rows.forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.tog) { follow(row.line, 0, fracPhrase((S.rfr || {})[row.id], row.of)); return; } if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push('- ' + row.line + ': ' + fmt(q) + ' ' + row.unit); });
+      else (s.rows || []).forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.tog) { follow(row.line, 0, fracPhrase((S.rfr || {})[row.id], row.of)); return; } if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push('- ' + row.line + ': ' + fmt(q) + ' ' + row.unit); });
+      if (s.flow) xcleanLines().forEach(function (x) { lines.push(x); });
       if (lines.length) { any = true; L.push(''); L.push(s.title + ':'); lines.forEach(function (x) { L.push(x); }); }
     });
     ccActive().forEach(function (x) { x.lines.forEach(function (l) { follow(l, 0, fracPhrase(S.ccov.s[x.k], x.of), true); }); });
@@ -198,7 +252,7 @@
   function missingCount(txt) { return (txt.match(/qty \?|measure \?|\[choose one\]|\[enter %\]/g) || []).length; }
 
   // ---------- rendering ----------
-  var ATTR = { mlq: 'data-mlq', mlpct: 'data-mlpct', pct: 'data-pct', rpct: 'data-rpct', apct: 'data-apct', adpct: 'data-adpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row', cpct: 'data-cpct', ccovp: 'data-ccovp' };
+  var ATTR = { mlq: 'data-mlq', mlpct: 'data-mlpct', pct: 'data-pct', rpct: 'data-rpct', apct: 'data-apct', adpct: 'data-adpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row', cpct: 'data-cpct', ccovp: 'data-ccovp', xcsf: 'data-xcsf', xcpct: 'data-xcpct', adp: 'data-adp', ipct: 'data-ipct' };
   function stepper(kind, key, val, unit, label, extra) {
     return '<div class="sb-qty"><button type="button" class="sb-step" data-act="step" data-k="' + kind + '" data-key="' + key + '" data-d="-1" aria-label="Less">−</button>' +
       '<input type="text" inputmode="decimal" class="sb-qin" ' + ATTR[kind] + '="' + key + '" value="' + (val ? fmt(val) : '') + '" placeholder="' + (kind === 'row' ? '0' : 'qty') + '" aria-label="' + esc(label) + '">' +
@@ -212,6 +266,22 @@
   function ownPctHtml(e, a, act, attr, own, label) { var w = wholeDef(e), eff = has(own) ? own : e.fr, key = e.id + '|' + a.k;
     return '<div class="sb-ask sb-frac sb-ownp' + (pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(label) + ': % of ' + esc(w.of) + (has(own) ? ' <button type="button" class="linkish sb-reset" data-act="' + act + 'r" data-e="' + e.id + '" data-k="' + a.k + '">↺ match ' + esc(fracPhrase(e.fr, w.of).replace(/ of .*/, '')) + '</button>' : ' <span class="sb-pqs">(same as the tear-out unless you change it)</span>') + '</div>' +
       pctChips(act, e.id, a.k, eff) + pctBox(attr, key, own, label + ' %') + '</div>'; }
+  function insPerimHtml(e, a) {
+    return insPerimCuts(e).map(function (m) {
+      var own = ((e.ask[a.k] || {}).mp || {})[m.k], eff = insCutPct(e, a, m), kk = a.k + '|' + m.k;
+      return '<div class="sb-ask sb-frac' + (pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(a.label) + ', ' + esc(m.l) + ' cut: % of room perimeter' + (own != null ? ' <button type="button" class="linkish sb-reset" data-act="inspctr" data-e="' + e.id + '" data-k="' + kk + '">↺ match this cut</button>' : ' <span class="sb-pqs">(same as this cut unless you change it)</span>') + '</div>' +
+        pctChips('inspct', e.id, kk, eff) + pctBox('data-ipct', e.id + '|' + kk, own != null ? own : (PCT.indexOf(String(eff)) < 0 ? eff : ''), a.label + ' ' + m.l + ' %') + '</div>';
+    }).join('');
+  }
+  function insMeasHtml(e, a) {
+    var st = e.ask[a.k] || {}, custom = has(st.q), eff = custom ? '' : (has(st.dp) ? st.dp : '100');
+    var h = '<div class="sb-ask sb-frac' + (custom || pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(a.label) + ': % of this removal';
+    if (custom || (has(st.dp) && pctOk(st.dp) !== 100)) h += ' <button type="button" class="linkish sb-reset" data-act="askdpr" data-e="' + e.id + '" data-k="' + a.k + '">↺ 100% of the removal</button>';
+    else h += ' <span class="sb-pqs">(100% of the removal unless you change it)</span>';
+    h += '</div>' + pctChips('askdp', e.id, a.k, eff) + pctBox('data-adp', e.id + '|' + a.k, custom ? '' : (has(st.dp) ? st.dp : ''), 'Insulation % of this removal') + '<div class="sb-hint">100% is the whole tear-out. Pick less if only some of it had insulation, or type the square feet.</div></div>';
+    h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' square feet</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
+    return h;
+  }
   function onlyRoom(e) { return !!scAll(e) && !entrySF(e) && !(TYPES[e.t].measures && cutsOf(e).some(function (m) { return !m.whole && !perimOn(e, m); })); }
   function pctChips(act, eid, k, val) { return '<div class="sb-opts sb-pcts">' + PCT.map(function (p) { var on = pctOk(val) === num(p); return '<button type="button" class="sb-opt' + (on ? ' sel' : '') + '" data-act="' + act + '" data-e="' + eid + '" data-k="' + (k || '') + '" data-v="' + p + '">' + p + '%</button>'; }).join('') + '</div>'; }
   function pctBox(attr, key, val, label) { return '<label class="sb-pctbox"><span>Other %</span><input type="text" inputmode="numeric" enterkeyhint="next" class="sb-qk sb-pin" ' + attr + '="' + key + '" value="' + esc(val && PCT.indexOf(String(val)) < 0 ? val : '') + '" placeholder="1-100" aria-label="' + esc(label) + '"><em>%</em></label>'; }
@@ -263,7 +333,9 @@
       if (a.note) h += '<div class="sb-hint">' + esc(a.note) + '</div>';
       if (on && a.opts) h += '<div class="sb-ask' + (st.o ? '' : ' need') + '"><div class="sb-pq">' + esc(a.oprompt) + '</div>' + chips('askopt', e.id, a.k, a.opts, st.o) + '</div>';
       if (on && a.def === 'sf' && scopeOf(e)) h += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label);
-      if (on && a.def === 'sf' && onlyRoom(e)) h += '';
+      if (on && a.def === 'sf') h += insPerimHtml(e, a);
+      if (on && a.def === 'sf' && insMeasCuts(e).length) h += insMeasHtml(e, a);
+      else if (on && a.def === 'sf' && onlyRoom(e)) h += '';
       else if (on) h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' ' + (a.unit === 'LF' ? 'linear feet' : 'square feet') + '</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
       h += '</div>';
     });
@@ -271,7 +343,7 @@
     if (t.addons && t.addons.length && floorCovered(e)) h += '<div class="sb-hint sb-under">HEPA / clean / anti-microbial for this floor come from the other floor tear-out in this room (counted once).</div>';
     else if (t.addons && t.addons.length) {
       h += '<div class="sb-auto"><div class="sb-autoh">Added automatically. Change the number if you did more, or uncheck it if it did not happen.</div>';
-      var RP = ccRepl(); if (t.addons.some(function (a) { return !a.main && RP[a.line]; })) h += '<div class="sb-hint sb-ccnote">Cleaning for this surface comes from Extra Cleaning › Room coverage (counted once).</div>';
+      var RP = ccRepl(); if (t.addons.some(function (a) { return !a.main && RP[a.line]; })) h += '<div class="sb-hint sb-ccnote">Cleaning for this surface comes from Extra Cleaning, % of the room (counted once).</div>';
       t.addons.forEach(function (a) {
         if (!askShown(e, a)) return;
         var on = !addonOff(e, a), edited = has(e.addq[a.k]);
@@ -286,21 +358,49 @@
     if (t.hint) h += '<div class="sb-hint">' + esc(t.hint) + '</div>';
     return h + '</div>';
   }
+  function flowHtml(d) {
+    var x = S.xclean || { mode: '', s: {}, m: {} };
+    var hints = {
+      sf: 'Square feet beyond the tear-out. Tear-out cleaning stays on its own lines.',
+      pct: 'Percent of the room, from the Clean Claims measurements. This replaces tear-out cleaning on the same surfaces so it is counted once. 25, 50, 75 or 100, or type a percent.',
+      rest: 'The rest of the selected surfaces, minus the affected area already accounted for. Tear-out cleaning stays, so it is not counted twice.'
+    };
+    var h = '<div class="sb-flow"><div class="sb-stepn"><b>1</b><span>How much additional cleaning?</span></div><div class="sb-modes">';
+    h += d.modes.map(function (o) { var on = x.mode === o.k; return '<button type="button" class="sb-opt' + (on ? ' sel' : '') + '" data-act="xcmode" data-v="' + o.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.l) + '</button>'; }).join('');
+    h += '</div>';
+    if (!x.mode) return h + '<p class="sb-hint">Square feet, a percent of the room, or the rest of the room. Then the surfaces and every method you did.</p></div>';
+    h += '<p class="sb-hint">' + esc(hints[x.mode] || '') + '</p>';
+    var surfs = d.surfaces.filter(function (s) { return x.s && x.s[s.k] != null; });
+    h += '<div class="sb-stepn"><b>2</b><span>' + esc(d.sprompt) + '</span></div>';
+    h += '<div class="sb-ask' + (surfs.length ? '' : ' need') + '"><div class="sb-opts sb-ccsurf">' + d.surfaces.map(function (s) { var o = x.s && x.s[s.k] != null; return '<button type="button" class="sb-opt' + (o ? ' sel' : '') + '" data-act="xcsurf" data-v="' + s.k + '" aria-pressed="' + (o ? 'true' : 'false') + '">' + (o ? '✓ ' : '') + esc(s.l) + '</button>'; }).join('') + '</div></div>';
+    surfs.forEach(function (s) {
+      if (x.mode === 'sf') h += '<div class="sb-fl"><span class="sb-fn">' + esc(s.l) + ', additional square feet</span>' + stepper('xcsf', s.k, num(x.s[s.k]), 'SF', s.l + ' additional square feet', '') + '</div>';
+      else if (x.mode === 'pct') { var pv = x.s[s.k]; h += '<div class="sb-ask sb-frac' + (pctOk(pv) ? '' : ' need') + '" data-xcf="' + s.k + '"><div class="sb-pq">' + esc(s.l) + ': ' + esc(s.prompt) + '</div>' + pctChips('xcpct', '', s.k, pv) + pctBox('data-xcpct', s.k, pv, s.prompt) + '<div class="sb-hint">No SF needed. It comes from the Clean Claims room measurements.</div></div>'; }
+    });
+    if (!surfs.length) return h + '</div>';
+    var meths = d.methods.filter(function (m) { return x.m && x.m[m.k]; });
+    h += '<div class="sb-stepn"><b>3</b><span>' + esc(d.mprompt) + '</span></div>';
+    h += '<div class="sb-ask' + (meths.length ? '' : ' need') + '"><div class="sb-opts sb-methods">' + d.methods.map(function (m) { var o = !!(x.m && x.m[m.k]); return '<button type="button" class="sb-opt' + (o ? ' sel' : '') + '" data-act="xcmeth" data-v="' + m.k + '" aria-pressed="' + (o ? 'true' : 'false') + '">' + (o ? '✓ ' : '') + esc(m.l) + '</button>'; }).join('') + '</div></div>';
+    if (meths.length && x.mode === 'rest') h += '<p class="sb-hint">Scope note: Cleaned the rest of the room - ' + esc(joinWords(surfs.map(function (s) { return s.word; }))) + ', minus the affected area already accounted for.</p>';
+    h += '<button type="button" class="linkish sb-xclear" data-act="xcclear">Clear additional cleaning</button></div>';
+    return h;
+  }
   // Collapsible sections use the Truck Checklist pattern (.section / .sec-head / chev / count). They start collapsed.
   function secCount(s) {
     if (s.kind === 'entries') return S.entries.filter(function (e) { return TYPES[e.t].sec === s.id; }).length;
-    return s.rows.filter(function (row) { return num(S.rows[row.id]) > 0; }).length + (s.cover && ccActive().length ? 1 : 0);
+    return (s.rows || []).filter(function (row) { return num(S.rows[row.id]) > 0; }).length + ((s.flow && S.xclean && S.xclean.mode) ? 1 : 0);
   }
   function countText(n) { return n ? n + ' entered' : ''; }
   function sectionHtml(s) {
     var open = !!(S.open && S.open[s.id]), n = secCount(s);
     var h = '<section class="section sb-sec' + (open ? ' open' : '') + (n ? ' has' : '') + '" data-sec="' + s.id + '"><div class="sec-top"><button type="button" class="sec-head" data-act="sec" data-s="' + s.id + '" aria-expanded="' + open + '"><span class="chev" aria-hidden="true">▶</span><span class="sb-si" aria-hidden="true">' + s.icon + '</span><span class="title">' + esc(s.title) + '</span><span class="count" data-count="' + s.id + '">' + countText(n) + '</span></button></div><div class="sb-sbody">';
     if (s.note) h += '<p class="sb-snote">' + esc(s.note) + '</p>';
+    if (s.flow) h += flowHtml(s.flow);
     if (s.cover) h += ccovHtml(s.cover);
     if (s.kind === 'entries') {
       S.entries.forEach(function (e) { if (TYPES[e.t].sec === s.id) h += entryHtml(e); });
       var gp = null; h += '<div class="sb-addrow">' + s.types.map(function (t) { var g = ''; if (t.group && t.group !== gp) { gp = t.group; g = '<div class="sb-grp">' + esc(gp) + '</div>'; } if (t.single && S.entries.some(function (x) { return x.t === t.id; })) return g; return g + '<button type="button" class="sb-addbtn" data-act="addent" data-t="' + t.id + '">+ ' + esc(t.title) + '</button>'; }).join('') + '</div>';
-    } else s.rows.forEach(function (row) {
+    } else (s.rows || []).forEach(function (row) {
       var q = num(S.rows[row.id]);
       if (row.tog) { h += rowTogHtml(row); return; }
       if (row.per) {
@@ -330,16 +430,35 @@
         else if (t.whole && e.whole) b += fracHtml(e, t.whole.l, t.whole);
         else b += qBox('data-q', e.id, mainQty(e), unitOf(e), unitLabel(unitOf(e)));
         if (t.area) b += qBox('data-ar', e.id, areaQty(e), 'SF', t.area.label.replace(/ \(SF\)$/, ''));
-        (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on && a.def === 'sf' && scopeOf(e)) b += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label); if (askShown(e, a) && st && st.on && !(a.def === 'sf' && onlyRoom(e))) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label); });
+        (t.asks || []).forEach(function (a) {
+          var st = e.ask[a.k]; if (!(askShown(e, a) && st && st.on)) return;
+          if (a.def === 'sf' && scopeOf(e)) b += ownPctHtml(e, a, 'askpct', 'data-apct', askPct(e, a), a.label);
+          if (a.def === 'sf') b += insPerimHtml(e, a);
+          if (a.def === 'sf' && insMeasCuts(e).length) b += insMeasHtml(e, a);
+          else if (!(a.def === 'sf' && onlyRoom(e))) b += qBox('data-aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label);
+        });
         e.layers.forEach(function (_, i) { b += qBox('data-lq', e.id + '|' + i, layerQty(e, i), 'SF', (t.layers.label || 'Layer') + ' ' + (i + 2)); });
         var sm = entrySummary(e);
         rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(t.title) + (sm ? ' <span>' + esc(sm) + '</span>' : '') + '</div>' + b + '</div>');
       });
-      else sec.rows.forEach(function (row) {
+      else (sec.rows || []).forEach(function (row) {
         if ((S.keptRows || []).indexOf(row.id) < 0) return;
         if (row.tog) { rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.label) + '</div>' + rowFracHtml(row) + '</div>'); return; }
         rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(row.per ? 'Canvas runners (4 ft x 15 ft)' : row.label) + '</div>' + qBox('data-row', row.id, num(S.rows[row.id]), row.per ? row.per_unit : row.unit, row.per ? 'How many' : (row.unit === 'SF' ? 'Square feet' : 'How many')) + '</div>');
       });
+      if (sec.flow && S.xclean && S.xclean.mode) {
+        var xd = sec.flow, xx = S.xclean;
+        xd.surfaces.forEach(function (s) {
+          if (!xx.s || xx.s[s.k] == null) return;
+          if (xx.mode === 'sf') rows.push('<div class="sb-qrow"><div class="sb-qn">Additional ' + esc(s.word) + '</div>' + qBox('data-xcsf', s.k, num(xx.s[s.k]), 'SF', 'Square feet') + '</div>');
+          else if (xx.mode === 'pct') rows.push('<div class="sb-qrow"><div class="sb-qn">' + esc(s.l) + ' coverage</div><div class="sb-ask sb-frac' + (pctOk(xx.s[s.k]) ? '' : ' need') + '">' + pctChips('xcpct', '', s.k, xx.s[s.k]) + pctBox('data-xcpct', s.k, xx.s[s.k], s.prompt) + '</div></div>');
+        });
+        if (xx.mode === 'rest') {
+          var rn = xd.surfaces.filter(function (s) { return xx.s && xx.s[s.k] != null; }).map(function (s) { return s.l; }).join(', ');
+          var rm = xd.methods.filter(function (m) { return xx.m && xx.m[m.k]; }).map(function (m) { return m.l; }).join(', ');
+          rows.push('<div class="sb-qrow"><div class="sb-qn">Cleaned the rest of the room</div><p class="sb-hint">' + esc(rn || 'No surfaces yet') + (rm ? ' · ' + esc(rm) : '') + '. Minus the affected area already accounted for.</p></div>');
+        }
+      }
       if (sec.cover) ccActive().forEach(function (x) { rows.unshift('<div class="sb-qrow"><div class="sb-qn">' + esc(sec.cover.label) + ' · ' + esc(x.l) + '</div>' + ccPctHtml(x) + '</div>'); });
       if (rows.length) h += '<div class="sb-qsec">' + esc(sec.title) + '</div>' + rows.join('');
     });
@@ -392,6 +511,9 @@
     if (kind === 'adpct') { var dp = split(key); if (dp.e) { dp.e.addp = dp.e.addp || {}; if (has(val)) dp.e.addp[dp.k] = val; else delete dp.e.addp[dp.k]; } return; }
     if (kind === 'rsf') { S.rsf[key] = val; return; }
     if (kind === 'ccovp') { if (S.ccov && S.ccov.s) S.ccov.s[key] = val; return; }
+    if (kind === 'xcsf' || kind === 'xcpct') { if (S.xclean && S.xclean.s && S.xclean.s[key] != null) S.xclean.s[key] = val; return; }
+    if (kind === 'adp') { var dp = split(key); if (dp.e) { var ds = dp.e.ask[dp.k] || (dp.e.ask[dp.k] = { on: true, q: '' }); if (has(val)) { ds.dp = val; delete ds.q; } else { delete ds.dp; delete ds.q; } } return; }
+    if (kind === 'ipct') { var ib = key.split('|'), ie = ent(ib[0]); if (ie) { var is = ie.ask[ib[1]] || (ie.ask[ib[1]] = { on: true, q: '' }); is.mp = is.mp || {}; if (has(val)) is.mp[ib[2]] = val; else delete is.mp[ib[2]]; } return; }
     if (kind === 'cpct') { var cp = split(key); if (cp.e) { cp.e.mp = cp.e.mp || {}; cp.e.mp[cp.k] = val; } return; }
     var p = split(key), e = p.e; if (!e) return;
     if (kind === 'q') e.q = val;
@@ -402,6 +524,7 @@
     else if (kind === 'aq') { var st = e.ask[p.k] || (e.ask[p.k] = { on: true, q: '' }); st.q = val; }
   }
   function curByKind(kind, key) {
+    if (kind === 'xcsf') return num(S.xclean && S.xclean.s && S.xclean.s[key]);
     if (kind === 'row') return num(S.rows[key]);
     if (kind === 'rsf') return rowSF(CAT.sections.reduce(function (a, s) { return a || (s.rows || []).filter(function (r) { return r.id === key; })[0]; }, null));
     var p = split(key), e = p.e, t = TYPES[e.t];
@@ -439,7 +562,7 @@
       return;
     }
     if (act === 'clear') {
-      if (!S.entries.length && !S.name && !S.notes && !S.custom.length && !Object.keys(S.rows).some(function (r) { return num(S.rows[r]); })) { CTX.toast('Already clear.'); return; }
+      if (!S.entries.length && !S.name && !S.notes && !S.custom.length && !Object.keys(S.rows).some(function (r) { return num(S.rows[r]); }) && !(S.xclean && S.xclean.mode)) { CTX.toast('Already clear.'); return; }
       var prev = S; S = emptyState(); S.stype = stypeOf(prev); persistNow(); render(); window.scrollTo(0, 0);
       CTX.toast('Cleared for the next room.', function () { S = prev; persistNow(); render(); });
       return;
@@ -450,6 +573,11 @@
     if (!en) {
       if (act === 'rowtog') { S.rows[k] = num(S.rows[k]) > 0 ? '' : '1'; if (!S.rows[k] && S.rfr) delete S.rfr[k]; persist(); keep(); return; }
       if (act === 'rfrac') { S.rfr = S.rfr || {}; S.rfr[k] = v; persist(); keep(); return; }
+      if (act === 'xcmode') { var xz = S.xclean || (S.xclean = { mode: '', s: {}, m: {} }); xz.s = xz.s || {}; xz.m = xz.m || {}; xz.mode = v; persist(); keep(); return; }
+      if (act === 'xcsurf') { var xs = S.xclean || (S.xclean = { mode: '', s: {}, m: {} }); xs.s = xs.s || {}; if (xs.s[v] != null) delete xs.s[v]; else xs.s[v] = ''; persist(); keep(); return; }
+      if (act === 'xcmeth') { var xm = S.xclean || (S.xclean = { mode: '', s: {}, m: {} }); xm.m = xm.m || {}; if (xm.m[v]) delete xm.m[v]; else xm.m[v] = true; persist(); keep(); return; }
+      if (act === 'xcpct') { if (S.xclean && S.xclean.s) S.xclean.s[k] = v; persist(); keep(); return; }
+      if (act === 'xcclear') { S.xclean = null; persist(); keep(); return; }
       if (act === 'ccovtog') { S.ccov = S.ccov || { on: false, s: {} }; S.ccov.on = !S.ccov.on; persist(); keep(); return; }
       if (act === 'ccovs') { S.ccov = S.ccov || { on: true, s: {} }; S.ccov.s = S.ccov.s || {}; if (S.ccov.s[v] != null) delete S.ccov.s[v]; else S.ccov.s[v] = ''; persist(); keep(); return; }
       if (act === 'ccovp') { if (S.ccov && S.ccov.s) S.ccov.s[k] = v; persist(); keep(); return; }
@@ -486,6 +614,9 @@
     if (act === 'mlreset') { en.ml[parseInt(k, 10)].q = ''; persist(); keep(); return; }
     if (act === 'mlpct') { en.ml[parseInt(k, 10)].pct = v; persist(); keep(); return; }
     if (act === 'askpct') { var ak = en.ask[k] || (en.ask[k] = { on: true, q: '' }); ak.pct = v; persist(); keep(); return; }
+    if (act === 'askdp') { var dq = en.ask[k] || (en.ask[k] = { on: true, q: '' }); dq.dp = v; delete dq.q; persist(); keep(); return; }
+    if (act === 'askdpr') { if (en.ask[k]) { delete en.ask[k].dp; delete en.ask[k].q; } persist(); keep(); return; }
+    if (act === 'inspct' || act === 'inspctr') { var ik = k.split('|'), iq = en.ask[ik[0]] || (en.ask[ik[0]] = { on: true, q: '' }); iq.mp = iq.mp || {}; if (act === 'inspctr') delete iq.mp[ik[1]]; else iq.mp[ik[1]] = v; persist(); keep(); return; }
     if (act === 'askpctr') { if (en.ask[k]) delete en.ask[k].pct; persist(); keep(); return; }
     if (act === 'adpct') { en.addp = en.addp || {}; en.addp[k] = v; persist(); keep(); return; }
     if (act === 'adpctopen') { var opk = en.id + '|' + k; OPENP[opk] = !OPENP[opk]; keep(); return; }
@@ -520,7 +651,7 @@
         if (kind === 'ad') { var p = split(key); keepTag(p.e, p.k); }
         if (kind === 'rsf') rsfReset(key);
         if (kind === 'adpct') { var lp = split(key), lk = lp.e && APP.querySelector('[data-act="adpctopen"][data-e="' + lp.e.id + '"][data-k="' + lp.k + '"]'); if (lk) { var ev2 = has(adPct(lp.e, { k: lp.k })) ? adPct(lp.e, { k: lp.k }) : lp.e.fr; lk.textContent = (pctOk(ev2) ? fmt(pctOk(ev2)) + '%' : '[enter %]') + (has(adPct(lp.e, { k: lp.k })) ? ' (changed)' : '') + ' · edit'; } }
-        if (kind === 'pct' || kind === 'rpct' || kind === 'apct' || kind === 'adpct' || kind === 'mlpct' || kind === 'cpct' || kind === 'ccovp') { var box = t.closest('.sb-frac'); if (box) { box.classList.toggle('need', !pctOk(t.value)); box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', pctOk(t.value) === num(o.getAttribute('data-v'))); }); } }
+        if (kind === 'pct' || kind === 'rpct' || kind === 'apct' || kind === 'adpct' || kind === 'mlpct' || kind === 'cpct' || kind === 'ccovp' || kind === 'xcpct' || kind === 'adp' || kind === 'ipct') { var box = t.closest('.sb-frac'); if (box) { box.classList.toggle('need', !pctOk(t.value)); box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', pctOk(t.value) === num(o.getAttribute('data-v'))); }); } }
         persist(); refreshLive(); return;
       }
     }

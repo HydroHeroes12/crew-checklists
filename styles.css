@@ -517,3 +517,12 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .sb-pctbox em{font-style:normal;color:#64748b;font-weight:700}
 .sb-togrow{display:block}
 .sb-togrow .sb-frac{margin-top:8px}
+/* v27t Extra Cleaning: area first, then methods */
+.sb-flow{padding:2px 12px 14px}
+.sb-stepn{display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.sb-stepn b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.sb-stepn span{font-weight:800;color:var(--navy);font-size:15px;line-height:1.25}
+.sb-modes{display:grid;gap:8px}
+.sb-modes .sb-opt{display:block;width:100%;border-radius:12px;text-align:left;padding:12px 14px;min-height:48px;white-space:normal;line-height:1.25}
+.sb-flow .sb-ccsurf .sb-opt,.sb-flow .sb-methods .sb-opt{flex:1 1 30%;text-align:center;min-height:48px;padding:10px 12px}
+.sb-xclear{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}

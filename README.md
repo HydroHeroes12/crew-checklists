@@ -130,3 +130,10 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - **Done** (or **+ Add more items**) closes it into the normal collapsed section list to add or remove items for that room.
 - **Plaster** (wall or ceiling, any cut) auto-adds "Tear out lath, bag for disposal" at the plaster SF, printed right under the plaster line; editable and uncheckable (Benson, Dec 7 10:49 PM). Layered ceilings = a drywall ceiling entry + a plaster ceiling entry in the same room.
 - Service worker cache `hhc-v27b-2026-12-07-scope-quick-entry`.
+
+## v27t (Dec 12, 2026): Extra Cleaning flow, rest of the room, trim, exhaust fan
+- Extra Cleaning asks how much first (square feet, % of the room, or Cleaned the rest of the room), then which surfaces (walls, ceilings, floors) and which methods (HEPA vacuum, clean / wipe down, anti-microbial). Rest-of-room lines say the selected surfaces were cleaned minus the affected area already in the scope. % of the room still replaces the tear-out cleaning for those methods so it is counted once.
+- Tear out fiberglass tub / shower surround checks Detach shower trim (valve trim and head). Uncheck it or change the count if the trim stayed.
+- Bathroom: Detach ceiling exhaust fan (EA), same detach wording as the other bathroom fixtures.
+- LF drywall insulation starts at 100% of the removal and can be a smaller percent or a typed SF. A perimeter-% cut uses the same percent chips as room coverage, starting at that cut's percent.
+- Service worker cache `hhc-v27t-2026-12-12-extra-clean`.
