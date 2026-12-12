@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27t: Extra Cleaning is area first — square feet, % of the room, or cleaned the rest of the room minus the affected area — then the cleaning methods; fiberglass tub/surround checks shower trim; ceiling exhaust fan; LF drywall insulation can be less than the whole cut. Containment order is barrier, tension posts, canvas runners, then the rest; barrier starts at 40 SF and steps 10. v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27u: tension posts are a count of posts, first + is 1 then ±1; the copied line is that count so the estimator calculates post-days. Flood-cut insulation can be linear feet (feet × cut height) as well as a percent. v27t: Extra Cleaning is area first — square feet, % of the room, or cleaned the rest of the room minus the affected area — then the cleaning methods; fiberglass tub/surround checks shower trim; ceiling exhaust fan; LF drywall insulation can be less than the whole cut. Containment order is barrier, tension posts, canvas runners, then the rest; barrier starts at 40 SF and steps 10. v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: in memory only (v27q, Benson Dec 10: "clean slate every time"). Nothing is saved on the phone; old hhc:scope:* keys are wiped on load. */
 (function () {
@@ -33,6 +33,7 @@
   function persistNow() {}
   // v27j (Benson Dec 8): SF items start at 32 SF; +/- steps 8 SF.
   // v27t (Benson Dec 11): a row may set q0 (first + from 0) and step (its own +/-). Containment barrier: 40 SF, step 10. Other SF items stay 32 / 8.
+  // v27u: tension posts match the other Containment counts (zipper, canvas runners): first + is 1, then ±1. Unit is posts, not days.
   var SF0 = '32', SFSTEP = 8;
   function defQ(t) { return t.q0 || (t.unit === 'SF' && !t.measures && !t.units ? SF0 : ''); }
   // v27o: asks with on0 start switched on (sheet vinyl underlayment, Benson Dec 9).
@@ -129,8 +130,11 @@
   function insPerimCuts(e) { var t = TYPES[e.t]; return t.measures ? cutsOf(e).filter(function (m) { return perimOn(e, m); }) : []; }
   function insMeasCuts(e) { var t = TYPES[e.t]; return t.measures ? cutsOf(e).filter(function (m) { return !m.whole && !perimOn(e, m); }) : []; }
   function insCutPct(e, a, m) { var mp = (e.ask[a.k] || {}).mp || {}; return mp[m.k] != null ? mp[m.k] : (e.mp || {})[m.k]; }
+  // v27u: a flood cut's insulation can be linear feet instead of a percent. SF = those feet × the cut height (4 in = 0.33 ft).
+  function insLfOf(e, a, m) { var lf = ((e.ask[a.k] || {}).lf || {})[m.k]; return has(lf) ? num(lf) : 0; }
+  function insMeasBase(e, a) { return insMeasCuts(e).reduce(function (s, m) { return insLfOf(e, a, m) ? s : s + cutSF(e, m); }, 0); }
   function askScope(e, a) {
-    var per = insPerimCuts(e).map(function (m) { return fracPhrase(insCutPct(e, a, m), m.perim.of) + ' x ' + fmt(m.h) + ' ft high'; });
+    var per = insPerimCuts(e).filter(function (m) { return !insLfOf(e, a, m); }).map(function (m) { return fracPhrase(insCutPct(e, a, m), m.perim.of) + ' x ' + fmt(m.h) + ' ft high'; });
     var p = [scopeOf(e, askPct(e, a))].concat(per).filter(Boolean);
     return p.length ? p.join(' + ') : null;
   }
@@ -143,6 +147,8 @@
   // Count rows with a fixed size (canvas runners: 4 ft x 15 ft = 60 SF each). SF follows the count until the tech edits it.
   function rowSF(row) { S.rsf = S.rsf || {}; return has(S.rsf[row.id]) ? num(S.rsf[row.id]) : num(S.rows[row.id]) * row.per; }
   function rowLine(row) { var q = num(S.rows[row.id]), sf = rowSF(row), u = row.per_unit || 'EA'; return has(S.rsf[row.id]) ? '- ' + row.line + ': ' + fmt(sf) + ' SF (' + fmt(q) + ' ' + u + ')' : '- ' + row.line + ': ' + fmt(q) + ' ' + u + ' x ' + fmt(row.per) + ' SF = ' + fmt(sf) + ' SF'; }
+  // v27u: plain count. row.tail is the estimator note after the quantity (tension posts).
+  function rowQtyLine(row, q) { return '- ' + row.line + ': ' + fmt(q) + ' ' + row.unit + (row.tail ? ' — ' + row.tail : ''); }
   // "Next room, same items": keep every item and its choices, clear the numbers the tech typed (counts that start at 1 go back to 1).
   function sameItems(st) {
     var n = emptyState(); n.open = st.open || {}; n.seq = st.seq || 0; n.stype = stypeOf(st);
@@ -167,7 +173,8 @@
   function askQty(e, a) {
     var st = e.ask[a.k] || {};
     if (has(st.q)) return num(st.q);
-    var base = a.def === 'sf' ? entrySF(e) : 0;
+    var t = TYPES[e.t];
+    var base = a.def === 'sf' ? (t.measures ? insMeasBase(e, a) : entrySF(e)) : 0;
     if (a.def === 'sf' && has(st.dp)) { var p = pctOk(st.dp); if (p) return Math.round(base * p) / 100; }
     return base;
   }
@@ -194,7 +201,15 @@
     if (t.layers) e.layers.forEach(function (x, i) { L.push(wln(t.layers.line, layerQty(e, i), 'SF', sc)); });
     (t.addons || []).forEach(function (a) { if (a.main && askShown(e, a) && !addonOff(e, a)) L.push(wln(a.line, addonQty(e, a), addonUnit(a), a.q == null ? scAll(e, adPct(e, a)) : null)); });
     if (t.mlayers) mlLines(e, L);
-    (t.asks || []).forEach(function (a) { var st = e.ask[a.k]; if (askShown(e, a) && st && st.on) { var op = askOpt(e, a); L.push(wln(a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line, askQty(e, a), a.unit, a.def === 'sf' ? askScope(e, a) : null)); } });
+    (t.asks || []).forEach(function (a) {
+      var st = e.ask[a.k]; if (!(askShown(e, a) && st && st.on)) return;
+      var op = askOpt(e, a), name = a.opts ? (op ? op.line : a.label + ' [choose one]') : a.line;
+      var lfCuts = t.measures ? cutsOf(e).filter(function (m) { return m.h && insLfOf(e, a, m); }) : [];
+      lfCuts.forEach(function (m) { var lf = insLfOf(e, a, m); L.push('- ' + name + ', ' + m.l + ': ' + fmt(lf) + ' LF x ' + fmt(m.h) + ' ft = ' + fmt(lf * m.h) + ' SF'); });
+      var sc = a.def === 'sf' ? askScope(e, a) : null, q = askQty(e, a);
+      if (lfCuts.length && !q && !sc) return;
+      L.push(wln(name, q, a.unit, sc));
+    });
     var fcov = floorCovered(e);
     (t.addons || []).forEach(function (a) { if (a.main || !askShown(e, a) || addonOff(e, a) || fcov) return; follow(a.line, addonQty(e, a), scAll(e, adPct(e, a))); });
     return L;
@@ -230,7 +245,7 @@
     CAT.sections.forEach(function (s) {
       var lines = [];
       if (s.kind === 'entries') S.entries.forEach(function (e) { if (TYPES[e.t].sec === s.id) entryLines(e, follow).forEach(function (x) { lines.push(x); }); });
-      else (s.rows || []).forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.tog) { follow(row.line, 0, fracPhrase((S.rfr || {})[row.id], row.of)); return; } if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push('- ' + row.line + ': ' + fmt(q) + ' ' + row.unit); });
+      else (s.rows || []).forEach(function (row) { var q = num(S.rows[row.id]); if (!q) return; if (row.tog) { follow(row.line, 0, fracPhrase((S.rfr || {})[row.id], row.of)); return; } if (row.follow) follow(row.line, q); else if (row.per) lines.push(rowLine(row)); else lines.push(rowQtyLine(row, q)); });
       if (s.flow) xcleanLines().forEach(function (x) { lines.push(x); });
       if (lines.length) { any = true; L.push(''); L.push(s.title + ':'); lines.forEach(function (x) { L.push(x); }); }
     });
@@ -253,7 +268,7 @@
   function missingCount(txt) { return (txt.match(/qty \?|measure \?|\[choose one\]|\[enter %\]/g) || []).length; }
 
   // ---------- rendering ----------
-  var ATTR = { mlq: 'data-mlq', mlpct: 'data-mlpct', pct: 'data-pct', rpct: 'data-rpct', apct: 'data-apct', adpct: 'data-adpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row', cpct: 'data-cpct', ccovp: 'data-ccovp', xcsf: 'data-xcsf', xcpct: 'data-xcpct', adp: 'data-adp', ipct: 'data-ipct' };
+  var ATTR = { mlq: 'data-mlq', mlpct: 'data-mlpct', pct: 'data-pct', rpct: 'data-rpct', apct: 'data-apct', adpct: 'data-adpct', rsf: 'data-rsf', q: 'data-q', mq: 'data-mq', aq: 'data-aq', lq: 'data-lq', ar: 'data-ar', ad: 'data-ad', row: 'data-row', cpct: 'data-cpct', ccovp: 'data-ccovp', xcsf: 'data-xcsf', xcpct: 'data-xcpct', adp: 'data-adp', ipct: 'data-ipct', ilf: 'data-ilf' };
   function stepper(kind, key, val, unit, label, extra) {
     return '<div class="sb-qty"><button type="button" class="sb-step" data-act="step" data-k="' + kind + '" data-key="' + key + '" data-d="-1" aria-label="Less">−</button>' +
       '<input type="text" inputmode="decimal" class="sb-qin" ' + ATTR[kind] + '="' + key + '" value="' + (val ? fmt(val) : '') + '" placeholder="' + (kind === 'row' ? '0' : 'qty') + '" aria-label="' + esc(label) + '">' +
@@ -267,11 +282,16 @@
   function ownPctHtml(e, a, act, attr, own, label) { var w = wholeDef(e), eff = has(own) ? own : e.fr, key = e.id + '|' + a.k;
     return '<div class="sb-ask sb-frac sb-ownp' + (pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(label) + ': % of ' + esc(w.of) + (has(own) ? ' <button type="button" class="linkish sb-reset" data-act="' + act + 'r" data-e="' + e.id + '" data-k="' + a.k + '">↺ match ' + esc(fracPhrase(e.fr, w.of).replace(/ of .*/, '')) + '</button>' : ' <span class="sb-pqs">(same as the tear-out unless you change it)</span>') + '</div>' +
       pctChips(act, e.id, a.k, eff) + pctBox(attr, key, own, label + ' %') + '</div>'; }
+  function insLfBlock(e, a, m) {
+    var key = e.id + '|' + a.k + '|' + m.k, lf = insLfOf(e, a, m);
+    return '<div class="sb-fl sb-inslf"><span class="sb-fn">Or linear feet</span>' + stepper('ilf', key, lf, 'LF', a.label + ' ' + m.l + ' linear feet', '<span class="sb-x" data-isf="' + key + '">x ' + fmt(m.h) + ' ft = <b>' + fmt(lf * m.h) + ' SF</b></span>') + '<div class="sb-hint">Square feet = these feet × ' + fmt(m.h) + ' ft. Leave blank to use the percent.</div></div>';
+  }
   function insPerimHtml(e, a) {
     return insPerimCuts(e).map(function (m) {
-      var own = ((e.ask[a.k] || {}).mp || {})[m.k], eff = insCutPct(e, a, m), kk = a.k + '|' + m.k;
-      return '<div class="sb-ask sb-frac' + (pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(a.label) + ', ' + esc(m.l) + ' cut: % of room perimeter' + (own != null ? ' <button type="button" class="linkish sb-reset" data-act="inspctr" data-e="' + e.id + '" data-k="' + kk + '">↺ match this cut</button>' : ' <span class="sb-pqs">(same as this cut unless you change it)</span>') + '</div>' +
-        pctChips('inspct', e.id, kk, eff) + pctBox('data-ipct', e.id + '|' + kk, own != null ? own : (PCT.indexOf(String(eff)) < 0 ? eff : ''), a.label + ' ' + m.l + ' %') + '</div>';
+      var own = ((e.ask[a.k] || {}).mp || {})[m.k], eff = insCutPct(e, a, m), kk = a.k + '|' + m.k, lf = insLfOf(e, a, m);
+      return '<div class="sb-ask sb-frac' + (lf ? ' sb-inslf-on' : '') + (pctOk(eff) || lf ? '' : ' need') + '"><div class="sb-pq">' + esc(a.label) + ', ' + esc(m.l) + ' cut: % of room perimeter' + (own != null ? ' <button type="button" class="linkish sb-reset" data-act="inspctr" data-e="' + e.id + '" data-k="' + kk + '">↺ match this cut</button>' : ' <span class="sb-pqs">(same as this cut unless you change it)</span>') + '</div>' +
+        pctChips('inspct', e.id, kk, lf ? '' : eff) + pctBox('data-ipct', e.id + '|' + kk, own != null ? own : (PCT.indexOf(String(eff)) < 0 ? eff : ''), a.label + ' ' + m.l + ' %') +
+        '<div class="sb-hint sb-ilfuse">Linear feet is used for this cut. Clear the feet to go back to the percent.</div>' + insLfBlock(e, a, m) + '</div>';
     }).join('');
   }
   function insMeasHtml(e, a) {
@@ -279,8 +299,9 @@
     var h = '<div class="sb-ask sb-frac' + (custom || pctOk(eff) ? '' : ' need') + '"><div class="sb-pq">' + esc(a.label) + ': % of this removal';
     if (custom || (has(st.dp) && pctOk(st.dp) !== 100)) h += ' <button type="button" class="linkish sb-reset" data-act="askdpr" data-e="' + e.id + '" data-k="' + a.k + '">↺ 100% of the removal</button>';
     else h += ' <span class="sb-pqs">(100% of the removal unless you change it)</span>';
-    h += '</div>' + pctChips('askdp', e.id, a.k, eff) + pctBox('data-adp', e.id + '|' + a.k, custom ? '' : (has(st.dp) ? st.dp : ''), 'Insulation % of this removal') + '<div class="sb-hint">100% is the whole tear-out. Pick less if only some of it had insulation, or type the square feet.</div></div>';
+    h += '</div>' + pctChips('askdp', e.id, a.k, eff) + pctBox('data-adp', e.id + '|' + a.k, custom ? '' : (has(st.dp) ? st.dp : ''), 'Insulation % of this removal') + '<div class="sb-hint">100% is the whole tear-out. Pick less if only some of it had insulation, or type the square feet. A flood cut can also be linear feet below.</div></div>';
     h += '<div class="sb-fl"><span class="sb-fn">' + esc(a.label) + ' square feet</span>' + stepper('aq', e.id + '|' + a.k, askQty(e, a), a.unit, a.label, '') + '</div>';
+    insMeasCuts(e).forEach(function (m) { if (m.h) h += insLfBlock(e, a, m); });
     return h;
   }
   function onlyRoom(e) { return !!scAll(e) && !entrySF(e) && !(TYPES[e.t].measures && cutsOf(e).some(function (m) { return !m.whole && !perimOn(e, m); })); }
@@ -488,7 +509,20 @@
     var act = document.activeElement;
     S.entries.forEach(function (e) {
       var t = TYPES[e.t];
-      cutsOf(e).forEach(function (m) { var x = APP.querySelector('[data-sfx="' + e.id + '|' + m.k + '"]'); if (x) x.innerHTML = 'x ' + fmt(m.h) + ' ft = <b>' + fmt(cutSF(e, m)) + ' SF</b>'; });
+      cutsOf(e).forEach(function (m) {
+        var x = APP.querySelector('[data-sfx="' + e.id + '|' + m.k + '"]'); if (x) x.innerHTML = 'x ' + fmt(m.h) + ' ft = <b>' + fmt(cutSF(e, m)) + ' SF</b>';
+        (t.asks || []).forEach(function (a) {
+          var ikey = e.id + '|' + a.k + '|' + m.k, lf = insLfOf(e, a, m);
+          setVal('[data-ilf="' + ikey + '"]', lf, act);
+          var isf = APP.querySelector('[data-isf="' + ikey + '"]'); if (!isf) return;
+          isf.innerHTML = 'x ' + fmt(m.h) + ' ft = <b>' + fmt(lf * m.h) + ' SF</b>';
+          var box = isf.closest('.sb-frac'); if (!box) return;
+          box.classList.toggle('sb-inslf-on', lf > 0);
+          box.classList.toggle('need', !lf && !pctOk(insCutPct(e, a, m)));
+          var eff = insCutPct(e, a, m);
+          box.querySelectorAll('.sb-pcts .sb-opt').forEach(function (o) { o.classList.toggle('sel', !lf && pctOk(eff) === num(o.getAttribute('data-v'))); });
+        });
+      });
       var tt = APP.querySelector('[data-tot="' + e.id + '"]'); if (tt) tt.innerHTML = 'Total wall: <b>' + fmt(entrySF(e)) + ' SF</b>';
       (t.asks || []).forEach(function (a) { setVal('[data-aq="' + e.id + '|' + a.k + '"]', askQty(e, a), act); });
       e.layers.forEach(function (_, i) { setVal('[data-lq="' + e.id + '|' + i + '"]', layerQty(e, i), act); });
@@ -514,7 +548,8 @@
     if (kind === 'ccovp') { if (S.ccov && S.ccov.s) S.ccov.s[key] = val; return; }
     if (kind === 'xcsf' || kind === 'xcpct') { if (S.xclean && S.xclean.s && S.xclean.s[key] != null) S.xclean.s[key] = val; return; }
     if (kind === 'adp') { var dp = split(key); if (dp.e) { var ds = dp.e.ask[dp.k] || (dp.e.ask[dp.k] = { on: true, q: '' }); if (has(val)) { ds.dp = val; delete ds.q; } else { delete ds.dp; delete ds.q; } } return; }
-    if (kind === 'ipct') { var ib = key.split('|'), ie = ent(ib[0]); if (ie) { var is = ie.ask[ib[1]] || (ie.ask[ib[1]] = { on: true, q: '' }); is.mp = is.mp || {}; if (has(val)) is.mp[ib[2]] = val; else delete is.mp[ib[2]]; } return; }
+    if (kind === 'ipct') { var ib = key.split('|'), ie = ent(ib[0]); if (ie) { var is = ie.ask[ib[1]] || (ie.ask[ib[1]] = { on: true, q: '' }); is.mp = is.mp || {}; if (has(val)) { is.mp[ib[2]] = val; if (is.lf) delete is.lf[ib[2]]; } else delete is.mp[ib[2]]; } return; }
+    if (kind === 'ilf') { var lb = key.split('|'), le = ent(lb[0]); if (le) { var ls = le.ask[lb[1]] || (le.ask[lb[1]] = { on: true, q: '' }); ls.lf = ls.lf || {}; if (has(val) && num(val)) { ls.lf[lb[2]] = val; delete ls.q; } else delete ls.lf[lb[2]]; } return; }
     if (kind === 'cpct') { var cp = split(key); if (cp.e) { cp.e.mp = cp.e.mp || {}; cp.e.mp[cp.k] = val; } return; }
     var p = split(key), e = p.e; if (!e) return;
     if (kind === 'q') e.q = val;
@@ -527,6 +562,7 @@
   function curByKind(kind, key) {
     if (kind === 'xcsf') return num(S.xclean && S.xclean.s && S.xclean.s[key]);
     if (kind === 'row') return num(S.rows[key]);
+    if (kind === 'ilf') { var lb = key.split('|'), le = ent(lb[0]); if (!le) return 0; var la = (TYPES[le.t].asks || []).filter(function (x) { return x.k === lb[1]; })[0], lm = (TYPES[le.t].measures || []).filter(function (x) { return x.k === lb[2]; })[0]; return la && lm ? insLfOf(le, la, lm) : 0; }
     if (kind === 'rsf') return rowSF(CAT.sections.reduce(function (a, s) { return a || (s.rows || []).filter(function (r) { return r.id === key; })[0]; }, null));
     var p = split(key), e = p.e, t = TYPES[e.t];
     if (kind === 'mlq') { var cl = e.ml[parseInt(p.k, 10)]; return has(cl.q) ? num(cl.q) : entrySF(e); }
@@ -632,7 +668,7 @@
     if (act === 'askpct') { var ak = en.ask[k] || (en.ask[k] = { on: true, q: '' }); ak.pct = v; persist(); keep(); return; }
     if (act === 'askdp') { var dq = en.ask[k] || (en.ask[k] = { on: true, q: '' }); dq.dp = v; delete dq.q; persist(); keep(); return; }
     if (act === 'askdpr') { if (en.ask[k]) { delete en.ask[k].dp; delete en.ask[k].q; } persist(); keep(); return; }
-    if (act === 'inspct' || act === 'inspctr') { var ik = k.split('|'), iq = en.ask[ik[0]] || (en.ask[ik[0]] = { on: true, q: '' }); iq.mp = iq.mp || {}; if (act === 'inspctr') delete iq.mp[ik[1]]; else iq.mp[ik[1]] = v; persist(); keep(); return; }
+    if (act === 'inspct' || act === 'inspctr') { var ik = k.split('|'), iq = en.ask[ik[0]] || (en.ask[ik[0]] = { on: true, q: '' }); iq.mp = iq.mp || {}; if (act === 'inspctr') delete iq.mp[ik[1]]; else { iq.mp[ik[1]] = v; if (iq.lf) delete iq.lf[ik[1]]; } persist(); keep(); return; }
     if (act === 'askpctr') { if (en.ask[k]) delete en.ask[k].pct; persist(); keep(); return; }
     if (act === 'adpct') { en.addp = en.addp || {}; en.addp[k] = v; persist(); keep(); return; }
     if (act === 'adpctopen') { var opk = en.id + '|' + k; OPENP[opk] = !OPENP[opk]; keep(); return; }
