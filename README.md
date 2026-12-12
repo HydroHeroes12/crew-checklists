@@ -136,5 +136,11 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Tear out fiberglass tub / shower surround checks Detach shower trim (valve trim and head). Uncheck it or change the count if the trim stayed.
 - Bathroom: Detach ceiling exhaust fan (EA), same detach wording as the other bathroom fixtures.
 - LF drywall insulation starts at 100% of the removal and can be a smaller percent or a typed SF. A perimeter-% cut uses the same percent chips as room coverage, starting at that cut's percent.
-- Containment (from the merged main) stays barrier, then tension posts, then canvas runners. The barrier starts at 40 SF and steps 10 SF. Tension posts are billed in days.
+- Containment (from the merged main) stays barrier, then tension posts, then canvas runners. The barrier starts at 40 SF and steps 10 SF. Tension posts were billed in days in this release; v27u changes them to a post count.
 - Service worker cache `hhc-v27t-2026-12-12-extra-clean`.
+
+## v27u (Dec 12, 2026): Tension posts are a count; flood-cut insulation can be linear feet
+- Containment **Tension posts** (`Containment barrier - tension post`) asks for how many posts were used. The first + is 1, then ±1, same as the zipper door and canvas runners. The unit is `posts`, not days (`DA`).
+- Copied scope: `- Containment barrier - tension post: 4 posts — estimator calculates post-days from demo days + equipment runtime`. The estimator turns that count into post-days from demo days and equipment runtime.
+- Wall flood-cut insulation (percent of the room perimeter, or linear feet) can be entered as linear feet. Square feet = those feet × the cut height (4 in = 0.33 ft). The percent chips stay. A filled-in foot count replaces the percent for that cut: `- Tear out and bag wet insulation, 2 ft high: 12 LF x 2 ft = 24 SF`.
+- Service worker cache `hhc-v27u-2026-12-12-tension-posts`.

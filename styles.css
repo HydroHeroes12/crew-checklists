@@ -513,6 +513,12 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .sb-qact{display:grid;gap:8px;margin-top:10px}
 /* v27g room coverage % */
 .sb-pcts .sb-opt{min-width:64px}
+.sb-inslf .sb-qty{max-width:100%}
+.sb-inslf .sb-x{font-weight:700}
+.sb-ilfuse{display:none}
+.sb-inslf-on .sb-pcts,.sb-inslf-on .sb-pctbox{opacity:.45}
+.sb-inslf-on .sb-ilfuse{display:block}
+@media (max-width:480px){.sb-inslf .sb-x{flex:1 0 100%;margin:2px 0 0}}
 .sb-card label.sb-pctbox,.sb-frac label.sb-pctbox{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:14px;font-weight:600}
 .sb-pctbox input[type=text]{width:84px;flex:0 0 84px;text-align:center;font-size:18px;padding:8px;border:1px solid #cbd5e1;border-radius:10px}
 .sb-pctbox em{font-style:normal;color:#64748b;font-weight:700}

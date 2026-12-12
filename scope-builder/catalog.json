@@ -1,5 +1,5 @@
 {
- "version": "v27t",
+ "version": "v27u",
  "built": "2026-12-12",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -123,7 +123,7 @@
        "line": "Apply anti-microbial agent to stud wall"
       }
      ],
-     "hint": "Flood-cut SF = height x LF. 4 in = 0.33 ft. Room coverage: pick the % of the room walls; the SF comes from the Clean Claims room measurements."
+     "hint": "Flood-cut SF = height x LF. 4 in = 0.33 ft. Room coverage: pick the % of the room walls; the SF comes from the Clean Claims room measurements. Insulation on a flood cut can be a percent, or linear feet (feet x the cut height)."
     },
     {
      "id": "ceil-cov",
@@ -1319,8 +1319,11 @@
     {
      "id": "ct-post",
      "label": "Tension posts",
-     "unit": "DA",
-     "note": "Days the posts stay up.",
+     "unit": "posts",
+     "q0": "1",
+     "step": 1,
+     "note": "How many posts were used.",
+     "tail": "estimator calculates post-days from demo days + equipment runtime",
      "line": "Containment barrier - tension post"
     },
     {
