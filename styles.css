@@ -527,3 +527,14 @@ mark.hl{background:#cfe8fb;color:inherit;border-radius:3px;padding:0 1px}
 .sb-modes .sb-opt{display:block;width:100%;border-radius:12px;text-align:left;padding:12px 14px;min-height:48px;white-space:normal;line-height:1.25}
 .sb-flow .sb-ccsurf .sb-opt,.sb-flow .sb-methods .sb-opt{flex:1 1 30%;text-align:center;min-height:48px;padding:10px 12px}
 .sb-xclear{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+/* v27u HEPA vacuuming type: two framing options full width, Light and Detailed side by side */
+.sb-hepa{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 8px}
+.sb-addw .sb-hepa{margin-left:40px}
+.sb-hepa .sb-opt{border-radius:12px;font-size:14px;line-height:1.25;white-space:normal;text-align:center;padding:8px 10px;min-height:44px}
+.sb-hepa .sb-opt.sb-hwide{grid-column:1/-1;text-align:left}
+.sb-hepaprev{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--navy);line-height:1.3}
+@media (max-width:380px){.sb-addw .sb-hepa{margin-left:0}}
+@media print{
+  .sb-pre{max-height:none;overflow:visible;background:#fff;color:#111}
+  .sb-bar,.topbar{display:none}
+}

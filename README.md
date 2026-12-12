@@ -138,3 +138,9 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - LF drywall insulation starts at 100% of the removal and can be a smaller percent or a typed SF. A perimeter-% cut uses the same percent chips as room coverage, starting at that cut's percent.
 - Containment (from the merged main) stays barrier, then tension posts, then canvas runners. The barrier starts at 40 SF and steps 10 SF. Tension posts are billed in days.
 - Service worker cache `hhc-v27t-2026-12-12-extra-clean`.
+
+## v27u (Dec 12, 2026): HEPA vacuuming type
+- Walls and ceilings HEPA vacuuming defaults to **Exposed framing** (the scope line is `HEPA vacuuming - Exposed framing, walls` or `, ceiling`). Floors stay **Light**. Subfloor (behind a shower pan or curb) starts at **Detailed**.
+- Each HEPA line has a chip picker: Exposed framing, Exposed framing with sheathing wall, Light, Detailed. The same picker is on tear-out auto lines, Extra Cleaning, and quick entry. The preview, copy text, and print use the option the tech picked.
+- % of the room still replaces the tear-out HEPA line for that surface, whichever option is selected, so it is counted once.
+- Service worker cache `hhc-v27u-2026-12-12-hepa-options`.
