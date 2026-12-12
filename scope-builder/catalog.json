@@ -1,5 +1,5 @@
 {
- "version": "v27t",
+ "version": "v27u",
  "built": "2026-12-12",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
@@ -112,7 +112,10 @@
       },
       {
        "k": "hepa",
-       "line": "HEPA vacuum stud wall"
+       "line": "HEPA vacuuming - Exposed framing, walls",
+       "def": "exposed",
+       "surf": "walls",
+       "rk": "w"
       },
       {
        "k": "stud",
@@ -194,7 +197,10 @@
       },
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor or roof joist system, detailed"
+       "line": "HEPA vacuuming - Exposed framing, ceiling",
+       "def": "exposed",
+       "surf": "ceiling",
+       "rk": "c"
       },
       {
        "k": "joist",
@@ -236,7 +242,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -270,7 +279,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -311,7 +323,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -364,7 +379,10 @@
       },
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -401,7 +419,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -427,7 +448,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum floor"
+       "line": "HEPA vacuuming - Light, floor",
+       "def": "light",
+       "surf": "floor",
+       "rk": "f"
       },
       {
        "k": "clean",
@@ -647,7 +671,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum stud wall"
+       "line": "HEPA vacuuming - Exposed framing, walls",
+       "def": "exposed",
+       "surf": "walls",
+       "rk": "w"
       },
       {
        "k": "stud",
@@ -683,7 +710,10 @@
       },
       {
        "k": "hepa",
-       "line": "HEPA vacuum stud wall"
+       "line": "HEPA vacuuming - Exposed framing, walls",
+       "def": "exposed",
+       "surf": "walls",
+       "rk": "w"
       },
       {
        "k": "stud",
@@ -713,7 +743,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum stud wall"
+       "line": "HEPA vacuuming - Exposed framing, walls",
+       "def": "exposed",
+       "surf": "walls",
+       "rk": "w"
       },
       {
        "k": "stud",
@@ -746,7 +779,10 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum stud wall"
+       "line": "HEPA vacuuming - Exposed framing, walls",
+       "def": "exposed",
+       "surf": "walls",
+       "rk": "w"
       },
       {
        "k": "stud",
@@ -775,7 +811,9 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum subfloor"
+       "line": "HEPA vacuuming - Detailed, subfloor",
+       "def": "detailed",
+       "surf": "subfloor"
       },
       {
        "k": "clean",
@@ -803,7 +841,9 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum subfloor"
+       "line": "HEPA vacuuming - Detailed, subfloor",
+       "def": "detailed",
+       "surf": "subfloor"
       },
       {
        "k": "clean",
@@ -832,7 +872,9 @@
      "addons": [
       {
        "k": "hepa",
-       "line": "HEPA vacuum subfloor"
+       "line": "HEPA vacuuming - Detailed, subfloor",
+       "def": "detailed",
+       "surf": "subfloor"
       },
       {
        "k": "clean",
@@ -1389,7 +1431,7 @@
    "title": "Extra Cleaning",
    "icon": "🧽",
    "kind": "rows",
-   "note": "Cleaning beyond the tear-out. First how much (square feet, a percent of the room, or the rest of the room). Then the surfaces and every method you did.",
+   "note": "Cleaning beyond the tear-out. First how much (square feet, a percent of the room, or the rest of the room). Then the surfaces and every method. HEPA vacuuming asks which type (walls and ceilings start at Exposed framing).",
    "flow": {
     "sprompt": "Which surfaces? (pick all that apply)",
     "mprompt": "Which cleaning? (pick all that apply)",
@@ -1410,7 +1452,7 @@
     "methods": [
      {
       "k": "hepa",
-      "l": "HEPA vacuum"
+      "l": "HEPA vacuuming"
      },
      {
       "k": "wipe",
@@ -1426,15 +1468,16 @@
       "k": "w",
       "l": "Walls",
       "word": "walls",
+      "surf": "walls",
+      "hepa": "exposed",
       "of": "room walls",
       "prompt": "What % of the room walls were cleaned?",
       "lines": {
-       "hepa": "HEPA vacuum walls",
+       "hepa": "HEPA vacuuming - Exposed framing, walls",
        "wipe": "Clean walls (wipe down)",
        "am": "Apply anti-microbial agent to walls"
       },
       "replaces": {
-       "hepa": "HEPA vacuum stud wall",
        "wipe": "Clean stud wall",
        "am": "Apply anti-microbial agent to stud wall"
       }
@@ -1443,15 +1486,16 @@
       "k": "c",
       "l": "Ceilings",
       "word": "ceilings",
+      "surf": "ceiling",
+      "hepa": "exposed",
       "of": "ceiling",
       "prompt": "What % of the ceiling was cleaned?",
       "lines": {
-       "hepa": "HEPA vacuum ceiling",
+       "hepa": "HEPA vacuuming - Exposed framing, ceiling",
        "wipe": "Clean ceiling",
        "am": "Apply anti-microbial agent to ceiling"
       },
       "replaces": {
-       "hepa": "HEPA vacuum floor or roof joist system, detailed",
        "wipe": "Clean floor or roof joist system",
        "am": "Apply anti-microbial agent to floor or roof joist system"
       }
@@ -1460,15 +1504,16 @@
       "k": "f",
       "l": "Floors",
       "word": "floors",
+      "surf": "floor",
+      "hepa": "light",
       "of": "room floor",
       "prompt": "What % of the floor was cleaned?",
       "lines": {
-       "hepa": "HEPA vacuum floor",
+       "hepa": "HEPA vacuuming - Light, floor",
        "wipe": "Clean floor",
        "am": "Apply anti-microbial agent to floor"
       },
       "replaces": {
-       "hepa": "HEPA vacuum floor",
        "wipe": "Clean floor",
        "am": "Apply anti-microbial agent to floor"
       }
