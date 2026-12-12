@@ -1,6 +1,6 @@
 {
  "version": "v27t",
- "built": "2026-12-11",
+ "built": "2026-12-12",
  "source": "RMS Water Scope Sheet (Drive id 1pH6ZoTIT4xvXpL8HP1nxPUL-mZf-0VGW), restructured per Benson Dec 7 2026",
  "sections": [
   {
@@ -675,6 +675,13 @@
      },
      "addons": [
       {
+       "k": "trim",
+       "line": "Shower valve trim and head, detach",
+       "main": true,
+       "q": 1,
+       "unit": "EA"
+      },
+      {
        "k": "hepa",
        "line": "HEPA vacuum stud wall"
       },
@@ -686,7 +693,8 @@
        "k": "am",
        "line": "Apply anti-microbial agent to stud wall"
       }
-     ]
+     ],
+     "hint": "Shower trim (valve trim and head) is checked automatically. Uncheck it if the trim stayed, or if you add Detach shower trim on its own."
     },
     {
      "id": "b-fgshw",
@@ -867,6 +875,14 @@
      "q0": "1",
      "line": "Bathtub, detach",
      "group": "Shower / Tub"
+    },
+    {
+     "id": "b-exfan",
+     "title": "Detach ceiling exhaust fan",
+     "unit": "EA",
+     "q0": "1",
+     "line": "Ceiling exhaust fan, detach",
+     "group": "Fixtures"
     }
    ]
   },
@@ -1373,126 +1389,92 @@
    "title": "Extra Cleaning",
    "icon": "🧽",
    "kind": "rows",
-   "cover": {
-    "label": "Room coverage",
-    "sub": "Cleaned more than the tear-out? Pick the surfaces and the % of the room.",
+   "note": "Cleaning beyond the tear-out. First how much (square feet, a percent of the room, or the rest of the room). Then the surfaces and every method you did.",
+   "flow": {
     "sprompt": "Which surfaces? (pick all that apply)",
+    "mprompt": "Which cleaning? (pick all that apply)",
+    "modes": [
+     {
+      "k": "sf",
+      "l": "Square feet"
+     },
+     {
+      "k": "pct",
+      "l": "% of the room"
+     },
+     {
+      "k": "rest",
+      "l": "Cleaned the rest of the room"
+     }
+    ],
+    "methods": [
+     {
+      "k": "hepa",
+      "l": "HEPA vacuum"
+     },
+     {
+      "k": "wipe",
+      "l": "Clean (wipe down)"
+     },
+     {
+      "k": "am",
+      "l": "Anti-microbial"
+     }
+    ],
     "surfaces": [
      {
       "k": "w",
       "l": "Walls",
+      "word": "walls",
       "of": "room walls",
       "prompt": "What % of the room walls were cleaned?",
-      "lines": [
-       "HEPA vacuum walls",
-       "Clean walls (wipe down)",
-       "Apply anti-microbial agent to walls"
-      ],
-      "replaces": [
-       "HEPA vacuum stud wall",
-       "Clean stud wall",
-       "Apply anti-microbial agent to stud wall"
-      ]
+      "lines": {
+       "hepa": "HEPA vacuum walls",
+       "wipe": "Clean walls (wipe down)",
+       "am": "Apply anti-microbial agent to walls"
+      },
+      "replaces": {
+       "hepa": "HEPA vacuum stud wall",
+       "wipe": "Clean stud wall",
+       "am": "Apply anti-microbial agent to stud wall"
+      }
      },
      {
       "k": "c",
-      "l": "Ceiling",
+      "l": "Ceilings",
+      "word": "ceilings",
       "of": "ceiling",
       "prompt": "What % of the ceiling was cleaned?",
-      "lines": [
-       "HEPA vacuum ceiling",
-       "Clean ceiling",
-       "Apply anti-microbial agent to ceiling"
-      ],
-      "replaces": [
-       "HEPA vacuum floor or roof joist system, detailed",
-       "Clean floor or roof joist system",
-       "Apply anti-microbial agent to floor or roof joist system"
-      ]
+      "lines": {
+       "hepa": "HEPA vacuum ceiling",
+       "wipe": "Clean ceiling",
+       "am": "Apply anti-microbial agent to ceiling"
+      },
+      "replaces": {
+       "hepa": "HEPA vacuum floor or roof joist system, detailed",
+       "wipe": "Clean floor or roof joist system",
+       "am": "Apply anti-microbial agent to floor or roof joist system"
+      }
      },
      {
       "k": "f",
       "l": "Floors",
+      "word": "floors",
       "of": "room floor",
       "prompt": "What % of the floor was cleaned?",
-      "lines": [
-       "HEPA vacuum floor",
-       "Clean floor",
-       "Apply anti-microbial agent to floor"
-      ],
-      "replaces": []
+      "lines": {
+       "hepa": "HEPA vacuum floor",
+       "wipe": "Clean floor",
+       "am": "Apply anti-microbial agent to floor"
+      },
+      "replaces": {
+       "hepa": "HEPA vacuum floor",
+       "wipe": "Clean floor",
+       "am": "Apply anti-microbial agent to floor"
+      }
      }
     ]
-   },
-   "note": "Only for areas beyond what the tear-outs already added. Same lines are added together. The Clean walls / ceilings / floors toggles (room coverage: % of the room) take the SF from the Clean Claims room measurements (mold / smoke cleaning).",
-   "rows": [
-    {
-     "id": "cl-all-w",
-     "label": "Clean walls",
-     "tog": true,
-     "of": "room walls",
-     "prompt": "What % of the room walls were cleaned?",
-     "line": "Clean walls (wipe down)"
-    },
-    {
-     "id": "cl-all-c",
-     "label": "Clean ceilings",
-     "tog": true,
-     "of": "ceiling",
-     "prompt": "What % of the ceiling was cleaned?",
-     "line": "Clean ceiling"
-    },
-    {
-     "id": "cl-all-f",
-     "label": "Clean floors",
-     "tog": true,
-     "of": "room floor",
-     "prompt": "What % of the floor was cleaned?",
-     "line": "Clean floor"
-    },
-    {
-     "id": "cl-hepa-w",
-     "label": "HEPA vacuum walls",
-     "unit": "SF",
-     "line": "HEPA vacuum walls",
-     "follow": true
-    },
-    {
-     "id": "cl-clean-w",
-     "label": "Clean walls (wipe down)",
-     "unit": "SF",
-     "line": "Clean walls (wipe down)",
-     "follow": true
-    },
-    {
-     "id": "cl-hepa-f",
-     "label": "HEPA vacuum floor (additional area)",
-     "unit": "SF",
-     "line": "HEPA vacuum floor",
-     "follow": true
-    },
-    {
-     "id": "cl-clean-f",
-     "label": "Clean floor (additional area)",
-     "unit": "SF",
-     "line": "Clean floor",
-     "follow": true
-    },
-    {
-     "id": "cl-am-w",
-     "label": "Anti-microbial, walls (additional area)",
-     "unit": "SF",
-     "line": "Apply anti-microbial agent to walls",
-     "follow": true
-    },
-    {
-     "id": "cl-am-f",
-     "label": "Anti-microbial, floor (additional area)",
-     "unit": "SF",
-     "line": "Apply anti-microbial agent to floor",
-     "follow": true
-    }
-   ]
+   }
   },
   {
    "id": "contents",
