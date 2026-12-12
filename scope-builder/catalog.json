@@ -1309,6 +1309,21 @@
    "kind": "rows",
    "rows": [
     {
+     "id": "ct-barrier",
+     "label": "Containment barrier",
+     "unit": "SF",
+     "q0": "40",
+     "step": 10,
+     "line": "Containment barrier / airlock / decon chamber"
+    },
+    {
+     "id": "ct-post",
+     "label": "Tension posts",
+     "unit": "DA",
+     "note": "Days the posts stay up.",
+     "line": "Containment barrier - tension post"
+    },
+    {
      "id": "ct-canvas",
      "label": "How many canvas runners? (4 ft x 15 ft)",
      "unit": "EA",
@@ -1327,12 +1342,6 @@
      "label": "Content protection (cover with plastic)",
      "unit": "SF",
      "line": "Protect contents, cover with plastic"
-    },
-    {
-     "id": "ct-barrier",
-     "label": "Containment barrier",
-     "unit": "SF",
-     "line": "Containment barrier / airlock / decon chamber"
     },
     {
      "id": "ct-zipper",

@@ -136,4 +136,5 @@ Checklists can set "itemFields" (qty, low, date, initials) and "summaryFields".
 - Tear out fiberglass tub / shower surround checks Detach shower trim (valve trim and head). Uncheck it or change the count if the trim stayed.
 - Bathroom: Detach ceiling exhaust fan (EA), same detach wording as the other bathroom fixtures.
 - LF drywall insulation starts at 100% of the removal and can be a smaller percent or a typed SF. A perimeter-% cut uses the same percent chips as room coverage, starting at that cut's percent.
+- Containment (from the merged main) stays barrier, then tension posts, then canvas runners. The barrier starts at 40 SF and steps 10 SF. Tension posts are billed in days.
 - Service worker cache `hhc-v27t-2026-12-12-extra-clean`.
