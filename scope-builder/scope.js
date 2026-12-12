@@ -1,4 +1,4 @@
-/* HHR Toolbox > Scope Builder (v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
+/* HHR Toolbox > Scope Builder (v27t: Containment order is barrier, tension posts, canvas runners, then the rest; barrier starts at 40 SF and steps 10; v27l: layer button shows before a cut is picked, lath auto line shown on plaster layers; v27j: one wall / one ceiling entry with Additional layers; SF items start at 32 SF, +/- 8; v27i: insulation / auto lines get their own Room coverage %; v27g: Room coverage % for walls, ceilings, floor coverings and Clean walls / ceilings / floors; ceiling tiles; SF from Clean Claims; v27f: Contents section last + Office room pick; v27e: countertops + backsplash SF only; v27d: vanity auto sink + P-trap, vanity/cabinets LF only; v27b: Next room same items + quick entry; canvas runners; one room at a time; multi-cut walls; Bathroom and Kitchen sections). Client-side only.
    Catalog: scope-builder/catalog.json (make_scope_catalog.py). Wording from the RMS Water Scope Sheet.
    State: in memory only (v27q, Benson Dec 10: "clean slate every time"). Nothing is saved on the phone; old hhc:scope:* keys are wiped on load. */
 (function () {
@@ -32,6 +32,7 @@
   function persist() {}
   function persistNow() {}
   // v27j (Benson Dec 8): SF items start at 32 SF; +/- steps 8 SF.
+  // v27t (Benson Dec 11): a row may set q0 (first + from 0) and step (its own +/-). Containment barrier: 40 SF, step 10. Other SF items stay 32 / 8.
   var SF0 = '32', SFSTEP = 8;
   function defQ(t) { return t.q0 || (t.unit === 'SF' && !t.measures && !t.units ? SF0 : ''); }
   // v27o: asks with on0 start switched on (sheet vinyl underlayment, Benson Dec 9).
@@ -309,7 +310,7 @@
           '<div class="sb-fl sb-persf"><span class="sb-fn">= Square feet (' + fmt(row.per) + ' SF each)</span>' + stepper('rsf', row.id, rowSF(row), 'SF', row.label + ' square feet', ed ? '<button type="button" class="linkish sb-reset" data-act="resetrsf" data-r="' + row.id + '">↺ match runners</button>' : '') + '</div></div>';
         return;
       }
-      h += '<div class="sb-row' + (q ? ' on' : '') + '"><span class="sb-lab">' + esc(row.label) + '</span>' + stepper('row', row.id, q, row.unit, row.label, '') + '</div>';
+      h += '<div class="sb-row' + (q ? ' on' : '') + '"><span class="sb-lab">' + esc(row.label) + '</span>' + stepper('row', row.id, q, row.unit, row.label, '') + (row.note ? '<div class="sb-hint">' + esc(row.note) + '</div>' : '') + '</div>';
     });
     return h + '</div></section>';
   }
@@ -411,6 +412,21 @@
     if (kind === 'lq') return layerQty(e, parseInt(p.k, 10));
     return askQty(e, t.asks.filter(function (a) { return a.k === p.k; })[0]);
   }
+  function rowById(id) {
+    var found = null;
+    CAT.sections.forEach(function (s) { (s.rows || []).forEach(function (r) { if (r.id === id) found = r; }); });
+    return found;
+  }
+  // v27t: row.step overrides the shared SF step. row.q0 is the value the first + uses when that row is still off (0).
+  function stepOf(kind, key, unit) {
+    if (kind === 'row') { var row = rowById(key); if (row && row.step) return row.step; }
+    return unit === 'SF' ? SFSTEP : 1;
+  }
+  function stepped(kind, key, d, unit) {
+    var cur = curByKind(kind, key), step = stepOf(kind, key, unit);
+    if (d > 0 && !cur && kind === 'row') { var row = rowById(key); if (row && has(row.q0) && num(row.q0)) return num(row.q0); }
+    return Math.max(0, Math.round((cur + d * step) * 100) / 100);
+  }
   function openSec(id) { S.open = S.open || {}; S.open[id] = true; }
   function goTo(id) { var c = document.getElementById('ent-' + id); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('flash'); setTimeout(function () { c.classList.remove('flash'); }, 1200); } }
   function onClick(ev) {
@@ -455,7 +471,7 @@
       if (act === 'ccovp') { if (S.ccov && S.ccov.s) S.ccov.s[k] = v; persist(); keep(); return; }
       if (act === 'step') {
         var kind = b.getAttribute('data-k'), key = b.getAttribute('data-key'), d = parseInt(b.getAttribute('data-d'), 10), unit = (b.parentNode.querySelector('.sb-u') || {}).textContent;
-        var n = Math.max(0, Math.round((curByKind(kind, key) + d * (unit === 'SF' ? SFSTEP : 1)) * 100) / 100);
+        var n = stepped(kind, key, d, unit);
         setByKind(kind, key, String(n)); persist();
         var el = APP.querySelector('[' + ATTR[kind] + '="' + key + '"]'); if (el) el.value = n ? fmt(n) : '';
         if (kind === 'row') { var rw = el && el.closest('.sb-row'); if (rw) rw.classList.toggle('on', n > 0); }
